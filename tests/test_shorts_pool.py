@@ -1,7 +1,7 @@
 """Shorts topic pool + retention rules: 18 US evergreen topics separate from the long batches, official facts,
 category rotation (never the last 2), a topic used only on approval and not again for 60 days, retention checks
 (payoff first, max 12 words a sentence, open loop, loop-back ending, banned words), a failed Short replaced by a
-NEW concept (never rewritten), `make-now N --short --fresh`, and a 2000-token cap for Shorts. Nothing uploaded."""
+NEW concept (never rewritten), `make-now N --short --fresh`, and an 8000-token cap for Shorts (one 1.5x retry). Nothing uploaded."""
 import json
 from datetime import date, timedelta
 
@@ -75,26 +75,35 @@ def test_retention_rules():
     assert any("date" in i for i in issues(_script(GOOD[:2] + ["In November 2026 rates hit 22.36%."] + GOOD[3:])))
 
 
-def test_shorts_max_tokens_is_2000(monkeypatch):
-    from glivarao.scriptgen import claude as C
-
-    assert C.MAX_TOKENS_SHORT == 2000
-    seen = {}
-
-    def chat(settings, system, prompt, max_tokens, **k):
-        seen["max"] = max_tokens
-        return "{}", {"prompt_tokens": 1, "completion_tokens": 1, "cost": 0, "finish_reason": "stop"}
-
-    monkeypatch.setattr("glivarao.scriptgen.backends.openrouter_chat", chat)
+def test_shorts_max_tokens_8000_and_one_retry_at_1_5x_when_truncated(monkeypatch):
     from types import SimpleNamespace
 
+    import pytest
+
+    from glivarao.scriptgen import claude as C
+
+    assert C.MAX_TOKENS_SHORT == 8000
+    seen, finish = [], {"r": ["length", "stop"]}
+
+    def chat(settings, system, prompt, max_tokens, **k):
+        seen.append(max_tokens)
+        return "{}", {"prompt_tokens": 1, "completion_tokens": 1, "cost": 0, "finish_reason": finish["r"].pop(0)}
+
+    monkeypatch.setattr("glivarao.scriptgen.backends.openrouter_chat", chat)
     s = SimpleNamespace(openrouter_price_in=1, openrouter_price_out=1, openrouter_effort="", claude_monthly_budget_usd=9)
     monkeypatch.setattr(C, "_check_budget", lambda *a, **k: None)
     led = SimpleNamespace(add=lambda *a: None, spent=lambda: 0)
-    C._request_openrouter(s, led, "p", "short")
-    assert seen["max"] == 2000
+    assert C._request_openrouter(s, led, "p", "short") == {}
+    assert seen == [8000, 12000]                                  # truncated once -> retried once with 1.5x
+    seen.clear()
+    finish["r"] = ["length", "length"]
+    with pytest.raises(C.ScriptTruncated):
+        C._request_openrouter(s, led, "p", "short")
+    assert seen == [8000, 12000]                                  # only one retry
+    seen.clear()
+    finish["r"] = ["stop"]
     C._request_openrouter(s, led, "p", "long")
-    assert seen["max"] == C.MAX_TOKENS
+    assert seen == [C.MAX_TOKENS]
 
 
 def _pool_world(world, monkeypatch, good_after=0):  # noqa: F811

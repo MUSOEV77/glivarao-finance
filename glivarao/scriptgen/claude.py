@@ -26,7 +26,8 @@ from ..compliance import LENGTH_RULES as TARGET_WORDS  # noqa: E402  same ranges
 # worst-case output tokens assumed by the pre-flight budget check (thinking + JSON)
 EST_OUTPUT_TOKENS = {"long": 24000, "short": 6000}
 MAX_TOKENS = 64000
-MAX_TOKENS_SHORT = 2000      # a Short is ~110 words: a small cap keeps a runaway answer cheap
+MAX_TOKENS_SHORT = 8000      # a Short's JSON (scenes, directions, sources) needs room; truncated -> one retry x1.5
+TRUNCATION_RETRY = 1.5
 
 
 class ScriptGenerationError(RuntimeError):
@@ -95,12 +96,38 @@ def _check_budget(settings: Settings, ledger: ClaudeSpendLedger, prompt_chars: i
                                    "(or raise CLAUDE_MONTHLY_BUDGET_USD)")
 
 
+class ScriptTruncated(ScriptGenerationError):
+    pass
+
+
+def _limit(fmt: str) -> int:
+    return MAX_TOKENS_SHORT if fmt == "short" else MAX_TOKENS
+
+
+def _retry_truncated(call, fmt: str) -> dict:
+    """A Short cut off at max_tokens is asked once more with 1.5x the limit (long videos already use the max)."""
+    try:
+        return call(_limit(fmt))
+    except ScriptTruncated:
+        if fmt != "short":
+            raise
+        bigger = int(_limit(fmt) * TRUNCATION_RETRY)
+        log.warning("Short script truncated at %d tokens; retrying once with %d", _limit(fmt), bigger)
+        return call(bigger)
+
+
 def _request(client, settings: Settings, ledger: ClaudeSpendLedger, prompt: str, fmt: str,
              platform: str = "api", model: str | None = None, prices: tuple[float, float] | None = None) -> dict:
+    return _retry_truncated(lambda mt: _request_once(client, settings, ledger, prompt, fmt, platform, model, prices,
+                                                     mt), fmt)
+
+
+def _request_once(client, settings: Settings, ledger: ClaudeSpendLedger, prompt: str, fmt: str, platform: str,
+                  model: str | None, prices: tuple[float, float] | None, max_tokens: int) -> dict:
     price_in, price_out = prices or (settings.claude_price_in, settings.claude_price_out)
     _check_budget(settings, ledger, len(prompt), fmt, price_in, price_out)
     kwargs = dict(model=model or settings.script_model,
-                  max_tokens=MAX_TOKENS_SHORT if fmt == "short" else MAX_TOKENS,
+                  max_tokens=max_tokens,
                   output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCRIPT_SCHEMA}},
                   system=SYSTEM_PROMPT, messages=[{"role": "user", "content": prompt}])
     # Streaming avoids HTTP timeouts on long outputs. On the Claude API, server-side fallback re-runs a declined
@@ -119,7 +146,7 @@ def _request(client, settings: Settings, ledger: ClaudeSpendLedger, prompt: str,
     if message.stop_reason == "refusal":
         raise ScriptGenerationError(f"Model declined: {getattr(message, 'stop_details', None)}")
     if message.stop_reason == "max_tokens":
-        raise ScriptGenerationError("Script truncated at max_tokens")
+        raise ScriptTruncated(f"Script truncated at max_tokens ({max_tokens})")
     text = next((b.text for b in message.content if getattr(b, "type", "") == "text"), "")
     try:
         return json.loads(text)
@@ -145,14 +172,18 @@ def _request_openrouter(settings: Settings, ledger: ClaudeSpendLedger, prompt: s
                         rewrite: bool = False) -> dict:
     """Same prompts, schema and rules as the other Claude backends, through OpenRouter. Rewrites and fixes use
     the cheaper OPENROUTER_REWRITE_MODEL (still Claude)."""
+    return _retry_truncated(lambda mt: _openrouter_once(settings, ledger, prompt, fmt, session, rewrite, mt), fmt)
+
+
+def _openrouter_once(settings: Settings, ledger: ClaudeSpendLedger, prompt: str, fmt: str, session, rewrite: bool,
+                     max_tokens: int) -> dict:
     from .backends import openrouter_chat
 
     model = getattr(settings, "openrouter_rewrite_model", "") if rewrite else ""
     p_in, p_out = ((settings.rewrite_price_in, settings.rewrite_price_out) if model else
                    (settings.openrouter_price_in, settings.openrouter_price_out))
     _check_budget(settings, ledger, len(prompt), fmt, p_in, p_out)
-    text, u = openrouter_chat(settings, SYSTEM_PROMPT, prompt,
-                              MAX_TOKENS_SHORT if fmt == "short" else MAX_TOKENS, schema=SCRIPT_SCHEMA,
+    text, u = openrouter_chat(settings, SYSTEM_PROMPT, prompt, max_tokens, schema=SCRIPT_SCHEMA,
                               effort=settings.openrouter_effort or None, session=session, model=model or None)
     tin, tout = u["prompt_tokens"], u["completion_tokens"]
     usd = float(u["cost"]) if u.get("cost") is not None else tin * p_in / 1e6 + tout * p_out / 1e6
@@ -162,7 +193,7 @@ def _request_openrouter(settings: Settings, ledger: ClaudeSpendLedger, prompt: s
     if u.get("finish_reason") in ("refusal", "content_filter"):
         raise ScriptGenerationError("Model declined the request")
     if u.get("finish_reason") in ("length", "max_tokens"):
-        raise ScriptGenerationError("Script truncated at max_tokens")
+        raise ScriptTruncated(f"Script truncated at max_tokens ({max_tokens})")
     return _parse_json(text)
 
 
