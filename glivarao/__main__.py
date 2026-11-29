@@ -1028,10 +1028,9 @@ def cmd_decide(args, s):
     if job.status == JobStatus.RENDERED:  # never sent to Telegram; record that too
         store.transition(job, JobStatus.PENDING_APPROVAL, "manual review (cli)")
     store.transition(job, to, f"cli operator override: {args.reason}")
-    if to == JobStatus.APPROVED:
-        from .studio.shorts_pool import on_approved
+    from .studio.shorts_pool import on_approved, release
 
-        on_approved(store, job.id)
+    (on_approved if to == JobStatus.APPROVED else release)(store, job.id)
     print(f"{job.id}: {to.value}")
 
 

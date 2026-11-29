@@ -369,6 +369,10 @@ def poll_decisions(store: JobStore, settings: Settings, client: TelegramClient |
         except Exception as exc:  # noqa: BLE001  the decision is recorded either way
             log.warning("could not confirm the decision for %s: %s", job_id, exc)
         decisions.append((job_id, to.value))
+        if to == JobStatus.REJECTED:
+            from ..studio.shorts_pool import release
+
+            release(store, job_id)        # a rejected pool Short frees its topic
         if to == JobStatus.APPROVED:  # deliver the full-quality file + copy-paste upload pack (no upload here)
             from ..studio.shorts_pool import on_approved
 

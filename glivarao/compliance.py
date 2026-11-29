@@ -118,6 +118,32 @@ def opening_issues(script: Script) -> list[str]:
     return out
 
 
+def align_title(script: Script) -> Script:
+    """The title must share a key word with the first line. If it doesn't, the title is fixed in code (never a
+    rejection): a Short's title becomes its hook line; a long title gets the hook's key word in front."""
+    sents = _sentences_of(script.scenes[0].narration) if script.scenes else []
+    if not sents:
+        return script
+    first = sents[0]
+    tag = " #Shorts" if "#Shorts" in script.title else ""
+    base = script.title.replace("#Shorts", "").strip()
+    first_k = _content_stems(first)
+    if not first_k or (_content_stems(base) & first_k):
+        return script
+    if script.format == "short":
+        words, title = first.rstrip(".!").split(), ""
+        for w in words:
+            if len(title) + len(w) + 1 > 70:
+                break
+            title = f"{title} {w}".strip()
+        new = title.rstrip(",;:") + tag
+    else:
+        key = next((w.strip(".,!?:;\"'") for w in first.split()
+                    if _content_stems(w.strip(".,!?:;\"'"))), "")
+        new = f"{key[:1].upper()}{key[1:]}: {base}"[:100] + tag if key else script.title
+    return script.model_copy(update={"title": new})
+
+
 ABSOLUTE = [   # (pattern, kind): claims that must be literally true for the viewer, or come from the fact sheet
     (r"\bmost (?:people|americans|borrowers|households|families|cardholders|consumers|folks|of us|of you|workers|"
      r"renters|homeowners|buyers|savers|enrollees|drivers)\b", "most people"),

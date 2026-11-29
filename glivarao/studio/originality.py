@@ -81,6 +81,15 @@ def used_lines(store, last: int = 30) -> list[str]:
     return [x for x in out if x]
 
 
+def topic_repeat(history: list[dict], topic_key: str, fmt: str, style: str, day: date) -> str:
+    """The 'same topic in the same format' rule, checked BEFORE writing (no script needed): the reason, or ''."""
+    cutoff = (day - timedelta(days=TOPIC_DAYS)).isoformat()
+    for h in history:
+        if h["format"] == fmt and h["topic_key"] == topic_key and h.get("style") == style and h["date"] >= cutoff:
+            return f"same topic in the same format on {h['date']}"
+    return ""
+
+
 def check(script: Script, topic_key: str, history: list[dict], day: date, max_phrase: float = 0.25,
           max_structure: float = 0.85) -> Similarity:
     sim = Similarity(ok=True)

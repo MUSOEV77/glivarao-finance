@@ -117,19 +117,42 @@ def recent_categories(store, n: int = 2) -> list[str]:
     return json.loads(store.kv_get("shorts_pool_cats", "[]"))[-n:]
 
 
+IN_REVIEW = ("scripted", "rendered", "pending_approval", "held")
+
+
+def in_review(store) -> set[str]:
+    """Pool topics whose Short is waiting for your decision (not free, not used either)."""
+    out = set()
+    for jid, slug in json.loads(store.kv_get("shorts_pool_jobs", "{}") or "{}").items():
+        try:
+            st = getattr(store.get(jid).status, "value", "")
+        except KeyError:
+            continue
+        if st in IN_REVIEW:
+            out.add(slug)
+    return out
+
+
 def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
-    """The next pool topic: not approved within 60 days, not generated in the last 2 days, not in `taken`, not the
-    category of the last 2 Shorts; topics with official facts first."""
+    """The next pool topic: not APPROVED within 60 days, not waiting in review, not in `taken` (tried in this run),
+    not the category of the last 2 Shorts when avoidable; topics with official facts first, least recently tried
+    first. Failed, rejected and truncated attempts never block a topic."""
     cut = (day - timedelta(days=DAYS)).isoformat()
     u = used(store)
     gen = json.loads(store.kv_get("shorts_pool_generated", "{}") or "{}")
-    recent_gen = (day - timedelta(days=2)).isoformat()
     avoid_cat = set(recent_categories(store))
-    ok = [t for t in POOL if u.get(t.slug, "") < cut and gen.get(t.slug, "") < recent_gen and t.slug not in taken]
+    busy = in_review(store)
+    ok = [t for t in POOL if u.get(t.slug, "") < cut and t.slug not in busy and t.slug not in taken]
     for pool in ([t for t in ok if t.category not in avoid_cat], ok):
         if pool:
             return sorted(pool, key=lambda t: (not t.facts, gen.get(t.slug, ""), POOL.index(t)))[0]
     return None
+
+
+def free_count(store, day: date) -> int:
+    cut = (day - timedelta(days=DAYS)).isoformat()
+    u, busy = used(store), in_review(store)
+    return sum(1 for t in POOL if u.get(t.slug, "") < cut and t.slug not in busy)
 
 
 def note_generated(store, t: PoolTopic, day: date) -> None:
@@ -162,9 +185,31 @@ def on_approved(store, job_id: str, day: date | None = None) -> str | None:
     return slug
 
 
+def release(store, job_id: str) -> str | None:
+    """The Short was rejected or failed: its topic is free again (and not marked used)."""
+    slug = json.loads(store.kv_get("shorts_pool_jobs", "{}") or "{}").get(job_id)
+    if not slug:
+        return None
+    u = used(store)
+    if slug in u:
+        approved = [j for j, x in json.loads(store.kv_get("shorts_pool_jobs", "{}")).items() if x == slug and j != job_id
+                    and getattr(_status(store, j), "value", "") in ("approved", "published")]
+        if not approved:
+            del u[slug]
+            store.kv_set("shorts_pool_used", json.dumps(u))
+    return slug
+
+
+def _status(store, job_id):
+    try:
+        return store.get(job_id).status
+    except KeyError:
+        return None
+
+
 def slug_of_key(key: str) -> str | None:
     return next((t.slug for t in POOL if t.key == key), None)
 
 
 __all__ = ["active", "POOL", "CATEGORIES", "next_topic", "card", "mark_used", "note_generated", "used", "get", "slug_of_key", "link_job",
-           "on_approved"]
+           "on_approved", "release", "in_review", "free_count"]

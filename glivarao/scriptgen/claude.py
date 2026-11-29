@@ -26,7 +26,7 @@ from ..compliance import LENGTH_RULES as TARGET_WORDS  # noqa: E402  same ranges
 # worst-case output tokens assumed by the pre-flight budget check (thinking + JSON)
 EST_OUTPUT_TOKENS = {"long": 24000, "short": 6000}
 MAX_TOKENS = 64000
-MAX_TOKENS_SHORT = 8000      # a Short's JSON (scenes, directions, sources) needs room; truncated -> one retry x1.5
+MAX_TOKENS_SHORT = 16000     # JSON + scenes + sources + thinking tokens; truncated -> one retry x1.5
 TRUNCATION_RETRY = 1.5
 
 

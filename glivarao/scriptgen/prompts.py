@@ -130,7 +130,8 @@ def user_prompt(topic: str, fmt: str, minutes: float, angle: str = "") -> str:
         shape = (f"a YouTube Short (vertical) of about {minutes * 60:.0f} seconds (~{words} spoken words, "
                  "4-6 scenes). The first sentence (max 10 words) hooks within 2 seconds. One single idea, one chart "
                  "at most, one takeaway, then the education-only sentence, then a short loop line that leads back "
-                 "into the first sentence.")
+                 "into the first sentence. Write the hook FIRST, then make the title FROM the hook: it reuses the "
+                 "hook's key word.")
     extra = f"\nAngle for this piece: {angle}" if angle else ""
     return f"Write {shape}\nTopic: {topic}{extra}\nReturn only the JSON object."
 

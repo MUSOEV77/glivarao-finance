@@ -1,7 +1,7 @@
 """Shorts topic pool + retention rules: 18 US evergreen topics separate from the long batches, official facts,
 category rotation (never the last 2), a topic used only on approval and not again for 60 days, retention checks
 (payoff first, max 12 words a sentence, open loop, loop-back ending, banned words), a failed Short replaced by a
-NEW concept (never rewritten), `make-now N --short --fresh`, and an 8000-token cap for Shorts (one 1.5x retry). Nothing uploaded."""
+NEW concept (never rewritten), `make-now N --short --fresh`, and a 16000-token cap for Shorts (one 1.5x retry). Nothing uploaded."""
 import json
 from datetime import date, timedelta
 
@@ -75,14 +75,14 @@ def test_retention_rules():
     assert any("date" in i for i in issues(_script(GOOD[:2] + ["In November 2026 rates hit 22.36%."] + GOOD[3:])))
 
 
-def test_shorts_max_tokens_8000_and_one_retry_at_1_5x_when_truncated(monkeypatch):
+def test_shorts_max_tokens_16000_and_one_retry_at_1_5x_when_truncated(monkeypatch):
     from types import SimpleNamespace
 
     import pytest
 
     from glivarao.scriptgen import claude as C
 
-    assert C.MAX_TOKENS_SHORT == 8000
+    assert C.MAX_TOKENS_SHORT == 16000
     seen, finish = [], {"r": ["length", "stop"]}
 
     def chat(settings, system, prompt, max_tokens, **k):
@@ -94,12 +94,12 @@ def test_shorts_max_tokens_8000_and_one_retry_at_1_5x_when_truncated(monkeypatch
     monkeypatch.setattr(C, "_check_budget", lambda *a, **k: None)
     led = SimpleNamespace(add=lambda *a: None, spent=lambda: 0)
     assert C._request_openrouter(s, led, "p", "short") == {}
-    assert seen == [8000, 12000]                                  # truncated once -> retried once with 1.5x
+    assert seen == [16000, 24000]                                  # truncated once -> retried once with 1.5x
     seen.clear()
     finish["r"] = ["length", "length"]
     with pytest.raises(C.ScriptTruncated):
         C._request_openrouter(s, led, "p", "short")
-    assert seen == [8000, 12000]                                  # only one retry
+    assert seen == [16000, 24000]                                  # only one retry
     seen.clear()
     finish["r"] = ["stop"]
     C._request_openrouter(s, led, "p", "long")
@@ -161,3 +161,61 @@ def test_daily_shorts_use_the_pool_and_approval_marks_it(world, monkeypatch):  #
     store.transition(job, JobStatus.PENDING_APPROVAL, "")
     store.transition(store.get(jid), JobStatus.APPROVED, "")
     assert P.on_approved(store, jid, DAY) and len(P.used(store)) == 1
+
+
+def test_duplicate_topic_is_skipped_before_paying_the_writer(world, monkeypatch):  # noqa: F811
+    from glivarao import daily_v2
+    from glivarao.studio import originality
+
+    s, store, prompts = _pool_world(world, monkeypatch)
+    first = P.next_topic(store, date.today())
+    store.kv_set("script_history", json.dumps([{"date": date.today().isoformat(), "topic_key": first.key,
+                                                "format": "short", "style": "short_0", "text": ""}]))
+    assert originality.topic_repeat(originality.load_history(store), first.key, "short", "short_0", date.today())
+    r = daily_v2.make_now(s, store, 1, short=True, fresh=True, send=False)
+    assert first.slug not in json.loads(store.kv_get("shorts_pool_generated"))      # never written
+    assert first.topic not in r.topic and len(prompts) >= 1
+
+
+def test_title_is_fixed_from_the_hook_never_rejected():
+    from glivarao.compliance import align_title, opening_issues
+
+    sh = _script(GOOD).model_copy(update={"title": "Budget Basics #Shorts"})
+    fixed = align_title(sh)
+    assert fixed.title == "Your card charges you interest every single day #Shorts"
+    assert not any("match the title" in i for i in opening_issues(fixed))
+    ok = sh.model_copy(update={"title": "Card Interest Every Day"})
+    assert align_title(ok).title == "Card Interest Every Day"                        # already matches: kept
+    lg = _script(GOOD, fmt="long").model_copy(update={"title": "Budget Basics"})
+    assert align_title(lg).title.endswith(": Budget Basics")
+    assert not any("match the title" in i for i in opening_issues(align_title(lg)))
+
+
+def test_make_now_short_and_long_days_use_only_the_pool(world, monkeypatch):  # noqa: F811
+    from glivarao import daily_v2
+
+    s, store, prompts = _pool_world(world, monkeypatch)
+    store.kv_set("shorts_pool", "on")
+    r = daily_v2.make_now(s, store, 3, short=True, send=False)          # not --fresh: still the pool
+    assert "make-now 3 --short" in r.note and store.kv_get("shorts_pool_generated")
+    assert all("SHORTS RETENTION RULES" in p for p in prompts)
+
+
+def test_only_approval_uses_a_topic_failures_and_rejections_never_block(store):
+    for _ in range(40):                                   # many failed / truncated attempts on every topic
+        for t in P.POOL:
+            P.note_generated(store, t, DAY)
+    assert P.free_count(store, DAY) == 18 and P.next_topic(store, DAY) is not None
+    job = store.create("short", "t")
+    P.link_job(store, job.id, "sinking-funds")
+    store.transition(job, JobStatus.SCRIPTED, "")
+    assert "sinking-funds" in P.in_review(store)          # waiting for your decision: not offered twice
+    store.transition(store.get(job.id), JobStatus.RENDERED, "")
+    store.transition(store.get(job.id), JobStatus.PENDING_APPROVAL, "")
+    store.transition(store.get(job.id), JobStatus.REJECTED, "")
+    assert P.release(store, job.id) == "sinking-funds"
+    assert "sinking-funds" not in P.in_review(store) and P.used(store) == {} and P.free_count(store, DAY) == 18
+    job2 = store.create("short", "t")
+    P.link_job(store, job2.id, "sinking-funds")
+    P.on_approved(store, job2.id, DAY)
+    assert P.free_count(store, DAY) == 17

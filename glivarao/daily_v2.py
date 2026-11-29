@@ -252,6 +252,9 @@ def run_daily_v2(settings: Settings, store: JobStore, today: date | None = None,
             shorts_only = True
             pace_note = why
     batch_angles: list[str] = []
+    from .studio import shorts_pool as _pool
+
+    pool_on, pool_quota = paid and _pool.active(store), 0     # ALL Shorts come from the Shorts topic pool
     if not shorts_only:
         card, creator, style = item.card, item.creator_input, item.format
         report = json.loads(cached.read_text()) if cached.exists() else {"ranked": []}
@@ -260,12 +263,12 @@ def run_daily_v2(settings: Settings, store: JobStore, today: date | None = None,
 
             batch_angles = _batch.short_angles(store, card)[:1]    # one Short from today's long topic
             quota, shorts = shorts, min(shorts, len(batch_angles))
+        if pool_on:              # no Short written from the long topic: today's Shorts are pool topics
+            pool_quota, shorts, batch_angles = shorts if not card.get("batch") else quota, 0, []
     else:
         from .studio import batch as _batch
-        from .studio import shorts_pool
 
-        if paid and shorts and shorts_pool.active(store) and shorts_pool.next_topic(store, today) is not None:
-            # Shorts: their own topic pool (separate from the long batches)
+        if pool_on:          # Shorts: their own topic pool only (no batch / research fallback)
             return make_pool_shorts(settings, store, shorts, today, send=send, workers=workers,
                                     deliver_day=deliver_day, note=pace_note)
         bt = _batch.next_short_topic(store, today) if _batch.active(store) else None
@@ -396,12 +399,18 @@ def run_daily_v2(settings: Settings, store: JobStore, today: date | None = None,
 
         _batch.record_jobs(store, card, result.jobs, settings.output_dir)
         rest = quota - made_shorts
-        if rest > 0 and not only_shorts:   # keep 3 Shorts a day: the other slots are other topics/pillars
+        if rest > 0 and not only_shorts and not pool_on:   # keep 3 Shorts a day: the other slots are other topics/pillars
             more = run_daily_v2(settings, store, today=today, research_dir=research_dir, send=send, workers=workers,
                                 shorts=rest, deliver_day=deliver_day, only_shorts=True)
             result.jobs += more.jobs
             if more.note:
                 result.note = (result.note + "; " if result.note else "") + more.note
+    if pool_on and not shorts_only and pool_quota > 0:
+        more = make_pool_shorts(settings, store, pool_quota, today, send=send, workers=workers,
+                                deliver_day=deliver_day)
+        result.jobs += more.jobs
+        if more.note:
+            result.note = (result.note + "; " if result.note else "") + more.note
     return result
 
 
@@ -555,7 +564,9 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
             missing = factcheck.needs_source(claims)
         except ClaudeUnavailable as exc:  # keep the draft; the compliance check below rejects it
             log.warning("sponsor rewrite skipped for %s: Claude unavailable (%s)", job.id, exc)
-    script = script.model_copy(update={"variety_slot": vslot})     # Claude's rewrites don't carry the slot
+    from .compliance import align_title
+
+    script = align_title(script.model_copy(update={"variety_slot": vslot}))   # title reuses the hook's key word
     (out / "fact_check.md").write_text("# " + factcheck.report(claims, limit=500).replace("\n", "\n\n") + "\n")
     job.script_path = str(out / "script.json")
     Path(job.script_path).write_text(script.model_dump_json(indent=2))
@@ -590,6 +601,7 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
         fixed = _fix_hook(script, hook_warn[0], settings, job.id)
         if fixed is not None:
             claims2 = factcheck.check_claims(fixed, brief, creator)
+            fixed = align_title(fixed)
             rep2 = checks(fixed, factcheck.needs_source(claims2))
             if rep2.ok and not [w for w in rep2.warnings if "VARIETY" in w and "hook type" in w]:
                 script, claims, report_c = fixed, claims2, rep2
@@ -637,14 +649,22 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
     from .studio.short_retention import PROMPT, WORDS
 
     result = DailyResult("Shorts pool", "claude", style="Shorts only", note=note)
-    made, tries, taken = 0, 0, []
+    made, tries, taken, written = 0, 0, [], []
     while made < n and tries < 2 * n:
         t = shorts_pool.next_topic(store, today, tuple(taken))
         if t is None:
-            result.note = (result.note + "; " if result.note else "") + "Shorts pool: no topic free (60-day rule)"
+            free = shorts_pool.free_count(store, today)
+            why = ("Shorts pool: no topic free (all approved in the last 60 days or waiting in review)" if not free
+                   else f"Shorts pool: {free} free topic(s) already tried in this run")
+            result.note = (result.note + "; " if result.note else "") + why
             break
         taken.append(t.slug)
+        dup = originality.topic_repeat(originality.load_history(store), t.key, "short", "short_0", today)
+        if dup:                         # would be rejected as a duplicate: skip it before paying the writer
+            log.info("pool Short %s skipped before writing: %s", t.slug, dup)
+            continue
         tries += 1
+        written.append(t.topic)
         card = shorts_pool.card(t)
         brief = build_brief(card, today)
         if not settings.dry_run:
@@ -677,8 +697,9 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
             _buffer.record_shorts(store, today, 1)
             _mark_used(store, today, brief.topic_key, brief.category, brief.family, key="used_short_topics")
         else:
+            shorts_pool.release(store, r[0])
             log.info("pool Short %s rejected (%s); a new concept from the next topic", t.slug, r[4])
-    result.topic = ", ".join(shorts_pool.get(x).topic for x in taken) or "Shorts pool"
+    result.topic = ", ".join(written) or "Shorts pool"
     return result
 
 
@@ -708,9 +729,11 @@ def make_now(settings: Settings, store: JobStore, n: int, short: bool = False, s
     except OSError:
         raise Busy("the daily run (or another make-now) is running right now; try again when it finishes") from None
     try:
-        if fresh:          # N new Shorts from the Shorts topic pool only
-            return make_pool_shorts(settings, store, n, date.today(), send=send, workers=workers,
-                                    note=f"make-now {n} --short --fresh")
+        from .studio import shorts_pool as _pool
+
+        if fresh or (short and _pool.active(store)):   # Shorts: from the Shorts topic pool only
+            return make_pool_shorts(settings, store, n if fresh else 1, date.today(), send=send, workers=workers,
+                                    note=f"make-now {n} --short" + (" --fresh" if fresh else ""))
         v = launch_plan.LAUNCH[n - 1]
         kept, notes = launch_plan.verify_facts(v)
         for f, note in notes:
