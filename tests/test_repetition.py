@@ -52,8 +52,8 @@ def test_writer_is_told_which_example_numbers_to_avoid(monkeypatch):
     assert "Do NOT reuse these worked-example numbers" in seen["a"] and "$5000" in seen["a"]
 
 
-def test_topics_not_repeated_within_14_days(store):
-    store.kv_set("used_topics", json.dumps([["2026-11-01", "mortgage"], ["2026-11-20", "credit_card"]]))
+def test_topics_not_repeated_within_30_days(store):
+    store.kv_set("used_topics", json.dumps([["2026-10-01", "mortgage"], ["2026-11-20", "credit_card"]]))
     store.kv_set("used_short_topics", json.dumps([["2026-11-15", "hysa"]]))
     assert R.recent_topics(store, DAY) == {"credit_card", "hysa"}
 

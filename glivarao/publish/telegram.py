@@ -370,6 +370,9 @@ def poll_decisions(store: JobStore, settings: Settings, client: TelegramClient |
             log.warning("could not confirm the decision for %s: %s", job_id, exc)
         decisions.append((job_id, to.value))
         if to == JobStatus.APPROVED:  # deliver the full-quality file + copy-paste upload pack (no upload here)
+            from ..studio.shorts_pool import on_approved
+
+            on_approved(store, job_id)     # a pool Short's topic: used, not again for 60 days
             try:
                 from ..studio.uploadpack import send_pack
 

@@ -1,0 +1,87 @@
+"""Shorts retention rules (writer prompt + automatic checks). Every Short:
+* 0-2 s: the payoff or a shocking number / mistake / warning / question; no intro, no "Did you know", no channel name.
+* one idea, 90-110 words (35-45 s; over 110 is trimmed in code, outside 75-130 rejects), every sentence max 12 words.
+* opens a loop in the first 3 s (first 2 sentences) that closes at the end; the last line loops back to the first.
+* banned: "this month", "today", "tonight", "tomorrow", "this week", "guaranteed", dates, and the worn-out
+  examples ($150 at 7%, a $500 fee).
+A failed check is not rewritten: a pool Short is replaced by a completely new concept (another pool topic)."""
+from __future__ import annotations
+
+import re
+
+from .variety import DISCLAIMER
+
+WORDS = (90, 110)
+MAX_SENTENCE = 12
+BANNED = re.compile(r"\b(?:this month|this week|today|tonight|tomorrow|guarantee[sd]?)\b", re.I)
+DATE = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+"
+                  r"(?:\d{1,2}|20\d\d)\b|\b20[2-3]\d\b", re.I)
+STALE = [(re.compile(r"\$150\b"), re.compile(r"\b7 ?(?:%|percent)")), (re.compile(r"\$500\b.{0,20}\bfee", re.I),)]
+INTRO = re.compile(r"^(?:did you know|hey|hi|hello|welcome|so,? |okay|today|in this|let'?s|here'?s a quick)|"
+                   r"glivarao|my channel", re.I)
+HOOK = re.compile(r"\d|\?$|^(?:don'?t|stop|never|warning|careful)\b|\b(?:mistake|wrong|costs?|costing|lose|losing|"
+                  r"trap|fee|interest|free|tax|vs\.?|versus|than)\b", re.I)
+LOOP = re.compile(r"\?|\b(?:but|here'?s|the catch|the trick|the reason|wait|until|secret|why|how|except|unless|"
+                  r"the part|watch)\b", re.I)
+STOP = {"this", "that", "with", "your", "you're", "have", "from", "they", "what", "when", "will", "into", "just",
+        "than", "then", "them", "were", "been", "most", "more", "every", "only", "about", "there", "their"}
+
+
+def _sents(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?])\s+", " ".join(text.replace("*", "").split())) if x.strip()]
+
+
+def spoken(script) -> list[str]:
+    return [s for sc in script.scenes for s in _sents(sc.narration) if not DISCLAIMER.search(s)]
+
+
+def _keys(s: str) -> set[str]:
+    w = {x.strip("'").lower() for x in re.findall(r"[$]?[\w'%.,]+", s)}
+    nums = {re.sub(r"[^\d.%$]", "", x).rstrip(".") for x in w if re.search(r"\d", x)}
+    return {x.strip(".,") for x in w if len(x.strip(".,")) >= 4 and x.strip(".,") not in STOP} | nums
+
+
+def issues(script) -> list[str]:
+    """Retention errors for a Short (empty for long videos)."""
+    if script.format != "short":
+        return []
+    s = spoken(script)
+    if not s:
+        return ["no narration"]
+    out, first = [], s[0]
+    if INTRO.search(first) or INTRO.search(first.lower().lstrip("\"'")):
+        out.append(f"opens with an intro, not the payoff: \"{first[:70]}\"")
+    if not HOOK.search(first):
+        out.append(f"first sentence has no number, mistake, warning, comparison or question: \"{first[:70]}\"")
+    if not any(LOOP.search(x) for x in s[:2]):
+        out.append("no open loop in the first 3 seconds (a question, 'but', 'here's why', ...)")
+    long_ = [x for x in s if len(x.split()) > MAX_SENTENCE]
+    if long_:
+        out.append(f"{len(long_)} sentence(s) over {MAX_SENTENCE} words, e.g. \"{long_[0][:70]}\"")
+    if len(s) > 2 and not (_keys(s[-1]) & _keys(first)):
+        out.append(f"the last line doesn't loop back to the first: \"{s[-1][:70]}\"")
+    text = " ".join(s)
+    for m in dict.fromkeys(x.group(0).lower() for x in BANNED.finditer(text)):
+        out.append(f"banned time/claim word: '{m}'")
+    if DATE.search(text):
+        out.append(f"names a date: '{DATE.search(text).group(0)}' (evergreen: no dates)")
+    for pats in STALE:
+        if all(p.search(text) for p in pats):
+            out.append("reuses a worn-out example ($150 at 7% / a $500 fee): use a new one")
+    return out
+
+
+PROMPT = (
+    "SHORTS RETENTION RULES (checked automatically; a failure throws the Short away):\n"
+    "- Second 0-2: the payoff or the shocking number itself. No intro, no 'Did you know', no channel name.\n"
+    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (35-45 seconds). Every sentence max "
+    f"{MAX_SENTENCE} words. A new visual every 2-3 seconds (short scenes).\n"
+    "- Open a loop in the first 3 seconds (a question or 'but here's the catch') and close it only in the last 5 "
+    "seconds.\n"
+    "- The last spoken line loops back to the first line (repeat its key word or number) so the replay feels "
+    "seamless.\n"
+    "- Evergreen: never 'today', 'this week', 'this month', 'tonight', 'tomorrow', no dates or years. Never "
+    "'guaranteed'.\n"
+    "- Never use the worn-out examples $150 at 7% or a $500 fee; invent a fresh, clearly labeled example.")
+
+__all__ = ["issues", "PROMPT", "WORDS", "spoken"]

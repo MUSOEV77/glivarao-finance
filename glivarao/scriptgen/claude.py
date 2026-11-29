@@ -26,6 +26,7 @@ from ..compliance import LENGTH_RULES as TARGET_WORDS  # noqa: E402  same ranges
 # worst-case output tokens assumed by the pre-flight budget check (thinking + JSON)
 EST_OUTPUT_TOKENS = {"long": 24000, "short": 6000}
 MAX_TOKENS = 64000
+MAX_TOKENS_SHORT = 2000      # a Short is ~110 words: a small cap keeps a runaway answer cheap
 
 
 class ScriptGenerationError(RuntimeError):
@@ -98,7 +99,8 @@ def _request(client, settings: Settings, ledger: ClaudeSpendLedger, prompt: str,
              platform: str = "api", model: str | None = None, prices: tuple[float, float] | None = None) -> dict:
     price_in, price_out = prices or (settings.claude_price_in, settings.claude_price_out)
     _check_budget(settings, ledger, len(prompt), fmt, price_in, price_out)
-    kwargs = dict(model=model or settings.script_model, max_tokens=MAX_TOKENS,
+    kwargs = dict(model=model or settings.script_model,
+                  max_tokens=MAX_TOKENS_SHORT if fmt == "short" else MAX_TOKENS,
                   output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCRIPT_SCHEMA}},
                   system=SYSTEM_PROMPT, messages=[{"role": "user", "content": prompt}])
     # Streaming avoids HTTP timeouts on long outputs. On the Claude API, server-side fallback re-runs a declined
@@ -149,7 +151,8 @@ def _request_openrouter(settings: Settings, ledger: ClaudeSpendLedger, prompt: s
     p_in, p_out = ((settings.rewrite_price_in, settings.rewrite_price_out) if model else
                    (settings.openrouter_price_in, settings.openrouter_price_out))
     _check_budget(settings, ledger, len(prompt), fmt, p_in, p_out)
-    text, u = openrouter_chat(settings, SYSTEM_PROMPT, prompt, MAX_TOKENS, schema=SCRIPT_SCHEMA,
+    text, u = openrouter_chat(settings, SYSTEM_PROMPT, prompt,
+                              MAX_TOKENS_SHORT if fmt == "short" else MAX_TOKENS, schema=SCRIPT_SCHEMA,
                               effort=settings.openrouter_effort or None, session=session, model=model or None)
     tin, tout = u["prompt_tokens"], u["completion_tokens"]
     usd = float(u["cost"]) if u.get("cost") is not None else tin * p_in / 1e6 + tout * p_out / 1e6

@@ -1,7 +1,7 @@
 """Less repetition across videos:
 * worked-example numbers ($5,000 balance, $200 a month, ...) are not reused within 30 days: the writer is told
   which ones to avoid, and a reuse that slips through is a warning in the review (never a paid rewrite);
-* research-picked topics are not repeated within 14 days (long videos and Shorts; batch parts are planned);
+* research-picked topics are not repeated within 30 days (long videos and Shorts; batch parts are planned);
 * Short formats rotate, so consecutive Shorts never use the same format.
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ def topic_issues(script, brief) -> list[str]:
                                                 "title and the first scene"]
 
 
-def recent_topics(store, day: date, days: int = 14) -> set[str]:
+def recent_topics(store, day: date, days: int = 30) -> set[str]:
     cut = (day - timedelta(days=days)).isoformat()
     keys = set()
     for k in ("used_topics", "used_short_topics"):

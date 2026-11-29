@@ -755,7 +755,8 @@ def cmd_make_now(args, s):
     from .daily_v2 import Busy, make_now
 
     try:
-        r = make_now(s, _store(s), args.n, short=args.short, send=not args.no_telegram, workers=args.workers)
+        r = make_now(s, _store(s), args.n, short=args.short, send=not args.no_telegram, workers=args.workers,
+                     fresh=args.fresh)
     except (Busy, ValueError) as exc:
         raise SystemExit(f"not started: {exc}")
     print(f"{r.topic} [{r.writer}] {r.note}")
@@ -1027,6 +1028,10 @@ def cmd_decide(args, s):
     if job.status == JobStatus.RENDERED:  # never sent to Telegram; record that too
         store.transition(job, JobStatus.PENDING_APPROVAL, "manual review (cli)")
     store.transition(job, to, f"cli operator override: {args.reason}")
+    if to == JobStatus.APPROVED:
+        from .studio.shorts_pool import on_approved
+
+        on_approved(store, job.id)
     print(f"{job.id}: {to.value}")
 
 
@@ -1179,6 +1184,7 @@ def main(argv=None):
     mn = sub.add_parser("make-now", help="make launch-list video #N now (--short for a Short); review in Telegram")
     mn.add_argument("n", type=int)
     mn.add_argument("--short", action="store_true")
+    mn.add_argument("--fresh", action="store_true", help="with --short: N new Shorts from the Shorts topic pool")
     mn.add_argument("--no-telegram", action="store_true")
     mn.add_argument("--workers", type=int)
     mn.set_defaults(fn=cmd_make_now)

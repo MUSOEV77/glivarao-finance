@@ -118,6 +118,7 @@ def script_fingerprint(script) -> dict:
 
 
 ASSIGNABLE = ("number", "mistake", "myth", "story", "comparison", "warning")
+SHORT_HOOKS = ("number", "mistake", "question", "story", "comparison", "warning")   # Shorts rotate these 6
 COUNTS = ("approved", "published")
 
 
@@ -153,9 +154,10 @@ def required_hook(store, fmt: str, taken: tuple = ()) -> str:
     for i, h in enumerate(hist):
         if h.get("hook_type"):
             last[h["hook_type"]] = i
+    kinds = SHORT_HOOKS if fmt == "short" else ASSIGNABLE
     avoid = set(recent_hooks(store, fmt)) | set(taken)
-    pool = [h for h in ASSIGNABLE if h not in avoid] or [h for h in ASSIGNABLE if h not in taken] or list(ASSIGNABLE)
-    return min(pool, key=lambda h: (last.get(h, -1), ASSIGNABLE.index(h)))
+    pool = [h for h in kinds if h not in avoid] or [h for h in kinds if h not in taken] or list(kinds)
+    return min(pool, key=lambda h: (last.get(h, -1), kinds.index(h)))
 
 
 def history(store, fmt: str) -> list[dict]:

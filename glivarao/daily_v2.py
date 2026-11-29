@@ -262,7 +262,12 @@ def run_daily_v2(settings: Settings, store: JobStore, today: date | None = None,
             quota, shorts = shorts, min(shorts, len(batch_angles))
     else:
         from .studio import batch as _batch
+        from .studio import shorts_pool
 
+        if paid and shorts and shorts_pool.active(store) and shorts_pool.next_topic(store, today) is not None:
+            # Shorts: their own topic pool (separate from the long batches)
+            return make_pool_shorts(settings, store, shorts, today, send=send, workers=workers,
+                                    deliver_day=deliver_day, note=pace_note)
         bt = _batch.next_short_topic(store, today) if _batch.active(store) else None
     if shorts_only and bt is not None:          # batch topics first (round-robin, one pillar once a day)
         card = _batch.short_card(store, bt)
@@ -539,7 +544,8 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
     ret = [i for i in retention_issues(script, prev_video)
            if script.format != "long" or is_hook_issue(i)]        # long: warnings don't cost a rewrite
     hold = ret + absolute_claim_issues(script, sheet) + _ex(script, store, today, sheet) + _top(script, brief)
-    if (issues or ever or hold or not has_what_to_do(script)) and paid:  # sponsor, evergreen, retention, "What to do"
+    pool = bool(card and card.get("pool"))     # pool Shorts are never rewritten: a failure -> a new concept
+    if (issues or ever or hold or not has_what_to_do(script)) and paid and not pool:  # sponsor, evergreen, retention, "What to do"
         from .scriptgen.claude import ClaudeUnavailable, rewrite_for_sponsor
 
         try:
@@ -565,6 +571,10 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
             (report_c.errors if paid else report_c.warnings).append(f"Repeat/topic: {issue}")
         for issue in absolute_claim_issues(script, sheet):     # literally true for the viewer, or on the sheet
             (report_c.errors if paid else report_c.warnings).append(f"Overstated: {issue}")
+        if pool:
+            from .studio.short_retention import issues as _short_ret
+
+            report_c.errors += [f"Short retention: {i}" for i in _short_ret(script)]
         if not ok:
             report_c.errors.append(f"Finance-only gate failed: {why}")
         if not sim.ok:
@@ -614,8 +624,66 @@ class Busy(RuntimeError):
     pass
 
 
+def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, send: bool = True,
+                     workers: int | None = None, deliver_day: date | None = None, note: str = "") -> DailyResult:
+    """n Shorts from the Shorts topic pool (studio/shorts_pool.py): one idea each, a different topic and category
+    each time, the retention rules in the prompt and the checks. A Short that fails any check (originality,
+    retention, words, evergreen, ...) is NOT rewritten: the next pool topic is written as a completely new
+    concept instead (at most 2 tries per Short). The topic is marked used only when you approve the Short."""
+    from .content.short_fit import trim_to_words
+    from .scriptgen.claude import LAST_WRITER, ClaudeUnavailable
+    from .studio import buffer as _buffer
+    from .studio import originality, shorts_pool
+    from .studio.short_retention import PROMPT, WORDS
+
+    result = DailyResult("Shorts pool", "claude", style="Shorts only", note=note)
+    made, tries, taken = 0, 0, []
+    while made < n and tries < 2 * n:
+        t = shorts_pool.next_topic(store, today, tuple(taken))
+        if t is None:
+            result.note = (result.note + "; " if result.note else "") + "Shorts pool: no topic free (60-day rule)"
+            break
+        taken.append(t.slug)
+        tries += 1
+        card = shorts_pool.card(t)
+        brief = build_brief(card, today)
+        if not settings.dry_run:
+            from .studio.fact_library import verify_brief
+
+            for fnote in verify_brief(brief):
+                log.warning("fact: %s", fnote)
+        used, history = originality.used_lines(store), originality.load_history(store)
+        angle = (f"ONE idea only: {t.idea}. Finance-psychology category: {t.category}. A new topic, angle, hook, "
+                 f"story and example: nothing GLIVARAO used in the last 30 days.\n{PROMPT}")
+        try:
+            sh = _write_shorts(brief, "explainer", 1, used, True, settings, store=store, angles=[angle])[0]
+        except ClaudeUnavailable as exc:
+            return _hold_for_writer(settings, store, today, brief.topic, str(exc), send)
+        _release_writer_hold(settings, store, send)
+        result.writer = LAST_WRITER.get("name") or "claude"
+        sh = trim_to_words(sh, WORDS[1])
+        shorts_pool.note_generated(store, t, today)
+        sim = originality.check(sh, brief.topic_key, history, today, settings.similarity_max_phrase,
+                                settings.similarity_max_structure)
+        if not sim.ok:                         # too close to an earlier video: a new concept, not a rewrite
+            log.info("pool Short %s: %s; next topic", t.slug, "; ".join(sim.reasons))
+            continue
+        _produce_drafts([(sh, sim)], brief, "", result.writer, True, card, None, {"ranked": []}, today, settings,
+                        store, send, workers, result, retry=False, deliver_day=deliver_day)
+        r = result.jobs[-1]
+        if r[2] in ("rendered", "pending_approval", "held"):
+            made += 1
+            shorts_pool.link_job(store, r[0], t.slug)
+            _buffer.record_shorts(store, today, 1)
+            _mark_used(store, today, brief.topic_key, brief.category, brief.family, key="used_short_topics")
+        else:
+            log.info("pool Short %s rejected (%s); a new concept from the next topic", t.slug, r[4])
+    result.topic = ", ".join(shorts_pool.get(x).topic for x in taken) or "Shorts pool"
+    return result
+
+
 def make_now(settings: Settings, store: JobStore, n: int, short: bool = False, send: bool = True,
-             workers: int | None = None) -> DailyResult:
+             workers: int | None = None, fresh: bool = False) -> DailyResult:
     """Make launch-list video #n NOW (long, or one Short with --short), outside the schedule: official facts
     re-checked, Claude writes it (OpenRouter), same checks as every video, rendered and sent for review in
     Telegram. Respects the pause and never runs at the same time as the daily run. Never publishes."""
@@ -628,7 +696,9 @@ def make_now(settings: Settings, store: JobStore, n: int, short: bool = False, s
     from .studio.pause import guard
 
     guard(settings, f"make-now {n}")
-    if not 1 <= n <= len(launch_plan.LAUNCH):
+    if fresh and not short:
+        raise ValueError("--fresh is for Shorts only: make-now N --short --fresh")
+    if not fresh and not 1 <= n <= len(launch_plan.LAUNCH):
         raise ValueError(f"launch list has videos 1-{len(launch_plan.LAUNCH)}")
     if not paid_writer_allowed(settings):
         raise ValueError("Claude can't be used (ALLOW_PAID_APIS=false or WRITER=free): Claude only, so nothing is made")
@@ -638,6 +708,9 @@ def make_now(settings: Settings, store: JobStore, n: int, short: bool = False, s
     except OSError:
         raise Busy("the daily run (or another make-now) is running right now; try again when it finishes") from None
     try:
+        if fresh:          # N new Shorts from the Shorts topic pool only
+            return make_pool_shorts(settings, store, n, date.today(), send=send, workers=workers,
+                                    note=f"make-now {n} --short --fresh")
         v = launch_plan.LAUNCH[n - 1]
         kept, notes = launch_plan.verify_facts(v)
         for f, note in notes:

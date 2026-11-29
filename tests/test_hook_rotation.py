@@ -19,14 +19,24 @@ def _rec(store, fmt, hook, status=JobStatus.APPROVED):
 
 
 def test_rotation_least_recently_used_and_never_the_last_three(store):
-    assert variety.required_hook(store, "short") == "number"                 # never used: first in order
+    assert variety.required_hook(store, "long") == "number"                  # never used: first in order
     for h in ("number", "mistake", "myth"):
+        _rec(store, "long", h)
+    assert variety.recent_hooks(store, "long") == ["number", "mistake", "myth"]
+    assert variety.required_hook(store, "long") == "story"
+    assert variety.required_hook(store, "long", ("story",)) == "comparison"
+    _rec(store, "short", "story")                                            # other format: doesn't count
+    assert variety.required_hook(store, "long") == "story"
+
+
+def test_short_hooks_rotate_six_types_never_the_last_two(store):
+    seen = []
+    for _ in range(8):
+        h = variety.required_hook(store, "short")
+        assert h in variety.SHORT_HOOKS and h not in seen[-2:]
+        seen.append(h)
         _rec(store, "short", h)
-    assert variety.recent_hooks(store, "short") == ["number", "mistake", "myth"]
-    assert variety.required_hook(store, "short") == "story"
-    assert variety.required_hook(store, "short", ("story",)) == "comparison"
-    _rec(store, "long", "story")                                             # other format: doesn't count
-    assert variety.required_hook(store, "short") == "story"
+    assert set(seen) == set(variety.SHORT_HOOKS) and "question" in seen
 
 
 def test_rejected_video_is_not_the_previous_video(store):
@@ -54,7 +64,7 @@ def test_writer_is_told_the_hooks_to_avoid_and_the_one_to_use(world, monkeypatch
     daily_v2.make_now(s, store, 1, short=True, send=False)
     first = seen[0]
     assert "Do NOT use these hook types (used by the last videos): number, mistake, myth" in first
-    assert "ASSIGNED HOOK TYPE (rotation, checked by code): STORY" in first
+    assert "ASSIGNED HOOK TYPE (rotation, checked by code): QUESTION" in first
 
 
 def _number_hook_world(world, monkeypatch, fixed_hook=None):  # noqa: F811
