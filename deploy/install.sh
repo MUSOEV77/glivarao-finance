@@ -72,7 +72,13 @@ if [ "$SKIP_SYSTEMD" != "1" ]; then
   systemctl reset-failed 'glivarao-*' 2>/dev/null || true   # clear any old start-limit-hit state
   systemctl disable --now glivarao-propose.timer 2>/dev/null || true   # weekly ideas are only for TOPIC_MODE=queue
   # always on: Telegram polling, health report, backups
-  systemctl enable --now glivarao-poll.timer glivarao-backup.timer glivarao-health.timer glivarao-analytics.timer
+  systemctl enable --now glivarao-poll.timer glivarao-backup.timer glivarao-health.timer
+  # analytics only once YouTube is linked (python -m glivarao youtube-auth); before that it would only fail daily
+  if [ -f "$APP_DIR/secrets/youtube_token.json" ]; then
+    systemctl enable --now glivarao-analytics.timer
+  else
+    systemctl disable --now glivarao-analytics.timer 2>/dev/null || true
+  fi
   if [ -f "$APP_DIR/data/PAUSED" ]; then
     # production is paused by the owner: keep production timers OFF until `python -m glivarao resume`
     systemctl disable --now glivarao-daily.timer glivarao-plan.timer glivarao-voice-retry.timer glivarao-take.timer \

@@ -91,7 +91,9 @@ def topic_repeat(history: list[dict], topic_key: str, fmt: str, style: str, day:
 
 
 def check(script: Script, topic_key: str, history: list[dict], day: date, max_phrase: float = 0.25,
-          max_structure: float = 0.85) -> Similarity:
+          max_structure: float = 0.85, allow_topic: str | None = None) -> Similarity:
+    """allow_topic: a topic that may repeat on purpose (the next part of a series); its 'same topic' rule is
+    skipped, everything else still applies."""
     sim = Similarity(ok=True)
     mine = shingles(narration_for_check(script))
     cutoff = (day - timedelta(days=TOPIC_DAYS)).isoformat()
@@ -100,7 +102,8 @@ def check(script: Script, topic_key: str, history: list[dict], day: date, max_ph
         seen |= shingles(h.get("text", ""))
         if h["format"] != script.format:
             continue
-        if h["topic_key"] == topic_key and h.get("style") == script.style and h["date"] >= cutoff:
+        if h["topic_key"] == topic_key and topic_key != allow_topic and h.get("style") == script.style \
+                and h["date"] >= cutoff:
             sim.reasons.append(f"same topic in the same format on {h['date']}")
         if h.get("style") == script.style:
             r = difflib.SequenceMatcher(None, structure_of(script), h.get("structure", [])).ratio()

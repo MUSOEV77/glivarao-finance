@@ -148,6 +148,9 @@ def _write_shorts(brief, style, n, used, paid, settings, store=None, angles=None
     return out
 
 
+MAX_REPLACEMENT_ROUNDS = 1   # extra paid rounds per day when videos were rejected (no retry storms)
+
+
 def _avoid_numbers(store) -> set[str]:
     if store is None:
         return set()
@@ -157,12 +160,15 @@ def _avoid_numbers(store) -> set[str]:
     return recent_examples(store, today_tk())
 
 
-def _originality_gate(script, brief, today, history, settings, paid, used, regen):
-    """Check against earlier scripts; rewrite up to twice; returns (script, Similarity)."""
+def _originality_gate(script, brief, today, history, settings, paid, used, regen, series: bool = False):
+    """Check against earlier scripts; rewrite up to twice; returns (script, Similarity).
+    series=True: a batch part (Part 2 after Part 1) - the same topic is intended, so the 'same topic in the same
+    format' rule is skipped for long videos; phrase, structure and opening-line checks still apply."""
     from .studio import originality
 
+    allow = brief.topic_key if series and script.format == "long" else None
     sim = originality.check(script, brief.topic_key, history, today, settings.similarity_max_phrase,
-                            settings.similarity_max_structure)
+                            settings.similarity_max_structure, allow_topic=allow)
     for attempt in range(2):
         if sim.ok:
             break
@@ -185,7 +191,7 @@ def _originality_gate(script, brief, today, history, settings, paid, used, regen
         else:
             script = regen(attempt + 1)
         sim = originality.check(script, brief.topic_key, history, today, settings.similarity_max_phrase,
-                                settings.similarity_max_structure)
+                                settings.similarity_max_structure, allow_topic=allow)
     return script, sim
 
 
@@ -324,7 +330,7 @@ def run_daily_v2(settings: Settings, store: JobStore, today: date | None = None,
             long_script, long_sim = _originality_gate(
                 _write_long(brief, style, creator, used, paid, settings, store=store), brief, today, history, settings, paid, used,
                 lambda k: _write_long(brief, style if k < 2 else choose_format(brief, [style]), creator, used, paid,
-                                      settings, variant=k, store=store))
+                                      settings, variant=k, store=store), series=bool(card.get("batch")))
             drafts = [(long_script, long_sim)]
             if paid:  # which backend actually wrote it (Claude on Vertex / Anthropic API, or the Gemini fallback)
                 from .scriptgen.claude import LAST_WRITER
@@ -989,7 +995,7 @@ def batch_make(settings: Settings, store: JobStore, slug: str, part: int, send: 
             long_ = _originality_gate(_write_long(brief, style, creator, used, True, settings, store=store), brief,
                                       today, history, settings, True, used,
                                       lambda k: _write_long(brief, style, creator, used, True, settings, variant=k,
-                                                            store=store))
+                                                            store=store), series=True)
             drafts = [long_]
             if with_shorts:
                 angles = batch.short_angles(store, card)
@@ -1768,8 +1774,15 @@ def supervised_daily(settings: Settings, store: JobStore, today: date | None = N
             if not short_of:
                 log.info("daily set for %s already produced; skipping (use --force to redo)", today)
                 return None
-            log.info("%d video(s) still needed today (rejected or duplicates don't count): making replacements",
-                     short_of)
+            rounds_key = f"daily_replacements:{today.isoformat()}"
+            rounds = int(store.kv_get(rounds_key, "0") or 0)
+            if rounds >= MAX_REPLACEMENT_ROUNDS:
+                log.info("%d video(s) still needed today, but the replacement limit (%d round(s)/day) is reached; "
+                         "no more paid writing today (use make-now or --force)", short_of, MAX_REPLACEMENT_ROUNDS)
+                return None
+            store.kv_set(rounds_key, str(rounds + 1))
+            log.info("%d video(s) still needed today (rejected or duplicates don't count): making replacements "
+                     "(round %d of %d)", short_of, rounds + 1, MAX_REPLACEMENT_ROUNDS)
         from .studio import delivery
 
         plan_ = None

@@ -365,6 +365,10 @@ def cmd_analytics_pull(args, s):
 
     from .studio import analytics_report as A
 
+    if not Path(s.youtube_token_file).exists():
+        print(f"YouTube not linked yet ({s.youtube_token_file} missing); run: python -m glivarao youtube-auth. "
+              "Nothing to measure, exiting OK.")
+        return
     st = _store(s)
     data = A.pull(s, st)
     print(f"{len(data)} linked video(s) measured")
