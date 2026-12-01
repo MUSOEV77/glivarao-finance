@@ -78,6 +78,12 @@ def plan_next(settings, store, today: date | None = None, research_dir: Path | N
             not (existing.card or {}).get("batch"):     # batch testing: an old non-batch topic is set aside
         TopicQueue(store).update(existing.id, status="skipped")
         existing = None
+    if existing is not None and (existing.card or {}).get("batch") and _b.active(store):
+        entry = existing.card["batch"].get("entry")     # a batch part already counted as made (batch-mark-done)
+        if entry not in {e["id"] for e in _b.plan(_b.topics(store))}:   # must not be written again day after day
+            TopicQueue(store).update(existing.id, status="skipped")
+            log.info("queued batch part %s is already made; set aside", entry)
+            existing = None
     if existing is not None:
         return existing
     today = today or date.today()

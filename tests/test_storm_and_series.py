@@ -40,3 +40,30 @@ def test_replacement_rounds_are_capped(monkeypatch, store, tmp_path):
             pass
     rounds = int(store.kv_get(f"daily_replacements:{DAY.isoformat()}", "0"))
     assert rounds == daily_v2.MAX_REPLACEMENT_ROUNDS
+
+
+def test_queued_batch_part_already_made_is_set_aside(store, monkeypatch):
+    from datetime import date
+
+    from glivarao.studio import batch, planner
+    from glivarao.studio.queue import TopicQueue
+
+    store.kv_set("batch_mode", "on")
+    e = batch.plan(batch.topics(store))[0]
+    q = TopicQueue(store)
+    [item] = q.add_proposals([batch.card_for(store, e)], date(2026, 11, 26))
+    q.update(item.id, status="ready")
+    assert planner.active_item(store).id == item.id
+    batch.mark_done(store, e["topic"], str(e["part"]), _long_job(store))
+    import glivarao.studio.pause as pause
+    monkeypatch.setattr(pause, "guard", lambda *a, **k: None)
+    try:
+        planner.plan_next(SimpleNamespace(creator_input_wait_hours=0), store, send=False)
+    except Exception:
+        pass                                   # planning the NEXT topic needs more settings; we check the old one
+    by_entry = {(i.card or {}).get("batch", {}).get("entry"): i.status for i in TopicQueue(store).items()}
+    assert by_entry[e["id"]] == "skipped"
+
+
+def _long_job(store):
+    return store.create("long", "t").id
