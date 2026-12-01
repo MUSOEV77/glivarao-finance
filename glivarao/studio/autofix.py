@@ -1,0 +1,143 @@
+"""Fix small, mechanical check failures in code instead of rejecting a paid draft (no writer/LLM call).
+
+Each day the same few rules rejected otherwise good drafts: an opener like "You may be ..." (not a hook), an
+absolute word ("everyone", "guaranteed", "and you lose"), a time word ("this month"), a Short a few words too
+long, a thumbnail text that doesn't share a word with the first line, or one hypothetical example sentence with no
+source. These are the same edits the owner made by hand with `edit-draft`. `autofix` applies them and returns the
+new script plus a list of what changed; the caller re-runs every check and keeps the fix only if it helps.
+Facts and numbers are never changed: only hedging, the opener's form, time words and example sentences."""
+from __future__ import annotations
+
+import re
+
+from ..models import Script
+
+# ---------------------------------------------------------------- time-bound words -> evergreen
+TIME_FIX = [
+    (r"\bearlier today\b", "recently"),
+    (r"\b(?:this|next) month\b", "soon"),
+    (r"\b(?:this|next) week\b", "soon"),
+    (r"\btonight\b", "soon"),
+    (r"\btomorrow\b", "soon"),
+    (r"\btoday\b(?!'s)", "now"),
+]
+
+# ---------------------------------------------------------------- absolute claims -> literally true
+ABS_FIX = [
+    (r"\b(?:is not|isn't|are not|aren't) (?:right|best|the answer|a fit) for (?:everyone|everybody)\b",
+     "may not fit every situation"),
+    (r"\b(?:everyone|everybody)\b", "many people"),
+    (r"\b(?:nobody|no one)\b", "few people"),
+    (r"\b(?:all americans|every american)\b", "many Americans"),
+    (r"\bmost (people|americans|borrowers|households|families|cardholders|consumers|workers|renters|homeowners|"
+     r"buyers|savers|drivers)\b", r"many \1"),
+    (r"\bguarantee(d|s)?\b", "promised"),
+    (r"\b(?:definitely|certainly|for sure)\b", "likely"),
+    (r"\bno matter what\b", "in many cases"),
+    (r"\bwithout exception\b", "in most cases"),
+    (r"\byou will\b(?! (?:learn|know|see|find|get to|hear|understand))", "you could"),
+    (r"\byou'll\b(?! (?:learn|know|see|find|get to|hear|understand))", "you could"),
+    (r"\band you (start|lose|pay|owe|go|end up|get)\b", r"and you could \1"),
+    (r"\byou(?:'re| are) always\b", "you're often"),
+    (r"\byou(?:'re| are) never\b", "you're rarely"),
+]
+
+# ---------------------------------------------------------------- opener -> a question (a hook)
+OPENER_FIX = [
+    (re.compile(r"^You (?:may|might|could) be (.+?)[.!]$", re.I), r"Are you \1?"),
+    (re.compile(r"^You(?:'re| are) (.+?)[.!]$", re.I), r"Are you \1?"),
+    (re.compile(r"^You (?:may|might|could) (.+?)[.!]$", re.I), r"Do you \1?"),
+    (re.compile(r"^You (?!(?:may|might|could|can|are|were|will|would|should|have|had)\b)(\w+ .+?)[.!]$", re.I),
+     r"Do you \1?"),
+]
+EXAMPLE_RE = re.compile(r"\b(?:for example|for instance|say you|let'?s say|let'?s pretend|pretend|imagine|suppose|"
+                        r"hypothetical|labeled example)\b", re.I)
+STOP = {"this", "that", "with", "your", "you're", "have", "from", "they", "what", "when", "will", "into", "just",
+        "than", "then", "them", "were", "been", "more", "every", "only", "about", "there", "their", "does", "really"}
+
+
+def _sents(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x]
+
+
+def _sub_all(text: str, rules) -> str:
+    for pat, rep in rules:
+        text = re.sub(pat, lambda m, r=rep: _keep_case(m.group(0), m.expand(r)), text, flags=re.I)
+    return text
+
+
+def _keep_case(old: str, new: str) -> str:
+    return new[:1].upper() + new[1:] if old[:1].isupper() else new
+
+
+def _fix_opener(sentence: str) -> str:
+    for pat, rep in OPENER_FIX:
+        m = pat.match(sentence.strip())
+        if m:
+            body = m.expand(rep)
+            return body[:1].upper() + body[1:]
+    return sentence
+
+
+def thumbnail_from(first: str) -> str:
+    words = [w.strip(".,!?:;\"'") for w in first.split()]
+    keys = [w for w in words if len(w) >= 4 and w.lower() not in STOP][:3]
+    return " ".join(k[:1].upper() + k[1:] for k in keys) + "." if keys else ""
+
+
+def autofix(script: Script, errors: list[str], missing: list[str] | None = None) -> tuple[Script, list[str]]:
+    """Apply the mechanical fixes that match these check errors. Returns (script, changes)."""
+    text = " | ".join(errors).lower()
+    changes: list[str] = []
+    scenes = [sc.model_copy() for sc in script.scenes]
+    title, thumb = script.title, script.thumbnail_text or ""
+
+    def each_scene(rules, label):
+        nonlocal title, thumb
+        hit = False
+        for k, sc in enumerate(scenes):
+            new = _sub_all(sc.narration, rules)
+            if new != sc.narration:
+                scenes[k], hit = sc.model_copy(update={"narration": new}), True
+        t2, th2 = _sub_all(title, rules), _sub_all(thumb, rules)
+        if (t2, th2) != (title, thumb):
+            title, thumb, hit = t2, th2, True
+        if hit:
+            changes.append(label)
+
+    if "evergreen" in text or "time-bound" in text or "this month" in text or "this week" in text \
+            or "banned" in text:
+        each_scene(TIME_FIX, "time words -> evergreen ('this month' -> 'soon', ...)")
+    if "overstated" in text or "absolute claim" in text or "prohibited claim" in text or "guarantee" in text:
+        each_scene(ABS_FIX, "absolute words hedged ('everyone' -> 'many people', 'you will' -> 'you could', ...)")
+    if ("first sentence" in text or "0-5 s" in text or "hook" in text) and scenes:
+        sents = _sents(scenes[0].narration)
+        if sents:
+            new_first = _fix_opener(sents[0])
+            if new_first != sents[0]:
+                scenes[0] = scenes[0].model_copy(update={"narration": " ".join([new_first] + sents[1:])})
+                changes.append(f"opener turned into a question: {new_first!r}")
+    if missing and len(missing) <= 2 and "without a source url" in text:
+        for claim in missing:
+            for k, sc in enumerate(scenes):
+                ss = _sents(sc.narration)
+                keep = [x for x in ss if not (claim[:60] in x and EXAMPLE_RE.search(x))]
+                if len(keep) != len(ss) and (k > 0 or keep):
+                    scenes[k] = sc.model_copy(update={"narration": " ".join(keep)})
+                    changes.append(f"removed an unsourced example sentence: {claim[:60]!r}")
+                    break
+    new = script.model_copy(update={"scenes": scenes, "title": title, "thumbnail_text": thumb})
+    if "word count" in text and new.format == "short":
+        from ..content.short_fit import trim_to_words
+
+        trimmed = trim_to_words(new, 110)
+        if trimmed.word_count < new.word_count:
+            new = trimmed
+            changes.append(f"Short trimmed to {trimmed.word_count} words")
+    if "thumbnail text" in text and new.scenes:
+        first = _sents(new.scenes[0].narration)[0] if _sents(new.scenes[0].narration) else ""
+        t = thumbnail_from(first)
+        if t:
+            new = new.model_copy(update={"thumbnail_text": t})
+            changes.append(f"thumbnail text taken from the first line: {t!r}")
+    return new, changes

@@ -616,6 +616,22 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
                 (out / "fact_check.md").write_text("# " + factcheck.report(claims, limit=500).replace("\n", "\n\n")
                                                    + "\n")
                 log.info("%s: hook rewritten for variety (scene 0 only)", job.id)
+    if report_c.errors and paid:          # small mechanical failures are fixed in code, not rejected (no LLM call)
+        from .studio.autofix import autofix
+
+        fixed, fixes = autofix(script, report_c.errors, [c.text for c in missing])
+        if fixes:
+            fixed = align_title(fixed)
+            claims2 = factcheck.check_claims(fixed, brief, creator)
+            rep2 = checks(fixed, factcheck.needs_source(claims2))
+            if len(rep2.errors) < len(report_c.errors):
+                script, claims, report_c = fixed, claims2, rep2
+                missing = factcheck.needs_source(claims2)
+                Path(job.script_path).write_text(script.model_dump_json(indent=2))
+                (out / "fact_check.md").write_text("# " + factcheck.report(claims, limit=500).replace("\n", "\n\n")
+                                                   + "\n")
+                report_c.warnings += [f"auto-fixed: {f}" for f in fixes]
+                log.info("%s: auto-fixed in code: %s", job.id, "; ".join(fixes))
     if final and report_c.errors and all(VARIETY_ERR.search(e) for e in report_c.errors):
         # after 2 rewrites only the variety check still fails: send it, with a warning in the review
         report_c.warnings += [f"⚠ VARIETY (sent anyway after 2 rewrites): {e}" for e in report_c.errors]
@@ -900,6 +916,38 @@ def render_draft(settings: Settings, store: JobStore, job_id: str, send: bool = 
            "sim": {"summary": "Originality: checked when this draft was written", "phrase_overlap": 0.0,
                    "structure_ratio": 0.0}}
     return render_and_review(store.get(job_id), script, brief, claims, ctx, settings, store, send, workers)
+
+
+def autofix_draft(settings: Settings, store: JobStore, job_id: str) -> dict:
+    """Apply studio/autofix.py to a saved rejected draft (no writer/LLM call). A backup of script.json is kept.
+    Returns {'changes', 'before', 'errors'}: errors = what the current checks still say."""
+    import shutil
+    import time as _t
+
+    from .compliance import align_title
+    from .content.brief import load_brief
+    from .models import Script
+    from .studio import factcheck
+    from .studio.autofix import autofix
+
+    out = settings.output_dir / job_id
+    path = out / "script.json"
+    script = Script.model_validate_json(path.read_text())
+    brief = load_brief(out / "brief.json")
+    before = recheck(settings, store, job_id)
+    if not before:
+        return {"changes": [], "before": [], "errors": []}
+    missing = [c.text for c in factcheck.needs_source(factcheck.check_claims(script, brief, ""))]
+    new, changes = autofix(script, before, missing)
+    if not changes:
+        return {"changes": [], "before": before, "errors": before}
+    shutil.copy(path, out / f"script.json.bak-{int(_t.time())}")
+    path.write_text(align_title(new).model_dump_json(indent=2))
+    after = recheck(settings, store, job_id)
+    if len(after) >= len(before):          # no better: put the original back
+        shutil.copy(sorted(out.glob("script.json.bak-*"))[-1], path)
+        return {"changes": [], "before": before, "errors": before}
+    return {"changes": changes, "before": before, "errors": after}
 
 
 def recheck_rejected(settings: Settings, store: JobStore, day: date | None = None) -> dict:

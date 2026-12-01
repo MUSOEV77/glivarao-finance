@@ -432,6 +432,42 @@ def cmd_edit_draft(args, s):
     print("current checks:", "; ".join(e[:140] for e in r["errors"]) or "all pass")
 
 
+def cmd_fix_rejected(args, s):
+    """Today's (or --day) rejected drafts: fix small mechanical failures in code (no LLM), and with --render
+    render the ones that now pass (voice + render only, no writing cost)."""
+    from datetime import date as _d
+
+    from .daily_v2 import autofix_draft, render_draft
+    from .models import JobStatus
+    from .studio import week
+
+    st = _store(s)
+    day = _d.fromisoformat(args.day) if args.day else week.today_tk()
+    jobs = [j for j in st.list(JobStatus.REJECTED_COMPLIANCE, limit=500) if week._made_on(j) == day]
+    if args.job:
+        jobs = [j for j in jobs if j.id.endswith(args.job)]
+    fixed = []
+    for j in jobs:
+        try:
+            r = autofix_draft(s, st, j.id)
+        except (ValueError, FileNotFoundError, KeyError) as exc:
+            print(f"{j.id}: skipped ({exc})")
+            continue
+        state = "PASS" if not r["errors"] else "still fails"
+        print(f"{j.id}: {state}" + (f" | fixed: {'; '.join(r['changes'])}" if r["changes"] else "")
+              + (f" | {r['errors'][0][:110]}" if r["errors"] else ""))
+        if not r["errors"]:
+            fixed.append(j.id)
+    print(f"{len(fixed)} of {len(jobs)} rejected draft(s) now pass")
+    if args.render:
+        for jid in fixed:
+            try:
+                res = render_draft(s, st, jid, force=True)
+                print("rendered:", jid, res[2] if isinstance(res, tuple) and len(res) > 2 else "")
+            except Exception as exc:  # noqa: BLE001
+                print(f"{jid}: not rendered ({exc})")
+
+
 def cmd_render_draft(args, s):
     """Render a rejected draft from its saved script (no new writing cost) and send it for review."""
     from .daily_v2 import render_draft
@@ -1245,6 +1281,12 @@ def main(argv=None):
     bk.add_argument("--no-telegram", action="store_true")
     bk.add_argument("--workers", type=int)
     bk.set_defaults(fn=cmd_batch_make)
+    fr = sub.add_parser("fix-rejected", help="fix today's rejected drafts in code (no LLM); --render the ones "
+                                             "that pass")
+    fr.add_argument("--day", help="YYYY-MM-DD (default: today, Tashkent)")
+    fr.add_argument("--job", help="only this job (id or its last characters)")
+    fr.add_argument("--render", action="store_true", help="render + send the drafts that now pass")
+    fr.set_defaults(fn=cmd_fix_rejected)
     bm = sub.add_parser("batch-mark-done", help="count a video you made by hand in the batch (part 1-3 or short)")
     bm.add_argument("topic", help="batch topic, e.g. how-credit-scores-work")
     bm.add_argument("part", choices=["1", "2", "3", "short"])
