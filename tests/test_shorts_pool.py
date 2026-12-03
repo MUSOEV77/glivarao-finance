@@ -29,7 +29,7 @@ def _script(lines, fmt="short"):
 
 
 def test_pool_has_the_18_topics_with_categories_and_official_facts():
-    assert len(P.POOL) == 18 and len({t.slug for t in P.POOL}) == 18
+    assert len(P.POOL) == 58 and len({t.slug for t in P.POOL}) == 58
     assert {t.category for t in P.POOL} <= set(P.CATEGORIES)
     for t in P.POOL:
         for f in t.facts:
@@ -205,7 +205,7 @@ def test_only_approval_uses_a_topic_failures_and_rejections_never_block(store):
     for _ in range(40):                                   # many failed / truncated attempts on every topic
         for t in P.POOL:
             P.note_generated(store, t, DAY)
-    assert P.free_count(store, DAY) == 18 and P.next_topic(store, DAY) is not None
+    assert P.free_count(store, DAY) == len(P.POOL) and P.next_topic(store, DAY) is not None
     job = store.create("short", "t")
     P.link_job(store, job.id, "sinking-funds")
     store.transition(job, JobStatus.SCRIPTED, "")
@@ -214,8 +214,8 @@ def test_only_approval_uses_a_topic_failures_and_rejections_never_block(store):
     store.transition(store.get(job.id), JobStatus.PENDING_APPROVAL, "")
     store.transition(store.get(job.id), JobStatus.REJECTED, "")
     assert P.release(store, job.id) == "sinking-funds"
-    assert "sinking-funds" not in P.in_review(store) and P.used(store) == {} and P.free_count(store, DAY) == 18
+    assert "sinking-funds" not in P.in_review(store) and P.used(store) == {} and P.free_count(store, DAY) == len(P.POOL)
     job2 = store.create("short", "t")
     P.link_job(store, job2.id, "sinking-funds")
     P.on_approved(store, job2.id, DAY)
-    assert P.free_count(store, DAY) == 17
+    assert P.free_count(store, DAY) == len(P.POOL) - 1
