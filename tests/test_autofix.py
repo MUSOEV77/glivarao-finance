@@ -20,7 +20,7 @@ def test_you_may_opener_becomes_a_question_and_passes_the_hook_rule():
                          ("You may leave idle cash earning almost nothing.",
                           "Do you leave idle cash earning almost nothing?"),
                          ("You treat a big refund like a bonus.", "Do you treat a big refund like a bonus?")]:
-        s = short(opener)
+        s = short(opener).model_copy(update={"variety_slot": 0})
         errs = [f"Short retention: {i}" for i in short_retention.issues(s)]
         assert any("first sentence" in e for e in errs)
         fixed, changes = autofix(s, errs)
@@ -54,3 +54,15 @@ def test_nothing_matches_nothing_changes():
     s = short("Do you check your pay stub?")
     fixed, changes = autofix(s, ["Too similar to earlier videos"])
     assert changes == [] and fixed == s
+
+
+def test_opener_form_rotates_so_shorts_dont_all_open_with_a_question():
+    firsts = set()
+    for slot in range(3):
+        s = short("You keep every dollar at one bank.").model_copy(update={"variety_slot": slot})
+        errs = [f"Short retention: {i}" for i in short_retention.issues(s)]
+        fixed, changes = autofix(s, errs)
+        assert changes and not any("first sentence" in i for i in short_retention.issues(fixed))
+        firsts.add(first_of(fixed))
+    assert firsts == {"Do you keep every dollar at one bank?", "Careful if you keep every dollar at one bank.",
+                      "Big mistake: you keep every dollar at one bank."}

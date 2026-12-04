@@ -43,13 +43,17 @@ ABS_FIX = [
 ]
 
 # ---------------------------------------------------------------- opener -> a question (a hook)
-OPENER_FIX = [
-    (re.compile(r"^You (?:may|might|could) be (.+?)[.!]$", re.I), r"Are you \1?"),
-    (re.compile(r"^You(?:'re| are) (.+?)[.!]$", re.I), r"Are you \1?"),
-    (re.compile(r"^You (?:may|might|could) (.+?)[.!]$", re.I), r"Do you \1?"),
+OPENER_FIX = [   # (pattern, [question, warning, mistake]): the form rotates so Shorts don't all open "Do you ...?"
+    (re.compile(r"^You (?:may|might|could) be (.+?)[.!]$", re.I),
+     [r"Are you \1?", r"Careful if you're \1.", r"Big mistake: you're \1."]),
+    (re.compile(r"^You(?:'re| are) (.+?)[.!]$", re.I),
+     [r"Are you \1?", r"Careful if you're \1.", r"Big mistake: you're \1."]),
+    (re.compile(r"^You (?:may|might|could) (.+?)[.!]$", re.I),
+     [r"Do you \1?", r"Careful if you \1.", r"Big mistake: you \1."]),
     (re.compile(r"^You (?!(?:may|might|could|can|are|were|will|would|should|have|had)\b)(\w+ .+?)[.!]$", re.I),
-     r"Do you \1?"),
+     [r"Do you \1?", r"Careful if you \1.", r"Big mistake: you \1."]),
 ]
+OPENER_FORMS = ("question", "warning", "mistake")
 EXAMPLE_RE = re.compile(r"\b(?:for example|for instance|say you|let'?s say|let'?s pretend|pretend|imagine|suppose|"
                         r"hypothetical|labeled example)\b", re.I)
 STOP = {"this", "that", "with", "your", "you're", "have", "from", "they", "what", "when", "will", "into", "just",
@@ -70,13 +74,22 @@ def _keep_case(old: str, new: str) -> str:
     return new[:1].upper() + new[1:] if old[:1].isupper() else new
 
 
-def _fix_opener(sentence: str) -> str:
-    for pat, rep in OPENER_FIX:
+def _fix_opener(sentence: str, form: int = 0) -> str:
+    for pat, reps in OPENER_FIX:
         m = pat.match(sentence.strip())
         if m:
-            body = m.expand(rep)
+            body = m.expand(reps[form % len(reps)])
             return body[:1].upper() + body[1:]
     return sentence
+
+
+def opener_form(script: Script) -> int:
+    """Which opener form this script gets: rotates with the variety slot (else the topic), so consecutive Shorts
+    differ."""
+    import zlib
+
+    n = script.variety_slot if script.variety_slot is not None else zlib.crc32(script.topic.encode())
+    return n % len(OPENER_FORMS)
 
 
 def thumbnail_from(first: str) -> str:
@@ -113,10 +126,16 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
     if ("first sentence" in text or "0-5 s" in text or "hook" in text) and scenes:
         sents = _sents(scenes[0].narration)
         if sents:
-            new_first = _fix_opener(sents[0])
+            form = opener_form(script)
+            for k in range(len(OPENER_FORMS)):      # a form that keeps the hook short enough (Shorts: 12 words)
+                cand = _fix_opener(sents[0], form + k)
+                if script.format != "short" or len(cand.split()) <= 12:
+                    form = (form + k) % len(OPENER_FORMS)
+                    break
+            new_first = _fix_opener(sents[0], form)
             if new_first != sents[0]:
                 scenes[0] = scenes[0].model_copy(update={"narration": " ".join([new_first] + sents[1:])})
-                changes.append(f"opener turned into a question: {new_first!r}")
+                changes.append(f"opener turned into a {OPENER_FORMS[form]} hook: {new_first!r}")
     if missing and len(missing) <= 2 and "without a source url" in text:
         for claim in missing:
             for k, sc in enumerate(scenes):
