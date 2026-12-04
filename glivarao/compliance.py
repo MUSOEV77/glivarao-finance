@@ -155,7 +155,7 @@ ABSOLUTE = [   # (pattern, kind): claims that must be literally true for the vie
     (r"\band you(?:'ll| will)? (?:start|lose|pay|owe|go|end up|are|get|won'?t|can'?t|have no|lose)\b", "consequence"),
 ]
 HEDGE = re.compile(r"\b(?:could|might|may|can|usually|often|typically|in many cases|for many|for some|some of you|"
-                   r"if you'?re|unless|in most states|chances are|likely)\b", re.I)
+                   r"if you(?:'?re)?|unless|in most states|chances are|likely)\b", re.I)
 SUPPORT_WORDS = {"most people": r"\bmost\b", "everyone": r"\b(?:everyone|all|every)\b",
                  "you will": r"\bwill\b", "always/never": r"\b(?:always|never)\b",
                  "guaranteed": r"\bguarante", "consequence": r"\b(?:will|won'?t|must|required|deadline)\b"}
