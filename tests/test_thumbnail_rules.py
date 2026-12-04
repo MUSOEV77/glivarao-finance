@@ -40,6 +40,9 @@ def test_cut_headline_is_rejected_and_regenerated_never_cut():
     # too long: rejected, not truncated
     assert all(not h.startswith("WHY PAYING") for h in bold_words(_script("Why paying the minimum keeps you broke"), 3))
     assert D.statement("STUCK ON THE MINIMUM") == "Stuck On The Minimum."
+    assert D.statement("7.28% Mortgage Rate") == "7.28% Mortgage Rate."          # decimals are kept
+    from glivarao.studio.fact_library import ACA
+    assert D.thumb_data([(f.text, f.url) for f in ACA], 2026)["label"] == "for 1 person"   # not '... $21,640'
 
 
 def test_one_number_gives_a_badge_and_no_chart():
@@ -144,8 +147,7 @@ def test_real_visuals_only_and_short_emotional_headline():
     from glivarao.studio.launch_plan import CARD_RATE, MORTGAGE
 
     d = D.thumb_data([(MORTGAGE.text, MORTGAGE.url)], 2026)
-    assert d["pair"] == ("6.26%", "a year earlier", "7.28%", "now") and D.visual_options(d)[:2] == ["bars",
-                                                                                                    "before_after"]
+    assert d["pair"] == ("6.26%", "a year earlier", "7.28%", "now") and D.visual_options(d)[:1] == ["before_after"]
     assert D.thumb_data([(R_401K.text, R_401K.url)], 2026)["pair"] == ("$24,500", "2026", "$25,500", "2027")
     card = D.thumb_data([(CARD_RATE.text, CARD_RATE.url)], 2026)
     assert card["pair"] is None and D.visual_options(card) == ["badge"]          # never an invented comparison

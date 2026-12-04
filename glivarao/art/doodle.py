@@ -474,7 +474,10 @@ ACRONYMS = {"IRS", "FDIC", "BNPL", "ACA", "IRA", "APR", "FICO", "401K", "401(K)"
 def statement(words: str) -> str:
     """2-4 word bold statement ending with a period: 'debt wins' -> 'Debt Wins.' Never cut: the caller passes a
     complete headline (ai_visuals.bold_words checks it)."""
-    ws = [w.strip(",!?;:") for w in words.replace(".", " ").split() if w.strip(",!?;:")] or ["Money", "Matters"]
+    import re as _re
+
+    words = _re.sub(r"(?<!\d)\.|\.(?!\d)", " ", words)      # keep decimals: '7.28%' stays '7.28%'
+    ws = [w.strip(",!?;:") for w in words.split() if w.strip(",!?;:")] or ["Money", "Matters"]
     return " ".join(w.upper() if w.upper().strip("()") in ACRONYMS else
                     (w if any(c.isdigit() for c in w) else w.capitalize()) for w in ws) + "."
 
@@ -862,7 +865,7 @@ def thumb_data(facts: list, today_year: int) -> dict:
 def visual_options(data: dict) -> list[str]:
     """The real visuals this fact sheet supports (never invented): line (3+ points), bars / before_after (a
     stated change), badge (one number)."""
-    out = (["line"] if data.get("points") else []) + (["bars", "before_after"] if data.get("pair") else [])
+    out = (["line"] if data.get("points") else []) + (["before_after"] if data.get("pair") else [])
     return out + (["badge"] if data.get("value") else [])
 
 
@@ -955,7 +958,13 @@ def badge_label(fact: str, value: str) -> str:
     import re as _re
 
     m = _re.search(_re.escape(value.split()[0].rstrip("%")), fact)
-    words = [w.strip(",.;:()") for w in fact[m.end():].split()] if m else []
+    words = []
+    for raw in (fact[m.end():].split() if m else []):
+        if "$" in raw or "%" in raw or _re.match(r"\d[\d,]*\d{3}", raw):
+            break                                   # the next figure belongs to a different case ('$21,640 for 2')
+        words.append(raw.strip(",.;:()"))
+        if raw.rstrip(")").endswith((",", ";", ".", ":")):
+            break                                   # end of this clause
     words = [w for w in words if w and w.lower() not in ("%", "percent", "of", "the", "a", "an")][:4]
     while words and words[-1].lower() in ("of", "the", "a", "to", "in", "on", "for", "and", "was", "is"):
         words.pop()

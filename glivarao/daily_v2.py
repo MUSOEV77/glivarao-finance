@@ -1601,7 +1601,10 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
 
         first = pose_for(variety.hook_type(variety.opening_line(script)),
                          int(store.kv_get(f"variety_count:{script.format}", "0")))   # matches the hook, rotates
-        emotions = [first] + [e for e in ("pointing", "thinking", "shocked", "sad", "worried") if e != first]
+        # one clear emotion that fits money bad news: no smiling/pointing Max on a warning (CTR test 2026-12-04)
+        if first in ("pointing", "confident", "happy", "cheering"):
+            first = "shocked"
+        emotions = [first] + [e for e in ("shocked", "worried", "thinking", "sad") if e != first]
         opts = visual_options(data)              # real visuals only; a different one than the last long video
         last_vis = store.kv_get("thumb_visual_last", "")
         vis = next((v for v in opts if v != last_vis), opts[0] if opts else "")
