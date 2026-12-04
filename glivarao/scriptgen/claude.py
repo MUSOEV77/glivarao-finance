@@ -20,7 +20,7 @@ from .prompts import (SCRIPT_SCHEMA, SYSTEM_PROMPT, WORDS_PER_MINUTE, normalize_
 
 log = logging.getLogger(__name__)
 
-DEFAULT_MINUTES = {"long": 16.5, "short": 0.6}   # Shorts: ~100 words at 170 wpm (hard cap 110 words, 60 s)
+DEFAULT_MINUTES = {"long": 9.5, "short": 0.6}   # Shorts: ~100 words at 170 wpm (hard cap 110 words, 60 s)
 # spoken-word targets used for the revision step (kept in step with compliance.LENGTH_RULES)
 from ..compliance import LENGTH_RULES as TARGET_WORDS  # noqa: E402  same ranges as the compliance check
 # worst-case output tokens assumed by the pre-flight budget check (thinking + JSON)

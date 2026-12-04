@@ -290,7 +290,7 @@ def has_what_to_do(script: Script) -> bool:
 
 
 LENGTH_RULES = {  # spoken words at ≈170 wpm (the energetic narrator pace)
-    "long": (2550, 3100),   # ~15-18 minutes
+    "long": (1400, 1850),   # ~8-11 minutes (shorter while the channel grows: retention first; 8+ min keeps mid-rolls)
     "short": (75, 130),     # 30-55 seconds after voicing (SHORT_MAX_WORDS=130; real length measured before rendering)
 }
 

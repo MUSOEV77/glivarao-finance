@@ -55,7 +55,7 @@ def test_offline_scripts_pass_compliance():
 
 
 def test_offline_long_hits_production_length():
-    script = generate_offline("Index funds explained", "long", minutes=16.5)
+    script = generate_offline("Index funds explained", "long", minutes=9.5)
     from glivarao.compliance import LENGTH_RULES
 
     assert LENGTH_RULES["long"][0] <= script.word_count <= LENGTH_RULES["long"][1]
@@ -90,6 +90,6 @@ def test_subtitle_chunking_and_srt(tmp_path):
 
 
 def test_compliance_flags_self_repeating_script():
-    script = generate_offline("Index funds explained", "long", minutes=16.5)  # offline pads with filler
+    script = generate_offline("Index funds explained", "long", minutes=9.5)  # offline pads with filler
     assert any("repeat narration" in e for e in check_script(script, enforce_length=True).errors)
     assert any("repeat narration" in w for w in check_script(script, enforce_length=False).warnings)
