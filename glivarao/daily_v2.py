@@ -1576,7 +1576,7 @@ def _record_variety(script, store: JobStore, art_stats: dict, out: Path, facts: 
 
 
 def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStore, today: date,
-                    theme: str) -> tuple[Path, list[str]]:
+                    theme: str, style_n: int | None = None) -> tuple[Path, list[str]]:
     """The video's thumbnail(s): long = 3 options (you pick in Telegram), Short = 1. Returns (first, how).
     Doodle theme: a complete 2-4 word headline + ONE number badge, or a line chart only with >= 3 real data
     points from the fact sheet (art.doodle.thumb_data)."""
@@ -1595,7 +1595,8 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
                                 max_words=3 if script.format == "long" else 4)
         from .art.doodle import TOPIC_PROP, thumb_style
 
-        palette, layout = thumb_style(int(store.kv_get(f"variety_count:{script.format}", "0")))
+        palette, layout = thumb_style(int(store.kv_get(f"variety_count:{script.format}", "0"))
+                                      if style_n is None else style_n)
         prop = TOPIC_PROP.get(brief.topic_key, "coin_stack")
         from .art.doodle import pose_for, visual_options
 
@@ -1651,7 +1652,11 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
     theme = "doodle" if was_doodle else getattr(settings, "theme", "editorial")
     day = date.fromisoformat(brief.date) if getattr(brief, "date", "") else date.today()
     with costs.tag(job.id):
-        thumb, how = make_thumbnails(script, brief, out, settings, store, day, theme)
+        import zlib
+
+        # remaking several videos at once: each gets its own colour (not the counter's next one for all of them)
+        thumb, how = make_thumbnails(script, brief, out, settings, store, day, theme,
+                                     style_n=zlib.crc32(job.id.encode()))
     old = Path(job.thumbnail_path).name if job.thumbnail_path else ""
     keep = out / old if old and (out / old).exists() and script.format == "long" else thumb
     job.thumbnail_path = str(keep)        # a long video keeps the option you picked (same number, new image)

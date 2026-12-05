@@ -483,9 +483,13 @@ def statement(words: str) -> str:
 
 
 THUMB_PAPER = (236, 222, 192)        # warmer, slightly darker paper than the video frames
-THUMB_PANEL = (205, 231, 212)        # soft green panel behind the chart
-THUMB_BG = {"cream": (THUMB_PAPER, INK), "mint": ((222, 239, 227), INK),             # simple LIGHT backgrounds
-            "gold": ((250, 236, 198), INK), "white": ((250, 248, 243), INK)}         # (background, text)
+THUMB_PANEL = (255, 255, 255)        # white panel: pops on the bright backgrounds (CTR test 2026-12-05)
+# BRIGHT, saturated backgrounds (2026-12-05: the pale cream/mint thumbnails all looked alike in the feed and got
+# 0.7-1.8% CTR from suggested videos). Black text on all of them (WCAG contrast >= 7).
+THUMB_BG = {"yellow": ((255, 214, 10), INK), "sky": ((125, 196, 255), INK),
+            "coral": ((255, 128, 104), INK), "lime": ((166, 228, 110), INK),
+            "cream": (THUMB_PAPER, INK)}                                              # (background, text)
+THUMB_ROTATION = ("yellow", "sky", "coral", "lime")
 THUMB_LAYOUTS = ("max_right", "panel_top_left", "max_left", "panel_top")
 TOPIC_PROP = {"credit_card": "credit_card", "debt_payoff": "credit_card", "bnpl": "credit_card",
               "aca_marketplace": "hospital", "insurance": "hospital", "medical_debt": "hospital",
@@ -496,7 +500,7 @@ TOPIC_PROP = {"credit_card": "credit_card", "debt_payoff": "credit_card", "bnpl"
 
 def thumb_style(n: int) -> tuple[str, str]:
     """(background color, layout) for long video n: never the same color or layout twice in a row."""
-    return list(THUMB_BG)[n % 4], THUMB_LAYOUTS[(n + n // 4) % 4]
+    return THUMB_ROTATION[n % 4], THUMB_LAYOUTS[(n + n // 4) % 4]
 
 
 def _contrast(c1, c2) -> float:
@@ -566,7 +570,7 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         y += size_ * 0.92
     last_w = hand(size_).getlength(lines[-1])
     underline(p, ox + W2 * 0.05, ox + W2 * 0.05 + last_w * 0.97, y - size_ * 0.27,
-              GOLD if palette in ("green", "dark") else GREEN, 26)
+              INK if palette in ("lime", "sky") else GREEN, 26)
     if has_panel:
         # soft coloured panel (with a shadow), so the chart / number stands out on YouTube
         if layout in ("panel_top", "panel_top_left"):
@@ -579,7 +583,7 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         from PIL import ImageFilter
 
         img.paste((60, 40, 20), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
-        p.d.rounded_rectangle((px0, py0, px1, py1), 40, fill=PAPER if palette == "green" else THUMB_PANEL,
+        p.d.rounded_rectangle((px0, py0, px1, py1), 40, fill=THUMB_PANEL,
                               outline=INK, width=10)
     if visual in ("bars", "before_after"):        # a real before/after pair from ONE fact on the sheet
         b_val, b_lab, a_val, a_lab = pair
@@ -676,8 +680,8 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         h = int(H2 * 0.96)
         s = h / max_img.height
         cut = max_img.resize((max(1, int(max_img.width * s)), h), Image.LANCZOS)
-        if cut.width > W2 * 0.4:
-            s2 = W2 * 0.4 / cut.width
+        if cut.width > W2 * 0.46:                 # Max bigger: a face reads at phone size
+            s2 = W2 * 0.46 / cut.width
             cut = cut.resize((int(cut.width * s2), int(cut.height * s2)), Image.LANCZOS)
         mx = 0.2 if layout in ("max_left", "panel_top_left") else 0.8
         img.paste(cut, (int(W2 * mx - cut.width / 2), H2 - cut.height + int(H2 * 0.04)), cut)

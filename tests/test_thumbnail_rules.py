@@ -133,7 +133,7 @@ def test_long_thumbnail_styles_rotate_and_badge_is_the_surprising_number():
 
     styles = [D.thumb_style(n) for n in range(12)]
     assert all(a[0] != b[0] and a[1] != b[1] for a, b in zip(styles, styles[1:]))
-    assert {s[1] for s in styles} == set(D.THUMB_LAYOUTS) and {s[0] for s in styles} == set(D.THUMB_BG)
+    assert {s[1] for s in styles} == set(D.THUMB_LAYOUTS) and {s[0] for s in styles} == set(D.THUMB_ROTATION)
     assert D.thumb_data([(f.text, f.url) for f in ACA], 2026)["value"] != "100%"
     for pal, lay in styles[:4]:
         info = {}
