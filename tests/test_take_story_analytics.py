@@ -136,3 +136,55 @@ def test_paste_auth_saves_a_read_only_token(ws, tmp_path):
     A.paste_auth(s, said.append, read_line=lambda p: "http://localhost/?code=4%2F0Abc&scope=x", session=Sess())
     tok = json.loads(s.youtube_token_file.read_text())
     assert "yt-analytics.readonly" in said[0] and sent["code"] == "4/0Abc" and tok["refresh_token"] == "r"
+
+
+def test_auto_link_matches_uploads_by_length_and_title(ws, store):
+    from glivarao.models import JobStatus
+    from glivarao.studio import analytics_report as A
+    from glivarao.studio import series as S
+
+    def made(fmt, topic, dur):
+        j = store.create(fmt, topic)
+        j.duration_sec = dur
+        store.save(j)
+        for st in (JobStatus.SCRIPTED, JobStatus.RENDERED, JobStatus.PENDING_APPROVAL, JobStatus.APPROVED):
+            store.transition(store.get(j.id), st, "")
+        return j.id
+
+    long_id = made("long", "Why houses got so expensive", 1186.4)
+    s1 = made("short", "FDIC insurance: what is covered", 52.6)
+    s2 = made("short", "Index funds in plain words", 52.9)
+    vids = [("AAA", "PT19M46S", "Why Are Mortgage Rates So High?"),
+            ("BBB", "PT53S", "Is All Your Money Really Safe at One Bank? FDIC insurance"),
+            ("CCC", "PT53S", "Index Funds Explained in 45 Seconds #shorts")]
+
+    class Call:
+        def __init__(self, v):
+            self.v = v
+
+        def execute(self):
+            return self.v
+
+    class YT:
+        def channels(self):
+            return self
+
+        def playlistItems(self):
+            return self
+
+        def videos(self):
+            return self
+
+        def list(self, **kw):
+            if "mine" in kw:
+                return Call({"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]})
+            if "playlistId" in kw:
+                return Call({"items": [{"contentDetails": {"videoId": v[0]}} for v in vids]})
+            return Call({"items": [{"id": v[0], "contentDetails": {"duration": v[1]},
+                                    "snippet": {"title": v[2], "publishedAt": "2099-01-01T00:00:00Z"}}
+                                   for v in vids]})
+
+    got = A.auto_link(ws, store, YT())
+    urls = {e["job"]: e["url"] for e in S.episodes(store)}
+    assert set(got) == {long_id, s1, s2}
+    assert urls[long_id].endswith("AAA") and urls[s1].endswith("/shorts/BBB") and urls[s2].endswith("/shorts/CCC")

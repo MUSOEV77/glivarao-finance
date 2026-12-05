@@ -111,11 +111,100 @@ def _q(api, vid, metrics, start, end, dims=None):
     return [dict(zip(names, row)) for row in (res.get("rows") or [])]
 
 
-def pull(settings, store, api=None, day: date | None = None) -> dict:
-    """Metrics for every linked video (episodes with a YouTube link), stored in kv 'analytics_daily'."""
+def _data_api(settings):
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    creds = Credentials.from_authorized_user_file(str(settings.youtube_token_file))
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def _iso_seconds(d: str) -> float:
+    import re
+
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m:
+        return -1.0
+    dd, h, mi, se = (int(x or 0) for x in m.groups())
+    return float(((dd * 24 + h) * 60 + mi) * 60 + se)
+
+
+def _words(t: str) -> set[str]:
+    import re
+
+    return {w for w in re.findall(r"[a-z0-9$%]+", (t or "").lower()) if len(w) > 2 and w != "shorts"}
+
+
+def auto_link(settings, store, yt=None) -> list[str]:
+    """Save the YouTube link of every approved video automatically: the channel's uploads are matched to our
+    videos by exact length (+-1.5 s), published on/after the day it was made; several Shorts of the same length
+    are told apart by title words. Nothing is changed on YouTube (read-only)."""
+    from . import series as S
+
+    S.backfill_episodes(store)
+    eps = [e for e in S.episodes(store) if not e.get("url")]
+    if not eps:
+        return []
+    yt = yt or _data_api(settings)
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()
+    uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, token = [], None
+    for _ in range(4):                                     # newest 200 uploads
+        r = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50,
+                                    pageToken=token).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        token = r.get("nextPageToken")
+        if not token:
+            break
+    from .batch import video_id
+
+    taken = {video_id(e.get("url", "")) for e in S.episodes(store) if e.get("url")}
+    vids = []
+    for k in range(0, len(ids), 50):
+        r = yt.videos().list(part="contentDetails,snippet", id=",".join(ids[k:k + 50])).execute()
+        for v in r.get("items", []):
+            if v["id"] not in taken:
+                vids.append({"id": v["id"], "sec": _iso_seconds(v["contentDetails"].get("duration", "")),
+                             "title": v["snippet"].get("title", ""),
+                             "day": v["snippet"].get("publishedAt", "")[:10]})
+    linked = []
+    for e in eps:
+        try:
+            job = store.get(e["job"])
+        except KeyError:
+            continue
+        dur = float(job.duration_sec or 0)
+        made = (job.created_at or "")[:10]
+        if dur <= 0:
+            continue
+        cands = [v for v in vids if abs(v["sec"] - dur) <= 1.5 and (not made or v["day"] >= made)]
+        if len(cands) > 1:                                 # same length: the title decides, clearly or not at all
+            mine = _words(e.get("title", "")) | _words(job.topic)
+            scored = sorted(((len(mine & _words(v["title"])), v) for v in cands), key=lambda t: -t[0])
+            cands = [scored[0][1]] if scored[0][0] >= 2 and scored[0][0] > scored[1][0] else []
+        if len(cands) == 1:
+            v = cands[0]
+            url = (f"https://youtube.com/shorts/{v['id']}" if e.get("format") == "short"
+                   else f"https://youtu.be/{v['id']}")
+            S.set_link(store, e["job"], url)
+            vids.remove(v)
+            linked.append(e["job"])
+    return linked
+
+
+def pull(settings, store, api=None, day: date | None = None, yt=None) -> dict:
+    """Metrics for every linked video (episodes with a YouTube link), stored in kv 'analytics_daily'.
+    First links any approved video that is already on the channel (auto_link)."""
     from . import series as S
     from .batch import video_id
 
+    try:
+        auto_link(settings, store, yt)
+    except Exception:  # noqa: BLE001  linking is a convenience: a failure never blocks the daily pull
+        pass
     api = api or _analytics(settings)
     day = day or date.today()
     start, end = (day - timedelta(days=90)).isoformat(), day.isoformat()
