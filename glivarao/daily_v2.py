@@ -1595,8 +1595,8 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
                                 max_words=3 if script.format == "long" else 4)
         from .art.doodle import TOPIC_PROP, thumb_style
 
-        palette, layout = thumb_style(int(store.kv_get(f"variety_count:{script.format}", "0"))
-                                      if style_n is None else style_n)
+        base_n = int(store.kv_get(f"variety_count:{script.format}", "0")) if style_n is None else style_n
+        palette, layout = thumb_style(base_n)
         prop = TOPIC_PROP.get(brief.topic_key, "coin_stack")
         from .art.doodle import pose_for, visual_options
 
@@ -1611,19 +1611,24 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
         vis = next((v for v in opts if v != last_vis), opts[0] if opts else "")
         if script.format == "long" and vis:
             store.kv_set("thumb_visual_last", vis)
-        paths = []
+        paths, hows = [], []
+        vis_order = [vis] + [v for v in opts if v != vis]
         for k, (words, emo) in enumerate(zip(words_list, emotions)):
+            # the 3 options really differ (2026-12-05): own colour + layout each, and another real visual if any
+            pal_k, lay_k = thumb_style(base_n + k) if script.format == "long" else (palette, layout)
+            vis_k = vis_order[k % len(vis_order)] if vis_order and vis_order[0] else vis
             dst = out / (f"thumbnail_{k + 1}.jpg" if script.format == "long" else "thumbnail.jpg")
             doodle_thumb(words, emo, dst, seed=k + 1, max_img=load_pose(settings, emo), value=data["value"],
-                         points=data["points"] if vis == "line" else None, layout=layout, palette=palette,
-                         prop=prop, visual=vis, pair=data.get("pair"),
-                         value_label=data.get("label", "") if vis == "badge" else "")
+                         points=data["points"] if vis_k == "line" else None, layout=lay_k, palette=pal_k,
+                         prop=prop, visual=vis_k, pair=data.get("pair"),
+                         value_label=data.get("label", "") if vis_k == "badge" else "")
             paths.append(dst)
-        panel = (f"line chart of {len(data['points'])} real data points" if vis == "line" else
-                 f"{vis.replace('_', '/')} {data['pair'][0]} vs {data['pair'][2]}" if vis in ("bars", "before_after")
-                 else f"number badge {data['value']}" if data["value"] else "no number")
-        return paths[0], [f"doodle (code-drawn) \"{w}\", {panel}, layout {layout}, {palette} background, holds "
-                          f"{prop}" for w in words_list[:len(paths)]]
+            panel = (f"line chart of {len(data['points'])} real data points" if vis_k == "line" else
+                     f"{vis_k.replace('_', '/')} {data['pair'][0]} vs {data['pair'][2]}"
+                     if vis_k in ("bars", "before_after") else
+                     f"number badge {data['value']}" if data["value"] else "no number")
+            hows.append(f"doodle (code-drawn) \"{words}\", {panel}, layout {lay_k}, {pal_k} background, holds {prop}")
+        return paths[0], hows
     if script.format == "long":  # 3 options (AI + our own bold words); you pick one in Telegram
         from .art.ai_visuals import thumbnail_options
 
