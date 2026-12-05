@@ -969,7 +969,9 @@ def badge_label(fact: str, value: str) -> str:
         words.append(raw.strip(",.;:()"))
         if raw.rstrip(")").endswith((",", ";", ".", ":")):
             break                                   # end of this clause
-    words = [w for w in words if w and w.lower() not in ("%", "percent", "of", "the", "a", "an")][:4]
+    # the unit word belongs to the number ('$1,368.5 billion' is shown as '$1.4T'), never to the label
+    words = [w for w in words if w and w.lower() not in ("%", "percent", "of", "the", "a", "an", "trillion",
+                                                        "billion", "million", "thousand")][:4]
     while words and words[-1].lower() in ("of", "the", "a", "to", "in", "on", "for", "and", "was", "is"):
         words.pop()
     return " ".join(words) if len(words) >= 2 else ""

@@ -172,3 +172,8 @@ def test_lone_percent_badge_gets_a_label_and_poses_rotate():
     poses = {D.pose_for(h, n) for h in D.POSES_FOR_HOOK for n in range(3)}
     assert "happy" not in poses and len(poses) >= 5
     assert len({D.pose_for("warning", n) for n in range(3)}) == 3
+
+
+def test_badge_label_drops_the_unit_word_of_a_compacted_number():
+    lab = D.badge_label("Revolving credit was $1,368.5 billion in revolving credit outstanding.", "$1,368.5")
+    assert "billion" not in lab.lower()
