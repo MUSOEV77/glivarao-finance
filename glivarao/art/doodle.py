@@ -964,8 +964,8 @@ def badge_label(fact: str, value: str) -> str:
     m = _re.search(_re.escape(value.split()[0].rstrip("%")), fact)
     words = []
     for raw in (fact[m.end():].split() if m else []):
-        if "$" in raw or "%" in raw or _re.match(r"\d[\d,]*\d{3}", raw):
-            break                                   # the next figure belongs to a different case ('$21,640 for 2')
+        if "$" in raw or "%" in raw or _re.match(r"\d[\d,]*\d{3}", raw) or raw.startswith(("(", "[", "—", "-")):
+            break       # the next figure ('$21,640 for 2') or a source note '(Federal Reserve ...)' is not the label
         words.append(raw.strip(",.;:()"))
         if raw.rstrip(")").endswith((",", ";", ".", ":")):
             break                                   # end of this clause

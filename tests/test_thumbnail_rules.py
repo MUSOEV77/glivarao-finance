@@ -177,3 +177,8 @@ def test_lone_percent_badge_gets_a_label_and_poses_rotate():
 def test_badge_label_drops_the_unit_word_of_a_compacted_number():
     lab = D.badge_label("Revolving credit was $1,368.5 billion in revolving credit outstanding.", "$1,368.5")
     assert "billion" not in lab.lower()
+
+
+def test_badge_label_stops_at_a_source_note():
+    lab = D.badge_label("$1,368.5 billion in revolving credit (Federal Reserve G.19, Sep 2026).", "$1,368.5")
+    assert lab == "in revolving credit"
