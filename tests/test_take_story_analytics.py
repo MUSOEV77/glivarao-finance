@@ -114,3 +114,25 @@ def test_new_timers_respect_systemd_limits():
     for name in ("glivarao-take", "glivarao-analytics"):
         t, s = _ini(UNITS / f"{name}.timer"), _ini(UNITS / f"{name}.service")
         assert max_starts_in(seconds(s["StartLimitIntervalSec"][0]), t) <= int(s["StartLimitBurst"][0])
+
+
+def test_paste_auth_saves_a_read_only_token(ws, tmp_path):
+    import json
+    from dataclasses import replace
+
+    from glivarao.studio import analytics_report as A
+
+    sec = tmp_path / "client.json"
+    sec.write_text(json.dumps({"installed": {"client_id": "cid", "client_secret": "sec"}}))
+    s = replace(ws, youtube_client_secrets_file=sec, youtube_token_file=tmp_path / "tok.json")
+    sent = {}
+
+    class Sess:
+        def post(self, url, data, timeout):
+            sent.update(data)
+            return type("R", (), {"json": lambda self: {"access_token": "t", "refresh_token": "r"}})()
+
+    said = []
+    A.paste_auth(s, said.append, read_line=lambda p: "http://localhost/?code=4%2F0Abc&scope=x", session=Sess())
+    tok = json.loads(s.youtube_token_file.read_text())
+    assert "yt-analytics.readonly" in said[0] and sent["code"] == "4/0Abc" and tok["refresh_token"] == "r"

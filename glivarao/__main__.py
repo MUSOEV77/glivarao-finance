@@ -1092,6 +1092,13 @@ def cmd_publish(args, s):
 
 
 def cmd_auth(args, s):
+    if getattr(args, "paste", False):      # phone only, and analytics allowed (device flow is not)
+        from .publish.telegram import notify
+        from .studio.analytics_report import paste_auth
+
+        paste_auth(s, lambda t: (print(t), notify(s, t)))
+        print(f"token saved to {s.youtube_token_file}")
+        return
     if getattr(args, "phone", False):      # no computer: the code + link arrive in Telegram
         from .publish.telegram import notify
         from .studio.analytics_report import device_auth
@@ -1355,6 +1362,7 @@ def main(argv=None):
     pu.set_defaults(fn=cmd_publish)
     ya = sub.add_parser("youtube-auth", help="YouTube sign-in (--phone: code + link in Telegram, no computer)")
     ya.add_argument("--phone", action="store_true")
+    ya.add_argument("--paste", action="store_true", help="phone sign-in that allows analytics: paste the code")
     ya.set_defaults(fn=cmd_auth)
     ap = sub.add_parser("analytics-pull", help="daily: views, CTR, avg view %%, 30-s retention; Monday report")
     ap.add_argument("--no-telegram", action="store_true")

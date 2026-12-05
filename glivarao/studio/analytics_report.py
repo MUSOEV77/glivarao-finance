@@ -2,6 +2,10 @@
 * `youtube-auth --phone`: Google's device sign-in. The bot sends you a short code and a link; you open the link on
   your phone, enter the code and allow read-only access. Needs an OAuth client of type "TVs and Limited Input
   devices" (its JSON at YOUTUBE_CLIENT_SECRETS_FILE).
+  NOTE: Google's device flow does not allow the yt-analytics.readonly scope, so --phone cannot read analytics.
+* `youtube-auth --paste` (phone-only, works): the bot sends a Google sign-in link (Desktop-app OAuth client); you
+  allow read-only access, the browser then fails to open "localhost" — copy the `code=` value from its address bar
+  and paste it into the terminal.
 * `analytics-pull` (09:00 daily): views, CTR, average view % and 30-second retention for every video whose YouTube
   link you saved; on Mondays a Telegram report with the best topics, hooks and thumbnails.
 Read-only: nothing is uploaded or changed on YouTube."""
@@ -21,6 +25,38 @@ def _client_ids(settings) -> tuple[str, str]:
     d = json.loads(settings.youtube_client_secrets_file.read_text())
     c = d.get("installed") or d.get("web") or d
     return c["client_id"], c.get("client_secret", "")
+
+
+PASTE_REDIRECT = "http://localhost"
+AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+
+
+def paste_auth(settings, notify, read_line=input, session=None) -> None:
+    """Phone-only sign-in that DOES allow analytics: open the link, allow, copy the code from the address bar."""
+    import requests
+    from urllib.parse import parse_qs, unquote, urlencode, urlparse
+
+    s = session or requests.Session()
+    cid, secret = _client_ids(settings)
+    url = AUTH_URL + "?" + urlencode({"client_id": cid, "redirect_uri": PASTE_REDIRECT, "response_type": "code",
+                                      "scope": " ".join(READ_SCOPES), "access_type": "offline",
+                                      "prompt": "consent"})
+    notify("🔐 YouTube analytics sign-in (read-only):\n1) open this link and sign in as the channel owner\n"
+           f"2) allow access; the page then fails to load (localhost) — that is expected\n"
+           f"3) copy the part after code= (up to &scope) from the address bar and paste it in the terminal\n{url}")
+    raw = read_line("paste the code (or the whole localhost address): ").strip()
+    code = parse_qs(urlparse(raw).query).get("code", [raw])[0] if "code=" in raw else raw
+    code = unquote(code.split("&")[0])
+    t = s.post(TOKEN_URL, data={"code": code, "client_id": cid, "client_secret": secret,
+                                "redirect_uri": PASTE_REDIRECT, "grant_type": "authorization_code"}, timeout=30).json()
+    if "access_token" not in t:
+        raise RuntimeError(f"sign-in failed: {t.get('error_description') or t.get('error')}")
+    tok = {"token": t["access_token"], "refresh_token": t.get("refresh_token"), "token_uri": TOKEN_URL,
+           "client_id": cid, "client_secret": secret, "scopes": READ_SCOPES}
+    settings.youtube_token_file.parent.mkdir(parents=True, exist_ok=True)
+    settings.youtube_token_file.write_text(json.dumps(tok))
+    settings.youtube_token_file.chmod(0o600)
+    notify("✅ YouTube analytics connected (read-only).")
 
 
 def device_auth(settings, notify, session=None, sleep=time.sleep, max_wait: int = 900) -> None:
