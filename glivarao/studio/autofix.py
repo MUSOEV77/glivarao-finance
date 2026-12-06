@@ -116,10 +116,26 @@ def opener_form(script: Script) -> int:
     return n % len(OPENER_FORMS)
 
 
+LEAD_RE = re.compile(r"^(?:do|are|did|have|can|will) you(?:'re)? (?:\w+ )?(?:(?:a|an|the|your) )?|"
+                     r"^(?:careful if you(?:'re)?|big mistake: you(?:'re)?) (?:\w+ )?(?:(?:a|an|the|your) )?", re.I)
+
+
+def _title_case(text: str) -> str:
+    return " ".join(w[:1].upper() + w[1:] for w in text.split())
+
+
 def thumbnail_from(first: str) -> str:
-    words = [w.strip(".,!?:;\"'") for w in first.split()]
-    keys = [w for w in words if len(w) >= 4 and w.lower() not in STOP][:3]
-    return " ".join(k[:1].upper() + k[1:] for k in keys) + "." if keys else ""
+    """Cover text from the first line: the object of a question/warning hook when it is short ('Do you pay a phone
+    bill you don't owe?' -> 'Phone Bill You Don't Owe?'), else up to 3 key words. Never a dangling "Don't."."""
+    s = first.strip()
+    end = "?" if s.endswith("?") else "."
+    rest = LEAD_RE.sub("", s.rstrip(".!?")).strip()
+    if rest != s.rstrip(".!?") and 2 <= len(rest.split()) <= 5:
+        return _title_case(rest) + end
+    words = [w.strip(".,!?:;\"") for w in s.split()]
+    keys = [w for w in words if len(w) >= 3 and "'" not in w and w.lower() not in STOP
+            and not w.lower() in {"you", "pay", "get", "the", "and", "for", "can", "may", "could"}][:3]
+    return _title_case(" ".join(keys)) + end if keys else ""
 
 
 def autofix(script: Script, errors: list[str], missing: list[str] | None = None) -> tuple[Script, list[str]]:

@@ -88,3 +88,10 @@ def test_autofix_splits_a_long_short_hook_and_adds_the_loop_back():
     assert [i for i in issues(_script(no_loop)) if "loop back" in i]
     fixed, changes = autofix(_script(no_loop), ["Short retention: the last line doesn't loop back to the first"])
     assert not [i for i in issues(fixed) if "loop back" in i] and any("loop-back" in c for c in changes)
+
+
+def test_cover_text_from_a_question_hook_is_a_whole_phrase():
+    from glivarao.studio.autofix import thumbnail_from
+
+    assert thumbnail_from("Do you pay a phone bill you don't owe?") == "Phone Bill You Don't Owe?"
+    assert not thumbnail_from("Do you pay a phone bill you don't owe?").endswith("Don't.")
