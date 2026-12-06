@@ -157,7 +157,12 @@ def required_hook(store, fmt: str, taken: tuple = ()) -> str:
     kinds = SHORT_HOOKS if fmt == "short" else ASSIGNABLE
     avoid = set(recent_hooks(store, fmt)) | set(taken)
     pool = [h for h in kinds if h not in avoid] or [h for h in kinds if h not in taken] or list(kinds)
-    return min(pool, key=lambda h: (last.get(h, -1), kinds.index(h)))
+    try:                        # analytics: a hook with clearly weaker 30-s retention goes last
+        from .learn import weak_hooks
+        weak = weak_hooks(store, fmt)
+    except Exception:  # noqa: BLE001
+        weak = set()
+    return min(pool, key=lambda h: (h in weak, last.get(h, -1), kinds.index(h)))
 
 
 def history(store, fmt: str) -> list[dict]:

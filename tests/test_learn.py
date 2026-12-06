@@ -1,0 +1,63 @@
+"""The channel learns from its analytics: winning long topics' Shorts go first, weak hooks go last, and
+channel-review explains it. Nothing uploaded or changed on YouTube."""
+import json
+from datetime import date
+
+from glivarao.studio import learn
+from glivarao.studio import shorts_pool as P
+from glivarao.studio import variety
+
+DAY = date(2026, 12, 6)
+
+
+def _slugs(lt, n):
+    return [s for s, k in P.LONG_TOPIC.items() if k == lt and s in {t.slug for t in P.POOL}][:n]
+
+
+def _setup(store, views_by_topic):
+    jobs, d = {}, {}
+    for lt, views in views_by_topic.items():
+        for i, slug in enumerate(_slugs(lt, 2)):
+            j = f"{lt[:6]}{i}"
+            jobs[j] = slug
+            d[j] = {"format": "short", "views": views, "r30": 0.5, "ctr": 0, "avp": 60}
+    store.kv_set("shorts_pool_jobs", json.dumps(jobs))
+    store.kv_set("analytics_daily", json.dumps(d))
+
+
+def test_no_data_changes_nothing(store):
+    assert learn.winner_topics(store) == set()
+    assert learn.weak_hooks(store, "short") == set()
+    assert "No measured videos" in learn.review_text(store)
+
+
+def test_winner_topic_shorts_come_first(store):
+    _setup(store, {"emergency-fund": 900, "get-out-of-card-debt": 100, "roth-ira-vs-401k": 50})
+    assert learn.winner_topics(store) == {"emergency-fund"}
+    t = P.next_topic(store, DAY)
+    assert P.LONG_TOPIC[t.slug] == "emergency-fund"
+
+
+def test_one_topic_is_not_enough_to_judge(store):
+    _setup(store, {"emergency-fund": 900})
+    assert learn.winner_topics(store) == set()
+
+
+def test_weak_hook_goes_last(store):
+    hist, d = [], {}
+    for i, (hook, r) in enumerate([("number", 0.8)] * 3 + [("mistake", 0.2)] * 3 + [("question", 0.8)] * 3):
+        hist.append({"job": f"j{i}", "hook_type": hook})
+        d[f"j{i}"] = {"format": "short", "views": 10, "r30": r}
+    store.kv_set("variety_history:short", json.dumps([]))
+    store.kv_set("analytics_daily", json.dumps(d))
+    store.kv_set("variety_history:short", json.dumps(hist))
+    assert learn.weak_hooks(store, "short") == {"mistake"}
+    store.kv_set("variety_history:short", json.dumps(hist[:0]))   # rotation alone would pick 'number' first ...
+    store.kv_set("analytics_daily", json.dumps(d))
+    assert variety.required_hook(store, "short", ("number", "question", "story", "comparison", "warning")) == "mistake"
+
+
+def test_review_text_lists_best_and_plan(store):
+    _setup(store, {"emergency-fund": 900, "get-out-of-card-debt": 100})
+    txt = learn.review_text(store)
+    assert "SHORTS" in txt and "emergency-fund" in txt and "Next long video" in txt

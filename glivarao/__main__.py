@@ -379,6 +379,21 @@ def cmd_analytics_pull(args, s):
         print("weekly report sent")
 
 
+def cmd_channel_review(args, s):
+    """Pull the analytics now and send the channel review (what works, what the system changes) to Telegram."""
+    from .studio import analytics_report as A
+    from .studio import learn
+
+    st = _store(s)
+    data = A.pull(s, st) if Path(s.youtube_token_file).exists() else learn.data(st)
+    text = learn.review_text(st, data)
+    print(text)
+    if not args.no_telegram:
+        from .publish.telegram import notify
+
+        notify(s, text)
+
+
 def cmd_ask_take(args, s):
     """10:00: ask for 1-2 sentences of your take on tomorrow's long video."""
     from datetime import date as _d
@@ -1364,6 +1379,9 @@ def main(argv=None):
     ya.add_argument("--phone", action="store_true")
     ya.add_argument("--paste", action="store_true", help="phone sign-in that allows analytics: paste the code")
     ya.set_defaults(fn=cmd_auth)
+    cr = sub.add_parser("channel-review", help="analytics now: best/worst videos, topics, hooks -> Telegram")
+    cr.add_argument("--no-telegram", action="store_true")
+    cr.set_defaults(fn=cmd_channel_review)
     ap = sub.add_parser("analytics-pull", help="daily: views, CTR, avg view %%, 30-s retention; Monday report")
     ap.add_argument("--no-telegram", action="store_true")
     ap.set_defaults(fn=cmd_analytics_pull)

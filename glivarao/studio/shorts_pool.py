@@ -408,9 +408,15 @@ def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
     avoid_cat = set(recent_categories(store))
     busy = in_review(store)
     ok = [t for t in POOL if u.get(t.slug, "") < cut and t.slug not in busy and t.slug not in taken]
+    try:                        # analytics: Shorts of the long topics whose Shorts get the most views go first
+        from .learn import winner_topics
+        win = winner_topics(store)
+    except Exception:  # noqa: BLE001  no analytics yet: plain rotation
+        win = set()
     for pool in ([t for t in ok if t.category not in avoid_cat], ok):
         if pool:
-            return sorted(pool, key=lambda t: (not t.facts, gen.get(t.slug, ""), POOL.index(t)))[0]
+            return sorted(pool, key=lambda t: (LONG_TOPIC.get(t.slug) not in win, not t.facts,
+                                               gen.get(t.slug, ""), POOL.index(t)))[0]
     return None
 
 
