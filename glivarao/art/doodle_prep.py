@@ -23,6 +23,12 @@ class DoodleUnavailable(RuntimeError):
     pass
 
 
+def _outfit_note() -> str:
+    from .outfit import prompt_note
+
+    return prompt_note()
+
+
 def key_scene_prompt(scene, portrait: bool, pose: str | None = None, avoid_set=frozenset()) -> str:
     gist = " ".join(scene.narration.replace("*", "").split())[:420]
     place = scene_library.PLACES[scene_library.place_for(f"{scene.heading} {scene.narration}", avoid_set=avoid_set)]
@@ -34,7 +40,7 @@ def key_scene_prompt(scene, portrait: bool, pose: str | None = None, avoid_set=f
             f"{'lower half' if portrait else 'right half'} of the picture; keep the "
             f"{'top third' if portrait else 'upper-left area'} a little calmer for a text card. SIMPLE and uncluttered: "
             "a plain background with only a few large shapes, no crowds, no small details. "
-            f"{scene_library.STYLE}")
+            f"{scene_library.STYLE}{_outfit_note()}")
 
 
 def key_indices(script, n: int) -> list[int]:

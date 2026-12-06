@@ -70,7 +70,9 @@ def load_pose(settings, pose: str) -> Image.Image | None:
     p = pose_path(settings, MOOD_POSE.get(pose, pose))
     if not p.exists():
         return None
-    return Image.open(p).convert("RGBA")
+    from .outfit import recolor
+
+    return recolor(Image.open(p).convert("RGBA"))       # the outfit color of the video being made
 
 
 # ------------------------------------------------------------------------------------------- keying

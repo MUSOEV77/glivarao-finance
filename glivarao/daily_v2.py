@@ -1173,6 +1173,9 @@ def render_and_review(job, script, brief, claims, ctx: dict, settings: Settings,
     """Render + review package + Telegram; voice and image spend is logged against this video (cost-report)."""
     from .studio import costs
 
+    from .art import outfit
+
+    outfit.use(job.id)                 # Max's sweater color for this video (thumbnail, cover, scenes)
     with costs.tag(job.id):
         return _render_and_review(job, script, brief, claims, ctx, settings, store, send, workers, report, item)
 
@@ -1652,6 +1655,9 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
     from .studio import costs
 
     job = store.get(job_id)
+    from .art import outfit
+
+    outfit.use(job.id)                 # same sweater color as the video
     out = settings.output_dir / job.id
     script = Script.model_validate_json((out / "script.json").read_text())
     brief = load_brief(out / "brief.json")

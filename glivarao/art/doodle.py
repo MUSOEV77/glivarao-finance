@@ -157,8 +157,11 @@ def draw_max(img: Image.Image, cx: float, base_y: float, u: float = 60.0, emotio
     torso = [(cx - u * 0.45, sh_y), (cx - u * 0.85, sh_y + u * 0.12), (cx - u * 1.0, sh_y + u * 0.45),
              (cx - u * 0.82, hip + u * 0.1), (cx + u * 0.82, hip + u * 0.1), (cx + u * 1.0, sh_y + u * 0.45),
              (cx + u * 0.85, sh_y + u * 0.12), (cx + u * 0.45, sh_y)]
-    p.poly(torso, fill=GREEN, width=lw)
-    p.d.line([(cx - u * 0.78, hip - u * 0.08), (cx + u * 0.78, hip - u * 0.08)], fill=(22, 104, 57), width=int(lw))
+    from .outfit import current, darker
+
+    sweater = current()[1]                              # the outfit color of this video (default deep green)
+    p.poly(torso, fill=sweater, width=lw)
+    p.d.line([(cx - u * 0.78, hip - u * 0.08), (cx + u * 0.78, hip - u * 0.08)], fill=darker(sweater), width=int(lw))
     p.line([(cx - u * 0.3, sh_y + u * 0.02), (cx, sh_y + u * 0.4), (cx + u * 0.3, sh_y + u * 0.02)], lw * 0.7)
     p.circle(cx + u * 0.48, sh_y + u * 0.8, u * 0.17, width=lw * 0.6, fill=GOLD)
     # arms by emotion
