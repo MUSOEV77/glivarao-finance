@@ -199,6 +199,11 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             body = [x for x in ss if not DISCLAIMER.search(x)]
             scenes[-1] = last.model_copy(update={"narration": " ".join(body + tail + [line])})
             changes.append(f"loop-back last line added: {line!r}")
+    if "was not filled with data" in text:       # a FRED chart without real data: drop the chart, keep the words
+        for i, sc in enumerate(scenes):
+            if sc.chart.source.upper().startswith("FRED:"):
+                scenes[i] = sc.model_copy(update={"chart": sc.chart.model_copy(update={"kind": "none"})})
+                changes.append(f"scene {i}: FRED chart without data removed (no invented numbers)")
     if missing and len(missing) <= 2 and "without a source url" in text:
         for claim in missing:
             for k, sc in enumerate(scenes):

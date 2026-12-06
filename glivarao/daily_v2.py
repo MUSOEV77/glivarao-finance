@@ -573,6 +573,16 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
     from .compliance import align_title
 
     script = align_title(script.model_copy(update={"variety_slot": vslot}))   # title reuses the hook's key word
+    try:                               # FRED charts get real yearly data; if FRED can't answer, the chart is dropped
+        from .pipeline import _fill_real_data
+
+        for note in _fill_real_data(script, settings):
+            log.info("FRED: %s", note)
+    except Exception as exc:  # noqa: BLE001  never invent numbers: no data = no chart
+        log.warning("FRED data unavailable (%s): chart dropped", exc)
+        for sc in script.scenes:
+            if sc.chart.source.upper().startswith("FRED:"):
+                sc.chart.kind = "none"
     (out / "fact_check.md").write_text("# " + factcheck.report(claims, limit=500).replace("\n", "\n\n") + "\n")
     job.script_path = str(out / "script.json")
     Path(job.script_path).write_text(script.model_dump_json(indent=2))
