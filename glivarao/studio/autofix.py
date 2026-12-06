@@ -148,8 +148,9 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
     new = script.model_copy(update={"scenes": scenes, "title": title, "thumbnail_text": thumb})
     if "word count" in text and new.format == "short":
         from ..content.short_fit import trim_to_words
+        from . import short_retention
 
-        trimmed = trim_to_words(new, 110)
+        trimmed = trim_to_words(new, short_retention.WORDS[1])
         if trimmed.word_count < new.word_count:
             new = trimmed
             changes.append(f"Short trimmed to {trimmed.word_count} words")

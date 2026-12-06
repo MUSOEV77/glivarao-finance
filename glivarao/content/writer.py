@@ -199,10 +199,10 @@ def write_shorts_free(b: Brief) -> list[Script]:
     from ..compliance import LENGTH_RULES
     from .short_fit import trim_to_words
 
-    return [trim_to_words(sh, LENGTH_RULES["short"][1]) for sh in shorts]  # Shorts: 110 words max
+    return [trim_to_words(sh, LENGTH_RULES["short"][1]) for sh in shorts]  # Shorts: 95 words max (retention check trims to 85)
 
 
-SHORT_MIN_WORDS, SHORT_MAX_WORDS = 95, 150
+SHORT_MIN_WORDS, SHORT_MAX_WORDS = 60, 95
 
 
 def _sentences(text: str) -> list[str]:

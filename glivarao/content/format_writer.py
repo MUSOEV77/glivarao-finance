@@ -223,7 +223,7 @@ def write_shorts_format(b: Brief, long_style: str, n: int = 2, used_lines: list[
     from .short_fit import trim_to_words
     from ..compliance import LENGTH_RULES
 
-    return [trim_to_words(sh, LENGTH_RULES["short"][1]) for sh in out]  # Shorts: 110 words max
+    return [trim_to_words(sh, LENGTH_RULES["short"][1]) for sh in out]  # Shorts: 95 words max (retention check trims to 85)
 
 
 __all__ = ["write_long_format", "write_shorts_format", "creator_scene", "clean_creator_text", "SHORT_HOOKS"]

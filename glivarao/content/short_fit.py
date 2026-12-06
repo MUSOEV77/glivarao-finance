@@ -1,4 +1,4 @@
-"""Keep Shorts at 30-55 seconds, never over 59 (see daily_v2.fit_short_voice).
+"""Keep Shorts at 25-35 seconds, never over 59 (see daily_v2.fit_short_voice).
 
 1. Before voicing, the script is trimmed to SHORT_MAX_WORDS (130) words: whole sentences are removed from the
    middle scenes (the hook in the first scene and the closing scene are kept), longest scenes first.

@@ -330,10 +330,11 @@ def test_other_failures_are_still_rejected_on_the_final_attempt():
     assert not VARIETY_ERR.search("2 claim(s) without a source URL")
 
 
-def test_shorts_may_have_up_to_130_words():
+def test_shorts_are_short_for_retention():
     from glivarao.compliance import LENGTH_RULES
+    from glivarao.studio import short_retention
 
-    assert LENGTH_RULES["short"][1] == 130
+    assert LENGTH_RULES["short"] == (50, 95) and short_retention.WORDS == (60, 85)
 
 
 def test_recheck_rejected_before_and_after(settings, store):
@@ -349,7 +350,7 @@ def test_recheck_rejected_before_and_after(settings, store):
                 "https://www.freddiemac.com/pmms")
     b = Brief("2026-11-23", "mortgage", "Mortgage rates", "housing", "US", "mortgage", 1.0, "high", [], "", [], [],
               facts=[fact])
-    words = " ".join(["Rates move in steps and the payment follows them over time."] * 9)
+    words = " ".join(["Rates move in steps and the payment follows them over time."] * 6)
     passing = _script("7.28% mortgage rates can matter more than price. " + words, "short",
                       title="Mortgage Rates: 7.28% Explained", thumb="Mortgage Rates")
     broken = _script("Here is something about homes.", "short", title="Homes", thumb="")

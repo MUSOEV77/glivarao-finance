@@ -1,6 +1,6 @@
 """Shorts retention rules (writer prompt + automatic checks). Every Short:
 * 0-2 s: the payoff or a shocking number / mistake / warning / question; no intro, no "Did you know", no channel name.
-* one idea, 90-110 words (35-45 s; over 110 is trimmed in code, outside 75-130 rejects), every sentence max 12 words.
+* one idea, 60-85 words (25-35 s; over 85 is trimmed in code, outside 50-95 rejects), every sentence max 12 words.
 * opens a loop in the first 3 s (first 2 sentences) that closes at the end; the last line loops back to the first.
 * banned: "this month", "today", "tonight", "tomorrow", "this week", "guaranteed", dates, and the worn-out
   examples ($150 at 7%, a $500 fee).
@@ -11,7 +11,7 @@ import re
 
 from .variety import DISCLAIMER
 
-WORDS = (90, 110)
+WORDS = (60, 85)        # 25-35 s: shorter Shorts are watched to the end (2026-12-06 retention fix)
 MAX_SENTENCE = 12
 BANNED = re.compile(r"\b(?:this month|this week|today|tonight|tomorrow|guarantee[sd]?)\b", re.I)
 DATE = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+"
@@ -74,7 +74,7 @@ def issues(script) -> list[str]:
 PROMPT = (
     "SHORTS RETENTION RULES (checked automatically; a failure throws the Short away):\n"
     "- Second 0-2: the payoff or the shocking number itself. No intro, no 'Did you know', no channel name.\n"
-    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (35-45 seconds). Every sentence max "
+    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (25-35 seconds). Every sentence max "
     f"{MAX_SENTENCE} words. A new visual every 2-3 seconds (short scenes).\n"
     "- Open a loop in the first 3 seconds (a question or 'but here's the catch') and close it only in the last 5 "
     "seconds.\n"

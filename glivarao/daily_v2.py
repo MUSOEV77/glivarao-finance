@@ -1735,17 +1735,18 @@ def fit_short_voice(script, settings: Settings, out: Path, job_id: str = "") -> 
     from .content.short_fit import ShortTooLong, trim_to_words, words_for
 
     script = trim_to_words(script, settings.short_max_words)
-    secs = _voice_seconds(script, settings, out)
+    base = settings.short_base_tempo                      # Shorts always a little faster (retention)
+    secs = _voice_seconds(script, settings, out, base)
     tries = 0
     while secs > settings.short_redo_seconds and tries < 2:
         tries += 1
         log.warning("Short %s voiced at %.1f s (> %.0f s); trimming and re-voicing (try %d)", job_id, secs,
                     settings.short_redo_seconds, tries)
         script = trim_to_words(script, words_for(secs, script.word_count, settings.short_target_seconds))
-        secs = _voice_seconds(script, settings, out)
-    tempo = 1.0
+        secs = _voice_seconds(script, settings, out, base)
+    tempo = base
     if secs > settings.short_tempo_seconds:
-        tempo = min(settings.short_max_tempo, secs / settings.short_redo_seconds)
+        tempo = min(settings.short_max_tempo, base * secs / settings.short_redo_seconds)
         log.warning("Short %s still %.1f s; speeding up x%.2f", job_id, secs, tempo)
         secs = _voice_seconds(script, settings, out, tempo)
     if secs > settings.short_max_seconds:
