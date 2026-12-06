@@ -324,7 +324,7 @@ def render_animated(script: Script, workdir: Path, settings: Settings, voice: st
     for n in narrations:
         starts_sec.append(offset)
         for s in n.sentences:
-            chunks = chunk_text(s.text, 5 if portrait else 9)
+            chunks = chunk_text(s.text, 3 if portrait else 7)   # Shorts: 3-word punchy captions
             span = s.end - s.start
             total_chars = sum(len(c) for c in chunks) or 1
             tt = offset + s.start

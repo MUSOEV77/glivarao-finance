@@ -6,6 +6,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+NUMBER = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:trillion|billion|million|thousand|[KMBT]))?|"
+                    r"\d[\d,]*(?:\.\d+)?\s?(?:%|percent)|\b\d[\d,]*(?:\.\d+)?\s(?:years?|months?|days?)\b", re.I)
+
+
 @dataclass
 class Cue:
     start: float
@@ -70,7 +74,7 @@ def write_ass(cues: list[Cue], path: Path, w: int, h: int, portrait: bool, margi
              f"2,80,80,{margin_v},1")
     if theme == "editorial":  # documentary lower captions: Inter Bold, white on a soft ink box
         size = 62 if portrait else 50
-        style = (f"Style: Default,Inter,{size},&H00FFFFFF,&H000000FF,&H301D1816,&H301D1816,-1,0,0,0,100,100,0.5,0,3,"
+        style = (f"Style: Default,Inter,{size},&H00FFFFFF,&H000000FF,&H301D1816,&H301D1816,-1,0,0,0,100,100,0.5,0,4,"
                  f"14,0,2,90,90,{margin_v},1")
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -88,6 +92,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     body = []
     for c in cues:
         text = c.text.replace("{", "(").replace("}", ")").replace("\n", " ")
+        if theme == "editorial":
+            # money/percent numbers in yellow, and a small pop-in: the number is what the eye should catch
+            text = NUMBER.sub(lambda m: "{\\c&H0000D7FF&}" + m.group(0) + "{\\c}", text)
+            pop = "\\fscx108\\fscy108\\t(0,140,\\fscx100\\fscy100)"
+            body.append(f"Dialogue: 0,{_ts_ass(c.start)},{_ts_ass(c.end)},Default,,0,0,0,,{{\\fad(60,40){pop}}}{text}")
+            continue
         body.append(f"Dialogue: 0,{_ts_ass(c.start)},{_ts_ass(c.end)},Default,,0,0,0,,{{\\fad(80,60)}}{text}")
     path.write_text(header + "\n".join(body) + "\n", encoding="utf-8")
     return path
