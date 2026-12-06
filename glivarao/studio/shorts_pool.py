@@ -244,6 +244,43 @@ POOL = [
       "Money psychology"),
     T("recession-checklist", "What to do before a recession",
       "Cash cushion, high-rate debt first, no panic selling", "Decision-making and money"),
+    # --- 2026-12-06: Shorts only on the 5 long-video topics; more angles for ACA and housing ---
+    T("aca-premium-tax-credit", "ACA premium tax credits in plain words",
+      "The credit can cut the monthly premium; it depends on income and household size", "Decision-making and money"),
+    T("aca-income-estimate", "Estimate your income right on the ACA form",
+      "Guess too low and you may repay part of the credit at tax time", "Financial mistakes"),
+    T("aca-special-enrollment", "ACA special enrollment after a life change",
+      "Losing a job plan, moving or having a baby can open a window outside open enrollment",
+      "Decision-making and money"),
+    T("aca-bronze-vs-silver", "Bronze vs silver ACA plans", "Low premium vs lower deductible: who each one fits",
+      "Decision-making and money"),
+    T("aca-cost-sharing", "Silver plan cost-sharing reductions",
+      "At some incomes a silver plan lowers deductibles too, not just premiums", "Behavioral economics"),
+    T("aca-deductible-vs-premium", "Premium vs deductible vs out-of-pocket max",
+      "The three numbers that decide what a health plan really costs", "Consumer behavior"),
+    T("aca-reconcile-at-taxes", "The ACA credit is settled on your tax return",
+      "Form 1095-A and what happens if your income changed", "Financial mistakes"),
+    T("aca-fake-plans", "Fake health plans that look like ACA coverage",
+      "Short-term plans and scams: check HealthCare.gov first", "Consumer behavior"),
+    T("pmi-basics", "What PMI is and when it ends", "Under 20% down you usually pay mortgage insurance",
+      "Financial mistakes"),
+    T("closing-costs", "Closing costs nobody budgets for", "Fees on top of the down payment when you buy a home",
+      "Financial mistakes"),
+    T("rent-vs-buy", "Renting is not throwing money away", "Owning has its own costs: interest, taxes, repairs",
+      "Decision-making and money"),
+    T("15-vs-30-year", "15-year vs 30-year mortgage", "Higher payment, much less interest", "Decision-making and money"),
+    T("mortgage-rate-1pct", "What 1% on a mortgage rate means", "A small rate change, a big monthly difference",
+      "Behavioral economics"),
+    T("escrow-taxes-insurance", "Why your mortgage payment went up", "Property taxes and insurance in escrow",
+      "Consumer behavior"),
+    T("home-maintenance-cost", "The hidden cost of owning a home", "Repairs and upkeep every year, not just the payment",
+      "Financial mistakes"),
+    T("preapproval-vs-prequal", "Pre-approval vs pre-qualification", "Only one of them means a lender checked",
+      "Decision-making and money"),
+    T("extra-principal", "One extra mortgage payment a year", "How extra principal shortens the loan",
+      "Wealth-building habits"),
+    T("first-time-buyer-help", "First-time homebuyer programs", "State and local down payment help many don't check",
+      "Money psychology"),
 ]
 # Every pool Short belongs to one of the channel's pillars (studio/pillars.py); topics without one are left out.
 PILLAR = {
@@ -275,13 +312,49 @@ PILLAR = {
     **{s: "economy" for s in ("tbills-ibonds", "cpi-100", "fdic-limit", "fed-rate-and-your-card",
                               "inflation-and-cash", "recession-checklist")},
 }
-POOL = [t for t in POOL if t.slug in PILLAR]   # the insurance topics (outside the pillars) are left out
+_ALL_TOPICS = list(POOL)
+
+# Shorts are ONLY about the 5 long-video topics (your choice, 2026-12-06), so every Short leads to a long video.
+LONG_TOPIC = {
+    **{s: "get-out-of-card-debt" for s in (
+        "card-interest-daily", "balance-transfer", "payday-vs-card", "credit-utilization", "minimum-payment-trap",
+        "credit-score-myths", "late-payment-cost", "buy-now-pay-later", "debt-snowball-avalanche",
+        "credit-card-rewards-trap", "closing-old-card", "wedding-holiday-debt", "credit-report-errors",
+        "deferred-interest-trap", "store-card-trap", "personal-loan-vs-card", "credit-limit-increase",
+        "credit-card-late-fee", "fed-rate-and-your-card", "debt-collector-rights")},
+    **{s: "aca-dec-15" for s in (
+        "aca-premium-tax-credit", "aca-income-estimate", "aca-special-enrollment", "aca-bronze-vs-silver",
+        "aca-cost-sharing", "aca-deductible-vs-premium", "aca-reconcile-at-taxes", "aca-fake-plans",
+        "medical-bill-check")},
+    **{s: "emergency-fund" for s in (
+        "emergency-fund-first-500", "high-yield-savings", "fdic-limit", "sinking-funds", "pay-yourself-first",
+        "two-account-system", "bank-fees-check", "overdraft-fees", "inflation-and-cash", "recession-checklist",
+        "paycheck-to-paycheck", "no-spend-week", "raise-to-savings", "budget-50-30-20", "zero-based-budget",
+        "subscription-creep")},
+    **{s: "roth-ira-vs-401k" for s in (
+        "employer-match", "roth-vs-traditional-401k", "vesting-schedule", "401k-loan-risk", "old-401k-rollover",
+        "expense-ratio-cost", "target-date-funds", "dollar-cost-averaging", "rule-of-72", "compound-interest-start",
+        "index-fund-basics", "fear-of-investing", "selling-in-panic", "hsa-triple-tax", "tax-bracket-myth",
+        "social-security-age")},
+    **{s: "why-houses-expensive" for s in (
+        "pmi-basics", "closing-costs", "rent-vs-buy", "15-vs-30-year", "mortgage-rate-1pct", "escrow-taxes-insurance",
+        "home-maintenance-cost", "preapproval-vs-prequal", "extra-principal", "first-time-buyer-help",
+        "rent-30-percent")},
+}
+PILLAR.update({s: "budget" for s in LONG_TOPIC if LONG_TOPIC[s] == "aca-dec-15" and s not in PILLAR})
+PILLAR.update({s: "economy" for s in LONG_TOPIC if LONG_TOPIC[s] == "why-houses-expensive" and s not in PILLAR})
+POOL = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and t.slug in PILLAR]
+
+
+def long_topic(topic_key: str) -> str | None:
+    """Which long video a pool Short belongs to ('pool_late_payment_cost' -> 'get-out-of-card-debt')."""
+    return next((LONG_TOPIC[t.slug] for t in POOL if t.key == topic_key), None)
 
 
 def pillar_key(topic_key: str) -> str | None:
     """The pillar of a pool Short's topic key ('pool_late_payment_cost' -> 'debt')."""
     return next((PILLAR[t.slug] for t in POOL if t.key == topic_key), None)
-DAYS = 30          # ~100 topics, 3 Shorts a day: a topic can come back after a month
+DAYS = 21          # ~77 topics, 3 Shorts a day: an approved topic can come back after 3 weeks
 
 
 def active(store) -> bool:

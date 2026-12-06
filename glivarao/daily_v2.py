@@ -1972,15 +1972,17 @@ def _topic_block(brief, item, script, store=None, today: date | None = None, wri
     from .studio.series import next_episode_number
 
     how = "picked automatically by research" if (item is None or item.auto) else "picked by you"
-    p = pillar_of(brief.topic_key)
+    p, lt = pillar_of(brief.topic_key), None
     if p is None and brief.topic_key.startswith("pool_"):
         from .studio.pillars import PILLARS
-        from .studio.shorts_pool import pillar_key
+        from .studio.shorts_pool import long_topic, pillar_key
 
         p = PILLARS.get(pillar_key(brief.topic_key) or "")
+        lt = long_topic(brief.topic_key)
     s = series_for(brief.topic_key, today or date.fromisoformat(brief.date))
     lines = [f"TOPIC: {brief.topic} ({how})",
              f"PILLAR: {p.name if p else 'outside the 5 pillars'}"
+             + (f" · LONG VIDEO (link it as related): {lt}" if brief.topic_key.startswith("pool_") and lt else "")
              + (f" · SERIES: {s}" + (f" (episode {next_episode_number(store, s, script.format)} if approved)"
                                      if store is not None else "") if s else ""),
              f"FORMAT: {FORMATS.get(script.style or '', FORMATS['explainer']).label if script.format == 'long' else script.style}",
