@@ -163,7 +163,7 @@ def test_cost_estimate_fits_the_image_budget(settings):
     e = doodle_prep.estimate(settings)
     assert e["per_long"] == pytest.approx(6 * 0.0504, abs=1e-3)
     assert e["per_short"] == pytest.approx(2 * 0.0336, abs=1e-3)
-    assert e["per_month"] == pytest.approx(16 * 6 * 0.0504 + 90 * 0.0336, abs=0.01)
+    assert e["per_month"] == pytest.approx(16 * 6 * 0.0504 + 90 * 2 * 0.0336, abs=0.01)
     assert e["fits"] and e["per_month"] + e["library_once"] < settings.image_monthly_budget_usd
 
 
