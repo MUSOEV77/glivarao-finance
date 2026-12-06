@@ -681,7 +681,8 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
             result.note = (result.note + "; " if result.note else "") + why
             break
         taken.append(t.slug)
-        dup = originality.topic_repeat(originality.load_history(store), t.key, "short", "short_0", today)
+        dup = originality.topic_repeat(originality.load_history(store), t.key, "short", "short_0", today,
+                                       days=21)   # pool Shorts: a written topic rests 3 weeks
         if dup:                         # would be rejected as a duplicate: skip it before paying the writer
             log.info("pool Short %s skipped before writing: %s", t.slug, dup)
             continue
@@ -1972,6 +1973,11 @@ def _topic_block(brief, item, script, store=None, today: date | None = None, wri
 
     how = "picked automatically by research" if (item is None or item.auto) else "picked by you"
     p = pillar_of(brief.topic_key)
+    if p is None and brief.topic_key.startswith("pool_"):
+        from .studio.pillars import PILLARS
+        from .studio.shorts_pool import pillar_key
+
+        p = PILLARS.get(pillar_key(brief.topic_key) or "")
     s = series_for(brief.topic_key, today or date.fromisoformat(brief.date))
     lines = [f"TOPIC: {brief.topic} ({how})",
              f"PILLAR: {p.name if p else 'outside the 5 pillars'}"

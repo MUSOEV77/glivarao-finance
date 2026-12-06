@@ -81,9 +81,10 @@ def used_lines(store, last: int = 30) -> list[str]:
     return [x for x in out if x]
 
 
-def topic_repeat(history: list[dict], topic_key: str, fmt: str, style: str, day: date) -> str:
+def topic_repeat(history: list[dict], topic_key: str, fmt: str, style: str, day: date,
+                 days: int = TOPIC_DAYS) -> str:
     """The 'same topic in the same format' rule, checked BEFORE writing (no script needed): the reason, or ''."""
-    cutoff = (day - timedelta(days=TOPIC_DAYS)).isoformat()
+    cutoff = (day - timedelta(days=days)).isoformat()
     for h in history:
         if h["format"] == fmt and h["topic_key"] == topic_key and h.get("style") == style and h["date"] >= cutoff:
             return f"same topic in the same format on {h['date']}"
