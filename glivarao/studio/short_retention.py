@@ -23,6 +23,8 @@ HOOK = re.compile(r"\d|\?$|^(?:don'?t|stop|never|warning|careful)\b|\b(?:mistake
                   r"trap|fee|interest|free|tax|vs\.?|versus|than)\b", re.I)
 LOOP = re.compile(r"\?|\b(?:but|here'?s|the catch|the trick|the reason|wait|until|secret|why|how|except|unless|"
                   r"the part|watch)\b", re.I)
+BIG = re.compile(r"\$\s?(\d{1,3}(?:,\d{3})+|\d{5,})|\b\d{2,}\s+years?\b", re.I)
+SMALL = re.compile(r"\$\s?\d{1,3}(?:\.\d+)?\b(?!,\d)")
 STOP = {"this", "that", "with", "your", "you're", "have", "from", "they", "what", "when", "will", "into", "just",
         "than", "then", "them", "were", "been", "most", "more", "every", "only", "about", "there", "their"}
 
@@ -53,6 +55,9 @@ def issues(script) -> list[str]:
         out.append(f"opens with an intro, not the payoff: \"{first[:70]}\"")
     if not HOOK.search(first):
         out.append(f"first sentence has no number, mistake, warning, comparison or question: \"{first[:70]}\"")
+    if BIG.search(first) and not SMALL.search(first):   # analytics 2026-12-06: "$101,744" / "19 years" openers flop
+        out.append(f"opens with a big abstract number ({BIG.search(first).group(0)}): start from a small everyday "
+                   f"amount the viewer pays (a $5 coffee, a $35 fee) and reveal the big total later")
     if not any(LOOP.search(x) for x in s[:2]):
         out.append("no open loop in the first 3 seconds (a question, 'but', 'here's why', ...)")
     long_ = [x for x in s if len(x.split()) > MAX_SENTENCE]
@@ -82,6 +87,11 @@ PROMPT = (
     "seamless.\n"
     "- Evergreen: never 'today', 'this week', 'this month', 'tonight', 'tomorrow', no dates or years. Never "
     "'guaranteed'.\n"
+    "- EVERYDAY FIRST (what works on this channel): the first sentence names an everyday thing the viewer pays "
+    "for (a coffee, a card swipe, a phone bill, rent, a paycheck, a tax refund, groceries) and a SMALL dollar "
+    "amount; the big total comes later. Never open with a number of $10,000+ or 'N years'. Example: 'Your $5 "
+    "coffee can cost you $35.' not 'Fees can cost you $101,744.'\n"
+    "- The title names that everyday thing too ('How a $5 Coffee Turns Into $35'), not the big abstract total.\n"
     "- Never use the worn-out examples $150 at 7% or a $500 fee; invent a fresh, clearly labeled example.")
 
 __all__ = ["issues", "PROMPT", "WORDS", "spoken"]

@@ -375,7 +375,10 @@ def cmd_analytics_pull(args, s):
     if _d.today().weekday() == 0 and not args.no_telegram:
         from .publish.telegram import notify
 
+        from .studio import learn
+
         notify(s, A.weekly_text(st, data))
+        notify(s, learn.review_text(st, data))
         print("weekly report sent")
 
 

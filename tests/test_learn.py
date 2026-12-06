@@ -61,3 +61,15 @@ def test_review_text_lists_best_and_plan(store):
     _setup(store, {"emergency-fund": 900, "get-out-of-card-debt": 100})
     txt = learn.review_text(store)
     assert "SHORTS" in txt and "emergency-fund" in txt and "Next long video" in txt
+
+
+def test_big_abstract_number_opener_is_flagged_small_everyday_is_fine():
+    from glivarao.studio.short_retention import PROMPT, issues
+    from tests.test_shorts_pool import GOOD, _script
+
+    assert not [i for i in issues(_script(GOOD)) if "big abstract" in i]
+    bad = ["Don't ignore a 1% fee: it could cost $101,744."] + GOOD[1:]
+    assert [i for i in issues(_script(bad)) if "big abstract" in i]
+    ok = ["Your $5 coffee can quietly cost you $1,400."] + GOOD[1:]
+    assert not [i for i in issues(_script(ok)) if "big abstract" in i]
+    assert "EVERYDAY FIRST" in PROMPT
