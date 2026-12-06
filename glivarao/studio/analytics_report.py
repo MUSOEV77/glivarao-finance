@@ -37,6 +37,13 @@ def paste_auth(settings, notify, read_line=input, session=None) -> None:
     from urllib.parse import parse_qs, unquote, urlencode, urlparse
 
     s = session or requests.Session()
+    f = settings.youtube_client_secrets_file
+    if not f.exists():          # no file upload needed: paste the two values from Google Cloud -> Credentials
+        cid = read_line("Client ID (ends with .apps.googleusercontent.com): ").strip()
+        sec = read_line("Client secret (starts with GOCSPX-): ").strip()
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"installed": {"client_id": cid, "client_secret": sec}}))
+        f.chmod(0o600)
     cid, secret = _client_ids(settings)
     url = AUTH_URL + "?" + urlencode({"client_id": cid, "redirect_uri": PASTE_REDIRECT, "response_type": "code",
                                       "scope": " ".join(READ_SCOPES), "access_type": "offline",

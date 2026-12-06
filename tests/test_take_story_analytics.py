@@ -188,3 +188,20 @@ def test_auto_link_matches_uploads_by_length_and_title(ws, store):
     urls = {e["job"]: e["url"] for e in S.episodes(store)}
     assert set(got) == {long_id, s1, s2}
     assert urls[long_id].endswith("AAA") and urls[s1].endswith("/shorts/BBB") and urls[s2].endswith("/shorts/CCC")
+
+
+def test_paste_auth_asks_for_client_id_when_no_file(ws, tmp_path):
+    import json
+    from dataclasses import replace
+
+    from glivarao.studio import analytics_report as A
+
+    s = replace(ws, youtube_client_secrets_file=tmp_path / "secrets" / "c.json", youtube_token_file=tmp_path / "t.json")
+    answers = iter(["cid.apps.googleusercontent.com", "GOCSPX-x", "4/0Abc"])
+
+    class Sess:
+        def post(self, url, data, timeout):
+            return type("R", (), {"json": lambda self: {"access_token": "t", "refresh_token": "r"}})()
+
+    A.paste_auth(s, lambda t: None, read_line=lambda p: next(answers), session=Sess())
+    assert json.loads(s.youtube_client_secrets_file.read_text())["installed"]["client_secret"] == "GOCSPX-x"
