@@ -343,7 +343,9 @@ LONG_TOPIC = {
 }
 PILLAR.update({s: "budget" for s in LONG_TOPIC if LONG_TOPIC[s] == "aca-dec-15" and s not in PILLAR})
 PILLAR.update({s: "economy" for s in LONG_TOPIC if LONG_TOPIC[s] == "why-houses-expensive" and s not in PILLAR})
-POOL = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and t.slug in PILLAR]
+# ACA left out (2026-12-06): its deadline is December 15, after that the Shorts would be off-season.
+OFF = {"aca-dec-15"}
+POOL = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and t.slug in PILLAR and LONG_TOPIC[t.slug] not in OFF]
 
 
 def long_topic(topic_key: str) -> str | None:
@@ -354,7 +356,7 @@ def long_topic(topic_key: str) -> str | None:
 def pillar_key(topic_key: str) -> str | None:
     """The pillar of a pool Short's topic key ('pool_late_payment_cost' -> 'debt')."""
     return next((PILLAR[t.slug] for t in POOL if t.key == topic_key), None)
-DAYS = 21          # ~77 topics, 3 Shorts a day: an approved topic can come back after 3 weeks
+DAYS = 18          # ~63 topics, 3 Shorts a day: an approved topic can come back after 18 days
 
 
 def active(store) -> bool:

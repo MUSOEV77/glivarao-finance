@@ -29,7 +29,7 @@ def _script(lines, fmt="short"):
 
 
 def test_pool_has_the_18_topics_with_categories_and_official_facts():
-    assert len({t.slug for t in P.POOL}) == len(P.POOL) >= 70
+    assert len({t.slug for t in P.POOL}) == len(P.POOL) >= 60
     assert {t.category for t in P.POOL} <= set(P.CATEGORIES)
     for t in P.POOL:
         for f in t.facts:
@@ -39,7 +39,7 @@ def test_pool_has_the_18_topics_with_categories_and_official_facts():
     assert c["pool"] == "payday-vs-card" and "almost 400 percent" in json.dumps(c["launch_facts"])
 
 
-def test_category_rotation_and_21_day_rule(store):
+def test_category_rotation_and_18_day_rule(store):
     seen = []
     for k in range(6):
         t = P.next_topic(store, DAY + timedelta(days=3 * k))
@@ -49,8 +49,8 @@ def test_category_rotation_and_21_day_rule(store):
     assert seen[0].facts                                          # topics with official facts first
     P.mark_used(store, "fdic-limit", DAY)
     taken = tuple(t.slug for t in P.POOL if t.slug != "fdic-limit")
-    assert P.next_topic(store, DAY + timedelta(days=20), taken) is None
-    assert P.next_topic(store, DAY + timedelta(days=22), taken).slug == "fdic-limit"
+    assert P.next_topic(store, DAY + timedelta(days=17), taken) is None
+    assert P.next_topic(store, DAY + timedelta(days=19), taken).slug == "fdic-limit"
 
 
 def test_topic_marked_used_only_when_approved(store):
@@ -227,6 +227,6 @@ def test_every_pool_short_has_a_pillar():
     assert all(P.PILLAR.get(t.slug) in PILLARS for t in P.POOL)
     assert P.pillar_key("pool_late_payment_cost") == "debt"
     assert "term-vs-whole-life" not in {t.slug for t in P.POOL}          # insurance: outside the pillars
-    assert {P.LONG_TOPIC[t.slug] for t in P.POOL} == {"get-out-of-card-debt", "aca-dec-15", "emergency-fund",
-                                                       "roth-ira-vs-401k", "why-houses-expensive"}
+    assert {P.LONG_TOPIC[t.slug] for t in P.POOL} == {"get-out-of-card-debt", "emergency-fund",
+                                                       "roth-ira-vs-401k", "why-houses-expensive"}  # ACA off
     assert "keeping-up" not in {t.slug for t in P.POOL}                  # not one of the 5 long-video topics

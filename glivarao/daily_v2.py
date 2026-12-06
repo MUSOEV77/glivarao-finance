@@ -682,7 +682,7 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
             break
         taken.append(t.slug)
         dup = originality.topic_repeat(originality.load_history(store), t.key, "short", "short_0", today,
-                                       days=21)   # pool Shorts: a written topic rests 3 weeks
+                                       days=14)   # pool Shorts: a written topic rests 2 weeks
         if dup:                         # would be rejected as a duplicate: skip it before paying the writer
             log.info("pool Short %s skipped before writing: %s", t.slug, dup)
             continue
