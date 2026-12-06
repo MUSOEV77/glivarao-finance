@@ -73,3 +73,18 @@ def test_big_abstract_number_opener_is_flagged_small_everyday_is_fine():
     ok = ["Your $5 coffee can quietly cost you $1,400."] + GOOD[1:]
     assert not [i for i in issues(_script(ok)) if "big abstract" in i]
     assert "EVERYDAY FIRST" in PROMPT
+
+
+def test_autofix_splits_a_long_short_hook_and_adds_the_loop_back():
+    from glivarao.studio.autofix import autofix
+    from glivarao.studio.short_retention import issues
+    from tests.test_shorts_pool import GOOD, _script
+
+    long_hook = ["Your card charges you interest every day, and it stacks up fast."] + GOOD[1:]
+    fixed, changes = autofix(_script(long_hook), ["Won't hold viewers: first sentence has 12 words (max 10)"])
+    first = fixed.scenes[0].narration.split(". ")[0]
+    assert len(first.split()) <= 10 and any("split" in c for c in changes)
+    no_loop = GOOD[:-1] + ["Set it up once and forget it."]
+    assert [i for i in issues(_script(no_loop)) if "loop back" in i]
+    fixed, changes = autofix(_script(no_loop), ["Short retention: the last line doesn't loop back to the first"])
+    assert not [i for i in issues(fixed) if "loop back" in i] and any("loop-back" in c for c in changes)

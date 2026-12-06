@@ -83,6 +83,30 @@ def _fix_opener(sentence: str, form: int = 0) -> str:
     return sentence
 
 
+SPLIT_RE = re.compile(r"(?:,|:|;| —| -)\s+|\s+(?=(?:and|but|so)\s)", re.I)
+
+
+def split_hook(sentence: str, limit: int = 10) -> list[str] | None:
+    """A first sentence a few words too long split at a comma/colon/'and'/'but' into two short sentences, each
+    within `limit` words (no words dropped, numbers untouched). None when no clean split exists."""
+    s = sentence.strip()
+    end = s[-1] if s[-1:] in ".!?" else "."
+    body = s.rstrip(".!?")
+    for m in SPLIT_RE.finditer(body):
+        a, b = body[:m.start()].strip(), re.sub(r"^and\s+", "", body[m.end():].strip(), flags=re.I)
+        if 3 <= len(a.split()) <= limit and 2 <= len(b.split()) <= limit + 4:
+            return [a + ("?" if end == "?" and not b else "."), b[:1].upper() + b[1:] + end]
+    return None
+
+
+def loop_back_line(first: str) -> str:
+    """The last line for a Short that doesn't loop back: the first line's claim again ('Remember: ...')."""
+    f = first.strip().rstrip(".!?")
+    if f.endswith("?") or not f:
+        return ""
+    return "Remember: " + f[:1].lower() + f[1:] + "." if not f[:2].isupper() else "Remember: " + f + "."
+
+
 def opener_form(script: Script) -> int:
     """Which opener form this script gets: rotates with the variety slot (else the topic), so consecutive Shorts
     differ."""
@@ -129,13 +153,32 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             form = opener_form(script)
             for k in range(len(OPENER_FORMS)):      # a form that keeps the hook short enough (Shorts: 12 words)
                 cand = _fix_opener(sents[0], form + k)
-                if script.format != "short" or len(cand.split()) <= 12:
+                if script.format != "short" or len(cand.split()) <= 10:
                     form = (form + k) % len(OPENER_FORMS)
                     break
             new_first = _fix_opener(sents[0], form)
             if new_first != sents[0]:
                 scenes[0] = scenes[0].model_copy(update={"narration": " ".join([new_first] + sents[1:])})
                 changes.append(f"opener turned into a {OPENER_FORMS[form]} hook: {new_first!r}")
+    if "first sentence has" in text and script.format == "short" and scenes:   # hook 1-4 words too long: split it
+        sents = _sents(scenes[0].narration)
+        if sents and len(sents[0].split()) > 10:
+            parts = split_hook(sents[0])
+            if parts:
+                scenes[0] = scenes[0].model_copy(update={"narration": " ".join(parts + sents[1:])})
+                changes.append(f"long hook split in two: {parts[0]!r} + {parts[1]!r}")
+    if "doesn't loop back" in text and script.format == "short" and scenes:   # replay loop: echo the first line
+        from .variety import DISCLAIMER
+
+        first = (_sents(scenes[0].narration) or [""])[0]
+        line = loop_back_line(first)
+        if line and len(line.split()) <= 12:
+            last = scenes[-1]
+            ss = _sents(last.narration)
+            tail = [x for x in ss if DISCLAIMER.search(x)]
+            body = [x for x in ss if not DISCLAIMER.search(x)]
+            scenes[-1] = last.model_copy(update={"narration": " ".join(body + tail + [line])})
+            changes.append(f"loop-back last line added: {line!r}")
     if missing and len(missing) <= 2 and "without a source url" in text:
         for claim in missing:
             for k, sc in enumerate(scenes):
