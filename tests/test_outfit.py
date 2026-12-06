@@ -28,3 +28,22 @@ def test_scene_prompt_names_the_outfit_only_when_not_green():
     outfit._STATE["i"] = 2
     assert "burgundy red" in outfit.prompt_note()
     outfit._STATE["i"] = 0
+
+
+def test_shorts_without_a_keyword_dont_all_get_the_same_street():
+    from glivarao.art import scene_library as L
+
+    picks = {L.place_for("Now wait ten years and see.", seed=s) for s in range(12)}
+    assert len(picks) >= 6
+    assert L.place_for("your card interest", seed=5) == "kitchen_bills"
+
+
+def test_library_variant_files_differ_and_fall_back_to_the_base(tmp_path):
+    from types import SimpleNamespace
+
+    from glivarao.art import scene_library as L
+
+    st = SimpleNamespace(doodle_library_dir=str(tmp_path))
+    assert L.path_for(st, "grocery", True, 1) != L.path_for(st, "grocery", True, 0)
+    L.path_for(st, "grocery", True).write_bytes(b"x")
+    assert L.background(st, "grocery", True, None, variant=2) == L.path_for(st, "grocery", True)

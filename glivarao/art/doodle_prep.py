@@ -79,6 +79,9 @@ def prepare(script, out: Path, settings, store=None, gi=None, avoid_places=froze
     scenes, stats, prev_place = list(script.scenes), {"key_ai": 0, "library": 0, "note": "", "places": [],
                                                        "opening_pose": None}, None
     start = gi.spent_usd if gi is not None else 0.0
+    import zlib
+
+    seed = zlib.crc32(out.name.encode())       # this video: which picture variant and fallback places it uses
     for i, sc in enumerate(scenes):
         upd = None
         if i in keys and gi is not None:
@@ -97,8 +100,9 @@ def prepare(script, out: Path, settings, store=None, gi=None, avoid_places=froze
             except ImageUnavailable as exc:
                 stats["note"] = str(exc)
         if upd is None:
-            place = scene_library.place_for(f"{sc.heading} {sc.narration}", avoid=prev_place, avoid_set=avoid_places)
-            bg = scene_library.background(settings, place, portrait, gi)
+            place = scene_library.place_for(f"{sc.heading} {sc.narration}", avoid=prev_place, avoid_set=avoid_places,
+                                            seed=seed + i)
+            bg = scene_library.background(settings, place, portrait, gi, variant=seed)
             if bg is None:
                 cached = scene_library.any_cached(settings, portrait)
                 bg = cached[i % len(cached)] if cached else None

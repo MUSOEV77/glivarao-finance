@@ -48,43 +48,54 @@ STYLE = ("SIMPLE, uncluttered hand-drawn cartoon illustration with few large sha
          "letters, no numbers, no words on signs, no logos, no watermark.")
 
 
-def place_for(text: str, avoid: str | None = None, avoid_set=frozenset()) -> str:
+VARIANTS = ("",                                     # each place drawn 3 ways; a video uses one of them
+            " Morning light, a clear blue sky, a slightly different angle from the left.",
+            " Evening golden-hour light, autumn colors, a closer angle from the right.")
+
+
+def place_for(text: str, avoid: str | None = None, avoid_set=frozenset(), seed: int = 0) -> str:
     """The place that fits the narration; never `avoid` (the previous scene's place) and, where another place
-    fits or any unused place is left, none of `avoid_set` (places the previous video used)."""
+    fits or any unused place is left, none of `avoid_set` (places the previous video used). With no keyword the
+    place rotates with `seed` (the video), so videos don't all fall back to the same street."""
     low = text.lower()
     banned = set(avoid_set) | ({avoid} if avoid else set())
     for rx, key in KEYWORDS:
         if re.search(rx, low) and key not in banned:
             return key
-    for key in ["city_street", "living_room"] + list(PLACES):
+    keys = list(PLACES)
+    order = keys[seed % len(keys):] + keys[:seed % len(keys)]
+    for key in order:
         if key not in banned:
             return key
-    return "city_street" if avoid != "city_street" else "living_room"
+    return order[0] if avoid != order[0] else order[1]
 
 
 def library_dir(settings) -> Path:
     return Path(getattr(settings, "doodle_library_dir", "data/scene_library"))
 
 
-def path_for(settings, key: str, portrait: bool) -> Path:
-    return library_dir(settings) / f"{key}_{'portrait' if portrait else 'landscape'}_v2.png"   # v2: simple style
+def path_for(settings, key: str, portrait: bool, variant: int = 0) -> Path:
+    v = f"_var{variant}" if variant else ""
+    return library_dir(settings) / f"{key}_{'portrait' if portrait else 'landscape'}_v2{v}.png"   # v2: simple style
 
 
-def background(settings, key: str, portrait: bool, gi=None) -> Path | None:
-    """The library picture for a place (generated the first time if an image client is given)."""
-    p = path_for(settings, key, portrait)
+def background(settings, key: str, portrait: bool, gi=None, variant: int = 0) -> Path | None:
+    """The library picture for a place and variant (generated the first time if an image client is given; a
+    variant that can't be made falls back to the base picture)."""
+    variant = variant % len(VARIANTS)
+    p = path_for(settings, key, portrait, variant)
     if p.exists():
         return p
     if gi is None:
-        return None
+        return background(settings, key, portrait, None, 0) if variant else None
     from .gemini_image import ImageUnavailable
 
     try:
-        img = gi.generate(f"{PLACES[key].capitalize()}. {STYLE}", "1K" if portrait else "2K",
+        img = gi.generate(f"{PLACES[key].capitalize()}.{VARIANTS[variant]} {STYLE}", "1K" if portrait else "2K",
                           "9:16" if portrait else "16:9", [])
     except ImageUnavailable as exc:
         log.warning("scene library %s: %s", key, exc)
-        return None
+        return path_for(settings, key, portrait) if variant and path_for(settings, key, portrait).exists() else None
     p.parent.mkdir(parents=True, exist_ok=True)
     img.save(p, "PNG")
     return p
@@ -92,7 +103,7 @@ def background(settings, key: str, portrait: bool, gi=None) -> Path | None:
 
 def any_cached(settings, portrait: bool) -> list[Path]:
     d = library_dir(settings)
-    return sorted(d.glob(f"*_{'portrait' if portrait else 'landscape'}.png")) if d.exists() else []
+    return sorted(d.glob(f"*_{'portrait' if portrait else 'landscape'}*.png")) if d.exists() else []
 
 
-__all__ = ["PLACES", "place_for", "background", "path_for", "any_cached", "library_dir", "STYLE"]
+__all__ = ["VARIANTS", "PLACES", "place_for", "background", "path_for", "any_cached", "library_dir", "STYLE"]
