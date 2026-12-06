@@ -11,7 +11,7 @@ import re
 
 from .variety import DISCLAIMER
 
-WORDS = (60, 85)        # 25-35 s: shorter Shorts are watched to the end (2026-12-06 retention fix)
+WORDS = (50, 75)        # 25-35 s: shorter Shorts are watched to the end (2026-12-06 retention fix)
 MAX_SENTENCE = 12
 BANNED = re.compile(r"\b(?:this month|this week|today|tonight|tomorrow|guarantee[sd]?)\b", re.I)
 DATE = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+"
@@ -79,7 +79,7 @@ def issues(script) -> list[str]:
 PROMPT = (
     "SHORTS RETENTION RULES (checked automatically; a failure throws the Short away):\n"
     "- Second 0-2: the payoff or the shocking number itself. No intro, no 'Did you know', no channel name.\n"
-    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (25-35 seconds). Every sentence max "
+    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (20-28 seconds). Every sentence max "
     f"{MAX_SENTENCE} words. A new visual every 2-3 seconds (short scenes).\n"
     "- Open a loop in the first 3 seconds (a question or 'but here's the catch') and close it only in the last 5 "
     "seconds.\n"

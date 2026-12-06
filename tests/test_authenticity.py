@@ -194,7 +194,7 @@ def test_shorts_have_their_own_hook_and_point():
     assert len(shorts) == 2 and len({s.style for s in shorts}) == 2
     assert all(s.style != "short_myth" for s in shorts)             # not the long video's device
     assert long.hook not in {s.hook for s in shorts} and shorts[0].hook != shorts[1].hook
-    assert all(60 <= s.word_count <= 95 for s in shorts)
+    assert all(50 <= s.word_count <= 95 for s in shorts)
 
 
 # ---------------------------------------------------------------- 7: pace + 1/2 in the daily run

@@ -1765,8 +1765,14 @@ def fit_short_voice(script, settings: Settings, out: Path, job_id: str = "") -> 
         script = trim_to_words(script, words_for(secs, script.word_count, settings.short_target_seconds))
         secs = _voice_seconds(script, settings, out, base)
     tempo = base
-    if secs > settings.short_tempo_seconds:
-        tempo = min(settings.short_max_tempo, base * secs / settings.short_redo_seconds)
+    wpm = script.word_count / max(secs, 1e-6) * 60          # a slow Short loses viewers in seconds: keep it brisk
+    if wpm < settings.short_min_wpm and tempo < settings.short_max_tempo:
+        tempo = min(settings.short_max_tempo, base * settings.short_min_wpm / max(wpm, 1.0))
+        log.info("Short %s spoken at %.0f wpm: speeding up x%.2f (target >= %d wpm)", job_id, wpm, tempo,
+                 settings.short_min_wpm)
+        secs = _voice_seconds(script, settings, out, tempo)
+    if secs > settings.short_tempo_seconds and tempo < settings.short_max_tempo:
+        tempo = min(settings.short_max_tempo, tempo * secs / settings.short_redo_seconds)
         log.warning("Short %s still %.1f s; speeding up x%.2f", job_id, secs, tempo)
         secs = _voice_seconds(script, settings, out, tempo)
     if secs > settings.short_max_seconds:
