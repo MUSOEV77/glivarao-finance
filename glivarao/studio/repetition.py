@@ -18,6 +18,12 @@ SHORT_FORMATS = (
     "ONE quick tip the viewer can do in under five minutes today, with its own hook",
     "ONE side-by-side comparison (this vs that) built on a fact-sheet number, with its own hook",
     "ONE short story moment ('You open your statement and see ...') built on a fact-sheet number, with its own hook",
+    "ONE quiz: open by asking the viewer to guess a number ('Guess how much a $5 coffee habit costs a year?'), "
+    "hold the answer back, reveal it in the last 5 seconds",
+    "ONE 3-step fix: the problem in one line, then exactly three fast numbered steps ('One... Two... Three...')",
+    "ONE everyday scene from the viewer's point of view ('You swipe your card at the gas station...'): what "
+    "happens to their money next, second by second",
+    "ONE before/after: the same person with and without one money habit, side by side, with one number each",
 )
 
 

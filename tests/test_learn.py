@@ -95,3 +95,27 @@ def test_cover_text_from_a_question_hook_is_a_whole_phrase():
 
     assert thumbnail_from("Do you pay a phone bill you don't owe?") == "Phone Bill You Don't Owe?"
     assert not thumbnail_from("Do you pay a phone bill you don't owe?").endswith("Don't.")
+
+
+def test_pool_shorts_rotate_formats_and_loop_lines_vary():
+    from glivarao.studio.autofix import loop_back_line
+    from glivarao.studio.repetition import SHORT_FORMATS, next_short_formats
+
+    assert len(SHORT_FORMATS) >= 10
+    a = next_short_formats(__import__("tests.conftest", fromlist=["x"]) and _Mem(), 3)
+    assert len(set(a)) == 3
+    leads = {loop_back_line(x).split(":")[0] for x in ("Your card charges daily.", "Fees eat your refund.",
+                                                        "Rent rises every lease.", "Your $5 coffee adds up.",
+                                                        "Small fees grow fast.", "Interest never sleeps.")}
+    assert len(leads) >= 2
+
+
+class _Mem:
+    def __init__(self):
+        self.d = {}
+
+    def kv_get(self, k, default=""):
+        return self.d.get(k, default)
+
+    def kv_set(self, k, v):
+        self.d[k] = v

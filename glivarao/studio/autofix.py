@@ -101,10 +101,14 @@ def split_hook(sentence: str, limit: int = 10) -> list[str] | None:
 
 def loop_back_line(first: str) -> str:
     """The last line for a Short that doesn't loop back: the first line's claim again ('Remember: ...')."""
-    f = first.strip().rstrip(".!?")
-    if f.endswith("?") or not f:
+    import zlib
+
+    raw = first.strip()
+    f = raw.rstrip(".!?")
+    if raw.endswith("?") or not f:
         return ""
-    return "Remember: " + f[:1].lower() + f[1:] + "." if not f[:2].isupper() else "Remember: " + f + "."
+    lead = ("Remember: ", "So again: ", "Bottom line: ", "That's the point: ")[zlib.crc32(f.encode()) % 4]
+    return lead + (f[:1].lower() + f[1:] if not f[:2].isupper() else f) + "."
 
 
 def opener_form(script: Script) -> int:

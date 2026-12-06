@@ -696,8 +696,11 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
             for fnote in verify_brief(brief):
                 log.warning("fact: %s", fnote)
         used, history = originality.used_lines(store), originality.load_history(store)
-        angle = (f"ONE idea only: {t.idea}. Finance-psychology category: {t.category}. A new topic, angle, hook, "
-                 f"story and example: nothing GLIVARAO used in the last 30 days.\n{PROMPT}")
+        from .studio.repetition import next_short_formats
+
+        fmt = next_short_formats(store, 1)[0]        # the Short's FORMAT rotates too: not every Short is alike
+        angle = (f"ONE idea only: {t.idea}. Finance-psychology category: {t.category}. FORMAT for this Short: {fmt}. "
+                 f"A new topic, angle, hook, story and example: nothing GLIVARAO used in the last 30 days.\n{PROMPT}")
         try:
             sh = _write_shorts(brief, "explainer", 1, used, True, settings, store=store, angles=[angle])[0]
         except ClaudeUnavailable as exc:
