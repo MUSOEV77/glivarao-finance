@@ -346,6 +346,14 @@ PILLAR.update({s: "economy" for s in LONG_TOPIC if LONG_TOPIC[s] == "why-houses-
 # ACA left out (2026-12-06): its deadline is December 15, after that the Shorts would be off-season.
 OFF = {"aca-dec-15"}
 POOL = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and t.slug in PILLAR and LONG_TOPIC[t.slug] not in OFF]
+# Timely topics: searched NOW (a deadline), so they go FIRST until a few days before it, then they stop.
+# ACA Tax Credit was the one video that got search clicks (11% CTR from search), and Dec 15 is the deadline.
+TIMELY = {"aca-dec-15": date(2026, 12, 12)}
+_TIMELY_TOPICS = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and LONG_TOPIC[t.slug] in TIMELY]
+
+
+def timely(day: date) -> list:
+    return [t for t in _TIMELY_TOPICS if LONG_TOPIC[t.slug] in TIMELY and day <= TIMELY[LONG_TOPIC[t.slug]]]
 
 
 def long_topic(topic_key: str) -> str | None:
@@ -407,7 +415,9 @@ def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
     gen = json.loads(store.kv_get("shorts_pool_generated", "{}") or "{}")
     avoid_cat = set(recent_categories(store))
     busy = in_review(store)
-    ok = [t for t in POOL if u.get(t.slug, "") < cut and t.slug not in busy and t.slug not in taken]
+    now = timely(day)
+    ok = [t for t in POOL + now if u.get(t.slug, "") < cut and t.slug not in busy and t.slug not in taken]
+    hot = {t.slug for t in now}
     try:                        # analytics: Shorts of the long topics whose Shorts get the most views go first
         from .learn import winner_topics
         win = winner_topics(store)
@@ -415,8 +425,9 @@ def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
         win = set()
     for pool in ([t for t in ok if t.category not in avoid_cat], ok):
         if pool:
-            return sorted(pool, key=lambda t: (LONG_TOPIC.get(t.slug) not in win, not t.facts,
-                                               gen.get(t.slug, ""), POOL.index(t)))[0]
+            order = POOL + now
+            return sorted(pool, key=lambda t: (t.slug not in hot, LONG_TOPIC.get(t.slug) not in win, not t.facts,
+                                               gen.get(t.slug, ""), order.index(t)))[0]
     return None
 
 

@@ -230,3 +230,14 @@ def test_every_pool_short_has_a_pillar():
     assert {P.LONG_TOPIC[t.slug] for t in P.POOL} == {"get-out-of-card-debt", "emergency-fund",
                                                        "roth-ira-vs-401k", "why-houses-expensive"}  # ACA off
     assert "keeping-up" not in {t.slug for t in P.POOL}                  # not one of the 5 long-video topics
+
+
+import pytest as _pytest
+
+
+@_pytest.fixture(autouse=True)
+def _no_timely(monkeypatch, request):
+    if "timely" not in request.node.name:
+        from glivarao.studio import shorts_pool as _P
+        monkeypatch.setattr(_P, "TIMELY", {})
+

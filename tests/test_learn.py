@@ -143,3 +143,23 @@ def test_flat_short_openers_and_long_sentences_are_fixed_in_code():
     long = GOOD[:2] + ["That's your balance divided by your limit, so a bigger balance pushes it up."] + GOOD[2:]
     fixed, changes = autofix(_script(long), ["Short retention: 1 sentence(s) over 12 words"])
     assert any("split" in c for c in changes)
+
+
+import pytest as _pytest
+
+
+@_pytest.fixture(autouse=True)
+def _no_timely(monkeypatch, request):
+    if "timely" not in request.node.name:
+        from glivarao.studio import shorts_pool as _P
+        monkeypatch.setattr(_P, "TIMELY", {})
+
+
+
+def test_timely_aca_shorts_go_first_until_dec_12_then_stop(store):
+    from datetime import date as d
+
+    t = P.next_topic(store, d(2026, 12, 7))
+    assert P.LONG_TOPIC[t.slug] == "aca-dec-15"
+    t2 = P.next_topic(store, d(2026, 12, 13))
+    assert P.LONG_TOPIC[t2.slug] != "aca-dec-15"
