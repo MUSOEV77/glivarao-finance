@@ -88,8 +88,10 @@ PROMPT = (
     "- Evergreen: never 'today', 'this week', 'this month', 'tonight', 'tomorrow', no dates or years. Never "
     "'guaranteed'.\n"
     "- EVERYDAY FIRST (what works on this channel): the first sentence names an everyday thing the viewer pays "
-    "for (a coffee, a card swipe, a phone bill, rent, a paycheck, a tax refund, groceries) and a SMALL dollar "
-    "amount; the big total comes later. Never open with a number of $10,000+ or 'N years'. Example: 'Your $5 "
+    "for (a coffee, a card swipe, a phone bill, rent, a paycheck, a tax refund, groceries) and, when the fact "
+    "sheet has one, a SMALL dollar amount (never a number that isn't on the fact sheet); with no such number, the "
+    "first sentence is a QUESTION about that everyday thing ('Is your rent eating your raise?'). The big total "
+    "comes later. Never open with a number of $10,000+ or 'N years'. Example: 'Your $5 "
     "coffee can cost you $35.' not 'Fees can cost you $101,744.'\n"
     "- The title names that everyday thing too ('How a $5 Coffee Turns Into $35'), not the big abstract total.\n"
     "- Never use the worn-out examples $150 at 7% or a $500 fee; invent a fresh, clearly labeled example.")

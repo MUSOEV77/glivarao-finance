@@ -130,3 +130,16 @@ def test_unfilled_fred_chart_is_dropped_not_rejected():
     sc.scenes[0].chart.source = "FRED:MORTGAGE30US"
     fixed, changes = autofix(sc, ["Scene 0: FRED chart '30-year mortgage rate trend' was not filled with data"])
     assert fixed.scenes[0].chart.kind == "none" and any("FRED" in c for c in changes)
+
+
+def test_flat_short_openers_and_long_sentences_are_fixed_in_code():
+    from glivarao.studio.autofix import _fix_opener, autofix
+    from glivarao.studio.short_retention import HOOK
+    from tests.test_shorts_pool import GOOD, _script
+
+    for s in ("Your rent could be fine or too high.", "If you pay your card late.",
+              "A small daily swipe can dip into your rent money."):
+        assert HOOK.search(_fix_opener(s, 0))
+    long = GOOD[:2] + ["That's your balance divided by your limit, so a bigger balance pushes it up."] + GOOD[2:]
+    fixed, changes = autofix(_script(long), ["Short retention: 1 sentence(s) over 12 words"])
+    assert any("split" in c for c in changes)

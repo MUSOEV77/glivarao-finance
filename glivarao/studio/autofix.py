@@ -74,12 +74,31 @@ def _keep_case(old: str, new: str) -> str:
     return new[:1].upper() + new[1:] if old[:1].isupper() else new
 
 
+IF_YOU = re.compile(r"^If you (.+?)[.!]$", re.I)
+MODAL = re.compile(r"^((?:\S+\s){0,4}?\S+) (can|could|may|might) (.+?)[.!]$", re.I)
+
+
+def _low(s: str) -> str:
+    w = s.split()[0] if s.split() else ""
+    return s if (len(w) > 1 and w.isupper()) or w in ("I", "I'm") else s[:1].lower() + s[1:]
+
+
 def _fix_opener(sentence: str, form: int = 0) -> str:
+    s = sentence.strip()
     for pat, reps in OPENER_FIX:
-        m = pat.match(sentence.strip())
+        m = pat.match(s)
         if m:
             body = m.expand(reps[form % len(reps)])
             return body[:1].upper() + body[1:]
+    m = IF_YOU.match(s)                       # "If you pay your card late." -> "Do you pay your card late?"
+    if m:
+        return (f"Do you {m.group(1)}?", f"Careful if you {m.group(1)}.", f"Big mistake: you {m.group(1)}.")[form % 3]
+    m = MODAL.match(s)                        # "A small swipe can dip into rent." -> "Could a small swipe dip into rent?"
+    if m and not m.group(1).lower().startswith(("you ", "you'")) and m.group(1).lower() != "you":
+        subj, modal, rest = _low(m.group(1)), m.group(2).lower(), m.group(3)
+        return (f"Could {subj} {rest}?", f"Careful: {subj} {modal} {rest}.", f"Warning: {subj} {modal} {rest}.")[form % 3]
+    if len(s.split()) <= 9 and s[-1:] in ".!":   # last resort, still the same words: a warning hook
+        return f"Careful: {_low(s)}"
     return sentence
 
 
@@ -187,6 +206,18 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             if parts:
                 scenes[0] = scenes[0].model_copy(update={"narration": " ".join(parts + sents[1:])})
                 changes.append(f"long hook split in two: {parts[0]!r} + {parts[1]!r}")
+    if "over 12 words" in text and script.format == "short":     # long sentences in a Short: split at a comma/and
+        n_split = 0
+        for k, sc in enumerate(scenes):
+            out = []
+            for x in _sents(sc.narration):
+                parts = split_hook(x, 12) if len(x.split()) > 12 else None
+                out += parts if parts and all(len(p.split()) <= 12 for p in parts) else [x]
+                n_split += bool(parts)
+            if n_split:
+                scenes[k] = sc.model_copy(update={"narration": " ".join(out)})
+        if n_split:
+            changes.append(f"{n_split} long sentence(s) split in two")
     if "doesn't loop back" in text and script.format == "short" and scenes:   # replay loop: echo the first line
         from .variety import DISCLAIMER
 
