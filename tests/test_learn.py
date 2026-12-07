@@ -163,3 +163,10 @@ def test_timely_aca_shorts_go_first_until_dec_12_then_stop(store):
     assert P.LONG_TOPIC[t.slug] == "aca-dec-15"
     t2 = P.next_topic(store, d(2026, 12, 13))
     assert P.LONG_TOPIC[t2.slug] != "aca-dec-15"
+
+
+def test_question_hook_gets_a_loop_back_line_too():
+    from glivarao.studio.autofix import loop_back_line
+
+    line = loop_back_line("Do you qualify for ACA help?")
+    assert line.endswith("?") and "qualify for aca help" in line.lower()

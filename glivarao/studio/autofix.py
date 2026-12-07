@@ -124,8 +124,11 @@ def loop_back_line(first: str) -> str:
 
     raw = first.strip()
     f = raw.rstrip(".!?")
-    if raw.endswith("?") or not f:
+    if not f:
         return ""
+    if raw.endswith("?"):                      # a question hook: ask it once more at the end (the replay loop)
+        lead = ("So ask yourself again: ", "One more time: ")[zlib.crc32(f.encode()) % 2]
+        return lead + (f[:1].lower() + f[1:] if not f[:2].isupper() else f) + "?"
     lead = ("Remember: ", "So again: ", "Bottom line: ", "That's the point: ")[zlib.crc32(f.encode()) % 4]
     return lead + (f[:1].lower() + f[1:] if not f[:2].isupper() else f) + "."
 
