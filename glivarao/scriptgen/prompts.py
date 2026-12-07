@@ -55,6 +55,14 @@ RETENTION (US viewers decide in seconds; checked by code):
   worked example).
   15-30 s (next ~40 words): the promise ("By the end, you'll know ...", "I'll show you the one move that ...")
   plus an open loop that is answered later ("and the part that's easy to miss comes at the end").
+- KEEP THEM PAST MINUTE 1 (analytics: most viewers leave in the first minute):
+  * The FIRST real answer or useful move comes by about 60 seconds (~150 words). No background, history,
+    definitions or "first, let's understand how X works" before it; explain only what that answer needs.
+  * Save the best for last: say early that the biggest/most surprising point comes later ("the third one costs
+    the most, and almost nobody checks it") and keep that promise near the end.
+  * Never summarize what's coming in a long list, never say "in this video" or "before we start".
+  * Each section opens with its point in one sentence, then the example, then what "you" do. No section repeats
+    an earlier one.
 - TRUE FOR THE VIEWER (checked by code): a hook may be dramatic but must be literally true for the person it
   addresses. No absolute claims such as "you will ...", "miss X and you ...", "everyone", "nobody", "always",
   "never", "guaranteed" or "most people/Americans ..." unless the fact sheet says exactly that. Think of the

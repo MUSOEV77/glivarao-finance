@@ -55,7 +55,7 @@ def test_offline_scripts_pass_compliance():
 
 
 def test_offline_long_hits_production_length():
-    script = generate_offline("Index funds explained", "long", minutes=9.5)
+    script = generate_offline("Index funds explained", "long", minutes=8.2)
     from glivarao.compliance import LENGTH_RULES
 
     assert LENGTH_RULES["long"][0] <= script.word_count <= LENGTH_RULES["long"][1]
