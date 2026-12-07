@@ -320,9 +320,10 @@ def camera(bg: Image.Image, frame_size: tuple[int, int], t: float, move: str) ->
     fw, fh = frame_size
     bw, bh = bg.size
     base = min(bw / fw, bh / fh)                     # view size (in picture pixels) at zoom 1 = cover fit
-    if move == "punch_in":                           # linear: visible motion from the very first frame
+    if move in ("punch_in", "hook_in"):              # linear: visible motion from the very first frame
         e = t
-    z0, z1 = {"zoom_in": (1.0, 1.12), "zoom_out": (1.12, 1.0), "punch_in": (1.0, 1.16)}.get(move, (1.08, 1.08))
+    z0, z1 = {"zoom_in": (1.0, 1.12), "zoom_out": (1.12, 1.0), "punch_in": (1.0, 1.16),
+              "hook_in": (1.0, 1.32)}.get(move, (1.08, 1.08))
     z = z0 + (z1 - z0) * e
     vw, vh = fw * base / z, fh * base / z
     fx, fy = {"pan_right": (0.15 + 0.7 * e, 0.5), "pan_left": (0.85 - 0.7 * e, 0.5),
@@ -401,6 +402,37 @@ class DoodleFrames:
                                                 cov.get("emotion", "shocked"), cov.get("number", ""))}
         return self._ov["cover"]["img"]
 
+    def _hook_band(self, cov: dict, size) -> Image.Image:
+        """Big high-contrast hook words on a dark band in the upper third (readable over any picture)."""
+        if "band" not in self._ov.get("cover", {}):
+            W, H = size
+            img = Image.new("RGBA", size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            raw = cov["text"].strip()
+            words = D.statement(raw).rstrip(".!?").upper().split()[:6]
+            end = "?" if raw.endswith("?") else ""
+            f0 = D.hand(100)
+            splits = [[" ".join(words[:j]), " ".join(words[j:])] for j in range(1, len(words))] or [[" ".join(words)]]
+            lines = [x for x in min(splits, key=lambda ls: max(f0.getlength(x) for x in ls)) if x]
+            lines[-1] += end
+            if cov.get("number"):
+                lines = [cov["number"]] + lines
+            sz = int(H * 0.085)
+            while sz > H * 0.04 and max(D.hand(sz).getlength(x) for x in lines) > W * 0.86:
+                sz -= 4
+            top = int(H * 0.16)
+            bh = int(sz * 1.12 * len(lines) + sz * 0.7)
+            d.rounded_rectangle((int(W * 0.04), top, int(W * 0.96), top + bh), radius=int(sz * 0.35),
+                                fill=(14, 14, 14, 215))
+            y = top + sz * 0.35
+            for i, ln in enumerate(lines):
+                f = D.hand(sz)
+                d.text(((W - f.getlength(ln)) / 2, y), ln, font=f, fill=D.GOLD if i == 0 else (255, 255, 255),
+                       stroke_width=max(2, sz // 28), stroke_fill=(0, 0, 0))
+                y += sz * 1.12
+            self._ov.setdefault("cover", {})["band"] = img
+        return self._ov["cover"]["band"]
+
     def move(self, k: int) -> str:
         if self.i == 0 and k == 0:
             return "punch_in"           # motion from frame 1 (no ease-in)
@@ -413,9 +445,14 @@ class DoodleFrames:
         size = (1080, 1920) if portrait else (1920, 1080)
         prog = min(1.0, max(0.0, (t - s.start) / max(0.1, s.end - s.start)))
         cov = getattr(self.scene, "cover", None)
-        if cov and portrait and self.i == 0 and k == 0:      # Shorts frame 1: the cover (big hook + big Max)
-            return camera(self._cover(cov, size), size, prog, "punch_in")
         bgp = getattr(self.scene, "bg_path", None) or getattr(self.scene, "art_path", None)
+        if cov and portrait and self.i == 0 and k == 0:
+            if bgp:   # Shorts frame 1 (analytics 2026-12-07: 94% swiped the flat card): a full moving scene,
+                out = camera(_load_bg(bgp), size, prog, "hook_in")   # fast zoom, BIG hook words, no Max yet
+                band = self._hook_band(cov, size)
+                out.paste(band, (0, 0), band)
+                return out
+            return camera(self._cover(cov, size), size, prog, "punch_in")
         if bgp:
             out = camera(_load_bg(bgp), size, prog, self.move(k))
         else:   # no picture at all: plain paper (the caller avoids this by falling back to the editorial theme)

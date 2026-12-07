@@ -47,3 +47,20 @@ def test_library_variant_files_differ_and_fall_back_to_the_base(tmp_path):
     assert L.path_for(st, "grocery", True, 1) != L.path_for(st, "grocery", True, 0)
     L.path_for(st, "grocery", True).write_bytes(b"x")
     assert L.background(st, "grocery", True, None, variant=2) == L.path_for(st, "grocery", True)
+
+
+def test_short_frame_one_is_a_moving_scene_with_big_hook_words_not_the_flat_card(tmp_path):
+    from types import SimpleNamespace as N
+
+    from PIL import Image
+
+    from glivarao.render.doodle import DoodleFrames
+
+    Image.new("RGB", (1080, 1920), (30, 120, 200)).save(tmp_path / "bg.png")
+    sc = N(heading="x", narration="x", chart=N(kind="none"), key_points=[], max_pose_path=None,
+           cover={"text": "Raise Lowers Pay?", "number": "", "palette": "green", "layout": "text_top"},
+           bg_path=str(tmp_path / "bg.png"))
+    fr = DoodleFrames(N(scenes=[sc]), 0, [(0.0, 2.0, "Can a raise lower your paycheck?")], 96)
+    img = fr.frame(5, True)
+    assert img.getpixel((540, 1500))[:3] == (30, 120, 200)      # the scene picture, not the flat cover card
+    assert img.getpixel((60, 330))[0] < 40                      # dark hook band in the upper third
