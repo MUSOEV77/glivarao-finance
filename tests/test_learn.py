@@ -170,3 +170,15 @@ def test_question_hook_gets_a_loop_back_line_too():
 
     line = loop_back_line("Do you qualify for ACA help?")
     assert line.endswith("?") and "qualify for aca help" in line.lower()
+
+
+def test_missing_disclaimer_and_month_in_title_fixed_in_code():
+    from glivarao.studio.autofix import autofix
+    from tests.test_shorts_pool import GOOD, _script
+
+    sc = _script(GOOD[:-1] + ["Set one alert today."])
+    sc = sc.model_copy(update={"title": "What Changed in September for Your Card"})
+    fixed, ch = autofix(sc, ["Final scene is missing the education-only disclaimer",
+                             "Not evergreen: month in the title: 'September'"])
+    assert "isn't financial advice" in fixed.scenes[-1].narration
+    assert "september" not in fixed.title.lower()

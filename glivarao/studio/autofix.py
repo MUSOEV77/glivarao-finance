@@ -233,6 +233,18 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             body = [x for x in ss if not DISCLAIMER.search(x)]
             scenes[-1] = last.model_copy(update={"narration": " ".join(body + tail + [line])})
             changes.append(f"loop-back last line added: {line!r}")
+    if "missing the education-only disclaimer" in text and scenes:     # add the standard line, nothing else
+        last = scenes[-1]
+        scenes[-1] = last.model_copy(update={"narration": last.narration.rstrip() + " This isn't financial advice."})
+        changes.append("education-only disclaimer added to the last scene")
+    if "month in the title" in text:                                   # evergreen title: the month is dropped
+        from ..compliance import MONTHS
+
+        t = re.sub(rf"\s*\b(?:in |of |this )?{MONTHS}\b(?:\s+\d{{4}})?", "", title, flags=re.I)
+        t = re.sub(r"\s{2,}", " ", t).strip(" ,:-")
+        if t and t != title:
+            title = t
+            changes.append(f"month removed from the title: {t!r}")
     if "was not filled with data" in text:       # a FRED chart without real data: drop the chart, keep the words
         for i, sc in enumerate(scenes):
             if sc.chart.source.upper().startswith("FRED:"):
