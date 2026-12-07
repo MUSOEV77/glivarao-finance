@@ -93,6 +93,8 @@ PROMPT = (
     "first sentence is a QUESTION about that everyday thing ('Is your rent eating your raise?'). The big total "
     "comes later. Never open with a number of $10,000+ or 'N years'. Example: 'Your $5 "
     "coffee can cost you $35.' not 'Fees can cost you $101,744.'\n"
+    "- VALUE: the viewer leaves with ONE concrete thing to do today (check one line on a statement, call one "
+    "number, move one bill date, turn on one alert). Name it plainly; no vague 'be smart with money'.\n"
     "- The title names that everyday thing too ('How a $5 Coffee Turns Into $35'), not the big abstract total.\n"
     "- Never use the worn-out examples $150 at 7% or a $500 fee; invent a fresh, clearly labeled example.")
 

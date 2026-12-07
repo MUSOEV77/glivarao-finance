@@ -682,7 +682,18 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
 
     result = DailyResult("Shorts pool", "claude", style="Shorts only", note=note)
     made, tries, taken, written = 0, 0, [], []
+    fails = 0                                   # 2 paid Shorts rejected in a row: stop (no money burned in a loop)
     while made < n and tries < 2 * n:
+        if fails >= 2:
+            msg = (f"⛔ GLIVARAO: 2 Shorts in a row failed the checks, so I stopped making Shorts for now "
+                   f"({made} of {n} made). Nothing more is spent until the next run. "
+                   f"Free fix: python -m glivarao fix-rejected --render")
+            log.warning(msg)
+            if send:
+                from .publish.telegram import notify
+
+                notify(settings, msg)
+            break
         t = shorts_pool.next_topic(store, today, tuple(taken))
         if t is None:
             free = shorts_pool.free_count(store, today)
@@ -723,17 +734,19 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
                                 settings.similarity_max_structure)
         if not sim.ok:                         # too close to an earlier video: a new concept, not a rewrite
             log.info("pool Short %s: %s; next topic", t.slug, "; ".join(sim.reasons))
+            fails += 1
             continue
         _produce_drafts([(sh, sim)], brief, "", result.writer, True, card, None, {"ranked": []}, today, settings,
                         store, send, workers, result, retry=False, deliver_day=deliver_day)
         r = result.jobs[-1]
         if r[2] in ("rendered", "pending_approval", "held"):
-            made += 1
+            made, fails = made + 1, 0
             shorts_pool.link_job(store, r[0], t.slug)
             _buffer.record_shorts(store, today, 1)
             _mark_used(store, today, brief.topic_key, brief.category, brief.family, key="used_short_topics")
         else:
             shorts_pool.release(store, r[0])
+            fails += 1
             log.info("pool Short %s rejected (%s); a new concept from the next topic", t.slug, r[4])
     result.topic = ", ".join(written) or "Shorts pool"
     return result
