@@ -1670,7 +1670,8 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
     return make_thumbnail(script, out / "thumbnail.jpg", portrait=True, theme=theme), []
 
 
-def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = True, client=None) -> dict:
+def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = True, client=None,
+                 text: str = "") -> dict:
     """Make the video's thumbnail(s) again with the current rules (complete headline; number badge unless the
     fact sheet has >= 3 real data points) and send them to Telegram. The video itself is not touched."""
     from .content.brief import load_brief
@@ -1683,6 +1684,8 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
     outfit.use(job.id)                 # same sweater color as the video
     out = settings.output_dir / job.id
     script = Script.model_validate_json((out / "script.json").read_text())
+    if text.strip():                   # your own thumbnail headline (2-5 words); the video is not touched
+        script = script.model_copy(update={"thumbnail_text": text.strip()})
     brief = load_brief(out / "brief.json")
     meta_file = out / "metadata.json"
     meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
