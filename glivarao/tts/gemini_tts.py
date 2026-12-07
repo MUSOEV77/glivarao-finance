@@ -17,6 +17,8 @@ import logging
 import hashlib
 import json
 import random
+import os
+import threading
 import time
 from datetime import date
 from pathlib import Path
@@ -52,6 +54,22 @@ def tts_prompt(text: str, direction: str = DIRECTION) -> str:
     if len(direction.split()) > 10:
         raise ValueError("the TTS direction must be at most 10 words (longer text gets read aloud)")
     return f"{direction}: {text}"
+
+
+MIN_GAP_SEC = float(os.environ.get("GEMINI_TTS_MIN_GAP", "7"))   # <= ~8.5 requests a minute (limit 10)
+_LAST = {"t": 0.0}
+_LOCK = threading.Lock()
+
+
+def _throttle(sleep=time.sleep) -> None:
+    """Space Gemini TTS requests (all threads of this process) so a batch never trips the per-minute limit."""
+    if MIN_GAP_SEC <= 0 or os.environ.get("PYTEST_CURRENT_TEST"):   # tests count their own sleeps
+        return
+    with _LOCK:
+        wait = _LAST["t"] + MIN_GAP_SEC - time.monotonic()
+        if wait > 0:
+            sleep(wait)
+        _LAST["t"] = time.monotonic()
 
 
 class _Retryable(Exception):
@@ -255,6 +273,7 @@ class GeminiTTSNarrator:
     _wait = 0.0
 
     def _request_once(self, text: str) -> tuple[np.ndarray, int]:
+        _throttle(self._sleep)                    # Tier 1 TTS limit is 10 requests/min: stay under it
         body = {"contents": [{"parts": [{"text": tts_prompt(text, self.direction)}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
