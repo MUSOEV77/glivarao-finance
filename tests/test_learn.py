@@ -182,3 +182,12 @@ def test_missing_disclaimer_and_month_in_title_fixed_in_code():
                              "Not evergreen: month in the title: 'September'"])
     assert "isn't financial advice" in fixed.scenes[-1].narration
     assert "september" not in fixed.title.lower()
+
+
+def test_month_in_thumbnail_text_is_removed_too():
+    from glivarao.studio.autofix import autofix
+    from tests.test_shorts_pool import GOOD, _script
+
+    sc = _script(GOOD).model_copy(update={"thumbnail_text": "Rates Since September Rise"})
+    fixed, _ = autofix(sc, ["Not evergreen: month in the title: 'September'"])
+    assert "september" not in (fixed.thumbnail_text or "").lower()

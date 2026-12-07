@@ -240,11 +240,17 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
     if "month in the title" in text:                                   # evergreen title: the month is dropped
         from ..compliance import MONTHS
 
-        t = re.sub(rf"\s*\b(?:in |of |this )?{MONTHS}\b(?:\s+\d{{4}})?", "", title, flags=re.I)
-        t = re.sub(r"\s{2,}", " ", t).strip(" ,:-")
+        def _nomonth(x: str) -> str:
+            y = re.sub(rf"\s*\b(?:in |of |this |since )?{MONTHS}\b(?:\s+\d{{4}})?", "", x, flags=re.I)
+            return re.sub(r"\s{2,}", " ", y).strip(" ,:-")
+
+        t, th = _nomonth(title), _nomonth(thumb)          # the check reads the title AND the thumbnail text
         if t and t != title:
             title = t
             changes.append(f"month removed from the title: {t!r}")
+        if th != thumb:
+            thumb = th if len(th.split()) >= 2 else ""
+            changes.append(f"month removed from the thumbnail text: {thumb!r}")
     if "was not filled with data" in text:       # a FRED chart without real data: drop the chart, keep the words
         for i, sc in enumerate(scenes):
             if sc.chart.source.upper().startswith("FRED:"):
