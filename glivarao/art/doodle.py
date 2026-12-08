@@ -493,8 +493,14 @@ THUMB_PANEL = (255, 255, 255)        # white panel: pops on the bright backgroun
 THUMB_BG = {"yellow": ((255, 214, 10), INK), "sky": ((125, 196, 255), INK),
             "coral": ((255, 128, 104), INK), "lime": ((166, 228, 110), INK),
             "cream": (THUMB_PAPER, INK),
-            "news": ((252, 251, 248), INK)}   # news videos: white like a newspaper, the key number in RED
+            "news": ((252, 251, 248), INK)}   # white like a newspaper, the key number in an accent colour
 NEWS_RED = (214, 32, 39)
+# white thumbnails never look identical: each video (and each option) gets its own accent colour
+NEWS_ACCENTS = {"news": NEWS_RED, "news_blue": (28, 92, 200), "news_orange": (232, 108, 18),
+                "news_purple": (120, 52, 170), "news_teal": (0, 128, 120)}
+for _k in NEWS_ACCENTS:
+    THUMB_BG.setdefault(_k, THUMB_BG["news"])
+NEWS_ROTATION = tuple(NEWS_ACCENTS)
 THUMB_ROTATION = ("yellow", "sky", "coral", "lime")
 THUMB_LAYOUTS = ("max_right", "panel_top_left", "max_left", "panel_top")
 TOPIC_PROP = {"credit_card": "credit_card", "debt_payoff": "credit_card", "bnpl": "credit_card",
@@ -540,7 +546,8 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
     (panel_top mirrored: Max left). palette: cream / green / gold / dark background; scene_bg: the topic's scene,
     faded behind; prop: a topic object Max holds (credit_card, hospital, house, coin_stack, ...)."""
     W2, H2 = size[0] * 2, size[1] * 2
-    badge_fill, badge_ink = (NEWS_RED, (255, 255, 255)) if palette == "news" else (INK, GOLD)
+    accent = NEWS_ACCENTS.get(palette)
+    badge_fill, badge_ink = (accent, (255, 255, 255)) if accent else (INK, GOLD)
     bg_col, ink = THUMB_BG.get(palette, THUMB_BG["cream"])
     img = Image.blend(paper(W2, H2, seed=3 + seed).copy(), Image.new("RGB", (W2, H2), bg_col),
                       0.6 if palette == "cream" else 0.92)
@@ -579,7 +586,7 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         y += size_ * 0.92
     last_w = hand(size_).getlength(lines[-1])
     underline(p, ox + W2 * 0.05, ox + W2 * 0.05 + last_w * 0.97, y - size_ * 0.27,
-              NEWS_RED if palette == "news" else INK if palette in ("lime", "sky") else GREEN, 26)
+              accent or (INK if palette in ("lime", "sky") else GREEN), 26)
     if has_panel:
         # soft coloured panel (with a shadow), so the chart / number stands out on YouTube
         if layout in ("panel_top", "panel_top_left"):
@@ -654,7 +661,7 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
             side = (vs, px0 + W2 * 0.03, py0 + H2 * 0.025, sw, sh_)
             cbox = (cbox[0], py0 + H2 * 0.025 + sh_ + H2 * 0.03, cbox[2], cbox[3])
         chart = series_chart(img, cbox, vals, seed=seed + 5, weight=2.0,
-                             accent=NEWS_RED if palette == "news" else None)
+                             accent=accent)
         ex, ey = chart["end"]
         for yr, x in ((pts[0][0], chart["start_x"]), (pts[-1][0], ex)):
             yy = chart["base_y"] + ys * 0.15

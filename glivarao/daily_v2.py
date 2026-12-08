@@ -1646,8 +1646,9 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
         for k, (words, emo) in enumerate(zip(words_list, emotions)):
             # the 3 options really differ (2026-12-05): own colour + layout each, and another real visual if any
             pal_k, lay_k = thumb_style(base_n + k) if script.format == "long" else (palette, layout)
-            if script.format == "long":       # 2026-12-08: the whole channel uses our newspaper look (white,
-                pal_k = "news"                # key number in red); the 3 options differ by layout and visual
+            if script.format == "long":       # 2026-12-08: the whole channel uses our newspaper look (white);
+                from .art.doodle import NEWS_ROTATION   # accent colour + layout + Max pose differ per video/option
+                pal_k = NEWS_ROTATION[(base_n + k) % len(NEWS_ROTATION)]
             vis_k = vis_order[k % len(vis_order)] if vis_order and vis_order[0] else vis
             dst = out / (f"thumbnail_{k + 1}.jpg" if script.format == "long" else "thumbnail.jpg")
             doodle_thumb(words, emo, dst, seed=k + 1, max_img=load_pose(settings, emo), value=data["value"],
