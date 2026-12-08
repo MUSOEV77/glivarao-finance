@@ -57,3 +57,13 @@ class FakeTelegramSession:
             return FakeResponse({"ok": True, "result": res})
         self._mid += 1
         return FakeResponse({"ok": True, "result": {"message_id": self._mid}})
+
+
+@pytest.fixture(autouse=True)
+def _default_outfit():
+    """Max's per-video outfit is process-wide: every test starts (and ends) with the default green sweater."""
+    from glivarao.art import outfit
+
+    outfit._STATE["i"] = 0
+    yield
+    outfit._STATE["i"] = 0
