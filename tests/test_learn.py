@@ -213,3 +213,13 @@ def test_news_video_17_is_hand_made_only_and_not_in_the_launch_list():
     v = L.video(17)
     assert v.news and all(f.url.startswith("https://www.federalreserve.gov/") for f in v.facts)
     assert L.video(1) is L.LAUNCH[0]
+
+
+def test_political_word_is_replaced_in_code_not_rejected():
+    from glivarao.research.finance_filter import gate
+    from glivarao.studio.autofix import autofix
+    from tests.test_shorts_pool import GOOD, _script
+
+    sc = _script(["The Fed's goals, set by Congress, are jobs and stable prices."] + GOOD[1:])
+    fixed, ch = autofix(sc, ["Finance-only gate failed: off-topic: politics ('Congress')"])
+    assert "congress" not in " ".join(s.narration for s in fixed.scenes).lower() and ch

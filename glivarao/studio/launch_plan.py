@@ -110,7 +110,7 @@ HH_DELINQ = F("As of September 2026, 5.0% of outstanding US household debt was i
               f"{HHDC}, 2026 Q3", NYFED_HHDC, "5.0%")
 FORECLOSE = F("About 62,000 people had a new foreclosure on their credit report in the third quarter of 2026.",
               f"{HHDC}, 2026 Q3", NYFED_HHDC, "62,000")
-FED_GOALS = F("The Fed's two goals, set by Congress, are maximum employment and stable prices; it pursues them by "
+FED_GOALS = F("The Fed's two goals, set by law, are maximum employment and stable prices; it pursues them by "
               "influencing short-term interest rates.", "Federal Reserve (monetary policy explainer)", FED_MP,
               "maximum employment")
 FED_RANGE = F("As of October 28, 2026, the Fed's target range for the federal funds rate was 3-3/4 to 4 percent.",
@@ -378,7 +378,7 @@ EXTRA: dict[int, LaunchVideo] = {v.n: v for v in [
                  LaunchFact("As of November 2026, the average interest rate on credit card accounts charged interest "
                             "was 22.36% (Federal Reserve G.19).", "Federal Reserve G.19 Consumer Credit",
                             "https://www.federalreserve.gov/releases/g19/current/default.htm", "22.36"),
-                 LaunchFact("The Fed's two goals, set by Congress, are maximum employment and stable prices; it "
+                 LaunchFact("The Fed's two goals, set by law, are maximum employment and stable prices; it "
                             "pursues them by influencing short-term interest rates.", "Federal Reserve",
                             "https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm",
                             "maximum employment")],

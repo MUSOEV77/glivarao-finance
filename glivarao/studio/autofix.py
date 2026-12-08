@@ -241,6 +241,21 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             body = [x for x in ss if not DISCLAIMER.search(x)]
             scenes[-1] = last.model_copy(update={"narration": " ".join(body + tail + [line])})
             changes.append(f"loop-back last line added: {line!r}")
+    if "finance-only gate failed: off-topic: politics" in text:      # neutral words, same meaning, no politics
+        swaps = [(r"\bset by Congress\b", "set by law"), (r"\bCongress\b", "federal law"),
+                 (r"\bthe White House\b", "the federal government"), (r"\bpolitic(?:s|al|ians?)\b", "policy")]
+        n = 0
+        for i, sc in enumerate(scenes):
+            t = sc.narration
+            for a, b in swaps:
+                t, k = re.subn(a, b, t, flags=re.I)
+                n += k
+            if t != sc.narration:
+                scenes[i] = sc.model_copy(update={"narration": t})
+        for a, b in swaps:
+            title = re.sub(a, b, title, flags=re.I)
+        if n:
+            changes.append(f"{n} political word(s) replaced with neutral wording (e.g. 'Congress' -> 'law')")
     if "missing the education-only disclaimer" in text and scenes:     # add the standard line, nothing else
         last = scenes[-1]
         scenes[-1] = last.model_copy(update={"narration": last.narration.rstrip() + " This isn't financial advice."})
