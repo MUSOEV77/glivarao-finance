@@ -364,7 +364,8 @@ def spike_chart(img: Image.Image, box, history=None, spike=None, seed: int = 11,
     return {"end": pts[-1], "start_x": xs[0], "base_y": y1, "dot_r": lw * 1.9}
 
 
-def series_chart(img: Image.Image, box, values: list[float], seed: int = 11, weight: float = 1.0) -> dict:
+def series_chart(img: Image.Image, box, values: list[float], seed: int = 11, weight: float = 1.0,
+                 accent=None) -> dict:
     """Real data only: one point per value, evenly spaced across the full width, y axis from ZERO (no exaggerated
     trend), grey line for the earlier points, green for the last step, gold dot on the latest value."""
     x0, y0, x1, y1 = box
@@ -378,10 +379,10 @@ def series_chart(img: Image.Image, box, values: list[float], seed: int = 11, wei
     tint = (lambda c: c + (255,)) if img.mode == "RGBA" else (lambda c: c)
     p.d.polygon(pts + [(xs[-1], y1 - lw), (xs[0], y1 - lw)], fill=tint((214, 214, 208)))
     p.line(pts[:-1], lw * 1.2, GREY)
-    p.line(pts[-2:], lw * 1.5, GREEN)
+    p.line(pts[-2:], lw * 1.5, accent or GREEN)
     for x, y in pts[:-1]:
         p.dot(x, y, lw * 1.1, GREY)
-    p.dot(pts[-1][0], pts[-1][1], lw * 1.9, GOLD)
+    p.dot(pts[-1][0], pts[-1][1], lw * 1.9, accent or GOLD)
     p.circle(pts[-1][0], pts[-1][1], lw * 1.9, width=lw * 0.5)
     return {"end": pts[-1], "start_x": xs[0], "base_y": y1, "dot_r": lw * 1.9, "line_top": min(ys),
             "line_bottom": max(ys), "points": pts}
@@ -491,7 +492,9 @@ THUMB_PANEL = (255, 255, 255)        # white panel: pops on the bright backgroun
 # 0.7-1.8% CTR from suggested videos). Black text on all of them (WCAG contrast >= 7).
 THUMB_BG = {"yellow": ((255, 214, 10), INK), "sky": ((125, 196, 255), INK),
             "coral": ((255, 128, 104), INK), "lime": ((166, 228, 110), INK),
-            "cream": (THUMB_PAPER, INK)}                                              # (background, text)
+            "cream": (THUMB_PAPER, INK),
+            "news": ((252, 251, 248), INK)}   # news videos: white like a newspaper, the key number in RED
+NEWS_RED = (214, 32, 39)
 THUMB_ROTATION = ("yellow", "sky", "coral", "lime")
 THUMB_LAYOUTS = ("max_right", "panel_top_left", "max_left", "panel_top")
 TOPIC_PROP = {"credit_card": "credit_card", "debt_payoff": "credit_card", "bnpl": "credit_card",
@@ -537,6 +540,7 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
     (panel_top mirrored: Max left). palette: cream / green / gold / dark background; scene_bg: the topic's scene,
     faded behind; prop: a topic object Max holds (credit_card, hospital, house, coin_stack, ...)."""
     W2, H2 = size[0] * 2, size[1] * 2
+    badge_fill, badge_ink = (NEWS_RED, (255, 255, 255)) if palette == "news" else (INK, GOLD)
     bg_col, ink = THUMB_BG.get(palette, THUMB_BG["cream"])
     img = Image.blend(paper(W2, H2, seed=3 + seed).copy(), Image.new("RGB", (W2, H2), bg_col),
                       0.6 if palette == "cream" else 0.92)
@@ -546,6 +550,8 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
     p = Pen(img, seed=seed, width=12)
     boxes = {"statement": [], "value": None, "years": []}
     st = statement(text)
+    if text.strip().endswith("?"):          # a question headline stays a question ("Rates Up Again?")
+        st = st[:-1] + "?"
     words = st.split()
     lines = [" ".join(words[:2]), " ".join(words[2:])] if len(words) in (3, 4) else (
         [st] if hand(300).getlength(st) <= W2 * 0.58 else [words[0], " ".join(words[1:])])
@@ -573,7 +579,7 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         y += size_ * 0.92
     last_w = hand(size_).getlength(lines[-1])
     underline(p, ox + W2 * 0.05, ox + W2 * 0.05 + last_w * 0.97, y - size_ * 0.27,
-              INK if palette in ("lime", "sky") else GREEN, 26)
+              NEWS_RED if palette == "news" else INK if palette in ("lime", "sky") else GREEN, 26)
     if has_panel:
         # soft coloured panel (with a shadow), so the chart / number stands out on YouTube
         if layout in ("panel_top", "panel_top_left"):
@@ -647,7 +653,8 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
             sw, sh_ = hand(vs).getlength(value) + vs * 0.7, vs * 1.41
             side = (vs, px0 + W2 * 0.03, py0 + H2 * 0.025, sw, sh_)
             cbox = (cbox[0], py0 + H2 * 0.025 + sh_ + H2 * 0.03, cbox[2], cbox[3])
-        chart = series_chart(img, cbox, vals, seed=seed + 5, weight=2.0)
+        chart = series_chart(img, cbox, vals, seed=seed + 5, weight=2.0,
+                             accent=NEWS_RED if palette == "news" else None)
         ex, ey = chart["end"]
         for yr, x in ((pts[0][0], chart["start_x"]), (pts[-1][0], ex)):
             yy = chart["base_y"] + ys * 0.15
@@ -656,9 +663,9 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         if value and (spot or side):          # the latest real value in gold, never on the line
             vs, bx0, by0, bw_, bh_ = spot or side
             f = hand(vs)
-            p.d.rounded_rectangle((bx0, by0, bx0 + bw_, by0 + bh_), int(bh_ * 0.3), fill=INK)
-            p.d.text((bx0 + bw_ / 2, by0 + bh_ / 2), value, font=f, fill=GOLD, anchor="mm", stroke_width=3,
-                     stroke_fill=GOLD)
+            p.d.rounded_rectangle((bx0, by0, bx0 + bw_, by0 + bh_), int(bh_ * 0.3), fill=badge_fill)
+            p.d.text((bx0 + bw_ / 2, by0 + bh_ / 2), value, font=f, fill=badge_ink, anchor="mm", stroke_width=3,
+                     stroke_fill=badge_ink)
             boxes["value"] = p.d.textbbox((bx0 + bw_ / 2, by0 + bh_ / 2), value, font=f, anchor="mm",
                                           stroke_width=3)
     elif value:           # ONE number: a big badge only (no line, no years: one number is not a trend)
@@ -670,14 +677,14 @@ def thumbnail(text: str, emotion: str = "shocked", out: Path | None = None, seed
         padx, pady = vs * 0.45, vs * 0.22
         bw_, bh_ = tw + 2 * padx, vs * 1.05 + 2 * pady
         cx, cy = (px0 + px1) / 2, (py0 + py1) / 2 - (H2 * 0.05 if value_label else 0)
-        p.d.rounded_rectangle((cx - bw_ / 2, cy - bh_ / 2, cx + bw_ / 2, cy + bh_ / 2), int(bh_ * 0.3), fill=INK)
+        p.d.rounded_rectangle((cx - bw_ / 2, cy - bh_ / 2, cx + bw_ / 2, cy + bh_ / 2), int(bh_ * 0.3), fill=badge_fill)
         if value_label:                   # a lone number needs a few words to make sense ("have 3 months saved")
             ls = int(H2 * 0.075)
             while ls > H2 * 0.04 and hand(ls).getlength(value_label) > (px1 - px0) * 0.9:
                 ls -= 3
             p.d.text((cx, cy + bh_ / 2 + ls * 0.25), value_label, font=hand(ls), fill=INK, anchor="mt",
                      stroke_width=1, stroke_fill=INK)
-        p.d.text((cx, cy), value, font=f, fill=GOLD, anchor="mm", stroke_width=3, stroke_fill=GOLD)
+        p.d.text((cx, cy), value, font=f, fill=badge_ink, anchor="mm", stroke_width=3, stroke_fill=badge_ink)
         boxes["value"] = p.d.textbbox((cx, cy), value, font=f, anchor="mm", stroke_width=3)
     if max_img is not None:   # the Nano Banana Max cutout (same file in every video)
         h = int(H2 * 0.96)
