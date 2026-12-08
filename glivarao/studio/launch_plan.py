@@ -356,3 +356,36 @@ def send_for_approval(settings, store, client=None) -> dict:
 __all__ = ["verify_fact_list", "LAUNCH", "LaunchVideo", "LaunchFact", "next_video", "mark_done", "done", "remaining", "verify_facts",
            "LAUNCH_STYLE", "VERSION", "approved", "approve", "awaiting_approval", "approval_text",
            "send_for_approval"]
+
+
+# News videos made by hand only (make-now N): never picked by the daily run, never counted in the launch list.
+EXTRA: dict[int, LaunchVideo] = {v.n: v for v in [
+    LaunchVideo(17, "fed-hike-dec-2026", "The Fed meets December 8-9: what another rate hike would do to your money",
+                "fed_rates", True,
+                "NEWS OF THE WEEK (Casual-Finance style, our own brand): the Fed decides on December 9 after raising "
+                "rates in September and holding in October. Open with the tension of THIS week, then follow one "
+                "household's money through it: card APR, savings yield, car loan, a new mortgage. Say plainly that the "
+                "decision was not known when this was made and frame every effect with 'if the Fed raises rates'. "
+                "End with what to do this week whichever way it goes (pay down variable-rate debt, move cash to a "
+                "higher-yield insured account, don't rush a home purchase because of one meeting).",
+                [LaunchFact("The Federal Open Market Committee's last 2026 meeting is scheduled for December 8-9.",
+                            "Federal Reserve (FOMC meeting calendar)",
+                            "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "8-9"),
+                 LaunchFact("As of October 28, 2026, the Fed's target range for the federal funds rate was 3-3/4 to "
+                            "4 percent.", "Federal Reserve (FOMC statement, Oct 28, 2026)",
+                            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+                            "3-3/4 to 4 percent"),
+                 LaunchFact("As of November 2026, the average interest rate on credit card accounts charged interest "
+                            "was 22.36% (Federal Reserve G.19).", "Federal Reserve G.19 Consumer Credit",
+                            "https://www.federalreserve.gov/releases/g19/current/default.htm", "22.36"),
+                 LaunchFact("The Fed's two goals, set by Congress, are maximum employment and stable prices; it "
+                            "pursues them by influencing short-term interest rates.", "Federal Reserve",
+                            "https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm",
+                            "maximum employment")],
+                publish_by="2026-12-12", format="", affiliate="high-yield savings account"),
+]}
+
+
+def video(n: int) -> LaunchVideo:
+    return EXTRA[n] if n in EXTRA else LAUNCH[n - 1]
+

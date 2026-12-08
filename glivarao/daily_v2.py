@@ -768,7 +768,7 @@ def make_now(settings: Settings, store: JobStore, n: int, short: bool = False, s
     guard(settings, f"make-now {n}")
     if fresh and not short:
         raise ValueError("--fresh is for Shorts only: make-now N --short --fresh")
-    if not fresh and not 1 <= n <= len(launch_plan.LAUNCH):
+    if not fresh and not (1 <= n <= len(launch_plan.LAUNCH) or n in launch_plan.EXTRA):
         raise ValueError(f"launch list has videos 1-{len(launch_plan.LAUNCH)}")
     if not paid_writer_allowed(settings):
         raise ValueError("Claude can't be used (ALLOW_PAID_APIS=false or WRITER=free): Claude only, so nothing is made")
@@ -783,7 +783,7 @@ def make_now(settings: Settings, store: JobStore, n: int, short: bool = False, s
         if fresh or (short and _pool.active(store)):   # Shorts: from the Shorts topic pool only
             return make_pool_shorts(settings, store, n if fresh else 1, date.today(), send=send, workers=workers,
                                     note=f"make-now {n} --short" + (" --fresh" if fresh else ""))
-        v = launch_plan.LAUNCH[n - 1]
+        v = launch_plan.video(n)
         kept, notes = launch_plan.verify_facts(v)
         for f, note in notes:
             log.warning("launch #%d fact: %s (%s)", n, f.text[:80], note)

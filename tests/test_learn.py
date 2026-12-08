@@ -204,3 +204,12 @@ def test_missing_open_loop_is_added_in_code():
         return
     fixed, ch = autofix(sc, ["Short retention: no open loop in the first 3 seconds"])
     assert not [i for i in issues(fixed) if "open loop" in i]
+
+
+def test_news_video_17_is_hand_made_only_and_not_in_the_launch_list():
+    from glivarao.studio import launch_plan as L
+
+    assert len(L.LAUNCH) == 16 and 17 in L.EXTRA
+    v = L.video(17)
+    assert v.news and all(f.url.startswith("https://www.federalreserve.gov/") for f in v.facts)
+    assert L.video(1) is L.LAUNCH[0]
