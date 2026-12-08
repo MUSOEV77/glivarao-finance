@@ -209,6 +209,14 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             if parts:
                 scenes[0] = scenes[0].model_copy(update={"narration": " ".join(parts + sents[1:])})
                 changes.append(f"long hook split in two: {parts[0]!r} + {parts[1]!r}")
+    if "no open loop in the first 3 seconds" in text and script.format == "short" and scenes:
+        import zlib
+
+        ss = _sents(scenes[0].narration)
+        if ss:
+            line = ("Here's why.", "Here's the catch.", "But wait.")[zlib.crc32(ss[0].encode()) % 3]
+            scenes[0] = scenes[0].model_copy(update={"narration": " ".join([ss[0], line] + ss[1:])})
+            changes.append(f"open loop added after the hook: {line!r}")
     if "over 12 words" in text and script.format == "short":     # long sentences in a Short: split at a comma/and
         n_split = 0
         for k, sc in enumerate(scenes):

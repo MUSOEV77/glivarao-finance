@@ -191,3 +191,16 @@ def test_month_in_thumbnail_text_is_removed_too():
     sc = _script(GOOD).model_copy(update={"thumbnail_text": "Rates Since September Rise"})
     fixed, _ = autofix(sc, ["Not evergreen: month in the title: 'September'"])
     assert "september" not in (fixed.thumbnail_text or "").lower()
+
+
+def test_missing_open_loop_is_added_in_code():
+    from glivarao.studio.autofix import autofix
+    from glivarao.studio.short_retention import issues
+    from tests.test_shorts_pool import GOOD, _script
+
+    flat = ["Your rent eats your raise.", "Rent rose again this year."] + GOOD[2:]
+    sc = _script(flat)
+    if not [i for i in issues(sc) if "open loop" in i]:
+        return
+    fixed, ch = autofix(sc, ["Short retention: no open loop in the first 3 seconds"])
+    assert not [i for i in issues(fixed) if "open loop" in i]
