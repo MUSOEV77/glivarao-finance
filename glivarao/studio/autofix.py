@@ -215,7 +215,7 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
 
         ss = _sents(scenes[0].narration)
         if ss:
-            line = ("Here's why.", "Here's the catch.", "But wait.")[zlib.crc32(ss[0].encode()) % 3]
+            line = ("Here's why.", "Here's the catch.")[zlib.crc32(ss[0].encode()) % 2]
             scenes[0] = scenes[0].model_copy(update={"narration": " ".join([ss[0], line] + ss[1:])})
             changes.append(f"open loop added after the hook: {line!r}")
     if "over 12 words" in text and script.format == "short":     # long sentences in a Short: split at a comma/and
