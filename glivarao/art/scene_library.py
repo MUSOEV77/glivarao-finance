@@ -59,9 +59,12 @@ def place_for(text: str, avoid: str | None = None, avoid_set=frozenset(), seed: 
     place rotates with `seed` (the video), so videos don't all fall back to the same street."""
     low = text.lower()
     banned = set(avoid_set) | ({avoid} if avoid else set())
-    for rx, key in KEYWORDS:
-        if re.search(rx, low) and key not in banned:
-            return key
+    fits = [key for rx, key in KEYWORDS if re.search(rx, low) and key not in banned]
+    if fits:                                  # several places fit: the video picks one (not always the first)
+        fits = list(dict.fromkeys(fits))
+        return fits[seed % len(fits)]
+    if any(re.search(rx, low) for rx, _ in KEYWORDS):   # the only fitting place was just used: rotate instead
+        pass
     keys = list(PLACES)
     order = keys[seed % len(keys):] + keys[:seed % len(keys)]
     for key in order:
