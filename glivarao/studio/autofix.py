@@ -122,7 +122,8 @@ def loop_back_line(first: str) -> str:
     """The last line for a Short that doesn't loop back: the first line's claim again ('Remember: ...')."""
     import zlib
 
-    raw = first.strip()
+    raw = re.sub(r"^(?:careful|warning|big mistake|remember|bottom line|so again)\s*:\s*", "", first.strip(), flags=re.I)
+    raw = raw[:1].upper() + raw[1:]
     f = raw.rstrip(".!?")
     if not f:
         return ""
