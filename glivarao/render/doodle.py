@@ -417,7 +417,7 @@ class DoodleFrames:
             lines[-1] += end
             if cov.get("number"):
                 lines = [cov["number"]] + lines
-            sz = int(H * 0.085)
+            sz = int(H * 0.10)
             while sz > H * 0.04 and max(D.hand(sz).getlength(x) for x in lines) > W * 0.86:
                 sz -= 4
             top = int(H * 0.16)
@@ -449,6 +449,8 @@ class DoodleFrames:
         if cov and portrait and self.i == 0 and k == 0:
             if bgp:   # Shorts frame 1 (analytics 2026-12-07: 94% swiped the flat card): a full moving scene,
                 out = camera(_load_bg(bgp), size, prog, "hook_in")   # fast zoom, BIG hook words, no Max yet
+                from PIL import ImageEnhance           # frame 1 bright and vivid (dark night scenes get swiped)
+                out = ImageEnhance.Color(ImageEnhance.Brightness(out).enhance(1.22)).enhance(1.25)
                 band = self._hook_band(cov, size)
                 out.paste(band, (0, 0), band)
                 return out

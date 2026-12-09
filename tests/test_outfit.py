@@ -62,5 +62,6 @@ def test_short_frame_one_is_a_moving_scene_with_big_hook_words_not_the_flat_card
            bg_path=str(tmp_path / "bg.png"))
     fr = DoodleFrames(N(scenes=[sc]), 0, [(0.0, 2.0, "Can a raise lower your paycheck?")], 96)
     img = fr.frame(5, True)
-    assert img.getpixel((540, 1500))[:3] == (30, 120, 200)      # the scene picture, not the flat cover card
+    r, g, b = img.getpixel((540, 1500))[:3]          # the scene picture (brightened), not the flat cover card
+    assert b > 200 and b > g > r
     assert img.getpixel((60, 330))[0] < 40                      # dark hook band in the upper third
