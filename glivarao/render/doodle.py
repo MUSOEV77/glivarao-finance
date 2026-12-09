@@ -373,6 +373,8 @@ class DoodleFrames:
     def __init__(self, script, i: int, sentences, n_frames: int, offset: float = 0.0):
         self.scene = script.scenes[i]
         self.i = i
+        self.last = i == len(script.scenes) - 1
+        self.dur = n_frames / FPS
         self.offset = offset
         self.shots = shots_for(self.scene, sentences, n_frames / FPS, i == 0, offset)
         self._ov: dict = {}
@@ -433,6 +435,18 @@ class DoodleFrames:
             self._ov.setdefault("cover", {})["band"] = img
         return self._ov["cover"]["band"]
 
+    def _follow_tag(self, out: Image.Image) -> Image.Image:
+        W, H = out.size
+        txt = "FOLLOW for 1 money move a day"
+        f = D.hand(int(H * 0.034))
+        w = int(f.getlength(txt) + H * 0.05)
+        h = int(H * 0.06)
+        x, y = (W - w) // 2, int(H * 0.60)
+        d = ImageDraw.Draw(out)
+        d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill=(214, 32, 39))
+        d.text((W / 2, y + h / 2), txt, font=f, fill=(255, 255, 255), anchor="mm")
+        return out
+
     def move(self, k: int) -> str:
         if self.i == 0 and k == 0:
             return "punch_in"           # motion from frame 1 (no ease-in)
@@ -480,6 +494,8 @@ class DoodleFrames:
         step = min(6, int((t - s.start) / self.COUNT_UP * 6)) if s.kind == "number" else 6
         ov = self.overlay(k, portrait, step)
         out.paste(ov.img, (0, 0), ov.img)
+        if portrait and self.last and self.dur - t <= 3.0:      # Shorts: a reason to follow, on screen only
+            out = self._follow_tag(out)            # (not spoken, so the replay loop stays clean)
         if self.offset + t >= NO_LOGO_UNTIL:      # no logo during the hook
             D.brand_mark(out, "tr", scale=1.0)
         return out
