@@ -48,6 +48,8 @@ STYLE = ("SIMPLE, uncluttered hand-drawn cartoon illustration with few large sha
          "letters, no numbers, no words on signs, no logos, no watermark.")
 
 
+NEUTRAL = ("living_room", "home_office", "city_street", "suburb", "office", "skyline", "kitchen_bills")
+
 VARIANTS = ("",                                     # each place drawn 3 ways; a video uses one of them
             " Morning light, a clear blue sky, a slightly different angle from the left.",
             " Evening golden-hour light, autumn colors, a closer angle from the right.")
@@ -65,8 +67,9 @@ def place_for(text: str, avoid: str | None = None, avoid_set=frozenset(), seed: 
         return fits[seed % len(fits)]
     if any(re.search(rx, low) for rx, _ in KEYWORDS):   # the only fitting place was just used: rotate instead
         pass
-    keys = list(PLACES)
-    order = keys[seed % len(keys):] + keys[:seed % len(keys)]
+    keys = [k for k in PLACES if k in NEUTRAL] + [k for k in PLACES if k not in NEUTRAL]   # no hospital by chance
+    n = len(NEUTRAL)
+    order = keys[:n][seed % n:] + keys[:n][:seed % n] + keys[n:]
     for key in order:
         if key not in banned:
             return key

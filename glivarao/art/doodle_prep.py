@@ -29,9 +29,11 @@ def _outfit_note() -> str:
     return prompt_note()
 
 
-def key_scene_prompt(scene, portrait: bool, pose: str | None = None, avoid_set=frozenset()) -> str:
+def key_scene_prompt(scene, portrait: bool, pose: str | None = None, avoid_set=frozenset(),
+                     place_key: str | None = None) -> str:
     gist = " ".join(scene.narration.replace("*", "").split())[:420]
-    place = scene_library.PLACES[scene_library.place_for(f"{scene.heading} {scene.narration}", avoid_set=avoid_set)]
+    place = scene_library.PLACES[place_key or scene_library.place_for(f"{scene.heading} {scene.narration}",
+                                                                       avoid_set=avoid_set)]
     how = f" Max's pose: {max_assets.POSES[pose]}." if pose in max_assets.POSES else ""
     return (f"{'Tall 9:16' if portrait else 'Wide 16:9'} full-frame scene for a personal-finance explainer video: "
             f"\"{scene.heading}\". What the narrator says: {gist} Show the moment as a lively scene set in {place}, "
@@ -82,26 +84,35 @@ def prepare(script, out: Path, settings, store=None, gi=None, avoid_places=froze
     import zlib
 
     seed = zlib.crc32(out.name.encode())       # this video: which picture variant and fallback places it uses
+    used: list[str] = []                       # places already in THIS video: every shot goes somewhere new
+
+    def pick(sc, i):
+        return scene_library.place_for(f"{sc.heading} {sc.narration}", avoid=prev_place,
+                                       avoid_set=set(avoid_places) | set(used), seed=seed + i)
+
     for i, sc in enumerate(scenes):
         upd = None
         if i in keys and gi is not None:
             try:
                 pz = opening_pose if i == 0 else None
-                img = gi.generate(key_scene_prompt(sc, portrait, pz, avoid_places), "1K" if portrait else "2K",
+                kp = pick(sc, i)
+                img = gi.generate(key_scene_prompt(sc, portrait, pz, avoid_places, place_key=kp),
+                                  "1K" if portrait else "2K",
                                   "9:16" if portrait else "16:9", [sheet])
                 dst = out / "scene_art" / f"key_{i:02d}.png"
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 img.save(dst, "PNG")
                 upd = {"bg_path": str(dst), "max_pose_path": None, "art_path": None}
                 stats["key_ai"] += 1
+                used.append(kp)
+                prev_place = kp
                 stats["places"].append(f"ai:{out.name}:{i}")      # a new picture: never a repeat
                 if i == 0:
                     stats["opening_pose"] = pz
             except ImageUnavailable as exc:
                 stats["note"] = str(exc)
         if upd is None:
-            place = scene_library.place_for(f"{sc.heading} {sc.narration}", avoid=prev_place, avoid_set=avoid_places,
-                                            seed=seed + i)
+            place = pick(sc, i)
             bg = scene_library.background(settings, place, portrait, gi, variant=seed)
             if bg is None:
                 cached = scene_library.any_cached(settings, portrait)
@@ -109,6 +120,7 @@ def prepare(script, out: Path, settings, store=None, gi=None, avoid_places=froze
             if bg is None:
                 raise DoodleUnavailable(f"no scene pictures available ({stats['note'] or 'image API off'})")
             prev_place = place
+            used.append(place)
             pose = max_assets.MOOD_POSE.get(mood(sc.narration), "explaining")
             if i == 0 and opening_pose in max_assets.POSES:
                 pose = opening_pose
