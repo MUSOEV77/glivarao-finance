@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from ..art import doodle as D
 
 FPS = 24
-MIN_SHOT, MAX_SHOT = 4.0, 6.0          # after the first 30 s: a visual change every 4-6 s
+MIN_SHOT, MAX_SHOT = 3.0, 4.5          # after the first 30 s: a visual change every 3-4.5 s (2026-12-09)
 FAST_MIN, FAST_MAX = 2.0, 3.0          # first 30 s: a new image, zoom, pan or big text every 2-3 s
 FAST_UNTIL = 30.0
 NO_LOGO_UNTIL = 5.0                    # no logo/intro: the brand mark appears only after the hook
@@ -458,10 +458,18 @@ class DoodleFrames:
         else:   # no picture at all: plain paper (the caller avoids this by falling back to the editorial theme)
             out = D.paper(*size).copy()
         pose = getattr(self.scene, "max_pose_path", None)
+        # not "one man standing and talking": the picture alone on scene/chart shots, and Max moves between
+        # shots (right, left mirrored, close-up), so every cut changes what is on screen (2026-12-09)
+        if pose and not portrait and s.kind in ("scene", "chart") and k % 2 == 1:
+            pose = None
         if pose:
-            h = int(size[1] * (0.30 if portrait else 0.78))      # Shorts: below the captions band
+            spot = 0 if portrait else (self.i + k) % 3           # 0 right, 1 left (mirrored), 2 close-up right
+            h = int(size[1] * (0.30 if portrait else (0.95 if spot == 2 else 0.78)))
             cut = _max_cut(pose, h)
-            x = int(size[0] * (0.70 if portrait else 0.80) - cut.width / 2)
+            if spot == 1:
+                cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
+            xc = 0.70 if portrait else (0.20 if spot == 1 else 0.82 if spot == 2 else 0.80)
+            x = int(size[0] * xc - cut.width / 2)
             y = size[1] - h - (int(size[1] * 0.02) if not portrait else int(size[1] * 0.0))
             sh = Image.new("L", (cut.width, max(8, h // 14)), 0)
             ImageDraw.Draw(sh).ellipse((cut.width * 0.15, 0, cut.width * 0.85, sh.height - 1), fill=90)

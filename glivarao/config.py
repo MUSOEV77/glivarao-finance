@@ -193,7 +193,7 @@ class Settings:
     # AI images (Nano Banana 2.1, same GEMINI_API_KEY): long videos only; code-drawn visuals if anything fails
     image_provider: str = field(default_factory=lambda: _env("IMAGE_PROVIDER", "gemini"))   # gemini | none
     image_model: str = field(default_factory=lambda: _env("IMAGE_MODEL", "gemini-nano-banana-2.1"))
-    image_monthly_budget_usd: float = field(default_factory=lambda: float(_env("IMAGE_MONTHLY_BUDGET_USD", "15")))
+    image_monthly_budget_usd: float = field(default_factory=lambda: float(_env("IMAGE_MONTHLY_BUDGET_USD", "20")))
     image_price_1k: float = field(default_factory=lambda: float(_env("IMAGE_PRICE_1K", "0.0336")))
     image_price_2k: float = field(default_factory=lambda: float(_env("IMAGE_PRICE_2K", "0.0504")))
     image_scene_size: str = field(default_factory=lambda: _env("IMAGE_SCENE_SIZE", "1K"))
@@ -209,7 +209,7 @@ class Settings:
     doodle_library_dir: str = field(default_factory=lambda: _env("DOODLE_LIBRARY_DIR", "data/scene_library"))
     # Nano Banana key scenes per video in the doodle style (Max acting in the scene); every other shot uses a
     # reusable place from the scene library with a Max cutout. Long: 2K 16:9; Shorts: 1K 9:16.
-    doodle_key_scenes_long: int = field(default_factory=lambda: int(_env("DOODLE_KEY_SCENES_LONG", "6")))
+    doodle_key_scenes_long: int = field(default_factory=lambda: int(_env("DOODLE_KEY_SCENES_LONG", "10")))
     doodle_key_scenes_short: int = field(default_factory=lambda: int(_env("DOODLE_KEY_SCENES_SHORT", "2")))
     gemini_tts_tokens_per_sec: float = field(default_factory=lambda: float(_env("GEMINI_TTS_TOKENS_PER_SEC", "32")))
     tts_spend_ledger_path: str = field(default_factory=lambda: _env("TTS_SPEND_LEDGER_PATH", "data/tts_spend.json"))
