@@ -295,10 +295,13 @@ def build_overlay(scene, shot: Shot, size: tuple[int, int], portrait: bool, seed
             D.spike_chart(ov.img, cb, seed=seed)
     elif shot.kind == "points":
         pts = [x for x in (scene.key_points or []) if x][:3]
-        box = (sx0, sy0, sx0 + sw * (1.0 if portrait else 0.55), sy0 + sh * (0.7 if portrait else 0.8))
+        # Shorts: the card is only as tall as what it holds, with big text (no big empty white paper)
+        tall = (0.16 + 0.15 * max(1, len(pts))) if portrait else 0.8
+        box = (sx0, sy0, sx0 + sw * (1.0 if portrait else 0.55), sy0 + sh * min(0.7, tall))
         ov.card(box, seed)
-        y = ov.text(scene.heading, (box[0] + pad, box[1] + pad, box[2] - pad, box[1] + (box[3] - box[1]) * 0.25),
-                    int(size[1] * (0.035 if portrait else 0.05)), max_lines=2)
+        head = 0.40 if portrait else 0.25
+        y = ov.text(scene.heading, (box[0] + pad, box[1] + pad, box[2] - pad, box[1] + (box[3] - box[1]) * head),
+                    int(size[1] * (0.05 if portrait else 0.05)), max_lines=2)
         row_h = (box[3] - pad - y) / max(1, len(pts))
         for n, t in enumerate(pts):
             ry = y + n * row_h + pad * 0.5
@@ -306,7 +309,7 @@ def build_overlay(scene, shot: Shot, size: tuple[int, int], portrait: bool, seed
             ov.pen.line([(box[0] + pad, ry + ck * 0.5), (box[0] + pad + ck * 0.35, ry + ck),
                          (box[0] + pad + ck, ry)], max(5, pad * 0.25), D.GREEN + (255,))
             ov.text(t, (box[0] + pad + ck * 1.5, ry, box[2] - pad, ry + row_h - pad * 0.3),
-                    int(size[1] * (0.03 if portrait else 0.042)), max_lines=2, bold=False)
+                    int(size[1] * (0.042 if portrait else 0.042)), max_lines=2, bold=portrait)
     return ov
 
 
