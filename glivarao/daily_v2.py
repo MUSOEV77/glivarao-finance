@@ -931,8 +931,8 @@ def render_draft(settings: Settings, store: JobStore, job_id: str, send: bool = 
     from .studio import factcheck
 
     job = store.get(job_id)
-    if job.status != JobStatus.REJECTED_COMPLIANCE:
-        raise ValueError(f"{job_id} is {job.status.value}, not rejected_compliance")
+    if job.status not in (JobStatus.REJECTED_COMPLIANCE, JobStatus.PENDING_APPROVAL):
+        raise ValueError(f"{job_id} is {job.status.value}, not rejected_compliance or pending_approval")
     errs = recheck(settings, store, job_id)
     if errs and not force:
         raise ValueError("still fails the current checks: " + " | ".join(e[:120] for e in errs[:3]))
@@ -1693,6 +1693,7 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
     script = Script.model_validate_json((out / "script.json").read_text())
     if text.strip():                   # your own thumbnail headline (2-5 words); the video is not touched
         script = script.model_copy(update={"thumbnail_text": text.strip()})
+        (out / "script.json").write_text(script.model_dump_json(indent=2))   # the checks see the new cover text
     brief = load_brief(out / "brief.json")
     meta_file = out / "metadata.json"
     meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
