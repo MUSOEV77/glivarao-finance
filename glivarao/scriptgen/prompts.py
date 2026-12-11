@@ -133,7 +133,13 @@ def user_prompt(topic: str, fmt: str, minutes: float, angle: str = "") -> str:
                  f"aim for {max(8, words // 95)}-{max(10, words // 80)} scenes). The first sentence is the hook (a "
                  "surprising fact-sheet number or a costly mistake, to 'you', no intro); then build understanding "
                  "step by step with an open loop or pattern interrupt every 45-60 seconds, at least two worked "
-                 "dollar examples, common mistakes, a 'What to do' section, and ONE clear final action.")
+                 "dollar examples, common mistakes, a 'What to do' section, and ONE clear final action. "
+                 "SEARCH TITLE: a new channel gets long-video views from YouTube SEARCH, not from the home feed, so "
+                 "the title STARTS with the exact words an American types into YouTube search for this problem "
+                 "(e.g. 'ACA Subsidy Income Limit 2027', 'How to Build an Emergency Fund', 'Roth IRA vs 401k'), "
+                 "then a short benefit after a colon; at most 60 characters; no vague teaser-only titles. "
+                 "FIRST 30 SECONDS: after the hook, say in one sentence exactly what the viewer will have by the end "
+                 "(a number, a checklist or a decision) and tease one thing you answer later.")
     else:
         shape = (f"a YouTube Short (vertical) of about {minutes * 60:.0f} seconds (~{words} spoken words, "
                  "4-6 scenes). The first sentence (max 10 words) hooks within 2 seconds. One single idea, one chart "
