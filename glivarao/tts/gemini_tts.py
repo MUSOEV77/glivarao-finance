@@ -150,6 +150,35 @@ def active_speech_seconds(audio: np.ndarray, sr: int = KOKORO_SR, pause: float =
     return total * 0.02
 
 
+def squeeze_pauses(audio: np.ndarray, sr: int = KOKORO_SR, max_pause: float = 0.22) -> np.ndarray:
+    """The same speech with every inner silence longer than `max_pause` cut down to `max_pause` (Gemini sometimes
+    leaves long dramatic pauses between short sentences; the words themselves are untouched)."""
+    win = max(1, int(sr * 0.02))
+    n = len(audio) // win
+    if n == 0:
+        return audio
+    rms = np.sqrt((audio[: n * win].reshape(n, win) ** 2).mean(axis=1))
+    loud = rms > 0.006
+    if not loud.any():
+        return audio
+    keep_frames = max(1, int(max_pause / 0.02))
+    parts, i = [], 0
+    while i < n:
+        if loud[i]:
+            parts.append(audio[i * win:(i + 1) * win])
+            i += 1
+            continue
+        j = i
+        while j < n and not loud[j]:
+            j += 1
+        inner = i > 0 and j < n
+        k = min(j - i, keep_frames) if inner else j - i
+        parts.append(audio[i * win:(i + k) * win])
+        i = j
+    parts.append(audio[n * win:])
+    return np.concatenate(parts).astype(np.float32)
+
+
 def spoken_words(text: str) -> int:
     """Roughly how many words the narrator SAYS: '$1,368.5 billion' is about 9 spoken words, '22.36%' about 5."""
     import re as _re
@@ -357,6 +386,12 @@ class GeminiTTSNarrator:
         raw = self._scene_audio(prepped)                     # raw audio cached; pace correction after
         n_words = len(text.split())
         if n_words >= 8 and spoken_wpm(text, raw) < MIN_SANE_WPM:
+            tight = squeeze_pauses(raw)                  # free first: long pauses between short sentences
+            if spoken_wpm(text, tight) >= MIN_SANE_WPM:
+                log.info("slow scene rescued by shortening its pauses (%.0f -> %.0f spoken wpm): %r",
+                         spoken_wpm(text, raw), spoken_wpm(text, tight), text[:80])
+                raw = tight
+        if n_words >= 8 and spoken_wpm(text, raw) < MIN_SANE_WPM:
             # guard BEFORE any correction: far too much audio for the words (read-aloud instructions or repeated
             # speech). Ask once more with the same short prompt; still slow -> the video is HELD.
             log.warning("scene audio abnormally slow (%.0f spoken wpm) for: %r; requesting it again",
@@ -364,6 +399,8 @@ class GeminiTTSNarrator:
             self._save_debug(prepped, raw, "first")
             self._key_for(prepped).unlink(missing_ok=True)
             raw = self._scene_audio(prepped)
+            if spoken_wpm(text, raw) < MIN_SANE_WPM and spoken_wpm(text, squeeze_pauses(raw)) >= MIN_SANE_WPM:
+                raw = squeeze_pauses(raw)
             if spoken_wpm(text, raw) < MIN_SANE_WPM:
                 self._save_debug(prepped, raw, "second")
                 self._key_for(prepped).unlink(missing_ok=True)
