@@ -390,6 +390,12 @@ def recent_categories(store, n: int = 2) -> list[str]:
     return json.loads(store.kv_get("shorts_pool_cats", "[]"))[-n:]
 
 
+def recent_longs(store, n: int = 3) -> list:
+    """The long videos of the last n pool Shorts made (oldest first)."""
+    jobs = list(json.loads(store.kv_get("shorts_pool_jobs", "{}") or "{}").values())
+    return [LONG_TOPIC.get(x) for x in jobs[-n:]]
+
+
 IN_REVIEW = ("scripted", "rendered", "pending_approval", "held")
 
 
@@ -423,11 +429,21 @@ def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
         win = winner_topics(store)
     except Exception:  # noqa: BLE001  no analytics yet: plain rotation
         win = set()
+    recent = recent_longs(store) + [LONG_TOPIC.get(x) for x in taken]   # oldest .. newest
+
+    def turn(t):
+        """Shorts take turns between the long videos: never the long of the last Short; the longs of the last 3
+        Shorts wait too (a timely long may come back every other Short)."""
+        lt = LONG_TOPIC.get(t.slug)
+        if recent and lt == recent[-1]:
+            return 2
+        return 0 if t.slug in hot else int(lt in recent[-3:])
+
     for pool in ([t for t in ok if t.category not in avoid_cat], ok):
         if pool:
             order = POOL + now
-            return sorted(pool, key=lambda t: (t.slug not in hot, LONG_TOPIC.get(t.slug) not in win, not t.facts,
-                                               gen.get(t.slug, ""), order.index(t)))[0]
+            return sorted(pool, key=lambda t: (turn(t), t.slug not in hot, LONG_TOPIC.get(t.slug) not in win,
+                                               not t.facts, gen.get(t.slug, ""), order.index(t)))[0]
     return None
 
 
