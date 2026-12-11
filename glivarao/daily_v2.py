@@ -1776,21 +1776,31 @@ def _voice_seconds(script, settings: Settings, out: Path, tempo: float = 1.0) ->
     return _video_seconds(wav) or len(audio) / KOKORO_SR
 
 
+HARD_SHORT_WORDS, MIN_SHORT_WORDS = 70, 40
+
+
 def fit_short_voice(script, settings: Settings, out: Path, job_id: str = "") -> tuple:
     """Shorts rule (before any rendering): <=SHORT_MAX_WORDS words; voiced length over SHORT_REDO_SECONDS (55 s)
     -> trim and re-voice (max 2 tries); over SHORT_TEMPO_SECONDS (58 s) -> atempo up to SHORT_MAX_TEMPO (1.15x);
     over SHORT_MAX_SECONDS (59 s) -> ShortTooLong (held, not rendered). Returns (script, tempo, seconds)."""
     from .content.short_fit import ShortTooLong, trim_to_words, words_for
 
-    script = trim_to_words(script, settings.short_max_words)
+    # The writer aims at SHORT_MAX_WORDS; the hard cap is looser so a draft is never gutted (hook + loop line only)
+    script = trim_to_words(script, max(settings.short_max_words, HARD_SHORT_WORDS))
     base = settings.short_base_tempo                      # Shorts always a little faster (retention)
     secs = _voice_seconds(script, settings, out, base)
+    need = base * secs / settings.short_redo_seconds
+    if secs > settings.short_redo_seconds and need <= settings.short_max_tempo:   # faster voice, same words
+        log.info("Short %s voiced at %.1f s: speeding up x%.2f instead of cutting sentences", job_id, secs, need)
+        base = need
+        secs = _voice_seconds(script, settings, out, base)
     tries = 0
     while secs > settings.short_redo_seconds and tries < 2:
         tries += 1
         log.warning("Short %s voiced at %.1f s (> %.0f s); trimming and re-voicing (try %d)", job_id, secs,
                     settings.short_redo_seconds, tries)
-        script = trim_to_words(script, words_for(secs, script.word_count, settings.short_target_seconds))
+        script = trim_to_words(script, max(MIN_SHORT_WORDS,
+                                           words_for(secs, script.word_count, settings.short_target_seconds)))
         secs = _voice_seconds(script, settings, out, base)
     tempo = base
     wpm = script.word_count / max(secs, 1e-6) * 60          # a slow Short loses viewers in seconds: keep it brisk
