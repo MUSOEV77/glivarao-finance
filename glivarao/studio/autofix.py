@@ -115,7 +115,20 @@ def split_hook(sentence: str, limit: int = 10) -> list[str] | None:
         a, b = body[:m.start()].strip(), re.sub(r"^and\s+", "", body[m.end():].strip(), flags=re.I)
         if 3 <= len(a.split()) <= limit and 2 <= len(b.split()) <= limit + 4:
             return [a + ("?" if end == "?" and not b else "."), b[:1].upper() + b[1:] + end]
+    for rx, lead in LINK_SPLITS:             # no comma/and: split at a linking phrase ("X to see Y" -> "X. Now you see Y")
+        m = rx.search(body)
+        if m:
+            a, b = body[:m.start()].strip(), body[m.end():].strip()
+            if 3 <= len(a.split()) <= limit and 2 <= len(b.split()) and len((lead + b).split()) <= limit + 2:
+                return [a + ".", lead + b + end]
     return None
+
+
+LINK_SPLITS = [(re.compile(r"\s+to\s+(?=see\b|find\b|know\b|check\b|learn\b)", re.I), "Now you "),
+               (re.compile(r"\s+because\s+", re.I), "That's because "),
+               (re.compile(r"\s+so\s+that\s+", re.I), "That way "),
+               (re.compile(r"\s+(?:when|once)\s+", re.I), "It happens when "),
+               (re.compile(r"\s+which\s+", re.I), "That ")]
 
 
 def loop_back_line(first: str) -> str:

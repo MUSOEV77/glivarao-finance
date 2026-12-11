@@ -99,6 +99,12 @@ PROMPT = (
     "- VALUE: the viewer leaves with ONE concrete thing to do today (check one line on a statement, call one "
     "number, move one bill date, turn on one alert). Name it plainly; no vague 'be smart with money'.\n"
     "- The title names that everyday thing too ('How a $5 Coffee Turns Into $35'), not the big abstract total.\n"
-    "- Never use the worn-out examples $150 at 7% or a $500 fee; invent a fresh, clearly labeled example.")
+    "- Never use the worn-out examples $150 at 7% or a $500 fee; invent a fresh, clearly labeled example.\n"
+    "- NUMBERS (a number without a source throws the Short away): every number is either on the fact sheet, or it "
+    "is ONE made-up dollar amount introduced with 'Say you have $X' / 'For example, $X' in that same sentence. "
+    "No other made-up numbers: no percentages, no '0% interest', no '$80 more' worked out from a made-up rate. "
+    "When unsure, say it in words ('a bit more', 'nothing') instead of a number.\n"
+    "- Every sentence max 12 words: put each step in its own sentence ('Divide your balance by your limit. "
+    "That's how much you use.'), never 'X to see Y'.")
 
 __all__ = ["issues", "PROMPT", "WORDS", "spoken"]
