@@ -722,6 +722,10 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
         fmt = next_short_formats(store, 1)[0]        # the Short's FORMAT rotates too: not every Short is alike
         angle = (f"ONE idea only: {t.idea}. Finance-psychology category: {t.category}. FORMAT for this Short: {fmt}. "
                  f"A new topic, angle, hook, story and example: nothing GLIVARAO used in the last 30 days.\n{PROMPT}")
+        take = shorts_pool.HOST_TAKES.get(shorts_pool.LONG_TOPIC.get(t.slug, ""))
+        if take:                        # the channel owner's own view (his words, translated): one line near the end
+            angle += (f"\nHOST'S OWN VIEW: put this sentence word for word as the second-to-last sentence, then the "
+                      f"last line: \"{take}\" Keep the whole Short inside the word limit.")
         try:
             sh = _write_shorts(brief, "explainer", 1, used, True, settings, store=store, angles=[angle])[0]
         except ClaudeUnavailable as exc:

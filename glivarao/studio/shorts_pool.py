@@ -352,6 +352,16 @@ TIMELY = {"aca-dec-15": date(2026, 12, 12)}
 _TIMELY_TOPICS = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and LONG_TOPIC[t.slug] in TIMELY]
 
 
+# The channel owner's own views (Barakatullo, 2026-12-11, chosen by him; translated, nothing added).
+# One line per long video; every pool Short of that long ends with it.
+HOST_TAKES = {
+    "aca-dec-15": "My take: many people think there's no help for them.",
+    "get-out-of-card-debt": "My take: leave the card at home and pay with cash.",
+    "emergency-fund": "My take: keep your emergency money in a separate account.",
+    "why-houses-expensive": "My take: buy, but only with a down payment and savings set aside.",
+}
+
+
 def timely(day: date) -> list:
     return [t for t in _TIMELY_TOPICS if LONG_TOPIC[t.slug] in TIMELY and day <= TIMELY[LONG_TOPIC[t.slug]]]
 
