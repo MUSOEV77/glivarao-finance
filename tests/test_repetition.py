@@ -62,7 +62,8 @@ def test_short_formats_rotate(store):
     first = R.next_short_formats(store, 3)
     nxt = R.next_short_formats(store, 3)
     seq = first + nxt
-    assert all(a != b for a, b in zip(seq, seq[1:])) and len(set(seq)) == 6
+    assert all(a != b for a, b in zip(seq, seq[1:])) and len(set(first)) == 3 and len(set(nxt)) == 3
+    assert sum(x == R.VS for x in seq) >= 2          # the A-vs-B format comes back every other Short
 
 
 def test_daily_shorts_batch_round_robin_distinct_pillars(store):

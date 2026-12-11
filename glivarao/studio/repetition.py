@@ -80,7 +80,22 @@ def next_short_formats(store, n: int) -> list[str]:
     """The next n Short formats in rotation (consecutive Shorts never share a format)."""
     i = int(store.kv_get("short_format_idx", "0"))
     store.kv_set("short_format_idx", str(i + n))
-    return [SHORT_FORMATS[(i + k) % len(SHORT_FORMATS)] for k in range(n)]
+    out: list[str] = []
+    for k in range(n):                       # one call (several Shorts of one topic): never the same format twice
+        f = short_format(i + k)
+        if f in out:
+            f = next(x for x in SHORT_FORMATS[(i + k) % len(SHORT_FORMATS):] + SHORT_FORMATS if x not in out)
+        out.append(f)
+    return out
+
+
+VS = SHORT_FORMATS[4]
+
+
+def short_format(j: int) -> str:
+    """Every other Short is an A-vs-B comparison (the format of the best Short so far); the others rotate."""
+    rest = [f for f in SHORT_FORMATS if f != VS]
+    return VS if j % 2 == 0 else rest[(j // 2) % len(rest)]
 
 
 __all__ = ["example_numbers", "recent_examples", "record_examples", "example_issues", "recent_topics",

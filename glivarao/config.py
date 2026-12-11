@@ -177,10 +177,10 @@ class Settings:
     # Shorts length: script capped before voicing; real audio measured after; never sent over SHORT_MAX_SECONDS
     # Shorts must be 25-35 s: <=85 words at x1.10 pace; measured BEFORE rendering; over 40 s -> trim + re-voice (2x);
     # over 58 s -> atempo up to 1.15x; over 59 s -> held (never rendered or sent). The final file is checked again.
-    short_max_words: int = field(default_factory=lambda: int(_env("SHORT_MAX_WORDS", "75")))
-    short_redo_seconds: float = field(default_factory=lambda: float(_env("SHORT_REDO_SECONDS", "34")))
-    short_target_seconds: float = field(default_factory=lambda: float(_env("SHORT_TARGET_SECONDS", "26")))
-    short_tempo_seconds: float = field(default_factory=lambda: float(_env("SHORT_TEMPO_SECONDS", "38")))
+    short_max_words: int = field(default_factory=lambda: int(_env("SHORT_MAX_WORDS", "55")))
+    short_redo_seconds: float = field(default_factory=lambda: float(_env("SHORT_REDO_SECONDS", "26")))
+    short_target_seconds: float = field(default_factory=lambda: float(_env("SHORT_TARGET_SECONDS", "19")))
+    short_tempo_seconds: float = field(default_factory=lambda: float(_env("SHORT_TEMPO_SECONDS", "24")))
     short_max_tempo: float = field(default_factory=lambda: float(_env("SHORT_MAX_TEMPO", "1.30")))
     # 2026-12-06 retention fix: Shorts are 25-35 s, 60-85 words, voiced 10% faster than long videos
     short_min_wpm: int = field(default_factory=lambda: int(_env("SHORT_MIN_WPM", "160")))   # brisk Shorts voice

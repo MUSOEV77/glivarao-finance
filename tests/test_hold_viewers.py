@@ -334,7 +334,7 @@ def test_shorts_are_short_for_retention():
     from glivarao.compliance import LENGTH_RULES
     from glivarao.studio import short_retention
 
-    assert LENGTH_RULES["short"] == (50, 95) and short_retention.WORDS == (50, 75)
+    assert LENGTH_RULES["short"] == (38, 95) and short_retention.WORDS == (40, 55)
 
 
 def test_recheck_rejected_before_and_after(settings, store):

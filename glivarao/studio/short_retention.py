@@ -11,7 +11,7 @@ import re
 
 from .variety import DISCLAIMER
 
-WORDS = (50, 75)        # 25-35 s: shorter Shorts are watched to the end (2026-12-06 retention fix)
+WORDS = (40, 55)        # 15-20 s: the 17 s Bronze-vs-Silver Short was watched 88% and got 1.1K views (2026-12-11)
 MAX_SENTENCE = 12
 BANNED = re.compile(r"\b(?:this month|this week|today|tonight|tomorrow|guarantee[sd]?)\b", re.I)
 DATE = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+"
@@ -79,7 +79,7 @@ def issues(script) -> list[str]:
 PROMPT = (
     "SHORTS RETENTION RULES (checked automatically; a failure throws the Short away):\n"
     "- Second 0-2: the payoff or the shocking number itself. No intro, no 'Did you know', no channel name.\n"
-    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (20-28 seconds). Every sentence max "
+    f"- ONE idea only. {WORDS[0]}-{WORDS[1]} spoken words in total (15-20 seconds). Every sentence max "
     f"{MAX_SENTENCE} words. A new visual every 2-3 seconds (short scenes).\n"
     "- Open a loop in the first 3 seconds (a question or 'but here's the catch') and close it only in the last 5 "
     "seconds.\n"
@@ -87,6 +87,9 @@ PROMPT = (
     "seamless.\n"
     "- Evergreen: never 'today', 'this week', 'this month', 'tonight', 'tomorrow', no dates or years. Never "
     "'guaranteed'.\n"
+    "- A vs B FIRST (best Short so far: 'Bronze vs Silver', 1.1K views): when the topic allows, frame it as a choice "
+    "the viewer is making right now ('Bronze or Silver?', 'Debit or credit?', 'Pay the card or save?') and give "
+    "the surprising answer ('the cheaper one can cost more').\n"
     "- EVERYDAY FIRST (what works on this channel): the first sentence names an everyday thing the viewer pays "
     "for (a coffee, a card swipe, a phone bill, rent, a paycheck, a tax refund, groceries) and, when the fact "
     "sheet has one, a SMALL dollar amount (never a number that isn't on the fact sheet); with no such number, the "
