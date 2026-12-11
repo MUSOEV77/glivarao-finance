@@ -27,7 +27,7 @@ def test_take_is_asked_saved_in_english_and_used(ws, store, monkeypatch):
     store.kv_set("batch_mode", "on")
     tg = TG()
     req = mytake.ask(ws, store, date(2026, 11, 29), client=tg)       # Sunday -> Monday is a long day
-    assert req and "Tomorrow's long video" in tg.sent[0][1]["text"] and req["msg"] == 77
+    assert req and "Видеои дарози пагоҳ" in tg.sent[0][1]["text"] and req["msg"] == 77
     monkeypatch.setattr("glivarao.scriptgen.backends.openrouter_chat",
                         lambda *a, **k: ("I paid my card late once and it cost me.", {}))
     eng = mytake.save(ws, store, req, "Однажды я заплатил по карте поздно, и это стоило мне денег.")

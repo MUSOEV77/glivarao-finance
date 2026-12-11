@@ -26,8 +26,12 @@ def ask(settings, store, day: date, client=None) -> dict | None:
         return None
     c = _client(settings, client)
     r = c.call("sendMessage", chat_id=settings.telegram_approver_chat_id, text=(
-        f"🎙 Tomorrow's long video: \"{t['topic']}\".\nReply to this message with 1-2 sentences of your own take "
-        "(any language: I'll put it in natural US English). No reply = the video is made without \"My take\"."))
+        f"🎙 Видеои дарози пагоҳ: \"{t['topic']}\".\n\n"
+        "Ба ин паём бо 1-2 ҷумла ҷавоб деҳ (бо тоҷикӣ ё русӣ; ман ба англисӣ тарҷума мекунам). Яке аз инҳоро нависед:\n"
+        "1) Ба фикри ту, мардум дар ин мавзӯъ кадом хаторо бештар мекунанд?\n"
+        "2) Агар ба дӯстат як маслиҳат диҳӣ, чӣ мегӯӣ?\n"
+        "3) Ягон таҷрибаи худат ё шиносҳоят бо ин чиз ҳаст? (танҳо воқеӣ)\n\n"
+        "Ҷавоб надиҳӣ — видео бе \"My take\" сохта мешавад."))
     req = {**t, "date": (day + timedelta(days=1)).isoformat(),
            "msg": (r.get("result") or r or {}).get("message_id") if isinstance(r, dict) else None}
     store.kv_set("take_request", json.dumps(req))
@@ -46,8 +50,9 @@ def to_english(settings, text: str) -> str:
         return text
     from ..scriptgen.backends import openrouter_chat
 
-    out, _ = openrouter_chat(settings, "Translate the user's text into natural, plain US English (1-2 sentences). "
-                             "Keep the meaning exactly; add nothing. Reply with the translation only.", text, 300,
+    out, _ = openrouter_chat(settings, "Translate the user's text into natural, plain US English (1-2 sentences), first person, as the "
+                             "channel host saying it. Keep the meaning exactly; add no facts, numbers or experiences. "
+                             "Reply with the translation only.", text, 300,
                              model=getattr(settings, "openrouter_rewrite_model", None) or None)
     return " ".join(out.split()).strip('"')
 
