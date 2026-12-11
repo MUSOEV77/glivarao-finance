@@ -1691,7 +1691,11 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
     outfit.use(job.id)                 # same sweater color as the video
     out = settings.output_dir / job.id
     script = Script.model_validate_json((out / "script.json").read_text())
-    if text.strip():                   # your own thumbnail headline (2-5 words); the video is not touched
+    if text.strip():                   # your own thumbnail headline (2-4 words); the video is not touched
+        from .art.ai_visuals import headline_problem
+        why = headline_problem(text.strip(), 3 if script.format == "long" else 4)
+        if why:                        # say so instead of quietly drawing another headline
+            raise ValueError(f"thumbnail text {text.strip()!r} not used: {why}")
         script = script.model_copy(update={"thumbnail_text": text.strip()})
         (out / "script.json").write_text(script.model_dump_json(indent=2))   # the checks see the new cover text
     brief = load_brief(out / "brief.json")
