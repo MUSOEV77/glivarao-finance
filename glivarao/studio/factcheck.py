@@ -232,7 +232,8 @@ class _Pool:
 
 
 INPUT_BEFORE = re.compile(r"(?:owe|owed|owing|borrow\w*|balance of|differ(?:s)? by|earn\w*|make|makes|save|saves|put|"
-                          r"puts|carry|carries|have|has|spend|spends|budget of|deposit|pay|pays|paying|charge of|"
+                          r"puts|carry|carries|have|has|spend|spends|budget of|deposit|pay|pays|paying|charge of|invest|invests|"
+                          r"investing|contribute|contributes|add|adds|set aside|"
                           r"costs?|price of)\s+(?:about\s+|just\s+|only\s+|an extra\s+|another\s+)?$", re.I)
 RESULT_AFTER = re.compile(r"^\s*(?:in (?:interest|total|fees)|total|altogether|overall|over (?:the|a) (?:life|year))",
                           re.I)
