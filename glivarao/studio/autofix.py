@@ -157,7 +157,8 @@ def opener_form(script: Script) -> int:
 
 
 LEAD_RE = re.compile(r"^(?:do|are|did|have|can|will) you(?:'re)? (?:\w+ )?(?:(?:a|an|the|your) )?|"
-                     r"^(?:careful if you(?:'re)?|big mistake: you(?:'re)?) (?:\w+ )?(?:(?:a|an|the|your) )?", re.I)
+                     r"^(?:careful if you(?:'re)?|big mistake: you(?:'re)?) (?:\w+ )?(?:(?:a|an|the|your) )?|"
+                     r"^(?:so,? )?(?:say|imagine|picture) you (?:have|earn|make|owe|pay|get) ", re.I)
 
 
 def _title_case(text: str) -> str:
@@ -172,9 +173,10 @@ def thumbnail_from(first: str) -> str:
     rest = LEAD_RE.sub("", s.rstrip(".!?")).strip()
     if rest != s.rstrip(".!?") and 2 <= len(rest.split()) <= 5:
         return _title_case(rest) + end
-    words = [w.strip(".,!?:;\"") for w in s.split()]
+    words = [w.strip(".,!?:;\"") for w in (rest or s).split()]
     keys = [w for w in words if len(w) >= 3 and "'" not in w and w.lower() not in STOP
-            and not w.lower() in {"you", "pay", "get", "the", "and", "for", "can", "may", "could"}][:3]
+            and not w.lower() in {"you", "pay", "get", "the", "and", "for", "can", "may", "could", "say", "set",
+                                                     "aside", "imagine", "have", "before", "after"}][:3]
     return _title_case(" ".join(keys)) + end if keys else ""
 
 
