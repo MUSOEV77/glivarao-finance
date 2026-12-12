@@ -407,6 +407,33 @@ EXTRA: dict[int, LaunchVideo] = {v.n: v for v in [
                             "KFF", "https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-"
                             "enrollment-period/", "November 1, 2026")],
                 publish_by="2026-12-15", format="you_story", affiliate="health insurance marketplace"),
+    LaunchVideo(19, "your-401k-bets-on-ai", "Your 401(k) is quietly betting on AI: how much, and what to check",
+                "retire", True,
+                "BROAD STORY PILOT (AI + money, interests anyone with savings): YOU story. You put money in an "
+                "S&P 500 index fund through your 401(k) because '500 companies = safe and spread out'. The twist: "
+                "about 4 of every 10 dollars now sit in just 10 companies, most of them tied to the AI boom - more "
+                "concentrated than the dot-com peak. Second twist: most people react by panic-selling or by "
+                "piling into AI stocks; both are mistakes. What you do instead: look up your fund's top 10 "
+                "holdings (2 minutes), check your mix matches your age and goals, rebalance once a year instead of "
+                "chasing headlines. Balanced and calm, not doom: concentration is a risk, not a prediction of a "
+                "crash; say plainly nobody knows if AI is a bubble. Educational only, no buy/sell calls. Search "
+                "title starts with '401(k)' or 'S&P 500'.",
+                [LaunchFact("By the end of 2025, the 10 largest companies accounted for nearly 41 percent of the "
+                            "S&P 500's total weight (RBC Wealth Management).", "RBC Wealth Management",
+                            "https://www.rbcwealthmanagement.com/en-us/insights/the-great-narrowing-sp-500-"
+                            "concentration", "41 percent"),
+                 LaunchFact("By the end of 2000, the top 10 accounted for roughly 23 percent of the S&P 500 (RBC "
+                            "Wealth Management).", "RBC Wealth Management",
+                            "https://www.rbcwealthmanagement.com/en-us/insights/the-great-narrowing-sp-500-"
+                            "concentration", "23 percent"),
+                 LaunchFact("By the end of 2015, the top 10 stocks accounted for about 19 percent of the S&P 500's "
+                            "weight (RBC Wealth Management).", "RBC Wealth Management",
+                            "https://www.rbcwealthmanagement.com/en-us/insights/the-great-narrowing-sp-500-"
+                            "concentration", "19 percent"),
+                 LaunchFact("The 401(k) contribution limit for 2027 is $25,500, up from $24,500 for 2026 (IRS).",
+                            "IRS", "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-"
+                            "remains-7500", "25,500")],
+                publish_by="", format="you_story", affiliate="robo-advisor or brokerage"),
 ]}
 
 
