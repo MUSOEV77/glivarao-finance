@@ -711,6 +711,8 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
         written.append(t.topic)
         card = shorts_pool.card(t)
         brief = build_brief(card, today)
+        if t.slug in shorts_pool.TIMELY_SLUGS:      # "new numbers for 2027": the year belongs in the title
+            brief.timely = True
         if not settings.dry_run:
             from .studio.fact_library import verify_brief
 
