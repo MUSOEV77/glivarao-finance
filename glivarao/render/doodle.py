@@ -23,8 +23,9 @@ FAST_UNTIL = 30.0
 NO_LOGO_UNTIL = 5.0                    # no logo/intro: the brand mark appears only after the hook
 # (x0, y0, x1, y1) as fractions of the frame: text and cards stay inside; captions live below y1
 SAFE = {False: (0.05, 0.06, 0.95, 0.80), True: (0.07, 0.06, 0.93, 0.56)}
-NUM = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:trillion|billion|million|thousand))?|\d[\d,]*(?:\.\d+)?\s?(?:%|percent)"
-                 r"|\d[\d,]*(?:\.\d+)?\s(?:trillion|billion|million)", re.I)
+NUM = re.compile(r"\$\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:trillion|billion|million|thousand))?"
+                 r"|\d(?:[\d,]*\d)?(?:\.\d+)?\s?(?:%|percent)"
+                 r"|\d(?:[\d,]*\d)?(?:\.\d+)?\s(?:trillion|billion|million)", re.I)   # never a trailing comma
 MOODS = [(r"\$\d|\d%|trillion|billion|record|jump|spike|doubled|soar|climb|faster than", "shocked"),
          (r"trap|debt|late|owe|worse|lose|risk|fail|crisis|problem|expensive|cost", "worried"),
          (r"why|how|what|\?", "thinking"), (r"save|win|pay off|free|plan|step|fix|protect", "happy"),

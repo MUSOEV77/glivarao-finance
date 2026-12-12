@@ -845,7 +845,8 @@ def cmd_thumb_remake(args, s):
     """Make a video's thumbnail(s) again with the current rules and send them to Telegram (video untouched)."""
     from .daily_v2 import thumb_remake
 
-    r = thumb_remake(s, _store(s), args.job_id, send=not args.no_telegram, text=args.text or "")
+    r = thumb_remake(s, _store(s), args.job_id, send=not args.no_telegram, text=args.text or "",
+                     number=getattr(args, "number", "") or "")
     print(f"{r['job']}: thumbnail made again ({r['theme']}): {r['thumbnail']}")
     for h in r["how"]:
         print(f"  {h}")
@@ -1260,6 +1261,7 @@ def main(argv=None):
     tr = sub.add_parser("thumb-remake", help="make a video's thumbnail(s) again and send them to Telegram")
     tr.add_argument("job_id")
     tr.add_argument("--text", default="", help="your own thumbnail headline, e.g. \"Don't Buy Yet.\"")
+    tr.add_argument("--number", default="", help="the number for the badge, taken from the fact sheet, e.g. \"41%%\"")
     tr.add_argument("--no-telegram", action="store_true")
     tr.set_defaults(fn=cmd_thumb_remake)
     cr = sub.add_parser("cost-report", help="real spend per long video and per Short (Claude, voice, images)")

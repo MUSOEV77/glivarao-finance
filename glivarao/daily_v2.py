@@ -1612,7 +1612,7 @@ def _record_variety(script, store: JobStore, art_stats: dict, out: Path, facts: 
 
 
 def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStore, today: date,
-                    theme: str, style_n: int | None = None) -> tuple[Path, list[str]]:
+                    theme: str, style_n: int | None = None, number: str = "") -> tuple[Path, list[str]]:
     """The video's thumbnail(s): long = 3 options (you pick in Telegram), Short = 1. Returns (first, how).
     Doodle theme: a complete 2-4 word headline + ONE number badge, or a line chart only with >= 3 real data
     points from the fact sheet (art.doodle.thumb_data)."""
@@ -1626,7 +1626,13 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
 
         from .studio import variety
 
-        data = thumb_data([(f.text, f.url) for f in brief.facts if f.kind == "DATA" and f.url], today.year)
+        facts = [(f.text, f.url) for f in brief.facts if f.kind == "DATA" and f.url]
+        data = thumb_data(facts, today.year)
+        if number:                        # your own badge number (from the fact sheet): one badge, nothing else
+            from .art.doodle import badge_label, pick_number_fact
+
+            src = pick_number_fact(facts, number)
+            data = {"value": number, "points": [], "pair": None, "label": badge_label(src, number) if src else ""}
         words_list = bold_words(script, 3 if script.format == "long" else 1,
                                 max_words=3 if script.format == "long" else 4)
         from .art.doodle import TOPIC_PROP, thumb_style
@@ -1680,7 +1686,7 @@ def make_thumbnails(script, brief, out: Path, settings: Settings, store: JobStor
 
 
 def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = True, client=None,
-                 text: str = "") -> dict:
+                 text: str = "", number: str = "") -> dict:
     """Make the video's thumbnail(s) again with the current rules (complete headline; number badge unless the
     fact sheet has >= 3 real data points) and send them to Telegram. The video itself is not touched."""
     from .content.brief import load_brief
@@ -1701,6 +1707,11 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
         script = script.model_copy(update={"thumbnail_text": text.strip()})
         (out / "script.json").write_text(script.model_dump_json(indent=2))   # the checks see the new cover text
     brief = load_brief(out / "brief.json")
+    if number.strip():                 # your badge number: must be written in a sourced fact of this video
+        from .art.doodle import pick_number_fact
+
+        if not pick_number_fact([(f.text, f.url) for f in brief.facts if f.kind == "DATA" and f.url], number):
+            raise ValueError(f"number {number.strip()!r} not used: it is not in this video's sourced facts")
     meta_file = out / "metadata.json"
     meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
     was_doodle = any(str(h).startswith("doodle") for h in meta.get("thumbnail_options", []))
@@ -1711,7 +1722,7 @@ def thumb_remake(settings: Settings, store: JobStore, job_id: str, send: bool = 
 
         # remaking several videos at once: each gets its own colour (not the counter's next one for all of them)
         thumb, how = make_thumbnails(script, brief, out, settings, store, day, theme,
-                                     style_n=zlib.crc32(job.id.encode()))
+                                     style_n=zlib.crc32(job.id.encode()), number=number.strip())
     old = Path(job.thumbnail_path).name if job.thumbnail_path else ""
     keep = out / old if old and (out / old).exists() and script.format == "long" else thumb
     job.thumbnail_path = str(keep)        # a long video keeps the option you picked (same number, new image)

@@ -182,3 +182,15 @@ def test_badge_label_drops_the_unit_word_of_a_compacted_number():
 def test_badge_label_stops_at_a_source_note():
     lab = D.badge_label("$1,368.5 billion in revolving credit (Federal Reserve G.19, Sep 2026).", "$1,368.5")
     assert lab == "in revolving credit"
+
+
+def test_number_badge_never_has_trailing_comma_and_own_number_must_be_sourced():
+    from glivarao.art.doodle import badge_label, pick_number_fact
+    from glivarao.render.doodle import NUM
+
+    assert NUM.findall("rises to $25,500, up from $24,500 for 2026") == ["$25,500", "$24,500"]
+    facts = [("As of December 2025 the S&P 500's top 10 hold nearly 41 percent of the index", "https://rbc"),
+             ("The 401(k) limit rises to $25,500, up from $24,500 for 2026", "https://irs")]
+    src = pick_number_fact(facts, "41%")
+    assert src.startswith("As of") and badge_label(src, "41%") == "in just 10 stocks"
+    assert pick_number_fact(facts, "4%") == "" and pick_number_fact(facts, "$25,500").startswith("The 401")

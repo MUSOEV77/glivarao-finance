@@ -883,6 +883,20 @@ def thumb_data(facts: list, today_year: int) -> dict:
             "label": badge_label(src, num) if badge and badge == value else ""}
 
 
+def pick_number_fact(facts: list, number: str) -> str:
+    """The sourced fact that states `number` ('41%' also matches '41 percent'), or ''."""
+    import re as _re
+
+    n = number.strip()
+    core = _re.escape(n.rstrip("%").lstrip("$"))
+    pat = (r"(?<![\d.])" + core + r"\s?(?:%|percent)" if n.endswith("%") else
+           r"\$\s?" + core + r"(?![\d])" if n.startswith("$") else r"(?<![\d.])" + core + r"(?![\d])")
+    for text, _url in facts:
+        if _re.search(pat, text, _re.I):
+            return text
+    return ""
+
+
 def visual_options(data: dict) -> list[str]:
     """The real visuals this fact sheet supports (never invented): line (3+ points), bars / before_after (a
     stated change), badge (one number)."""
@@ -967,6 +981,7 @@ BADGE_LABELS = [   # curated 2-4 word labels for lone numbers (matched in the fa
     ("30-year fixed mortgage", "30-year mortgage rate"), ("third-party collection", "have a collection"),
     ("unexpected expense in the prior 12 months", "had a surprise bill"),
     ("federal funds rate", "Fed's target rate"), ("premium tax credit", "income range for help"),
+    ("top 10", "in just 10 stocks"),
 ]
 
 
