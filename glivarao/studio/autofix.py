@@ -272,6 +272,31 @@ def autofix(script: Script, errors: list[str], missing: list[str] | None = None)
             title = re.sub(a, b, title, flags=re.I)
         if n:
             changes.append(f"{n} political word(s) replaced with neutral wording (e.g. 'Congress' -> 'law')")
+    if "panic clickbait:" in text:                                     # calm wording, same meaning (free)
+        swaps = [(r"\ba ['\"‘“](?:the )?(?:market )?(?:crash|collapse) is coming['\"’”]", "a doom"),
+                 (r"['\"‘“](?:the )?(?:market )?(?:crash|collapse) is coming['\"’”]", "doom"),
+                 (r"\b(?:the )?(?:market|stock|housing|economic|bank) (?:crash|collapse) (?:is )?coming\b",
+                  "a downturn could happen"),
+                 (r"\b(?:a |the )?(?:collapse|crash) is (?:coming|here|imminent)\b", "a downturn could happen"),
+                 (r"\byou(?:'re| are) doomed\b", "you could be hurt"),
+                 (r"\bwipe out your (savings|money|retirement)\b", r"hurt your \1"),
+                 (r"\bbefore it'?s too late\b", "early"),
+                 (r"\bthey don'?t want you to know\b", "most people miss"),
+                 (r"\bthe end of (america|the dollar|the economy|money)\b", r"big changes for \1"),
+                 (r"\b(?:total|financial) (?:apocalypse|armageddon|meltdown)\b", "a hard downturn")]
+        n = 0
+        for i, sc in enumerate(scenes):
+            t = sc.narration
+            for a2, b2 in swaps:
+                t, k = re.subn(a2, b2, t, flags=re.I)
+                n += k
+            if t != sc.narration:
+                scenes[i] = sc.model_copy(update={"narration": t})
+        for a2, b2 in swaps:
+            title = re.sub(a2, b2, title, flags=re.I)
+        if n:
+            changes.append(f"{n} panic phrase(s) replaced with calm wording (e.g. 'crash is coming' -> "
+                           f"'a downturn could happen')")
     if "missing the education-only disclaimer" in text and scenes:     # add the standard line, nothing else
         last = scenes[-1]
         scenes[-1] = last.model_copy(update={"narration": last.narration.rstrip() + " This isn't financial advice."})
