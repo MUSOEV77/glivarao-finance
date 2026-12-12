@@ -55,7 +55,8 @@ def issues(script) -> list[str]:
         out.append(f"opens with an intro, not the payoff: \"{first[:70]}\"")
     if not HOOK.search(first):
         out.append(f"first sentence has no number, mistake, warning, comparison or question: \"{first[:70]}\"")
-    if BIG.search(first) and not SMALL.search(first):   # analytics 2026-12-06: "$101,744" / "19 years" openers flop
+    new_number = re.search(r"\b20\d\d\b", script.title or "")   # "the 2027 limit is $25,500": the number IS the news
+    if BIG.search(first) and not SMALL.search(first) and not new_number:   # 2026-12-06: "$101,744" openers flop
         out.append(f"opens with a big abstract number ({BIG.search(first).group(0)}): start from a small everyday "
                    f"amount the viewer pays (a $5 coffee, a $35 fee) and reveal the big total later")
     if not any(LOOP.search(x) for x in s[:2]):
