@@ -33,6 +33,19 @@ FORMATS: dict[str, Format] = {
         "numbers, and three concrete steps.",
         intros=("This really happened, and it explains {topic} better than any chart.",),
         outros=("That's the story, and that's what it means for your money.",)),
+    "you_story": Format(
+        "you_story", "Your Money Story", "YOUR STORY", "gold",
+        "A second-person 'You...' story with a conflict and a twist; the lesson comes out of the consequences.",
+        "YOU STORY (the format of the fastest-growing new finance channels, 2026): tell ONE story in the second "
+        "person ('You get the raise. You celebrate. Then the letter arrives.'). Say once, early, that it is an "
+        "example ('Let's walk through a typical case.') - never claim it happened to a real person. Structure: "
+        "1) hook = the twist in one line; 2) the setup with everyday detail (job, family, a decision this month); "
+        "3) the turn: the rule or number from the fact sheet that hits 'you'; 4) a second twist (what most people "
+        "do wrong next); 5) 'What you do instead' with three concrete steps; 6) 'My take' if given; 7) end on a "
+        "loop back to the hook. Every number comes from the fact sheet or is ONE labeled example amount per "
+        "sentence ('Say your plan costs $X'). Conversational, tense, no lecture tone.",
+        intros=("Let's walk through a typical case, and it could be yours.",),
+        outros=("That's how it happens, and now you know how to stop it.",)),
     "explainer": Format(
         "explainer", "Explainer", "EXPLAINER", "navy",
         "How it works, the math, the mistakes, and a plan.",

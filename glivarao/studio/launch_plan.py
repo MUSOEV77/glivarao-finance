@@ -383,6 +383,30 @@ EXTRA: dict[int, LaunchVideo] = {v.n: v for v in [
                             "https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm",
                             "maximum employment")],
                 publish_by="2026-12-12", format="", affiliate="high-yield savings account"),
+    LaunchVideo(18, "raise-aca-cliff-story", "You got a raise, then your health insurance help disappeared",
+                "aca", True,
+                "STORY PILOT (2026-12-12): our best Shorts were ACA choices people make this month ('Can a raise "
+                "cut my help?', 'Bronze vs Silver'). Tell it as a YOU story: you are single, buy a Marketplace plan, "
+                "get a raise that lifts your 2027 income just above 400% of the poverty line ($63,840 for one "
+                "person), and the premium tax credit drops to zero, because the extra help above 400% ended. Twist 2: "
+                "people guess their income too low and repay credit at tax time. What you do instead: estimate 2027 "
+                "income honestly, check HealthCare.gov before December 15 for a January 1 start, ask HR about pre-tax "
+                "401(k) contributions that lower the income the Marketplace counts. Say plainly this is an example. "
+                "Search title must start with 'ACA'.",
+                [LaunchFact("The 2026 HHS poverty guideline for one person (48 states and DC) is $15,960.",
+                            "HHS ASPE poverty guidelines",
+                            "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines", "15,960"),
+                 LaunchFact("People with incomes above 400% of the federal poverty level no longer qualify for "
+                            "premium tax credits and must pay the full cost of coverage (KFF, 2027 open enrollment).",
+                            "KFF", "https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-"
+                            "enrollment-period/", "400%"),
+                 LaunchFact("ACA Marketplace benchmark silver premiums increased by 42% on average between 2025 "
+                            "and 2027 (KFF).", "KFF", "https://kff.org/affordable-care-act/9-things-to-watch-for-"
+                            "the-2027-aca-open-enrollment-period/", "42%"),
+                 LaunchFact("The 2027 ACA Open Enrollment period started November 1, 2026, in most states.",
+                            "KFF", "https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-"
+                            "enrollment-period/", "November 1, 2026")],
+                publish_by="2026-12-15", format="you_story", affiliate="health insurance marketplace"),
 ]}
 
 
