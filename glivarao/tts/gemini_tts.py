@@ -179,6 +179,23 @@ def squeeze_pauses(audio: np.ndarray, sr: int = KOKORO_SR, max_pause: float = 0.
     return np.concatenate(parts).astype(np.float32)
 
 
+RESCUE_WPM, RESCUE_MAX = 65, 1.45   # slow but real speech (not repeated audio) is sped up instead of holding
+
+
+def rescue_slow(text: str, raw: np.ndarray) -> np.ndarray:
+    """Second slow answer in a row: a short scene read slowly (65-89 wpm) is real speech in a drawl, not repeated
+    audio (that comes back far slower). Tighten its pauses and speed it up (pitch kept) to a normal pace."""
+    w = spoken_wpm(text, raw)
+    if w >= MIN_SANE_WPM or w < RESCUE_WPM:
+        return raw
+    tight = squeeze_pauses(raw)
+    f = min(RESCUE_MAX, 130.0 / max(spoken_wpm(text, tight), 1.0))
+    out = apply_tempo(tight, f) if f > 1.0 else tight
+    log.info("slow scene rescued: %.0f -> %.0f spoken wpm (pauses + x%.2f): %r", w, spoken_wpm(text, out), f,
+             text[:80])
+    return out
+
+
 def spoken_words(text: str) -> int:
     """Roughly how many words the narrator SAYS: '$1,368.5 billion' is about 9 spoken words, '22.36%' about 5."""
     import re as _re
@@ -401,6 +418,7 @@ class GeminiTTSNarrator:
             raw = self._scene_audio(prepped)
             if spoken_wpm(text, raw) < MIN_SANE_WPM and spoken_wpm(text, squeeze_pauses(raw)) >= MIN_SANE_WPM:
                 raw = squeeze_pauses(raw)
+            raw = rescue_slow(text, raw)
             if spoken_wpm(text, raw) < MIN_SANE_WPM:
                 self._save_debug(prepped, raw, "second")
                 self._key_for(prepped).unlink(missing_ok=True)
