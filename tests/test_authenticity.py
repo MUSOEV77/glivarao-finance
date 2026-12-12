@@ -112,7 +112,7 @@ def test_telegram_routing_and_unauthorized(settings, store):
 # ---------------------------------------------------------------- 3: formats
 def test_every_format_has_its_own_structure_and_opening():
     b = brief()
-    ours = {k for k in FORMATS if k != "money_story"}            # money_story needs a documented story on file
+    ours = {k for k in FORMATS if k not in ("money_story", "you_story")}  # story on file / chosen by hand only
     assert set(eligible(b)) == ours
     scripts = {k: write_long_format(b, k, TAKE) for k in ours}
     structures = {k: tuple(originality.structure_of(s)) for k, s in scripts.items()}
