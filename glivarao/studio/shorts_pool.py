@@ -300,18 +300,46 @@ PILLAR = {
         "two-account-system", "true-cost-of-a-car")},
     **{s: "taxes" for s in (
         "tax-refund", "side-income-taxes", "estimated-taxes", "w4-withholding", "tax-bracket-myth",
-        "standard-vs-itemized", "eitc-check", "irs-free-file", "tax-refund-advance")},
+        "standard-vs-itemized", "eitc-check", "irs-free-file", "tax-refund-advance", "standard-deduction-2027")},
     **{s: "retire" for s in (
         "hsa-triple-tax", "social-security-age", "employer-match", "compound-interest-start", "index-fund-basics",
         "fear-of-investing", "selling-in-panic", "net-worth-check", "roth-vs-traditional-401k", "vesting-schedule",
         "401k-loan-risk", "old-401k-rollover", "expense-ratio-cost", "target-date-funds", "dollar-cost-averaging",
-        "rule-of-72")},
+        "rule-of-72", "401k-limit-2027", "social-security-cola-2027")},
     **{s: "scams" for s in (
         "credit-freeze", "phishing-bank-scam", "identity-theft-signs", "irs-phone-scam", "gift-card-scam",
         "zelle-scam", "fake-check-job-scam")},
     **{s: "economy" for s in ("tbills-ibonds", "cpi-100", "fdic-limit", "fed-rate-and-your-card",
                               "inflation-and-cash", "recession-checklist")},
 }
+# "New numbers for 2027" (official, announced Oct-Nov 2026): searched NOW, like the Bronze-vs-Silver Short that
+# was the only one to take off (a choice people make this week). Checked 2026-12-12 on irs.gov and ssa.gov.
+IRS_2027_401K = "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+IRS_2027_TAX = ("https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-"
+                "continue-to-benefit-from-the-working-families-tax-cuts")
+SSA_COLA_2027 = "https://www.ssa.gov/news/en/mip/2026-10-01-f.html"
+NEW_2027 = [
+    T("401k-limit-2027", "The 401(k) limit rises to $25,500 in 2027",
+      "New year, new limit: up $1,000 from $24,500; the IRA limit stays $7,500. Raise your payroll contribution "
+      "for January before you forget", "Decision-making and money",
+      [F("The 401(k) contribution limit for 2027 is $25,500, up from $24,500 for 2026 (IRS).", "IRS",
+         IRS_2027_401K, "25,500"),
+       F("The limit on annual contributions to an IRA remains $7,500 for 2027 (IRS).", "IRS", IRS_2027_401K,
+         "7,500")]),
+    T("social-security-cola-2027", "Social Security checks rise 3.6% in January 2027",
+      "The 2027 COLA is 3.6%: about $75 a month more for the average retiree, starting in January; check your "
+      "notice in your my Social Security account", "Decision-making and money",
+      [F("Social Security benefits will increase 3.6 percent in 2027; on average, retirement benefits will "
+         "increase by about $75 per month starting in January (SSA).", "Social Security Administration",
+         SSA_COLA_2027, "3.6 percent")]),
+    T("standard-deduction-2027", "The 2027 standard deduction: $16,600 single, $33,200 married",
+      "For tax year 2027 the standard deduction rises to $16,600 for singles and $33,200 for married couples "
+      "filing jointly (returns filed in 2028); most Americans take it instead of itemizing",
+      "Decision-making and money",
+      [F("For tax year 2027 the standard deduction rises to $16,600 for single taxpayers and $33,200 for married "
+         "couples filing jointly (IRS).", "IRS", IRS_2027_TAX, "16,600")]),
+]
+POOL += NEW_2027
 _ALL_TOPICS = list(POOL)
 
 # Shorts are ONLY about the 5 long-video topics (your choice, 2026-12-06), so every Short leads to a long video.
@@ -335,7 +363,7 @@ LONG_TOPIC = {
         "employer-match", "roth-vs-traditional-401k", "vesting-schedule", "401k-loan-risk", "old-401k-rollover",
         "expense-ratio-cost", "target-date-funds", "dollar-cost-averaging", "rule-of-72", "compound-interest-start",
         "index-fund-basics", "fear-of-investing", "selling-in-panic", "hsa-triple-tax", "tax-bracket-myth",
-        "social-security-age")},
+        "social-security-age", "401k-limit-2027", "social-security-cola-2027", "standard-deduction-2027")},
     **{s: "why-houses-expensive" for s in (
         "pmi-basics", "closing-costs", "rent-vs-buy", "15-vs-30-year", "mortgage-rate-1pct", "escrow-taxes-insurance",
         "home-maintenance-cost", "preapproval-vs-prequal", "extra-principal", "first-time-buyer-help",
@@ -348,7 +376,10 @@ OFF = {"aca-dec-15"}
 POOL = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and t.slug in PILLAR and LONG_TOPIC[t.slug] not in OFF]
 # Timely topics: searched NOW (a deadline), so they go FIRST until a few days before it, then they stop.
 # ACA Tax Credit was the one video that got search clicks (11% CTR from search), and Dec 15 is the deadline.
-TIMELY = {"aca-dec-15": date(2026, 12, 12)}
+TIMELY = {"aca-dec-15": date(2026, 12, 14)}       # Dec 15 is the HealthCare.gov deadline for Jan 1 coverage
+# Single timely topics (the slug, not a whole long topic): first in line until the date.
+TIMELY_SLUGS = {"401k-limit-2027": date(2027, 1, 31), "social-security-cola-2027": date(2027, 1, 31),
+                "standard-deduction-2027": date(2027, 1, 31)}
 _TIMELY_TOPICS = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and LONG_TOPIC[t.slug] in TIMELY]
 
 
@@ -363,7 +394,8 @@ HOST_TAKES = {
 
 
 def timely(day: date) -> list:
-    return [t for t in _TIMELY_TOPICS if LONG_TOPIC[t.slug] in TIMELY and day <= TIMELY[LONG_TOPIC[t.slug]]]
+    return ([t for t in _TIMELY_TOPICS if LONG_TOPIC[t.slug] in TIMELY and day <= TIMELY[LONG_TOPIC[t.slug]]]
+            + [t for t in POOL if t.slug in TIMELY_SLUGS and day <= TIMELY_SLUGS[t.slug]])
 
 
 def long_topic(topic_key: str) -> str | None:

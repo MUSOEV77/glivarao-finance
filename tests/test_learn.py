@@ -156,13 +156,14 @@ def _no_timely(monkeypatch, request):
 
 
 
-def test_timely_aca_shorts_go_first_until_dec_12_then_stop(store):
+def test_timely_aca_shorts_go_first_until_dec_14_then_stop(store):
     from datetime import date as d
 
     t = P.next_topic(store, d(2026, 12, 7))
-    assert P.LONG_TOPIC[t.slug] == "aca-dec-15"
-    t2 = P.next_topic(store, d(2026, 12, 13))
-    assert P.LONG_TOPIC[t2.slug] != "aca-dec-15"
+    assert t.slug in P.TIMELY_SLUGS or P.LONG_TOPIC[t.slug] == "aca-dec-15"     # timely topics first
+    assert any(P.LONG_TOPIC[x.slug] == "aca-dec-15" for x in P.timely(d(2026, 12, 14)))
+    assert not any(P.LONG_TOPIC[x.slug] == "aca-dec-15" for x in P.timely(d(2026, 12, 15)))
+    assert {x.slug for x in P.timely(d(2027, 1, 10))} == set(P.TIMELY_SLUGS)
 
 
 def test_question_hook_gets_a_loop_back_line_too():
