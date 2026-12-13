@@ -1143,6 +1143,54 @@ def cmd_events(args, s):
         print(f"{e['at']}  {e['from_status']:>18s} -> {e['to_status']:<18s} {e['detail']}")
 
 
+
+def _biz_dir(s):
+    return s.output_dir / "bizauto" / "pilot"
+
+
+def cmd_bizauto_n8n_files(args, s):
+    """Write the demo workflow + credential files for deploy/install-bizauto.sh (credential: owner-only)."""
+    from .bizauto.n8n_demo import DEMO_MODEL_DEFAULT, write_import_files
+    from .scriptgen.backends import WriterUnavailable, openrouter_chat
+
+    model = DEMO_MODEL_DEFAULT
+    try:                                   # the cheap Claude model if OpenRouter has it, else the configured one
+        openrouter_chat(s, "Reply OK.", "OK?", max_tokens=5, model=model, attempts=2)
+    except WriterUnavailable:
+        model = s.openrouter_model
+    wf, cred = write_import_files(Path(args.out), s.openrouter_api_key, model)
+    print(f"demo workflow model: {model}\nwritten: {wf} and {cred} (delete after import)")
+
+
+def cmd_bizauto_record(args, s):
+    """Record the real n8n demo (headless browser, 1920x1080). Free."""
+    from .bizauto.record import record
+
+    info = record(_biz_dir(s) / "recording", Path("secrets/n8n_owner.json").resolve())
+    ok = [x["step"] for x in info["steps"] if x["ok"]]
+    bad = [f"{x['step']} ({x['note']})" for x in info["steps"] if not x["ok"]]
+    print(f"recorded {info['duration']:.0f} s of real screen; steps ok: {', '.join(ok)}")
+    if bad:
+        print("steps skipped: " + "; ".join(bad))
+    print(f"AI answers read back: {len(info['results'])}; key check: {info['leak_check']}")
+
+
+def cmd_bizauto_pilot(args, s):
+    """Storyboard + voice + edit + 3 Shorts + 2 thumbnails + QC + costs, then Telegram. Never uploads."""
+    from .bizauto.pilot import build, send_review
+
+    out = _biz_dir(s)
+    if args.rescript and (out / "storyboard.json").exists():
+        (out / "storyboard.json").unlink()
+    report = build(s, _store(s), out)
+    print("\n".join(report["qc"]))
+    print("cost:", report["costs_usd"])
+    if report["notes"]:
+        print("problems:\n" + "\n".join(report["notes"]))
+    if not args.no_telegram:
+        send_review(s, out, report)
+        print("sent to Telegram for review (nothing uploaded)")
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="glivarao", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("-v", "--verbose", action="store_true")
@@ -1258,6 +1306,15 @@ def main(argv=None):
     rr.add_argument("--no-telegram", action="store_true")
     rr.add_argument("--workers", type=int)
     rr.set_defaults(fn=cmd_retry_rejected)
+    bz = sub.add_parser("bizauto-n8n-files", help="(AI automation pilot) write n8n import files")
+    bz.add_argument("--out", required=True)
+    bz.set_defaults(fn=cmd_bizauto_n8n_files)
+    bz = sub.add_parser("bizauto-record", help="(AI automation pilot) record the real n8n demo, free")
+    bz.set_defaults(fn=cmd_bizauto_record)
+    bz = sub.add_parser("bizauto-pilot", help="(AI automation pilot) make the pilot video + 3 Shorts; never uploads")
+    bz.add_argument("--no-telegram", action="store_true")
+    bz.add_argument("--rescript", action="store_true", help="write a new storyboard (paid) instead of reusing it")
+    bz.set_defaults(fn=cmd_bizauto_pilot)
     tr = sub.add_parser("thumb-remake", help="make a video's thumbnail(s) again and send them to Telegram")
     tr.add_argument("job_id")
     tr.add_argument("--text", default="", help="your own thumbnail headline, e.g. \"Don't Buy Yet.\"")
