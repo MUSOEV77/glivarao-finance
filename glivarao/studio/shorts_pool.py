@@ -297,7 +297,7 @@ PILLAR = {
         "budget-50-30-20", "zero-based-budget", "paycheck-to-paycheck", "raise-to-savings", "impulse-24h-rule",
         "sale-psychology", "anchoring-prices", "mental-accounting", "sunk-cost", "keeping-up", "bank-fees-check",
         "rent-30-percent", "bill-negotiation", "cash-envelope", "no-spend-week", "grocery-unit-price",
-        "two-account-system", "true-cost-of-a-car")},
+        "two-account-system", "true-cost-of-a-car", "minimum-wage-2027")},
     **{s: "taxes" for s in (
         "tax-refund", "side-income-taxes", "estimated-taxes", "w4-withholding", "tax-bracket-myth",
         "standard-vs-itemized", "eitc-check", "irs-free-file", "tax-refund-advance", "standard-deduction-2027")},
@@ -305,7 +305,7 @@ PILLAR = {
         "hsa-triple-tax", "social-security-age", "employer-match", "compound-interest-start", "index-fund-basics",
         "fear-of-investing", "selling-in-panic", "net-worth-check", "roth-vs-traditional-401k", "vesting-schedule",
         "401k-loan-risk", "old-401k-rollover", "expense-ratio-cost", "target-date-funds", "dollar-cost-averaging",
-        "rule-of-72", "401k-limit-2027", "social-security-cola-2027")},
+        "rule-of-72", "401k-limit-2027", "social-security-cola-2027", "hsa-limit-2027", "medicare-part-b-2027")},
     **{s: "scams" for s in (
         "credit-freeze", "phishing-bank-scam", "identity-theft-signs", "irs-phone-scam", "gift-card-scam",
         "zelle-scam", "fake-check-job-scam")},
@@ -318,6 +318,9 @@ IRS_2027_401K = "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-
 IRS_2027_TAX = ("https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-"
                 "continue-to-benefit-from-the-working-families-tax-cuts")
 SSA_COLA_2027 = "https://www.ssa.gov/news/en/mip/2026-10-01-f.html"
+IRS_HSA_2027 = "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf"
+CMS_PARTB_2027 = "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"
+CA_MW_2027 = "https://www.gov.ca.gov/2026/07/31/governor-newsom-announces-california-will-raise-statewide-minimum-wage/"
 NEW_2027 = [
     T("401k-limit-2027", "The 401(k) limit rises to $25,500 in 2027",
       "New year, new limit: up $1,000 from $24,500; the IRA limit stays $7,500. Raise your payroll contribution "
@@ -338,6 +341,24 @@ NEW_2027 = [
       "Decision-making and money",
       [F("For tax year 2027 the standard deduction rises to $16,600 for single taxpayers and $33,200 for married "
          "couples filing jointly (IRS).", "IRS", IRS_2027_TAX, "16,600")]),
+    T("hsa-limit-2027", "HSA limit 2027: $4,500 single, $9,000 family",
+      "If you have a high-deductible health plan, you can put more in your HSA in 2027: $4,500 for self-only, "
+      "$9,000 for family (55+ adds $1,000). Update your payroll amount in January", "Decision-making and money",
+      [F("For 2027 the HSA contribution limit is $4,500 for self-only coverage and $9,000 for family coverage, "
+         "up from $4,400 and $8,750 in 2026 (IRS Rev. Proc. 2026-24).", "IRS", IRS_HSA_2027, "4,500")]),
+    T("medicare-part-b-2027", "Medicare Part B rises to $209.40 a month in 2027",
+      "Part B goes up $6.50 to $209.40 a month and usually comes out of the Social Security check, so part of the "
+      "3.6% raise is gone before you see it; the deductible rises to $292", "Decision-making and money",
+      [F("The standard Medicare Part B premium will be $209.40 a month in 2027, up $6.50 from $202.90 in 2026, and "
+         "the annual Part B deductible will be $292, up from $283 (CMS).", "CMS", CMS_PARTB_2027, "209.40"),
+       F("Social Security benefits will increase 3.6 percent in 2027 (SSA).", "Social Security Administration",
+         SSA_COLA_2027, "3.6 percent")]),
+    T("minimum-wage-2027", "California's minimum wage rises to $17.40 on January 1, 2027",
+      "California goes to $17.40 an hour on January 1, 2027, up from $16.90, while the federal minimum is still "
+      "$7.25. If you get a raise, send the extra to savings before you get used to it", "Decision-making and money",
+      [F("California's statewide minimum wage will increase to $17.40 an hour on January 1, 2027; the federal "
+         "minimum wage is $7.25 an hour (Office of the Governor of California).", "Office of the Governor of "
+         "California", CA_MW_2027, "17.40")]),
 ]
 POOL += NEW_2027
 _ALL_TOPICS = list(POOL)
@@ -358,12 +379,13 @@ LONG_TOPIC = {
         "emergency-fund-first-500", "high-yield-savings", "fdic-limit", "sinking-funds", "pay-yourself-first",
         "two-account-system", "bank-fees-check", "overdraft-fees", "inflation-and-cash", "recession-checklist",
         "paycheck-to-paycheck", "no-spend-week", "raise-to-savings", "budget-50-30-20", "zero-based-budget",
-        "subscription-creep")},
+        "subscription-creep", "minimum-wage-2027")},
     **{s: "roth-ira-vs-401k" for s in (
         "employer-match", "roth-vs-traditional-401k", "vesting-schedule", "401k-loan-risk", "old-401k-rollover",
         "expense-ratio-cost", "target-date-funds", "dollar-cost-averaging", "rule-of-72", "compound-interest-start",
         "index-fund-basics", "fear-of-investing", "selling-in-panic", "hsa-triple-tax", "tax-bracket-myth",
-        "social-security-age", "401k-limit-2027", "social-security-cola-2027", "standard-deduction-2027")},
+        "social-security-age", "401k-limit-2027", "social-security-cola-2027", "standard-deduction-2027",
+        "hsa-limit-2027", "medicare-part-b-2027")},
     **{s: "why-houses-expensive" for s in (
         "pmi-basics", "closing-costs", "rent-vs-buy", "15-vs-30-year", "mortgage-rate-1pct", "escrow-taxes-insurance",
         "home-maintenance-cost", "preapproval-vs-prequal", "extra-principal", "first-time-buyer-help",
@@ -379,7 +401,8 @@ POOL = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and t.slug in PILLAR and 
 TIMELY = {"aca-dec-15": date(2026, 12, 14)}       # Dec 15 is the HealthCare.gov deadline for Jan 1 coverage
 # Single timely topics (the slug, not a whole long topic): first in line until the date.
 TIMELY_SLUGS = {"401k-limit-2027": date(2027, 1, 31), "social-security-cola-2027": date(2027, 1, 31),
-                "standard-deduction-2027": date(2027, 1, 31)}
+                "standard-deduction-2027": date(2027, 1, 31), "hsa-limit-2027": date(2027, 1, 31),
+                "medicare-part-b-2027": date(2027, 1, 31), "minimum-wage-2027": date(2027, 1, 10)}
 _TIMELY_TOPICS = [t for t in _ALL_TOPICS if t.slug in LONG_TOPIC and LONG_TOPIC[t.slug] in TIMELY]
 
 
@@ -484,7 +507,7 @@ def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
     for pool in ([t for t in ok if t.category not in avoid_cat], ok):
         if pool:
             order = POOL + now
-            return sorted(pool, key=lambda t: (turn(t), t.slug not in hot, LONG_TOPIC.get(t.slug) not in win,
+            return sorted(pool, key=lambda t: (t.slug not in hot, turn(t), LONG_TOPIC.get(t.slug) not in win,
                                                not t.facts, gen.get(t.slug, ""), order.index(t)))[0]
     return None
 
