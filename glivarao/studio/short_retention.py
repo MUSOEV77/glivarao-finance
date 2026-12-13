@@ -43,8 +43,9 @@ def _keys(s: str) -> set[str]:
     return {x.strip(".,") for x in w if len(x.strip(".,")) >= 4 and x.strip(".,") not in STOP} | nums
 
 
-def issues(script) -> list[str]:
-    """Retention errors for a Short (empty for long videos)."""
+def issues(script, timely: bool = False) -> list[str]:
+    """Retention errors for a Short (empty for long videos). timely = news of the week (a new limit, a deadline):
+    the big number IS the news, so a big-number opener is allowed."""
     if script.format != "short":
         return []
     s = spoken(script)
@@ -56,7 +57,7 @@ def issues(script) -> list[str]:
     if not HOOK.search(first):
         out.append(f"first sentence has no number, mistake, warning, comparison or question: \"{first[:70]}\"")
     new_number = re.search(r"\b20\d\d\b", script.title or "")   # "the 2027 limit is $25,500": the number IS the news
-    if BIG.search(first) and not SMALL.search(first) and not new_number:   # 2026-12-06: "$101,744" openers flop
+    if BIG.search(first) and not SMALL.search(first) and not new_number and not timely:   # 2026-12-06: "$101,744" openers flop
         out.append(f"opens with a big abstract number ({BIG.search(first).group(0)}): start from a small everyday "
                    f"amount the viewer pays (a $5 coffee, a $35 fee) and reveal the big total later")
     if not any(LOOP.search(x) for x in s[:2]):

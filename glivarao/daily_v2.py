@@ -601,7 +601,7 @@ def _produce_job(job, script, sim, brief, creator, writer, paid, card, item, rep
         if pool:
             from .studio.short_retention import issues as _short_ret
 
-            report_c.errors += [f"Short retention: {i}" for i in _short_ret(script)]
+            report_c.errors += [f"Short retention: {i}" for i in _short_ret(script, timely=brief.timely)]
         if not ok:
             report_c.errors.append(f"Finance-only gate failed: {why}")
         if not sim.ok:

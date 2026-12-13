@@ -371,3 +371,15 @@ def test_recheck_rejected_before_and_after(settings, store):
     assert r["before"] == 2
     assert not any("hook" in e or "1.5 s" in e or "Word count" in e for e in rows[ids[0]]["after"]), rows[ids[0]]
     assert any("1.5 s" in e or "hook" in e for e in rows[ids[1]]["after"])
+
+
+def test_timely_short_may_open_with_the_big_news_number():
+    from types import SimpleNamespace as NS
+
+    from glivarao.studio.short_retention import issues
+
+    sc = NS(format="short", title="ACA help ends soon",
+            scenes=[NS(narration="You could lose $1,350 in help. But here's why. Check HealthCare.gov now. "
+                                 "Don't lose that $1,350.")])
+    assert any("big abstract number" in i for i in issues(sc))
+    assert not any("big abstract number" in i for i in issues(sc, timely=True))
