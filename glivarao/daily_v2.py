@@ -7,6 +7,7 @@ NEVER uploads, publishes or schedules anything on YouTube. Paid APIs are used on
 from __future__ import annotations
 
 import json
+import os
 import re
 import logging
 from dataclasses import dataclass, field
@@ -697,7 +698,9 @@ def make_pool_shorts(settings: Settings, store: JobStore, n: int, today: date, s
         t = shorts_pool.next_topic(store, today, tuple(taken))
         if t is None:
             free = shorts_pool.free_count(store, today)
-            why = ("Shorts pool: no topic free (all approved in the last 60 days or waiting in review)" if not free
+            why = ("Shorts pool: no news-of-the-week topic free today (evergreen Shorts are off; nothing spent)"
+                   if os.environ.get("SHORTS_TIMELY_ONLY", "1") != "0" else
+                   "Shorts pool: no topic free (all approved in the last 60 days or waiting in review)" if not free
                    else f"Shorts pool: {free} free topic(s) already tried in this run")
             result.note = (result.note + "; " if result.note else "") + why
             break

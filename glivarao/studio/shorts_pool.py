@@ -6,6 +6,7 @@ writer then uses no statistics (only labeled worked examples), and they come aft
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass, field
 from datetime import date, timedelta
 
@@ -489,6 +490,8 @@ def next_topic(store, day: date, taken: tuple = ()) -> PoolTopic | None:
     now = timely(day)
     ok = [t for t in POOL + now if u.get(t.slug, "") < cut and t.slug not in busy and t.slug not in taken]
     hot = {t.slug for t in now}
+    if os.environ.get("SHORTS_TIMELY_ONLY", "1") != "0":   # 2026-12-14 restart: only news-of-the-week Shorts
+        ok = [t for t in ok if t.slug in hot]
     try:                        # analytics: Shorts of the long topics whose Shorts get the most views go first
         from .learn import winner_topics
         win = winner_topics(store)

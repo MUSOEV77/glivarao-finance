@@ -241,3 +241,16 @@ def _no_timely(monkeypatch, request):
         from glivarao.studio import shorts_pool as _P
         monkeypatch.setattr(_P, "TIMELY", {})
 
+
+
+def test_timely_only_mode_never_picks_an_evergreen_topic(store, monkeypatch):
+    from datetime import date
+
+    from glivarao.studio import shorts_pool
+
+    monkeypatch.setenv("SHORTS_TIMELY_ONLY", "1")
+    hot = {t.slug for t in shorts_pool.timely(date(2026, 12, 14))}
+    t = shorts_pool.next_topic(store, date(2026, 12, 14))
+    assert t is not None and t.slug in hot
+    assert shorts_pool.next_topic(store, date(2027, 6, 1)) is None or \
+        shorts_pool.next_topic(store, date(2027, 6, 1)).slug in {x.slug for x in shorts_pool.timely(date(2027, 6, 1))}
