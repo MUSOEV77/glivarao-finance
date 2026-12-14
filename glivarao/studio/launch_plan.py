@@ -434,6 +434,50 @@ EXTRA: dict[int, LaunchVideo] = {v.n: v for v in [
                             "IRS", "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-"
                             "remains-7500", "25,500")],
                 publish_by="", format="you_story", affiliate="robo-advisor or brokerage"),
+    LaunchVideo(20, "scam-bank-call-story", "The bank call that empties your account: the imposter scam behind $3.5 billion",
+                "scams", True,
+                "SCAM ALERT (calm, protective, US adults 35-75): YOU story. Your phone shows your bank's name. A "
+                "polite 'fraud department' says your account was hacked and you must move your money to a 'safe "
+                "account' today. The twist: the safe account is the scammer's, and the call is the scam; people "
+                "are talked into moving money to 'protect' it. Second twist: the scammer knows real details about "
+                "you, so it feels real. What you do: hang up, call the number on the back of your card or on your "
+                "bank's website, never move money because a caller tells you to, report at ReportFraud.ftc.gov. "
+                "No fear-mongering; empower the viewer. Search title starts with 'Bank' or 'Scam'.",
+                [LaunchFact("People reported losing $3.5 billion to imposter scams in 2025, nearly three times the "
+                            "2020 figure; imposter scams were nearly one in three fraud reports (FTC, June 2026).",
+                            "FTC", "https://www.ftc.gov/node/333221", "3.5 billion"),
+                 LaunchFact("People reported losing nearly $1 billion to business impersonators in 2025, with the "
+                            "highest losses to bank impersonators; government impersonators took about $920 "
+                            "million (FTC).", "FTC", "https://www.ftc.gov/node/333221", "920 million"),
+                 LaunchFact("Scammers convince people to move money to 'protect' it, with losses often limited only "
+                            "by their available funds (FTC).", "FTC", "https://www.ftc.gov/node/333221", "protect"),
+                 LaunchFact("Total reported fraud losses in 2025 were about $16 billion, the highest on record and "
+                            "about 25% more than in 2024 (FTC).", "FTC", "https://www.ftc.gov/node/333221", "16 billion")],
+                publish_by="", format="you_story", affiliate="identity theft protection"),
+    LaunchVideo(21, "scam-ai-voice-family-story", "AI can now copy your family's voice: the call scammers make next",
+                "scams", True,
+                "SCAM ALERT (calm, protective, US families and grandparents): YOU story. Your phone rings, it is "
+                "your grandson's voice, panicked: an accident, jail, he needs money now and 'don't tell Mom'. The "
+                "twist: the voice was cloned by AI from a short clip posted online. Second twist: the urgency and "
+                "the secrecy ARE the warning signs, and odd payment requests (wire, crypto, gift cards). What you "
+                "do: slow down, hang up and call the person back on their usual number, check with another family "
+                "member, set a family code word this week, report at ReportFraud.ftc.gov. No fear-mongering. "
+                "Search title starts with 'AI voice' or 'Grandparent scam'.",
+                [LaunchFact("Some scammers use AI to clone a loved one's voice from a short audio clip, for example "
+                            "from content posted online (FTC).", "FTC",
+                            "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+                            "clone your loved one"),
+                 LaunchFact("FTC advice: don't trust the voice on the line; slow down, hang up or say you'll call "
+                            "right back, and check with another family member or friend (FTC).", "FTC",
+                            "https://consumer.ftc.gov/node/339263", "Slow down"),
+                 LaunchFact("Total fraud losses reported by adults 60 and over grew about fivefold, from about $600 "
+                            "million in 2020 to approximately $3 billion in 2025 (FTC).", "FTC",
+                            "https://www.ftc.gov/node/338049", "3 billion"),
+                 LaunchFact("Protect yourself in advance with a family code word only you and your family know, and "
+                            "ask the caller for it (LA County Consumer & Business Affairs).",
+                            "LA County DCBA", "https://dcba.lacounty.gov/front-page/scammers-use-ai-to-enhance-"
+                            "family-emergency-scams", "code word")],
+                publish_by="", format="you_story", affiliate="identity theft protection"),
 ]}
 
 
