@@ -23,14 +23,18 @@ class Topic:
 
 
 PILOT = Topic(
-    slug="email-autoreply-n8n",
-    title_idea="I built an AI that sorts customer emails and drafts the replies (n8n, self-hosted)",
-    angle=("A small business owner loses hours a week answering the same customer emails. We build a real n8n "
-           "workflow on our own server that reads incoming customer emails, sorts each one (question, booking, "
-           "complaint, refund, spam), flags the ones a human must handle, and drafts a short reply for the rest. "
-           "We run it live on three SAMPLE emails we wrote for a fictional dental office (say so plainly) and show "
-           "exactly what came back, what it cost, and where it falls short. Calm, practical, no hype."),
-    audience="US small-business owners and operators (dentists, salons, agencies, shops), 30-60, not programmers",
+    slug="dental-email-assistant",
+    title_idea="I Built an AI Email Assistant for a Dental Office (n8n + Claude)",
+    angle=("Channel: AI automation for US local service businesses (dental offices, salons). Business outcome first, "
+           "technology second. We ran a real n8n workflow on our own server over 18 SYNTHETIC test emails written "
+           "for a fictional dental office (Northside Dental; say plainly they are fake), including hard and "
+           "ambiguous cases. Claude sorted each email, flagged the ones a person must handle, and drafted the "
+           "rest; a final step scored every answer against an answer key. Show the score in the first 20 seconds, "
+           "then the front-desk problem, then the workflow, the live run, good answers AND mistakes, the real cost "
+           "and the limits. Nothing is ever sent automatically. A free workflow template is offered in the "
+           "description. Calm, practical, no hype."),
+    audience=("US owners and office managers of dental offices, salons and other local service businesses, 30-60, "
+              "not programmers"),
     facts=[
         Fact("A 2023 Slack survey found employees spend over 10 hours a week drafting emails, sending about 112 "
              "emails a week at roughly five minutes each.", "Slack survey via Fox News (Oct 13, 2023)",
@@ -45,7 +49,9 @@ PILOT = Topic(
              "updated.", "n8n documentation", "https://docs.n8n.io/choose-how-to-use-n8n"),
     ],
     limits=[
-        "The emails in the demo are samples we wrote for a fictional business, not real customers.",
+        "All 18 emails are synthetic tests we wrote for a fictional office; no real customers or patient data.",
+        "This setup is NOT HIPAA compliant; do not run real patient information through it without checking the "
+        "rules that apply to your office.",
         "The workflow DRAFTS replies; in this demo nothing is sent. Connecting Gmail or Outlook is a separate step "
         "and a human should approve replies at first.",
         "AI can misread an email or sound wrong; anything about money, complaints or medical questions goes to a "

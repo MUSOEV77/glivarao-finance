@@ -319,6 +319,18 @@ def concat(clips: list[Path], audio: Path, dst: Path, workdir: Path) -> Path:
     return dst
 
 
+def short_own(clips: list[Path], wav: Path, cues: list[tuple[float, float, str]], hook: str, dst: Path,
+              workdir: Path) -> Path:
+    """An independent Short: its own voice over re-used scene visuals (looped if the voice runs longer)."""
+    d = min(probe_duration(wav), 59.0)
+    lst = workdir / f"{dst.stem}_v.txt"
+    lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
+    visual = workdir / f"{dst.stem}_visual.mp4"
+    ff("-stream_loop", "-1", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav), "-t", f"{d:.3f}",
+       "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", str(visual))
+    return short_clip(visual, 0.0, d, cues, hook, dst, workdir)
+
+
 def short_clip(master: Path, start: float, end: float, cues: list[tuple[float, float, str]], hook: str,
                dst: Path, workdir: Path) -> Path:
     d = min(end - start, 59.0)

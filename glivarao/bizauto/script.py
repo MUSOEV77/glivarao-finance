@@ -37,9 +37,10 @@ SCHEMA = {"type": "object", "additionalProperties": False,
               "final_thumbnail": {"type": "integer"},
               "scenes": {"type": "array", "items": SCENE},
               "shorts": {"type": "array", "items": {
-                  "type": "object", "additionalProperties": False, "required": ["scenes", "hook_text", "title"],
+                  "type": "object", "additionalProperties": False,
+                  "required": ["scenes", "hook_text", "title", "script"],
                   "properties": {"scenes": {"type": "array", "items": {"type": "integer"}}, "hook_text": _str,
-                                 "title": _str}}}}}
+                                 "title": _str, "script": _str}}}}}
 
 SYSTEM = ("You are the head writer of a calm, credible American technology documentary channel about AI business "
           "automation for small-business owners. Natural spoken American English, like a smart friend who runs a "
@@ -81,13 +82,16 @@ HONEST LIMITATIONS (say each one somewhere, plainly):
 {_recording_block(rec)}
 
 STRUCTURE (section values, in this order; several scenes per section):
-1 hook (0-20 s): a concrete business problem or the surprising real result; no intro, no channel name.
+1 hook (0-20 s): THE RESULT FIRST: show the score screen (screen_step "open_score" or "result_scrolled" if recorded)
+  and say the real numbers (emails, correct, sent to a human, cost). No intro, no channel name.
 2 intro (20-60 s): what they will see and why it matters to their business.
-3 problem (1-2 min): the real cost of handling the same emails by hand (fact sheet numbers only).
+3 problem (1-2 min): the BUSINESS problem at a front desk (missed urgent emails, repeated questions, time), fact
+  sheet numbers only. Business outcomes before any software detail.
 4 solution (2-4 min): what n8n is, self-hosted vs cloud (fact sheet prices only), how the 4 steps work.
 5 demo (3-4 min): narrate the REAL screen step by step; every demo scene has visual "screen" and a screen_step from
   the list; say what is on screen right now; read out what the AI really answered.
-6 results (about 1 min): what it did well, what it did not, what the run cost (only if the run reported it).
+6 results (about 1 min): the real score, at least one real MISTAKE read out, what the run cost (only what the run
+  reported), and that a person still reviews every draft.
 7 conclusion (30-45 s): honest verdict and one relevant call to action (e.g. try it on 10 of your own emails, with
   a human approving replies).
 
@@ -101,8 +105,11 @@ sfx, transition, assets: short production notes. screen_step "" unless visual is
 TITLES: 3 variations (max 70 characters, honest, US search intent, no clickbait, no fake numbers) + final_title.
 THUMBNAILS: 2 concepts: text max 4 words, it must be literally true for THIS video (no promised savings or results the demo did not show); uses "screenshot" (real n8n canvas) or "stat"; final_thumbnail = 0 or 1.
 DESCRIPTION: 3 short paragraphs + "Sources:" lines with the fact-sheet URLs + "Sample emails are fictional." TAGS: 12.
-SHORTS: exactly 3, each = 2-4 consecutive scene numbers whose narration totals 20-45 seconds (50-110 words) and works
-alone; hook_text = max 6 words shown in the first 2 seconds; title max 60 characters."""
+SHORTS: exactly 3 INDEPENDENT clips, each with its OWN script (55-100 words, 20-40 seconds): a standalone hook in the
+first sentence, one idea, a clear conclusion in the last sentence; understandable without the long video; only facts
+from the fact sheet or the real run. scenes = 2-4 consecutive scene numbers whose VISUALS fit the script (they are
+re-edited under the new voice). hook_text = max 6 words shown in the first 2 seconds; title max 60 characters. Make
+the three different: the result, one email the AI must never answer alone, the real cost."""
     if fix:
         p += "\n\nYOUR PREVIOUS VERSION HAD THESE PROBLEMS. Fix all of them:\n" + "\n".join(f"- {x}" for x in fix)
     return p
@@ -139,7 +146,7 @@ def check(sb: dict, topic: Topic, rec: dict) -> list[str]:
             probs.append(f"scene {s['n']}: on_screen_text longer than 7 words")
     if sum(1 for s in scenes if s["section"] == "demo" and s["visual"] == "screen") < 5:
         probs.append("the demo needs at least 5 real screen scenes")
-    allowed = set()
+    allowed = _numbers(topic.angle)
     for f in topic.facts:
         allowed |= _numbers(f.text)
     allowed |= _numbers(json.dumps(rec.get("results") or "")) | _numbers(rec.get("result_panel", "")[:4000])
@@ -153,9 +160,16 @@ def check(sb: dict, topic: Topic, rec: dict) -> list[str]:
         probs.append("exactly 3 shorts are needed")
     by_n = {s["n"]: s for s in scenes}
     for k, sh in enumerate(shorts, 1):
-        w = sum(len(by_n[n]["narration"].split()) for n in sh["scenes"] if n in by_n)
-        if not 50 <= w <= 115 or any(n not in by_n for n in sh["scenes"]):
-            probs.append(f"short {k}: scenes {sh['scenes']} give {w} words; need 50-110 words of existing scenes")
+        w = len(sh.get("script", "").split())
+        if not 50 <= w <= 105:
+            probs.append(f"short {k}: its own script is {w} words; it must be 55-100 words")
+        if any(n not in by_n for n in sh["scenes"]):
+            probs.append(f"short {k}: scenes {sh['scenes']} are not all existing scene numbers")
+        if HYPE.search(sh.get("script", "")):
+            probs.append(f"short {k}: hype wording")
+        for n in _numbers(sh.get("script", "")):
+            if n not in allowed and n.rstrip("%") not in allowed and n.lstrip("$") not in allowed:
+                probs.append(f"short {k}: number {n} is not in the fact sheet or the real run")
         if sh["scenes"] != list(range(sh["scenes"][0], sh["scenes"][0] + len(sh["scenes"]))) if sh["scenes"] else True:
             probs.append(f"short {k}: scenes must be consecutive")
     if len(sb.get("titles", [])) != 3 or len(sb.get("thumbnails", [])) != 2:

@@ -9,7 +9,8 @@ from glivarao.bizauto.record import _unflatten
 def test_workflow_is_importable_and_never_holds_the_key():
     wf = n8n_demo.workflow("anthropic/claude-x")
     names = [n["name"] for n in wf["nodes"]]
-    assert wf["id"] == n8n_demo.WORKFLOW_ID and len(names) == 4
+    assert wf["id"] == n8n_demo.WORKFLOW_ID and len(names) == 5 and len(n8n_demo.SAMPLE_EMAILS) == 18
+    assert all(e["from"].endswith("@example.com") for e in n8n_demo.SAMPLE_EMAILS)   # synthetic only
     assert all(a in wf["connections"] for a in names[:-1])
     body = wf["nodes"][2]["parameters"]["jsonBody"]
     assert body.count("{{") == 1 and body.count("}}") == 1 and "sk-" not in json.dumps(wf)
@@ -37,7 +38,8 @@ def _sb(words_per_scene=45, numbers=""):
                        "on_screen_text": "", "narration": ("word " * (words_per_scene - 1)) + "end" + numbers,
                        "sfx": "", "transition": "", "assets": "", "diagram_nodes": []})
     return {"titles": ["a", "b", "c"], "thumbnails": [{"text": "a b", "concept": "", "uses": "stat"}] * 2,
-            "scenes": scenes, "shorts": [{"scenes": [1, 2], "hook_text": "x", "title": "t"}] * 3}
+            "scenes": scenes,
+            "shorts": [{"scenes": [1, 2], "hook_text": "x", "title": "t", "script": "word " * 70}] * 3}
 
 
 REC = {"steps": [{"step": "open_result", "t": 0, "ok": True, "note": ""}], "results": []}

@@ -124,13 +124,17 @@ def build(settings, store, out: Path, topic: Topic = PILOT, chat=None, narrator=
     (out / "long_captions.srt").write_text(R.srt(sub_cues))
 
     shorts = []
+    clip_of = {s["n"]: c for s, c in zip(scenes, clips)}
     for k, sh in enumerate(sb["shorts"][:3], 1):
         try:
-            a, b = tl.span(sh["scenes"])
-            sc = [(x, y, c) for x0, y0, line in cues_all if a <= x0 < b for x, y, c in _split_cue(x0, y0, line, 4)]
-            p = R.short_clip(master, a, b, sc, sh["hook_text"], out / f"short_{k}.mp4", work)
+            audio, cues = voice(sh["script"])
+            wav_k = R.write_wav(np.concatenate([audio, np.zeros(int(0.4 * voice.sr), np.float32)]), voice.sr,
+                                work / f"short_{k}.wav")
+            sc = [x for a, b, line in cues for x in _split_cue(a, b, line, 4)]
+            p = R.short_own([clip_of[n] for n in sh["scenes"] if n in clip_of], wav_k, sc, sh["hook_text"],
+                            out / f"short_{k}.mp4", work)
             shorts.append({"file": p.name, "title": sh["title"], "seconds": round(R.probe_duration(p), 1),
-                           "scenes": sh["scenes"]})
+                           "scenes": sh["scenes"], "script": sh["script"]})
         except Exception as exc:  # noqa: BLE001
             notes.append(f"short {k}: {type(exc).__name__}: {str(exc)[:140]}")
 
@@ -142,7 +146,7 @@ def build(settings, store, out: Path, topic: Topic = PILOT, chat=None, narrator=
         thumbs.append(R.thumbnail(th["text"], th["uses"], canvas, out / f"thumbnail_{k}.jpg",
                                   "" if th["uses"] == "screenshot" else stat_line).name)
 
-    demo_cost = sum(float(r.get("cost_usd") or 0) for r in rec.get("results") or [])
+    demo_cost = sum(float(r.get("cost_usd") or 0) for r in rec.get("results") or [] if "SCORE" not in r)
     report = {
         "final_title": sb["final_title"], "titles": sb["titles"], "description": sb["description"],
         "credits": credits, "tags": sb["tags"], "thumbnails": thumbs, "final_thumbnail": sb["final_thumbnail"] + 1,

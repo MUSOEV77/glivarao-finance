@@ -102,7 +102,7 @@ def run_demo(rec: Recorder) -> None:
     rec.dwell(2)
     rec.mark("canvas", "whole workflow, before the run")
     for name in ("When clicking 'Execute workflow'", "New customer emails (samples)", "AI: sort + draft reply",
-                 "Read the AI answer"):
+                 "Read the AI answer", "Score vs answer key"):
         c = rec.node_center(name)
         if c:
             rec.glide(*c, steps=60)
@@ -143,6 +143,11 @@ def run_demo(rec: Recorder) -> None:
         rec.dwell(3)
         rec.mark("run_done", "finished" if done else "no success message seen within 90 s", ok=done)
 
+    if rec.try_("open_score", lambda: rec.open_node("Score vs answer key"),
+                "the score: correct categories, human flags, total cost"):
+        rec.dwell(10)
+        rec.dismiss()
+        rec.dwell(1.5)
     if rec.try_("open_result", lambda: rec.open_node("Read the AI answer"), "the AI's answers, one row per email"):
         rec.dwell(4)
         for label in ("JSON", "Table"):
@@ -155,9 +160,9 @@ def run_demo(rec: Recorder) -> None:
             except Exception:  # noqa: BLE001
                 pass
         rec.dwell(8)
-        for _ in range(4):
+        for _ in range(8):
             p.mouse.wheel(0, 350)
-            rec.dwell(5)
+            rec.dwell(4)
         rec.mark("result_scrolled", "all three answers")
         try:
             (rec.out / "result_panel.txt").write_text(p.locator("body").inner_text()[:20000])
@@ -204,8 +209,13 @@ def fetch_results(page) -> list[dict]:
         d = page.request.get(f"{BASE}/rest/executions/{ex_id}").json().get("data", {})
         data = d.get("data")
         data = _unflatten(data) if isinstance(data, str) else data
-        run = data["resultData"]["runData"]["Read the AI answer"][-1]
-        return [it["json"] for it in run["data"]["main"][0]]
+        rd = data["resultData"]["runData"]
+        rows = [it["json"] for it in rd["Read the AI answer"][-1]["data"]["main"][0]]
+        try:
+            rows.append({"SCORE": rd["Score vs answer key"][-1]["data"]["main"][0][0]["json"]})
+        except (KeyError, IndexError):
+            pass
+        return rows
     except Exception as exc:  # noqa: BLE001
         log.warning("could not read the run's results from n8n: %s", type(exc).__name__)
         return []
