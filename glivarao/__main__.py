@@ -228,6 +228,24 @@ def cmd_voice_audition(args, s):
         print(f"sent {voice_audition.send_samples(s, results)} samples to Telegram")
 
 
+def cmd_voice_rank(args, s):
+    """Rank Gemini voices for Rise & Ruin and Scam Signal by clarity (transcript vs script); nothing is locked."""
+    from .studio import voice_rank
+    from .studio.pause import guard
+
+    guard(s, "voice rank")
+    chans = [args.channel] if args.channel else list(voice_rank.CHANNELS)
+    report = voice_rank.run(s, Path(s.output_dir) / "voice_rank", chans)
+    for ch, rows in report.items():
+        print(voice_rank.CHANNELS[ch]["name"])
+        for r in rows:
+            print("  " + (f"{r['voice']:11s} {100 - r['wer'] * 100:.0f}% exact, {r['wpm']} wpm, missed {r['missed']}"
+                          if "path" in r else f"{r['voice']:11s} FAILED: {r['error']}"))
+    if not args.no_telegram:
+        voice_rank.send(s, report)
+        print("sent to Telegram")
+
+
 def cmd_voice_pick(args, s):
     """Lock a voice from the last audition (same as tapping its button in Telegram)."""
     from .studio import voice_audition
@@ -1398,6 +1416,10 @@ def main(argv=None):
     va.add_argument("voices", nargs="*", help="default: Puck Sadachbia Fenrir Achird Charon")
     va.add_argument("--no-telegram", action="store_true")
     va.set_defaults(fn=cmd_voice_audition)
+    vr = sub.add_parser("voice-rank", help="rank voices for the new channels by clarity (no lock)")
+    vr.add_argument("--channel", choices=["rise", "scam"])
+    vr.add_argument("--no-telegram", action="store_true")
+    vr.set_defaults(fn=cmd_voice_rank)
     vp = sub.add_parser("voice-pick", help="lock a voice from the last audition")
     vp.add_argument("voice")
     vp.set_defaults(fn=cmd_voice_pick)
