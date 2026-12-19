@@ -78,3 +78,22 @@ def test_music_upload_saved_to_channel_library(tmp_path):
     assert _music_upload(msg, "shield", s, C()) == "music_saved"
     assert (tmp_path / "data" / "music" / "shield" / "Dark Cinematic.mp3").exists()
     assert _music_upload({"audio": {"file_id": "f"}}, "", s, C()) is None          # no caption: not music
+
+
+def test_audio_must_be_public_domain(monkeypatch, tmp_path):
+    from glivarao.doc import commons
+
+    class R:
+        def __init__(self, pages): self.pages = pages
+        def raise_for_status(self): pass
+        def json(self): return {"query": {"pages": self.pages}}
+
+    def page(lic, title="File:Gymnopedie No 1.ogg"):
+        return {"1": {"index": 1, "title": title, "imageinfo": [{"url": "https://x/a.ogg", "mime": "application/ogg",
+                "duration": 200, "extmetadata": {"LicenseShortName": {"value": lic}}}]}}
+
+    class S:
+        def __init__(self, lic): self.lic = lic
+        def get(self, url, **kw): return R(page(self.lic)) if "api.php" in url else type("D", (), {"content": b"x", "raise_for_status": lambda s: None})()
+    assert commons.fetch_audio("Satie", ["gymnop"], tmp_path, session=S("CC BY-SA 4.0")) is None
+    assert commons.fetch_audio("Satie", ["gymnop"], tmp_path, session=S("Public domain"))["license"] == "Public domain"

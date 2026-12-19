@@ -97,4 +97,43 @@ def fetch(queries: list[str], cache: Path, avoid: set[str] | None = None, sessio
     return None
 
 
-__all__ = ["search", "fetch", "usable", "credit"]
+PD_LICENSE = re.compile(r"^(public domain|pd\b|pd-|cc0)", re.I)
+
+
+def fetch_audio(query: str, must: list[str], cache: Path, min_seconds: float = 90, session=None) -> dict | None:
+    """A public-domain / CC0 music recording from Wikimedia Commons (e.g. Musopen's free classical recordings).
+    Only PD/CC0 (no attribution needed, no licence conditions); title must contain one of `must`."""
+    http = session or requests.Session()
+    cache.mkdir(parents=True, exist_ok=True)
+    try:
+        r = http.get(API, params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
+            "gsrsearch": f"{query} filetype:audio", "prop": "imageinfo",
+            "iiprop": "url|extmetadata|size|mime"}, headers={"User-Agent": UA}, timeout=30)
+        r.raise_for_status()
+    except requests.RequestException:
+        return None
+    pages = (r.json().get("query") or {}).get("pages") or {}
+    for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
+        info = (p.get("imageinfo") or [{}])[0]; title = p.get("title", "")
+        meta = info.get("extmetadata") or {}
+        lic = _plain((meta.get("LicenseShortName") or {}).get("value", ""))
+        mime = str(info.get("mime", ""))
+        if not (PD_LICENSE.search(lic) and (mime.startswith("audio/") or mime == "application/ogg")):
+            continue
+        if must and not any(w.lower() in title.lower() for w in must):
+            continue
+        if info.get("duration") is not None and float(info["duration"]) < min_seconds:
+            continue                                                  # (decoder also rejects anything under 30 s)
+        path = cache / (hashlib.sha1(info["url"].encode()).hexdigest()[:16] + Path(info["url"]).suffix.lower())
+        if not path.exists():
+            try:
+                d = http.get(info["url"], headers={"User-Agent": UA}, timeout=120); d.raise_for_status()
+                path.write_bytes(d.content)
+            except requests.RequestException:
+                continue
+        return {"title": title, "path": str(path), "license": lic, "credit": credit(info, title)}
+    return None
+
+
+__all__ = ["search", "fetch", "fetch_audio", "usable", "credit"]

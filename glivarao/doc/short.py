@@ -713,10 +713,16 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
                             else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
     bed = ambient(len(voice) / SR, story["channel"], starts, st["bed"])
-    from .music import compose, duck, from_library
+    from .music import compose, duck, from_commons, from_library
     seed = int(hashlib.sha1(story["slug"].encode()).hexdigest()[:8], 16)
     key = 52 + seed % 9                                              # each video in its own key (E3 to C4)
-    lib = from_library(SETTINGS, story["channel"], len(voice) / SR, story["slug"]) if SETTINGS else None
+    lib = None
+    if SETTINGS:                                                       # owner's tracks, then public-domain piano
+        lib = from_library(SETTINGS, story["channel"], len(voice) / SR, story["slug"])
+        if lib:
+            lib = (lib[0], "")                                          # YouTube Audio Library: no credit line needed
+        else:
+            lib = from_commons(SETTINGS, story["channel"], len(voice) / SR, story["slug"])
     music = lib[0] if lib else compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
     MUSIC_USED[story["slug"]] = lib[1] if lib else "generated"
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed[: len(voice)] * 0.3      # music ~17 dB under speech, ~9 dB in pauses
@@ -774,6 +780,8 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     desc += ["", "Sources:"] + [f"- {s}" for s in story["sources"]]
     if credits:
         desc += ["", "Images (Wikimedia Commons, free licenses):"] + [f"- {c}" for c in credits]
+    if MUSIC_USED.get(story["slug"], "generated") not in ("generated", ""):
+        desc += ["", f"Music: {MUSIC_USED[story['slug']]} (public domain recording, via Wikimedia Commons)"]
     desc += ["", "Narration: AI voice. Script researched and written with AI assistance and checked against the sources above."]
     desc += ["", "#shorts"] if not long else ["", " ".join(story.get("hashtags", []))]
     (out_dir / "description.txt").write_text("\n".join(desc))

@@ -135,6 +135,71 @@ def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.28, high: float = 
     return music[:n] * gain
 
 
+# Free public-domain recordings on Wikimedia Commons (Musopen and others): moody piano for the documentaries.
+# (query, words the file title must contain). Picked per video; the generated track is the fallback.
+PD_PIECES = {
+    "boardroom": [("Satie Gymnopedie No. 1", ["gymnop"]), ("Chopin Prelude Op. 28 No. 4", ["28", "prelude"]),
+                  ("Chopin Nocturne Op. 9 No. 1", ["nocturne"]), ("Satie Gnossienne No. 1", ["gnossienne"]),
+                  ("Beethoven Moonlight Sonata first movement", ["moonlight", "27"]), ("Debussy Reverie", ["reverie", "rêverie"])],
+    "shield": [("Chopin Prelude Op. 28 No. 2", ["28", "prelude"]), ("Satie Gnossienne No. 1", ["gnossienne"]),
+               ("Chopin Prelude Op. 28 No. 20", ["28", "prelude"]), ("Rachmaninoff Prelude C-sharp minor", ["rachmaninoff", "rachmaninov"])],
+}
+
+
+def _decode(path) -> np.ndarray | None:
+    import subprocess
+    try:
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR),
+                              "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    except (subprocess.CalledProcessError, OSError):
+        return None
+    x = np.frombuffer(raw, np.float32).copy()
+    return x if len(x) >= SR * 30 else None
+
+
+def _fit(x: np.ndarray, seconds: float) -> np.ndarray:
+    """Loop with a crossfade to the video length, even out the level (piano is very dynamic), fade in/out."""
+    n = int(seconds * SR); xf = int(2 * SR)
+    out = x.copy()
+    while len(out) < n:
+        ramp = np.linspace(0, 1, xf, dtype=np.float32)
+        out[-xf:] = out[-xf:] * (1 - ramp) + x[:xf] * ramp
+        out = np.concatenate([out, x[xf:]])
+    out = out[:n]
+    win = int(0.4 * SR); pad = (-len(out)) % win                       # slow level-evener (soft compressor)
+    env = np.sqrt(np.pad(out ** 2, (0, pad)).reshape(-1, win).mean(axis=1)) + 1e-4
+    env = np.convolve(env, np.ones(5) / 5, mode="same")
+    gain = np.clip(0.12 / env, 0.5, 4.0)
+    out = out * np.repeat(gain, win)[: len(out)]
+    fade = min(n // 4, int(2.5 * SR))
+    if fade:
+        out[:fade] *= np.linspace(0, 1, fade); out[-fade:] *= np.linspace(1, 0, fade)
+    peak = float(np.abs(out).max()) or 1.0
+    return (out / peak * 0.9).astype(np.float32)
+
+
+def from_commons(settings, channel: str, seconds: float, slug: str) -> tuple[np.ndarray, str] | None:
+    """A public-domain recording for this video (different piece for neighbouring videos). None if offline."""
+    import hashlib
+    from pathlib import Path
+
+    from .commons import fetch_audio
+
+    pieces = PD_PIECES.get(channel) or []
+    if not pieces:
+        return None
+    start = int(hashlib.sha1(slug.encode()).hexdigest()[:8], 16) % len(pieces)
+    cache = Path(settings.db_path).with_name("music_cache")
+    for i in range(len(pieces)):
+        q, must = pieces[(start + i) % len(pieces)]
+        hit = fetch_audio(q, must, cache)
+        if hit:
+            x = _decode(hit["path"])
+            if x is not None:
+                return _fit(x, seconds), hit["title"].removeprefix("File:")
+    return None
+
+
 def library_dir(settings, channel: str):
     from pathlib import Path
     return Path(settings.db_path).with_name("music") / channel
@@ -159,17 +224,7 @@ def from_library(settings, channel: str, seconds: float, slug: str) -> tuple[np.
     x = np.frombuffer(raw, np.float32).copy()
     if len(x) < SR * 5:
         return None
-    n = int(seconds * SR); xf = int(2 * SR)
-    out = x.copy()
-    while len(out) < n:                                             # loop with a 2 s crossfade
-        ramp = np.linspace(0, 1, xf, dtype=np.float32)
-        out[-xf:] = out[-xf:] * (1 - ramp) + x[:xf] * ramp
-        out = np.concatenate([out, x[xf:]])
-    out = out[:n]
-    fade = min(n // 4, int(2.5 * SR))
-    out[:fade] *= np.linspace(0, 1, fade); out[-fade:] *= np.linspace(1, 0, fade)
-    peak = float(np.abs(out).max()) or 1.0
-    return out / peak * 0.9, pick.name
+    return _fit(x, seconds), pick.name
 
 
-__all__ = ["compose", "duck", "from_library", "library_dir"]
+__all__ = ["compose", "duck", "from_library", "from_commons", "library_dir"]
