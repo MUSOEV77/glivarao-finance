@@ -1,0 +1,74 @@
+{
+ "channel": "shield",
+ "slug": "voice_clone_short",
+ "title": "It Sounds Like Mom. It's Not. #shorts",
+ "sources": [
+  "FTC Consumer Alert (2023): scammers use AI to clone a family member's voice in emergency scams",
+  "FTC advice: hang up and call the person back on a number you know; agree on a family code word",
+  "McAfee 'The Artificial Imposter' survey (2023): a few seconds of audio can be enough to clone a voice"
+ ],
+ "scenes": [
+  {
+   "say": "Your phone rings. It's Mom.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Mom",
+    "sub": "mobile",
+    "ring": "caller"
+   }
+  },
+  {
+   "say": "She's crying. She says she's in trouble and needs money right now.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Mom",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Please, I'm in trouble. Send the money now. Don't tell anyone."
+   }
+  },
+  {
+   "say": "It's her voice. But it isn't her. Scammers can clone a voice from a few seconds of video.",
+   "visual": {
+    "type": "rule",
+    "kicker": "AI VOICE CLONE",
+    "big": "A FEW SECONDS",
+    "small": "OF AUDIO CAN BE ENOUGH TO COPY A VOICE"
+   }
+  },
+  {
+   "say": "Panic, secrecy, and money right now. That's the pattern.",
+   "visual": {
+    "type": "rule",
+    "kicker": "RED FLAGS",
+    "big": "URGENT. SECRET. PAY NOW.",
+    "small": "THE SCAM PATTERN"
+   }
+  },
+  {
+   "say": "Hang up. Call her back on the number you already have.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "HANG UP. CALL BACK.",
+    "small": "USE THE NUMBER YOU KNOW"
+   }
+  },
+  {
+   "say": "And pick a family code word today. A clone won't know it.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS TODAY",
+    "big": "A FAMILY CODE WORD",
+    "small": "A CLONE WON'T KNOW IT"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield, before it happens to you.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

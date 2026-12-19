@@ -1,0 +1,70 @@
+{
+ "channel": "boardroom",
+ "slug": "nokia_short",
+ "title": "Nokia Ruled the World. Then Came 2007. #shorts",
+ "sources": [
+  "Nokia annual reports: roughly 4 in 10 mobile phones sold worldwide in 2007 were Nokias",
+  "Apple introduced the iPhone on January 9, 2007",
+  "Microsoft acquisition of Nokia's devices business, announced September 2013, about 5.4 billion euros"
+ ],
+ "scenes": [
+  {
+   "say": "In 2007, almost four out of every ten phones on Earth were made by one company.",
+   "visual": {
+    "type": "stat",
+    "big": "~40%",
+    "small": "OF ALL PHONES SOLD",
+    "kicker": "NOKIA \u00b7 2007"
+   }
+  },
+  {
+   "say": "Nokia. Indestructible phones, made in Finland.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia 3310",
+     "Nokia mobile phone",
+     "Nokia 6230"
+    ],
+    "chip": "ESPOO, FINLAND"
+   }
+  },
+  {
+   "say": "That same year, a computer company showed a phone with no keyboard.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "iPhone first generation 2007",
+     "original iPhone",
+     "iPhone 2G"
+    ],
+    "chip": "JANUARY 2007"
+   }
+  },
+  {
+   "say": "Nokia kept betting on its own old software, while touch screens took over.",
+   "visual": {
+    "type": "headline",
+    "date": "2008 TO 2010",
+    "head": "Nokia sticks with Symbian.",
+    "sub": "While touchscreen rivals grew, Nokia kept its own aging software platform."
+   }
+  },
+  {
+   "say": "Six years later, Nokia sold its phone business to Microsoft for about five billion euros.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 2013",
+    "head": "Microsoft buys Nokia's phone business.",
+    "sub": "The deal values the former world leader's devices unit at about 5.4 billion euros."
+   }
+  },
+  {
+   "say": "They didn't lose to a better phone. They lost to a better idea.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

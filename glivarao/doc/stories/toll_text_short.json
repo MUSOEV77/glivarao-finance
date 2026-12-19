@@ -1,0 +1,72 @@
+{
+ "channel": "shield",
+ "slug": "toll_text_short",
+ "title": "Don't Tap This Link: The Unpaid Toll Text Scam #shorts",
+ "sources": [
+  "FBI IC3 Public Service Announcement (2024): smishing texts claiming unpaid road tolls",
+  "FTC Consumer Alert (2025): how to spot unpaid toll text scams; report spam texts to 7726"
+ ],
+ "scenes": [
+  {
+   "say": "You get a text. You owe four dollars in unpaid tolls.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (877) 555-0142",
+    "text": "FINAL NOTICE: You have an unpaid toll balance of $4.15. Pay today to avoid a $50 late fee: pay-toll-now[.]info",
+    "ring_words": "pay-toll-now[.]info"
+   }
+  },
+  {
+   "say": "It looks small. It looks urgent. That's the trick.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE TRICK",
+    "big": "SMALL + URGENT",
+    "small": "SO YOU PAY WITHOUT THINKING"
+   }
+  },
+  {
+   "say": "The link opens a fake payment page. It doesn't want four dollars. It wants your card number.",
+   "visual": {
+    "type": "rule",
+    "kicker": "WHAT THEY WANT",
+    "big": "YOUR CARD NUMBER",
+    "small": "NOT THE $4.15"
+   }
+  },
+  {
+   "say": "The FBI has warned about this exact text across the country.",
+   "visual": {
+    "type": "headline",
+    "date": "APRIL 2024 \u00b7 FBI WARNING",
+    "head": "Unpaid toll texts are a scam.",
+    "sub": "Smishing messages claiming unpaid tolls have been reported in states across the U.S."
+   }
+  },
+  {
+   "say": "Don't tap. Check your toll account on the official website you type in yourself.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "DON'T TAP THE LINK",
+    "small": "TYPE THE OFFICIAL SITE YOURSELF"
+   }
+  },
+  {
+   "say": "Then forward the text to seven seven two six, and delete it.",
+   "visual": {
+    "type": "stat",
+    "big": "7726",
+    "small": "FORWARD SPAM TEXTS HERE",
+    "kicker": "REPORT IT"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield, before it happens to you.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

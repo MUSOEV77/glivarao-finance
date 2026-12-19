@@ -247,18 +247,31 @@ def cmd_voice_rank(args, s):
 
 
 def cmd_doc_short(args, s):
-    """Render a documentary-style sample Short (GLIVARAO Boardroom / Shield) and send it to Telegram for review.
+    """Render documentary-style Shorts (GLIVARAO Boardroom / Shield) and send each to Telegram for review.
     A manual command the owner runs on purpose: it ignores the production pause (timers stay paused) and never
-    uploads anything."""
+    uploads anything. --story all renders every story that has not been made yet."""
+    from pathlib import Path
+
     from .doc import short
 
-    res = short.build(s, args.story, dry_voice=args.dry_voice, offline=args.offline)
-    print(f"made {res['path']} ({res['seconds']} s)")
-    if res["missing_images"]:
-        print("no free image found for: " + ", ".join(res["missing_images"]) + " (placeholder used)")
-    if not args.no_telegram:
-        short.send(s, res)
-        print("sent to Telegram")
+    if args.story == "all":
+        names = sorted(p.stem for p in short.STORIES.glob("*.json"))
+        names = [n for n in names if args.redo or not list((Path(s.output_dir) / "doc").glob(f"*/{n}/{n}.mp4"))]
+        print("to make: " + (", ".join(names) or "nothing new"))
+    else:
+        names = [n.strip() for n in args.story.split(",") if n.strip()]
+    for name in names:
+        try:
+            res = short.build(s, name, dry_voice=args.dry_voice, offline=args.offline)
+        except Exception as e:                               # one bad story must not stop the batch
+            print(f"FAILED {name}: {e}")
+            continue
+        print(f"made {res['path']} ({res['seconds']} s)")
+        if res["missing_images"]:
+            print("no free image found for: " + ", ".join(res["missing_images"]) + " (placeholder used)")
+        if not args.no_telegram:
+            short.send(s, res)
+            print("sent to Telegram")
 
 
 def cmd_voice_pick(args, s):
@@ -1436,7 +1449,8 @@ def main(argv=None):
     vr.add_argument("--no-telegram", action="store_true")
     vr.set_defaults(fn=cmd_voice_rank)
     ds = sub.add_parser("doc-short", help="documentary-style sample Short for Boardroom/Shield (review only)")
-    ds.add_argument("--story", default="kodak_short", help="kodak_short | bank_call_short | path to a story .json")
+    ds.add_argument("--story", default="kodak_short", help="story name, several names a,b, 'all', or a .json path")
+    ds.add_argument("--redo", action="store_true", help="with --story all: also remake videos that exist")
     ds.add_argument("--dry-voice", action="store_true", help="silent timing test, no voice cost")
     ds.add_argument("--offline", action="store_true", help="no image download (placeholders)")
     ds.add_argument("--no-telegram", action="store_true")

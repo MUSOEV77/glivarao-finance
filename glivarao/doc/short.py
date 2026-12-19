@@ -294,7 +294,7 @@ class Painter:
     # -- one big number
     def p_stat(self, sc: Scene, v: dict, k: int):
         bg = self._dark(k + 200)
-        big = v["big"]; m = re.match(r"([^\d]*)([\d.,]+)(.*)", big)
+        big = v["big"]; m = re.match(r"([^\d]*)(\d[\d.,]*)(.*)", big)
         fb, fs = font("InterDisplay-Black.otf", 210), font("InterDisplay-Black.otf", 66)
         dur = sc.dur
 
@@ -311,7 +311,7 @@ class Painter:
             p = ease(t / 0.9)
             if m:
                 num = float(m.group(2).replace(",", "")); dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
-                shown = f"{m.group(1)}{num * p:,.{dec}f}{m.group(3)}"
+                shown = f"{m.group(1)}{num * p:{',' if ',' in m.group(2) else ''}.{dec}f}{m.group(3)}"
             else:
                 shown = big
             sz = 1.0 + 0.04 * (t / dur)
@@ -442,7 +442,7 @@ class Painter:
             top = Image.new("RGB", (1, 2)); top.putpixel((0, 0), (52, 56, 70)); top.putpixel((0, 1), (14, 14, 18))
             screen.paste(top.resize((sx1 - sx0, sy1 - sy0), Image.BICUBIC), (sx0, sy0))
             d.ellipse([cx - 90, sy0 + 210, cx + 90, sy0 + 390], fill=(110, 112, 124))
-            d.text((cx, sy0 + 340 - 40), "B", font=font("Inter-SemiBold.otf", 90), fill=WHITE, anchor="mm")
+            _avatar(d, cx, sy0 + 300, 90, v["caller"])
             d.text((cx, sy0 + 470), v["caller"], font=fn, fill=WHITE, anchor="mm")
             sub = v.get("sub", "")
             if "{t}" in sub:
@@ -480,7 +480,7 @@ class Painter:
             d.rectangle([sx0, sy0, sx1, sy1], fill=(0, 0, 0))
             d.rectangle([sx0, sy0, sx1, sy0 + 300], fill=(22, 22, 24))
             d.ellipse([cx - 55, sy0 + 110, cx + 55, sy0 + 220], fill=(120, 122, 134))
-            d.text((cx, sy0 + 165), v["from"][:1], font=font("Inter-SemiBold.otf", 56), fill=WHITE, anchor="mm")
+            _avatar(d, cx, sy0 + 165, 55, v["from"])
             d.text((cx, sy0 + 260), v["from"] + " ›", font=fh, fill=WHITE, anchor="mm")
             d.text((cx, sy0 + 350), "Text Message · Today 9:41 AM", font=font("Inter-Medium.otf", 26), fill=(150, 150, 156), anchor="mm")
             bx0, by0 = sx0 + 40, sy0 + 400
@@ -520,6 +520,16 @@ class Painter:
                 self._chip(d, v.get("line", ""), 1080, ease((t - 0.6) / 0.3))
             return img
         return frame
+
+
+def _avatar(d, cx: float, cy: float, r: float, name: str) -> None:
+    """Contact picture: the first letter for a named contact, a silhouette for a bare number."""
+    ch = name.strip()[:1]
+    if ch.isalpha():
+        d.text((cx, cy), ch.upper(), font=font("Inter-SemiBold.otf", int(r * 1.0)), fill=WHITE, anchor="mm")
+        return
+    d.ellipse([cx - r * 0.32, cy - r * 0.6, cx + r * 0.32, cy + 0.04 * r], fill=(225, 225, 230))
+    d.chord([cx - r * 0.62, cy + r * 0.12, cx + r * 0.62, cy + r * 1.3], 180, 360, fill=(225, 225, 230))
 
 
 def _wrap(d, text: str, f, width: float) -> list[str]:
