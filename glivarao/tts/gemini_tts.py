@@ -281,6 +281,7 @@ class GeminiTTSNarrator:
         self.ledger = ledger or SpendLedger(Path("data/tts_spend.json"))
         self.http = session or requests.Session()
         self.spent_usd = 0.0
+        self.min_sane_wpm = MIN_SANE_WPM     # documentary voices with dramatic pauses use a lower floor
 
     # -- budget ------------------------------------------------------------------------------------------
     def _key_for(self, text: str) -> Path:
@@ -402,13 +403,13 @@ class GeminiTTSNarrator:
         prepped = self._prep(text)
         raw = self._scene_audio(prepped)                     # raw audio cached; pace correction after
         n_words = len(text.split())
-        if n_words >= 8 and spoken_wpm(text, raw) < MIN_SANE_WPM:
+        if n_words >= 8 and spoken_wpm(text, raw) < self.min_sane_wpm:
             tight = squeeze_pauses(raw)                  # free first: long pauses between short sentences
-            if spoken_wpm(text, tight) >= MIN_SANE_WPM:
+            if spoken_wpm(text, tight) >= self.min_sane_wpm:
                 log.info("slow scene rescued by shortening its pauses (%.0f -> %.0f spoken wpm): %r",
                          spoken_wpm(text, raw), spoken_wpm(text, tight), text[:80])
                 raw = tight
-        if n_words >= 8 and spoken_wpm(text, raw) < MIN_SANE_WPM:
+        if n_words >= 8 and spoken_wpm(text, raw) < self.min_sane_wpm:
             # guard BEFORE any correction: far too much audio for the words (read-aloud instructions or repeated
             # speech). Ask once more with the same short prompt; still slow -> the video is HELD.
             log.warning("scene audio abnormally slow (%.0f spoken wpm) for: %r; requesting it again",
@@ -416,10 +417,10 @@ class GeminiTTSNarrator:
             self._save_debug(prepped, raw, "first")
             self._key_for(prepped).unlink(missing_ok=True)
             raw = self._scene_audio(prepped)
-            if spoken_wpm(text, raw) < MIN_SANE_WPM and spoken_wpm(text, squeeze_pauses(raw)) >= MIN_SANE_WPM:
+            if spoken_wpm(text, raw) < self.min_sane_wpm and spoken_wpm(text, squeeze_pauses(raw)) >= self.min_sane_wpm:
                 raw = squeeze_pauses(raw)
             raw = rescue_slow(text, raw)
-            if spoken_wpm(text, raw) < MIN_SANE_WPM:
+            if spoken_wpm(text, raw) < self.min_sane_wpm:
                 self._save_debug(prepped, raw, "second")
                 self._key_for(prepped).unlink(missing_ok=True)
                 raise VoiceUnavailable(

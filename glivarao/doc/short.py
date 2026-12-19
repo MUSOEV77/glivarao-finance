@@ -531,6 +531,7 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
                           ledger=SpendLedger(Path(settings.tts_spend_ledger_path)),
                           retries=settings.gemini_tts_retries, backoff_sec=settings.gemini_tts_backoff_sec,
                           target_wpm=float(getattr(settings, "tts_pace_wpm", 160) or 160))
+    n.min_sane_wpm = 62          # short punchy sentences with dramatic pauses; pace() still brings them to target
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
     for sc in scenes:
         nar = n.narrate(sc.say, lead_in=0.12, tail=0.28)
