@@ -265,6 +265,10 @@ def cmd_doc_short(args, s):
             res = short.build(s, name, dry_voice=args.dry_voice, offline=args.offline)
         except Exception as e:                               # one bad story must not stop the batch
             print(f"FAILED {name}: {e}")
+            if "429" in str(e):                              # Google's voice quota is used up: the rest would fail too
+                left = names[names.index(name):]
+                print("voice quota used up; stopped. It resets at 13:00 Tashkent. Not made yet: " + ", ".join(left))
+                break
             continue
         print(f"made {res['path']} ({res['seconds']} s)")
         if res["missing_images"]:
