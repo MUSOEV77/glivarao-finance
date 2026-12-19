@@ -1,0 +1,631 @@
+"""Documentary-style vertical Shorts for GLIVARAO Boardroom and GLIVARAO Shield.
+
+The look of the big faceless channels: real archive photos with slow camera moves, colour grade, film grain and
+vignette; newspaper-style headline cards; animated numbers and charts; realistic phone screens for scams; bold
+word-group captions; a narrator voice (Gemini TTS: Charon for Boardroom, Sadaltager for Shield); an original
+ambient bed. Images come from Wikimedia Commons (free licenses only, credits kept). Nothing is uploaded.
+
+    python -m glivarao doc-short --story kodak_short          # render + send to Telegram for review
+    python -m glivarao doc-short --story kodak_short --dry-voice --no-telegram   # silent timing test
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import re
+import subprocess
+import wave
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+ROOT = Path(__file__).resolve().parents[2]
+FONTS = ROOT / "assets" / "fonts"
+STORIES = Path(__file__).with_name("stories")
+W, H, FPS = 1080, 1920, 30
+SR = 24_000
+
+CHANNELS = {
+    "boardroom": {"name": "GLIVARAO", "sub": "BOARDROOM", "voice": "Charon",
+                  "direction": "Say like a gripping, serious documentary narrator",
+                  "accent": (205, 44, 54), "bg": (10, 14, 24), "tint": (1.04, 1.0, 0.92), "sat": 0.72},
+    "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
+               "direction": "Say like a calm, trustworthy security expert",
+               "accent": (255, 196, 0), "bg": (14, 14, 17), "tint": (0.96, 1.0, 1.06), "sat": 0.8},
+}
+WHITE = (242, 242, 238)
+RED = (228, 48, 56)
+
+
+def font(name: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONTS / name), size)
+
+
+def ease(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return 1 - (1 - x) ** 3
+
+
+# ---------------------------------------------------------------------------------------------- timing / captions
+@dataclass
+class Scene:
+    say: str
+    visual: dict
+    audio: np.ndarray = field(default_factory=lambda: np.zeros(1, np.float32))
+    spans: list = field(default_factory=list)          # [(sentence, start, end)] seconds within the scene
+    image: dict | None = None
+
+    @property
+    def dur(self) -> float:
+        return max(1.6, len(self.audio) / SR)
+
+
+def chunks(sentence: str, start: float, end: float, max_words: int = 3) -> list[tuple[str, float, float]]:
+    """Split a sentence into 1-3 word caption groups, timed by character length inside the sentence span."""
+    words = sentence.split()
+    groups, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= max_words or re.search(r"[.,:;!?]$", w):
+            groups.append(" ".join(cur)); cur = []
+    if cur:
+        groups.append(" ".join(cur))
+    total = sum(len(g) + 1 for g in groups) or 1
+    out, t = [], start
+    for g in groups:
+        d = (end - start) * (len(g) + 1) / total
+        out.append((g, t, t + d)); t += d
+    return out
+
+
+def dry_narration(text: str) -> tuple[np.ndarray, list]:
+    """Silent stand-in with realistic timing (2.6 words/s) for render tests without a voice."""
+    from ..tts.kokoro import split_sentences
+    sents = split_sentences(text)
+    spans, t = [], 0.15
+    for s in sents:
+        d = len(s.split()) / 2.6 + 0.25
+        spans.append((s, t, t + d)); t += d
+    return np.zeros(int((t + 0.35) * SR), np.float32), spans
+
+
+# ---------------------------------------------------------------------------------------------- look: shared layers
+class Look:
+    def __init__(self, ch: dict, seed: int = 7):
+        self.ch = ch
+        rng = np.random.default_rng(seed)
+        self.grain = [rng.normal(0, 7.5, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+        self.vignette = np.clip(1.08 - 0.55 * r ** 2, 0.38, 1.0)[..., None].astype(np.float32)
+        self.f_cap = font("InterDisplay-Black.otf", 84)
+        self.f_chip = font("Inter-Bold.otf", 34)
+        self._caps: dict[str, Image.Image] = {}
+        self.brand = self._brand()
+
+    def _brand(self) -> Image.Image:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        f1, f2 = font("InterDisplay-Black.otf", 40), font("Inter-Bold.otf", 40)
+        w1 = d.textlength(self.ch["name"] + " ", font=f1); w2 = d.textlength(self.ch["sub"], font=f2)
+        x = W / 2 - (w1 + w2) / 2
+        for dx, dy, c in ((2, 2, (0, 0, 0, 160)), (0, 0, None)):
+            d.text((x + dx, 120 + dy), self.ch["name"], font=f1, fill=c or (*WHITE, 230))
+            d.text((x + w1 + dx, 120 + dy), self.ch["sub"], font=f2, fill=c or (*self.ch["accent"], 240))
+        return lay
+
+    def caption(self, text: str) -> Image.Image:
+        if text not in self._caps:
+            up = text.upper()
+            f = self.f_cap
+            d0 = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+            while d0.textlength(up, font=f) > W - 120:
+                f = font("InterDisplay-Black.otf", f.size - 4)
+            lay = Image.new("RGBA", (W, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            has_num = bool(re.search(r"\d|\$|BILLION|MILLION|NEVER|BANKRUPT", up))
+            col = self.ch["accent"] if has_num else WHITE
+            d.text((W / 2, 100), up, font=f, fill=col, anchor="mm", stroke_width=9, stroke_fill=(0, 0, 0))
+            self._caps[text] = lay
+        return self._caps[text]
+
+    def finish(self, img: Image.Image, frame_no: int) -> np.ndarray:
+        a = np.asarray(img, dtype=np.float32)
+        g = self.grain[frame_no % len(self.grain)]
+        g = np.repeat(np.repeat(g, 2, axis=0), 2, axis=1)
+        return np.clip(a * self.vignette + g, 0, 255).astype(np.uint8)
+
+
+def grade(img: Image.Image, ch: dict) -> Image.Image:
+    """Documentary grade: lower saturation, channel tint, a little contrast."""
+    img = ImageOps.autocontrast(img.convert("RGB"), cutoff=1)
+    grey = ImageOps.grayscale(img).convert("RGB")
+    img = Image.blend(grey, img, ch["sat"])
+    a = np.asarray(img, dtype=np.float32) * np.array(ch["tint"], np.float32)
+    a = (a - 128) * 1.08 + 122
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+# ---------------------------------------------------------------------------------------------- scene painters
+class Painter:
+    """Returns a function t -> RGB frame (without captions/brand/grain) for one scene."""
+
+    def __init__(self, look: Look):
+        self.look, self.ch = look, look.ch
+
+    def __call__(self, sc: Scene, k: int):
+        v = sc.visual
+        return getattr(self, "p_" + v["type"])(sc, v, k)
+
+    # dark textured background shared by the graphic scenes
+    def _dark(self, seed: int) -> Image.Image:
+        rng = random.Random(seed)
+        img = Image.new("RGB", (W // 4, H // 4), self.ch["bg"]); d = ImageDraw.Draw(img)
+        for _ in range(26):                                        # soft bokeh blobs
+            x, y, r = rng.uniform(0, W / 4), rng.uniform(0, H / 4), rng.uniform(8, 40)
+            c = tuple(min(255, int(b + rng.uniform(8, 26))) for b in self.ch["bg"])
+            d.ellipse([x - r, y - r, x + r, y + r], fill=c)
+        img = img.filter(ImageFilter.GaussianBlur(14)).resize((W, H), Image.BICUBIC)
+        glow = Image.new("L", (W // 4, H // 4), 0)
+        ImageDraw.Draw(glow).ellipse([30, 120, W // 4 - 30, 340], fill=120)
+        glow = glow.filter(ImageFilter.GaussianBlur(40)).resize((W, H))
+        acc = tuple(int(c * 0.45) for c in self.ch["accent"])
+        return Image.composite(Image.new("RGB", (W, H), acc), img, glow)
+
+    def _chip(self, d: ImageDraw.ImageDraw, text: str, y: int, alpha: float = 1.0):
+        f = self.look.f_chip
+        tw = d.textlength(text, font=f)
+        x0 = W / 2 - tw / 2 - 26
+        d.rounded_rectangle([x0, y, x0 + tw + 52, y + 62], radius=8, fill=(*self.ch["accent"], int(235 * alpha)))
+        fg = (14, 14, 17) if sum(self.ch["accent"]) > 500 else WHITE
+        d.text((W / 2, y + 31), text, font=f, fill=(*fg, int(255 * alpha)), anchor="mm")
+
+    # -- archive photo with a slow camera move
+    def p_photo(self, sc: Scene, v: dict, k: int):
+        if sc.image and Path(sc.image["path"]).exists():
+            src = grade(Image.open(sc.image["path"]), self.ch)
+        else:                                                      # placeholder (offline test)
+            src = self._dark(k).filter(ImageFilter.GaussianBlur(2))
+        scale = max(W / src.width, H / src.height) * 1.16
+        big = src.resize((int(src.width * scale), int(src.height * scale)), Image.LANCZOS)
+        rng = random.Random(k)
+        zoom_in = k % 2 == 0
+        dx = rng.choice((-1, 1)) * 0.5
+        dur = sc.dur
+        chip = v.get("chip")
+
+        def frame(t):
+            p = ease(t / dur) * 0.85 + 0.15 * (t / dur)
+            z = 1.0 + 0.10 * (p if zoom_in else 1 - p)
+            cw, chh = big.width / (1.16 * z) * 1.0, big.height / (1.16 * z)
+            cw, chh = min(cw, big.width), min(chh, big.height)
+            cx = big.width / 2 + dx * (big.width - cw) * (p - 0.5)
+            cy = big.height / 2
+            box = (cx - cw / 2, cy - chh / 2, cx + cw / 2, cy + chh / 2)
+            img = big.resize((W, H), Image.BILINEAR, box=box)
+            if chip and t > 0.25:
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                self._chip(ImageDraw.Draw(lay), chip, 300, ease((t - 0.25) / 0.3))
+                img.paste(lay, (0, 0), lay)
+            return img
+        return frame
+
+    # -- newspaper-style headline card (no real masthead: date + headline + standfirst on paper)
+    def p_headline(self, sc: Scene, v: dict, k: int):
+        bg = self._dark(k + 100)
+        pw, ph = 900, 760
+        paper = Image.new("RGB", (pw, ph), (236, 229, 212))
+        rng = np.random.default_rng(k)
+        noise = rng.normal(0, 9, (ph, pw, 1))
+        pa = np.clip(np.asarray(paper, np.float32) + noise, 0, 255).astype(np.uint8)
+        paper = Image.fromarray(pa); d = ImageDraw.Draw(paper)
+        d.rectangle([40, 40, pw - 40, 46], fill=(30, 30, 30))
+        d.text((40, 64), v.get("date", ""), font=font("Inter-Bold.otf", 30), fill=(60, 56, 50))
+        d.rectangle([40, 112, pw - 40, 114], fill=(30, 30, 30))
+        fh = font("Caladea-Bold.ttf", 92)
+        lines = _wrap(d, v["head"], fh, pw - 80)
+        y = 140
+        for ln in lines:
+            d.text((40, y), ln, font=fh, fill=(18, 18, 18)); y += 100
+        fs = font("Caladea-Italic.ttf", 36)
+        for ln in _wrap(d, v.get("sub", ""), fs, pw - 80):
+            d.text((40, y + 14), ln, font=fs, fill=(70, 66, 60)); y += 46
+        y += 50
+        rr = random.Random(k)
+        while y < ph - 50:                                         # body text as grey rules, unreadable
+            for col in (0, 1):
+                x0 = 40 + col * (pw - 80) / 2 + (12 if col else 0)
+                d.rectangle([x0, y, x0 + (pw - 80) / 2 - 24 - rr.uniform(0, 60), y + 10], fill=(150, 145, 135))
+            y += 26
+        paper = paper.rotate(-2.2, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0))
+        mask = Image.new("L", (pw, ph), 255).rotate(-2.2, expand=True, resample=Image.BICUBIC)
+        shadow = Image.new("RGBA", paper.size, (0, 0, 0, 0))
+        shadow.putalpha(mask.filter(ImageFilter.GaussianBlur(18)).point(lambda a: int(a * 0.7)))
+        dur = sc.dur
+
+        def frame(t):
+            img = bg.copy()
+            s = 0.96 + 0.07 * (t / dur)
+            drop = (1 - ease(t / 0.35)) * 120
+            pz = paper.resize((int(paper.width * s), int(paper.height * s)), Image.BILINEAR)
+            mz = mask.resize(pz.size, Image.BILINEAR)
+            sz = shadow.resize(pz.size, Image.BILINEAR)
+            x, y = (W - pz.width) // 2, int(560 - drop)
+            img.paste(sz, (x + 18, y + 26), sz)
+            img.paste(pz, (x, y), mz)
+            return img
+        return frame
+
+    # -- one big number
+    def p_stat(self, sc: Scene, v: dict, k: int):
+        bg = self._dark(k + 200)
+        big = v["big"]; m = re.match(r"([^\d]*)([\d.,]+)(.*)", big)
+        fb, fs = font("InterDisplay-Black.otf", 210), font("InterDisplay-Black.otf", 66)
+        dur = sc.dur
+
+        def frame(t):
+            img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
+            self._chip(d, v.get("kicker", ""), 520, ease(t / 0.3))
+            p = ease(t / 0.9)
+            if m:
+                num = float(m.group(2).replace(",", "")); dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
+                shown = f"{m.group(1)}{num * p:,.{dec}f}{m.group(3)}"
+            else:
+                shown = big
+            sz = 1.0 + 0.04 * (t / dur)
+            f = font("InterDisplay-Black.otf", int(fb.size * sz))
+            while d.textlength(shown, font=f) > W - 80:
+                f = font("InterDisplay-Black.otf", f.size - 8)
+            d.text((W / 2, 860), shown, font=f, fill=self.ch["accent"], anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+            if t > 1.0:
+                a = int(255 * ease((t - 1.0) / 0.3))
+                d.text((W / 2, 1040), v.get("small", ""), font=fs, fill=(*WHITE, a), anchor="mm")
+            return img
+        return frame
+
+    p_rule = p_stat
+
+    # -- line chart that draws itself; the fall is red
+    def p_chart(self, sc: Scene, v: dict, k: int):
+        bg = self._dark(k + 300)
+        pts = v["points"]; xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        x0, x1, y0, y1 = 110, W - 110, 1180, 560
+        lo, hi = 0, max(ys) * 1.15
+        P = [(x0 + (x - xs[0]) / (xs[-1] - xs[0]) * (x1 - x0), y0 - (y - lo) / (hi - lo) * (y0 - y1)) for x, y in pts]
+        peak = ys.index(max(ys))
+        fl, fv = font("Inter-Bold.otf", 34), font("InterDisplay-Black.otf", 64)
+        dur = sc.dur
+
+        def frame(t):
+            img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
+            self._chip(d, v.get("label", ""), 400, ease(t / 0.3))
+            for gy in range(5):
+                yy = y0 - gy * (y0 - y1) / 4
+                d.line([x0, yy, x1, yy], fill=(255, 255, 255, 28), width=2)
+            for (x, _), yr in zip(P, xs):
+                d.text((x, y0 + 40), str(yr), font=fl, fill=(*WHITE, 170), anchor="mm")
+            p = ease(t / max(1.2, dur * 0.7)) * (len(P) - 1)
+            n = int(p)
+            seg = P[:n + 1]
+            if n < len(P) - 1:
+                a, b = P[n], P[n + 1]; f = p - n
+                seg = seg + [(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)]
+            for i in range(len(seg) - 1):
+                col = (90, 130, 200) if i < peak else self.ch["accent"]
+                d.line([seg[i], seg[i + 1]], fill=col, width=14, joint="curve")
+            if seg:
+                x, y = seg[-1]
+                d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=WHITE)
+                cur = ys[0] + (ys[min(len(ys) - 1, n + 1)] - ys[n]) * (p - n) if n < len(ys) - 1 else ys[-1]
+                if n < len(ys) - 1:
+                    cur = ys[n] + (ys[n + 1] - ys[n]) * (p - n)
+                d.text((W / 2, 1330), f"${cur:,.1f}B", font=fv, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+            return img
+        return frame
+
+    # -- realistic phone screens (Shield)
+    def _phone(self) -> tuple[Image.Image, Image.Image, tuple]:
+        pw, ph = 760, 1560
+        ph_img = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(ph_img)
+        d.rounded_rectangle([0, 0, pw, ph], radius=110, fill=(18, 18, 20), outline=(92, 92, 100), width=8)
+        d.rounded_rectangle([22, 22, pw - 22, ph - 22], radius=92, fill=(0, 0, 0))
+        screen = (40, 40, pw - 40, ph - 40)
+        mask = Image.new("L", (pw, ph), 0)
+        ImageDraw.Draw(mask).rounded_rectangle(screen, radius=78, fill=255)
+        return ph_img, mask, screen
+
+    def _status(self, d, sx0, sy0, sx1):
+        f = font("Inter-SemiBold.otf", 30)
+        d.text((sx0 + 70, sy0 + 34), "9:41", font=f, fill=WHITE)
+        d.rounded_rectangle([sx0 + (sx1 - sx0) / 2 - 95, sy0 + 22, sx0 + (sx1 - sx0) / 2 + 95, sy0 + 74], radius=26, fill=(0, 0, 0))
+        bx = sx1 - 120
+        for i in range(4):
+            d.rectangle([bx - 70 + i * 12, sy0 + 58 - i * 6, bx - 62 + i * 12, sy0 + 62], fill=WHITE)
+        d.rounded_rectangle([bx, sy0 + 38, bx + 50, sy0 + 62], radius=6, outline=WHITE, width=3)
+        d.rectangle([bx + 5, sy0 + 43, bx + 38, sy0 + 57], fill=WHITE)
+
+    def _phone_scene(self, sc: Scene, k: int, paint):
+        bg = self._dark(k + 400)
+        ph_img, mask, (sx0, sy0, sx1, sy1) = self._phone()
+        dur = sc.dur
+
+        def frame(t):
+            screen = Image.new("RGB", ph_img.size, (0, 0, 0))
+            paint(ImageDraw.Draw(screen, "RGBA"), screen, t, (sx0, sy0, sx1, sy1))
+            self._status(ImageDraw.Draw(screen), sx0, sy0, sx1)
+            phone = ph_img.copy(); phone.paste(screen, (0, 0), mask)
+            s = 0.78 * (1.0 + 0.04 * (t / dur))
+            pz = phone.resize((int(phone.width * s), int(phone.height * s)), Image.BILINEAR)
+            img = bg.copy()
+            rise = (1 - ease(t / 0.4)) * 80 if k == 0 else 0
+            img.paste(pz, ((W - pz.width) // 2, int(215 + rise)), pz)
+            return img
+        return frame
+
+    def _ring(self, d, box, t, start=0.9):
+        if t < start:
+            return
+        p = ease((t - start) / 0.35)
+        x0, y0, x1, y1 = box
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        rx, ry = (x1 - x0) / 2 + 30, (y1 - y0) / 2 + 26
+        d.arc([cx - rx, cy - ry, cx + rx, cy + ry], -90, -90 + 360 * p, fill=RED, width=10)
+
+    def p_phone_call(self, sc: Scene, v: dict, k: int):
+        fn, fs = font("Inter-SemiBold.otf", 64), font("Inter-Medium.otf", 34)
+        fb = font("Inter-Medium.otf", 34)
+
+        def paint(d, screen, t, box):
+            sx0, sy0, sx1, sy1 = box; cx = (sx0 + sx1) / 2
+            top = Image.new("RGB", (1, 2)); top.putpixel((0, 0), (52, 56, 70)); top.putpixel((0, 1), (14, 14, 18))
+            screen.paste(top.resize((sx1 - sx0, sy1 - sy0), Image.BICUBIC), (sx0, sy0))
+            d.ellipse([cx - 90, sy0 + 210, cx + 90, sy0 + 390], fill=(110, 112, 124))
+            d.text((cx, sy0 + 340 - 40), "B", font=font("Inter-SemiBold.otf", 90), fill=WHITE, anchor="mm")
+            d.text((cx, sy0 + 470), v["caller"], font=fn, fill=WHITE, anchor="mm")
+            sub = v.get("sub", "")
+            if "{t}" in sub:
+                sub = sub.replace("{t}", f"{int(t) + 3:02d}")
+            d.text((cx, sy0 + 530), sub, font=fs, fill=(190, 190, 196), anchor="mm")
+            if v.get("ring") == "caller":
+                tw = d.textlength(v["caller"], font=fn)
+                self._ring(d, (cx - tw / 2, sy0 + 430, cx + tw / 2, sy0 + 510), t)
+            if v.get("active"):
+                for i, lab in enumerate(("mute", "keypad", "speaker", "add", "video", "contacts")):
+                    x = cx + (i % 3 - 1) * 200; y = sy0 + 820 + (i // 3) * 220
+                    d.ellipse([x - 70, y - 70, x + 70, y + 70], fill=(60, 62, 70))
+                    d.text((x, y + 100), lab, font=font("Inter-Medium.otf", 26), fill=(200, 200, 205), anchor="mm")
+                d.ellipse([cx - 75, sy1 - 260, cx + 75, sy1 - 110], fill=(235, 64, 64))
+            else:
+                for x, col in ((cx - 200, (235, 64, 64)), (cx + 200, (52, 199, 89))):
+                    pulse = 1 + 0.05 * math.sin(t * 8)
+                    r = 75 * pulse
+                    d.ellipse([x - r, sy1 - 260 - r + 75, x + r, sy1 - 110 + r - 75], fill=col)
+            if v.get("bubble") and t > 0.5:
+                a = ease((t - 0.5) / 0.3)
+                lines = _wrap(d, v["bubble"], fb, sx1 - sx0 - 160)
+                by = sy0 + 600
+                bh = 40 + 46 * len(lines)
+                d.rounded_rectangle([sx0 + 50, by, sx1 - 50, by + bh], radius=28, fill=(255, 255, 255, int(235 * a)))
+                for i, ln in enumerate(lines):
+                    d.text((sx0 + 80, by + 22 + i * 46), ln, font=fb, fill=(20, 20, 24, int(255 * a)))
+        return self._phone_scene(sc, k, paint)
+
+    def p_phone_sms(self, sc: Scene, v: dict, k: int):
+        fb, fh = font("Inter-Medium.otf", 38), font("Inter-SemiBold.otf", 34)
+
+        def paint(d, screen, t, box):
+            sx0, sy0, sx1, sy1 = box; cx = (sx0 + sx1) / 2
+            d.rectangle([sx0, sy0, sx1, sy1], fill=(0, 0, 0))
+            d.rectangle([sx0, sy0, sx1, sy0 + 300], fill=(22, 22, 24))
+            d.ellipse([cx - 55, sy0 + 110, cx + 55, sy0 + 220], fill=(120, 122, 134))
+            d.text((cx, sy0 + 165), v["from"][:1], font=font("Inter-SemiBold.otf", 56), fill=WHITE, anchor="mm")
+            d.text((cx, sy0 + 260), v["from"] + " ›", font=fh, fill=WHITE, anchor="mm")
+            d.text((cx, sy0 + 350), "Text Message · Today 9:41 AM", font=font("Inter-Medium.otf", 26), fill=(150, 150, 156), anchor="mm")
+            bx0, by0 = sx0 + 40, sy0 + 400
+            if t < 0.55:                                           # typing dots
+                d.rounded_rectangle([bx0, by0, bx0 + 150, by0 + 84], radius=40, fill=(58, 58, 62))
+                for i in range(3):
+                    on = int(t * 6) % 3 == i
+                    d.ellipse([bx0 + 34 + i * 34, by0 + 32, bx0 + 54 + i * 34, by0 + 52], fill=(200, 200, 204) if on else (120, 120, 124))
+                return
+            lines = _wrap(d, v["text"], fb, sx1 - sx0 - 170)
+            bh = 44 + 52 * len(lines)
+            d.rounded_rectangle([bx0, by0, sx1 - 90, by0 + bh], radius=40, fill=(58, 58, 62))
+            ring_box = None
+            target = v.get("ring_words", "")
+            for i, ln in enumerate(lines):
+                y = by0 + 24 + i * 52
+                d.text((bx0 + 34, y), ln, font=fb, fill=WHITE)
+                if target and target.split()[0] in ln and ring_box is None:
+                    x = bx0 + 34 + d.textlength(ln[:ln.index(target.split()[0])], font=fb)
+                    rest = ln[ln.index(target.split()[0]):]
+                    ring_box = (x, y, x + d.textlength(rest[:len(target)], font=fb), y + 46)
+            if ring_box:
+                self._ring(d, ring_box, t, 1.1)
+        return self._phone_scene(sc, k, paint)
+
+    # -- end card
+    def p_end(self, sc: Scene, v: dict, k: int):
+        bg = self._dark(k + 500)
+        f1, f2 = font("InterDisplay-Black.otf", 120), font("Inter-Bold.otf", 40)
+
+        def frame(t):
+            img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
+            a = ease(t / 0.4)
+            d.text((W / 2, 820), self.ch["name"], font=f1, fill=(*WHITE, int(255 * a)), anchor="mm")
+            d.text((W / 2, 950), self.ch["sub"], font=f1, fill=(*self.ch["accent"], int(255 * a)), anchor="mm")
+            if t > 0.6:
+                self._chip(d, v.get("line", ""), 1080, ease((t - 0.6) / 0.3))
+            return img
+        return frame
+
+
+def _wrap(d, text: str, f, width: float) -> list[str]:
+    out, cur = [], ""
+    for w in text.split():
+        nxt = (cur + " " + w).strip()
+        if d.textlength(nxt, font=f) <= width:
+            cur = nxt
+        else:
+            if cur:
+                out.append(cur)
+            cur = w
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- audio
+def ambient(seconds: float, kind: str, cuts: list[float]) -> np.ndarray:
+    """Original bed: a low drone with a slow pulse, a soft whoosh on every cut (no samples, no licensing)."""
+    n = int(seconds * SR); t = np.arange(n) / SR
+    base = 49.0 if kind == "boardroom" else 61.7
+    bed = (0.10 * np.sin(2 * np.pi * base * t) + 0.05 * np.sin(2 * np.pi * base * 1.5 * t)
+           + 0.035 * np.sin(2 * np.pi * base * 2.01 * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.08 * t))
+    beat = 60 / (72 if kind == "boardroom" else 92)
+    for s in np.arange(0, seconds, beat):                         # heartbeat-like pulse
+        i = int(s * SR); L = min(n - i, int(0.25 * SR))
+        if L > 0:
+            tt = np.arange(L) / SR
+            bed[i:i + L] += 0.16 * np.sin(2 * np.pi * 52 * tt) * np.exp(-tt * 16)
+    rng = np.random.default_rng(3)
+    for c in cuts[1:]:                                             # whoosh: filtered noise swell
+        i = int(c * SR) - int(0.25 * SR); L = int(0.45 * SR)
+        if i < 0 or i + L > n:
+            continue
+        noise = np.convolve(rng.normal(0, 1, L), np.ones(40) / 40, mode="same")
+        env = np.sin(np.linspace(0, np.pi, L)) ** 2
+        bed[i:i + L] += 0.18 * noise * env
+    fade = int(1.2 * SR)
+    bed[-fade:] *= np.linspace(1, 0, fade)
+    return bed.astype(np.float32)
+
+
+def write_wav(path: Path, audio: np.ndarray) -> None:
+    a = np.clip(audio, -1, 1)
+    with wave.open(str(path), "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((a * 32767).astype(np.int16).tobytes())
+
+
+# ---------------------------------------------------------------------------------------------- main build
+def load_story(name: str) -> dict:
+    p = Path(name) if name.endswith(".json") else STORIES / f"{name}.json"
+    return json.loads(p.read_text())
+
+
+def narrate(story: dict, settings, dry: bool) -> list[Scene]:
+    scenes = [Scene(s["say"], s["visual"]) for s in story["scenes"]]
+    if dry:
+        for sc in scenes:
+            sc.audio, sc.spans = dry_narration(sc.say)
+        return scenes
+    from ..tts.gemini_tts import GeminiTTSNarrator, SpendLedger
+    ch = CHANNELS[story["channel"]]
+    n = GeminiTTSNarrator(settings.gemini_api_key, model=settings.gemini_tts_model, voice=ch["voice"],
+                          direction=ch["direction"], price_per_m_audio=settings.gemini_tts_price,
+                          tokens_per_sec=settings.gemini_tts_tokens_per_sec,
+                          monthly_budget_usd=settings.tts_monthly_budget_usd,
+                          cache_dir=Path(settings.tts_cache_dir),
+                          ledger=SpendLedger(Path(settings.tts_spend_ledger_path)),
+                          retries=settings.gemini_tts_retries, backoff_sec=settings.gemini_tts_backoff_sec,
+                          target_wpm=float(getattr(settings, "tts_pace_wpm", 160) or 160))
+    n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
+    for sc in scenes:
+        nar = n.narrate(sc.say, lead_in=0.12, tail=0.28)
+        sc.audio = nar.audio.astype(np.float32)
+        sc.spans = [(s.text, s.start, s.end) for s in nar.sentences]
+    return scenes
+
+
+def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
+    credits, used = [], set()
+    if offline:
+        return credits
+    from .commons import fetch
+    for sc in scenes:
+        if sc.visual["type"] == "photo":
+            sc.image = fetch(sc.visual["queries"], cache, avoid=used)
+            if sc.image:
+                used.add(sc.image["title"]); credits.append(sc.image["credit"])
+    return credits
+
+
+def render(story: dict, scenes: list[Scene], out_dir: Path) -> Path:
+    ch = dict(CHANNELS[story["channel"]])
+    look = Look(ch); paint = Painter(look)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    starts, t = [], 0.0
+    for sc in scenes:
+        starts.append(t); t += sc.dur
+    total = t
+    caps = []
+    for sc, s0 in zip(scenes, starts):
+        for sent, a, b in sc.spans:
+            caps += [(g, s0 + x, s0 + y) for g, x, y in chunks(sent, a, b)]
+    silent = out_dir / "video.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                           "-crf", "19", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
+    frames = int(math.ceil(total * FPS))
+    painters = [paint(sc, k) for k, sc in enumerate(scenes)]
+    si = 0
+    for f in range(frames):
+        tt = f / FPS
+        while si < len(scenes) - 1 and tt >= starts[si + 1]:
+            si += 1
+        local = tt - starts[si]
+        img = painters[si](local)
+        if local < 0.1 and si > 0:                                 # dip on each cut
+            img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, 0.35 + 0.65 * local / 0.1)
+        img.paste(look.brand, (0, 0), look.brand)
+        cap = next((c for c in caps if c[1] <= tt < c[2]), None)
+        if cap and scenes[si].visual["type"] != "end":
+            lay = look.caption(cap[0])
+            img.paste(lay, (0, 1430), lay)
+        ff.stdin.write(look.finish(img, f).tobytes())
+    ff.stdin.close(); ff.wait()
+    voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
+                            else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
+    bed = ambient(len(voice) / SR, story["channel"], starts)
+    mix = voice * 0.95 + bed[: len(voice)] * 0.55
+    wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
+    final = out_dir / f"{story['slug']}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-shortest", str(final)], check=True)
+    silent.unlink(missing_ok=True); wav.unlink(missing_ok=True)
+    return final
+
+
+def build(settings, story_name: str, dry_voice: bool = False, offline: bool = False) -> dict:
+    story = load_story(story_name)
+    out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
+    scenes = narrate(story, settings, dry_voice)
+    credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline)
+    path = render(story, scenes, out_dir)
+    desc = [story["title"].replace(" #shorts", ""), "", "Sources:"] + [f"- {s}" for s in story["sources"]]
+    if credits:
+        desc += ["", "Images (Wikimedia Commons, free licenses):"] + [f"- {c}" for c in credits]
+    desc += ["", "#shorts"]
+    (out_dir / "description.txt").write_text("\n".join(desc))
+    return {"path": str(path), "title": story["title"], "channel": story["channel"], "credits": credits,
+            "missing_images": [s.visual.get("queries", [""])[0] for s in scenes if s.visual["type"] == "photo" and not s.image],
+            "seconds": round(sum(s.dur for s in scenes), 1), "description": str(out_dir / "description.txt")}
+
+
+def send(settings, res: dict, client=None) -> None:
+    from ..publish.telegram import _client
+    c = _client(settings, client)
+    ch = CHANNELS[res["channel"]]
+    cap = (f"🎬 {ch['name']} {ch['sub'].title()}: sample Short ({res['seconds']} s)\n{res['title']}\n"
+           f"Voice: {ch['voice']}. Review only, nothing is uploaded.")
+    with open(res["path"], "rb") as fh:
+        c.call("sendVideo", files={"video": (Path(res["path"]).name, fh)}, chat_id=settings.telegram_approver_chat_id,
+               caption=cap[:1024], supports_streaming=True)
+    c.call("sendMessage", chat_id=settings.telegram_approver_chat_id,
+           text=("Description for upload:\n\n" + Path(res["description"]).read_text())[:4000])
+
+
+__all__ = ["build", "send", "chunks", "CHANNELS", "load_story"]

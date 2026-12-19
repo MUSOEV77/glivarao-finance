@@ -246,6 +246,21 @@ def cmd_voice_rank(args, s):
         print("sent to Telegram")
 
 
+def cmd_doc_short(args, s):
+    """Render a documentary-style sample Short (GLIVARAO Boardroom / Shield) and send it to Telegram for review.
+    A manual command the owner runs on purpose: it ignores the production pause (timers stay paused) and never
+    uploads anything."""
+    from .doc import short
+
+    res = short.build(s, args.story, dry_voice=args.dry_voice, offline=args.offline)
+    print(f"made {res['path']} ({res['seconds']} s)")
+    if res["missing_images"]:
+        print("no free image found for: " + ", ".join(res["missing_images"]) + " (placeholder used)")
+    if not args.no_telegram:
+        short.send(s, res)
+        print("sent to Telegram")
+
+
 def cmd_voice_pick(args, s):
     """Lock a voice from the last audition (same as tapping its button in Telegram)."""
     from .studio import voice_audition
@@ -1420,6 +1435,12 @@ def main(argv=None):
     vr.add_argument("--channel", choices=["rise", "scam"])
     vr.add_argument("--no-telegram", action="store_true")
     vr.set_defaults(fn=cmd_voice_rank)
+    ds = sub.add_parser("doc-short", help="documentary-style sample Short for Boardroom/Shield (review only)")
+    ds.add_argument("--story", default="kodak_short", help="kodak_short | bank_call_short | path to a story .json")
+    ds.add_argument("--dry-voice", action="store_true", help="silent timing test, no voice cost")
+    ds.add_argument("--offline", action="store_true", help="no image download (placeholders)")
+    ds.add_argument("--no-telegram", action="store_true")
+    ds.set_defaults(fn=cmd_doc_short)
     vp = sub.add_parser("voice-pick", help="lock a voice from the last audition")
     vp.add_argument("voice")
     vp.set_defaults(fn=cmd_voice_pick)

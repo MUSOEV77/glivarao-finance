@@ -1,0 +1,31 @@
+from glivarao.doc.commons import usable
+from glivarao.doc.short import chunks, load_story, CHANNELS
+
+
+def _info(lic, restr="", mime="image/jpeg", w=2000, h=1500):
+    return {"extmetadata": {"LicenseShortName": {"value": lic}, "Restrictions": {"value": restr}},
+            "mime": mime, "width": w, "height": h}
+
+
+def test_license_filter():
+    assert usable(_info("CC BY-SA 4.0"), "File:Kodak Tower.jpg")[0]
+    assert usable(_info("Public domain"), "File:Film.jpg")[0]
+    assert not usable(_info("CC BY-NC 2.0"), "File:x.jpg")[0]
+    assert not usable(_info("CC BY 4.0", "personality"), "File:x.jpg")[0]
+    assert not usable(_info("CC BY 4.0"), "File:Portrait of someone.jpg")[0]
+    assert not usable(_info("CC BY 4.0", w=500), "File:x.jpg")[0]
+
+
+def test_chunks_cover_the_sentence_in_order():
+    out = chunks("Revenue fell from sixteen billion dollars to six.", 1.0, 4.0)
+    assert " ".join(g for g, _, _ in out) == "Revenue fell from sixteen billion dollars to six."
+    assert abs(out[0][1] - 1.0) < 1e-9 and abs(out[-1][2] - 4.0) < 1e-9
+    assert all(len(g.split()) <= 3 for g, _, _ in out)
+
+
+def test_stories_are_valid():
+    for name in ("kodak_short", "bank_call_short"):
+        st = load_story(name)
+        assert st["channel"] in CHANNELS and st["sources"]
+        assert all(s["say"] and s["visual"]["type"] for s in st["scenes"])
+        assert sum(len(s["say"].split()) for s in st["scenes"]) < 110      # about 30-40 s spoken
