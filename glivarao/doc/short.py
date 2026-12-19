@@ -10,6 +10,7 @@ ambient bed. Images come from Wikimedia Commons (free licenses only, credits kep
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import random
@@ -710,7 +711,11 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
                             else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
     bed = ambient(len(voice) / SR, story["channel"], starts, st["bed"])
-    mix = voice * 0.95 + bed[: len(voice)] * 0.55
+    from .music import compose, duck
+    seed = int(hashlib.sha1(story["slug"].encode()).hexdigest()[:8], 16)
+    key = 52 + seed % 9                                              # each video in its own key (E3 to C4)
+    music = compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
+    mix = voice * 0.95 + duck(music, voice) * 0.42 + bed[: len(voice)] * 0.3
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),

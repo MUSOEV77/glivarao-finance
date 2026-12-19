@@ -1,0 +1,138 @@
+"""Original background music, generated note by note (no samples, no licences, no Content ID claims).
+
+The earlier bed was a 49 Hz drone: real, but below what phone speakers can play, so on a phone the videos
+sounded music-less. This makes actual music in the range phones reproduce (roughly 150 Hz to 4 kHz):
+  - a warm pad playing a minor chord progression (detuned saw voices, soft low-pass, simple reverb)
+  - a plucked arpeggio on eighth notes, a bass line, a soft kick (and hats for the tense style)
+  - automatic ducking: the music dips under the narrator and rises in the pauses
+Every video gets its own key, tempo, progression and arrangement from its style, so tracks don't repeat.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+SR = 24_000
+PROGRESSIONS = {                                   # scale degrees (semitones from the key root) of minor chords
+    "low": [(0, 3, 7), (8, 12, 15), (3, 7, 10), (10, 14, 17)],      # i  VI  III VII  (documentary, sombre)
+    "mid": [(0, 3, 7), (5, 8, 12), (8, 12, 15), (7, 11, 14)],       # i  iv  VI  V    (story, building)
+    "pulse": [(0, 3, 7), (0, 3, 7), (8, 12, 15), (7, 10, 14)],      # i  i   VI  v    (tense, investigative)
+}
+TEMPO = {"low": 72, "mid": 84, "pulse": 100}
+
+
+def _hz(midi: float) -> float:
+    return 440.0 * 2 ** ((midi - 69) / 12)
+
+
+def _lowpass(x: np.ndarray, cutoff: float) -> np.ndarray:
+    """Gentle FFT low-pass (smooth roll-off, no ringing)."""
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    spec *= 1 / (1 + (f / cutoff) ** 4)
+    return np.fft.irfft(spec, n=len(x)).astype(np.float32)
+
+
+def _saw(freq: float, n: int, phase: float = 0.0) -> np.ndarray:
+    t = np.arange(n) / SR
+    return (2 * ((t * freq + phase) % 1.0) - 1).astype(np.float32)
+
+
+def _reverb(x: np.ndarray, mix: float = 0.3) -> np.ndarray:
+    """Three feedback delays (a cheap room), applied block by block so it stays fast on long videos."""
+    out = x.copy()
+    for ms, g in ((47, 0.45), (71, 0.38), (113, 0.32)):
+        d = int(SR * ms / 1000); y = x.copy()
+        for i in range(d, len(y), d):
+            y[i:i + d] += g * y[i - d:i][: len(y[i:i + d])]
+        out += mix * y / 3
+    return out
+
+
+def _env(n: int, a: float, r: float) -> np.ndarray:
+    e = np.ones(n, np.float32)
+    na, nr = min(n, int(a * SR)), min(n, int(r * SR))
+    if na:
+        e[:na] = np.linspace(0, 1, na)
+    if nr:
+        e[-nr:] *= np.linspace(1, 0, nr)
+    return e
+
+
+def compose(seconds: float, style: str = "low", key: int = 57, seed: int = 0, tense: bool = False) -> np.ndarray:
+    """A loopable track of the requested length. key: MIDI root (57 = A3)."""
+    rng = np.random.default_rng(seed)
+    bpm = TEMPO[style] + int(rng.integers(-4, 5))
+    beat = 60 / bpm
+    bar = 4 * beat
+    prog = PROGRESSIONS[style]
+    n = int(seconds * SR) + SR
+    pad = np.zeros(n, np.float32); arp = np.zeros(n, np.float32)
+    bass = np.zeros(n, np.float32); drums = np.zeros(n, np.float32)
+    bars = int(np.ceil(seconds / bar)) + 1
+    pattern = rng.permutation([0, 1, 2, 1, 2, 0, 2, 1])               # arpeggio order, different per video
+    for b in range(bars):
+        chord = prog[b % len(prog)]
+        s0 = int(b * bar * SR); L = int(bar * SR)
+        if s0 >= n:
+            break
+        L = min(L, n - s0)
+        # pad: each chord note, three detuned saws, soft attack and release
+        for deg in chord:
+            f = _hz(key + deg)
+            v = sum(_saw(f * (1 + det), L, rng.random()) for det in (-0.004, 0.0, 0.005)) / 3
+            pad[s0:s0 + L] += v * _env(L, 0.6, 0.5) * 0.22
+        # bass: root an octave down on beats 1 and 3
+        for k in (0, 2):
+            p0 = s0 + int(k * beat * SR); pl = min(int(beat * 1.8 * SR), n - p0)
+            if pl > 0:
+                t = np.arange(pl) / SR; f = _hz(key - 12 + chord[0])
+                bass[p0:p0 + pl] += (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 2.2) * 0.5
+        # arpeggio: plucked eighth notes an octave up (enters after the first 2 bars)
+        if b >= 2:
+            for k in range(8):
+                p0 = s0 + int(k * beat / 2 * SR); pl = min(int(0.45 * SR), n - p0)
+                if pl <= 0:
+                    continue
+                t = np.arange(pl) / SR
+                f = _hz(key + 12 + chord[pattern[k] % 3])
+                tone = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t) + 0.12 * np.sin(6 * np.pi * f * t)
+                arp[p0:p0 + pl] += tone * np.exp(-t * 7) * (0.22 if k % 2 == 0 else 0.15)
+        # drums: soft kick on 1 and 3 from bar 4; hats on eighths for the tense style
+        if b >= 4:
+            for k in (0, 2):
+                p0 = s0 + int(k * beat * SR); pl = min(int(0.3 * SR), n - p0)
+                if pl > 0:
+                    t = np.arange(pl) / SR
+                    drums[p0:p0 + pl] += np.sin(2 * np.pi * (55 + 90 * np.exp(-t * 30)) * t) * np.exp(-t * 12) * 0.55
+            if tense:
+                for k in range(8):
+                    p0 = s0 + int(k * beat / 2 * SR); pl = min(int(0.04 * SR), n - p0)
+                    if pl > 0:
+                        drums[p0:p0 + pl] += rng.normal(0, 1, pl).astype(np.float32) * np.exp(-np.arange(pl) / SR * 120) * (0.10 if k % 2 else 0.06)
+    pad = _reverb(_lowpass(pad, 1400), 0.35)
+    arp = _reverb(_lowpass(arp, 3200), 0.25)
+    hats = drums - _lowpass(drums, 5000)
+    track = pad * 0.9 + arp * 0.7 + _lowpass(bass, 400) * 0.8 + _lowpass(drums, 5000) * 0.6 + hats * 0.5
+    track = track[: int(seconds * SR)]
+    fade = min(len(track) // 4, int(2.5 * SR))
+    if fade:
+        track[:fade] *= np.linspace(0, 1, fade); track[-fade:] *= np.linspace(1, 0, fade)
+    peak = float(np.abs(track).max()) or 1.0
+    return (track / peak * 0.9).astype(np.float32)
+
+
+def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.28, high: float = 0.75) -> np.ndarray:
+    """Music level follows the voice: quiet under speech, louder in pauses, with smooth 150 ms transitions."""
+    n = min(len(music), len(voice))
+    win = int(0.05 * SR)
+    pad_len = (-n) % win
+    v = np.pad(np.abs(voice[:n]), (0, pad_len)).reshape(-1, win).mean(axis=1)
+    speaking = (v > 0.02).astype(np.float32)
+    k = 3                                                          # smooth over ~150 ms
+    speaking = np.convolve(speaking, np.ones(k) / k, mode="same")
+    gain = high - (high - low) * speaking
+    gain = np.repeat(gain, win)[:n]
+    return music[:n] * gain
+
+
+__all__ = ["compose", "duck"]
