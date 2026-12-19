@@ -1,0 +1,44 @@
+{
+ "channel": "shield",
+ "slug": "job_check_short",
+ "title": "Scam of the Week: The Job That Sends You a Check #shorts",
+ "sources": [
+  "FTC Consumer Alert, December 14, 2026: fake work-from-home jobs send a check, then ask you to send part of the money back"
+ ],
+ "scenes": [
+  {
+   "say": "A work-from-home job texts you. Great pay. Flexible hours.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (555) 014-2290",
+    "text": "Hi! We reviewed your resume. Remote data entry, $45/hour, flexible hours. Interested?",
+    "ring_words": "$45/hour"
+   }
+  },
+  {
+   "say": "They send a check to buy office equipment, and ask you to send some money back.",
+   "visual": {
+    "type": "rule",
+    "big": "THE CHECK",
+    "small": "CAN LOOK LIKE IT CLEARED",
+    "kicker": "THE TRAP"
+   }
+  },
+  {
+   "say": "Days later it bounces. The bank wants all of it back from you.",
+   "visual": {
+    "type": "rule",
+    "big": "YOU PAY",
+    "small": "THE BANK BACK",
+    "kicker": "THE ENDING"
+   }
+  },
+  {
+   "say": "Real employers never do that. Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "channel": "shield",
+ "slug": "recovery_scam_short",
+ "title": "Scam of the Week: The Second Scam After the First #shorts",
+ "sources": [
+  "FBI IC3 Public Service Announcement (2026 update): scammers impersonating the IC3 offer to recover stolen money"
+ ],
+ "scenes": [
+  {
+   "say": "You lost money to a scam. Then someone offers to get it back.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "IC3 Recovery Unit",
+    "text": "We located your stolen funds. Pay a $500 processing fee to release them today.",
+    "ring_words": "Pay a $500 processing fee"
+   }
+  },
+  {
+   "say": "They claim to be the FBI's complaint center. Some even use fake AI videos of agents.",
+   "visual": {
+    "type": "rule",
+    "big": "DEEPFAKE",
+    "small": "FBI AGENTS IN FAKE VIDEOS",
+    "kicker": "THE NEW TRICK"
+   }
+  },
+  {
+   "say": "The real IC3 never asks you for a fee to recover money.",
+   "visual": {
+    "type": "rule",
+    "big": "NO FEES",
+    "small": "EVER",
+    "kicker": "FACT"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

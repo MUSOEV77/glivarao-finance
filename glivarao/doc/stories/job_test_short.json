@@ -1,0 +1,44 @@
+{
+ "channel": "shield",
+ "slug": "job_test_short",
+ "title": "Scam of the Week: The Job Interview That Installs Malware #shorts",
+ "sources": [
+  "FBI IC3 Public Service Announcement I-121726-PSA, December 17, 2026: a fake firm used hiring tests to install malware on crypto workers' computers"
+ ],
+ "scenes": [
+  {
+   "say": "A tech company invites you to an interview. Then a coding test.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "Recruiter",
+    "text": "Great talking today! Next step: download and run our coding test before Friday.",
+    "ring_words": "download and run"
+   }
+  },
+  {
+   "say": "The FBI says the test secretly installed malware.",
+   "visual": {
+    "type": "headline",
+    "date": "FBI WARNING \u00b7 DEC 17, 2026",
+    "head": "The coding test was the trap.",
+    "sub": "A fake company used hiring tests to infect crypto workers' computers."
+   }
+  },
+  {
+   "say": "Never run test code from strangers on your real computer.",
+   "visual": {
+    "type": "rule",
+    "big": "DON'T RUN IT",
+    "small": "ON YOUR OWN COMPUTER",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

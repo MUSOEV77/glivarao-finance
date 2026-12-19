@@ -1,0 +1,45 @@
+{
+ "channel": "shield",
+ "slug": "fbi_call_short",
+ "title": "Scam of the Week: 'This Is the FBI' #shorts",
+ "sources": [
+  "FBI warnings (December 2026): the FBI will not call to demand money, ask for financial information, or threaten arrest by phone"
+ ],
+ "scenes": [
+  {
+   "say": "A caller says he's an FBI agent. You're in trouble, and you have to pay today.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "FBI Field Office",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "There's a warrant in your name. Pay today to avoid arrest."
+   }
+  },
+  {
+   "say": "The FBI does not call to demand money or threaten arrest by phone.",
+   "visual": {
+    "type": "rule",
+    "big": "THE FBI",
+    "small": "NEVER CALLS TO DEMAND MONEY",
+    "kicker": "FACT"
+   }
+  },
+  {
+   "say": "Hang up. Report it at I C three dot gov.",
+   "visual": {
+    "type": "rule",
+    "big": "REPORT",
+    "small": "IC3.GOV",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

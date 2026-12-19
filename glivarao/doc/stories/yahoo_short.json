@@ -1,0 +1,46 @@
+{
+ "channel": "boardroom",
+ "slug": "yahoo_short",
+ "title": "Yahoo Could Have Bought Google for $1 Million #shorts",
+ "sources": [
+  "1998: Google's founders offered their technology to Yahoo for about $1 million (widely reported)",
+  "2008: Yahoo rejected Microsoft's $44.6 billion offer",
+  "2017: Verizon bought Yahoo's core business for about $4.5 billion"
+ ],
+ "scenes": [
+  {
+   "say": "In 1998, two Stanford students offered Yahoo their search engine for about one million dollars. Yahoo passed.",
+   "visual": {
+    "type": "stat",
+    "big": "$1M",
+    "small": "THE PRICE OF GOOGLE, 1998",
+    "kicker": "THE OFFER"
+   }
+  },
+  {
+   "say": "In 2008, Microsoft offered forty-four billion for Yahoo. Yahoo said no again.",
+   "visual": {
+    "type": "stat",
+    "big": "$44.6B",
+    "small": "MICROSOFT'S OFFER, 2008",
+    "kicker": "REJECTED"
+   }
+  },
+  {
+   "say": "In 2017, Yahoo sold for under five billion.",
+   "visual": {
+    "type": "headline",
+    "date": "2017",
+    "head": "Verizon buys Yahoo.",
+    "sub": "The internet pioneer's core business sells for about $4.5 billion."
+   }
+  },
+  {
+   "say": "Saying no was Yahoo's most expensive habit.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

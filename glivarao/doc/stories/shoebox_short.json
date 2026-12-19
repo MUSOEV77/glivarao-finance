@@ -1,0 +1,45 @@
+{
+ "channel": "shield",
+ "slug": "shoebox_short",
+ "title": "Scam of the Week: Mail Your Cash in a Shoebox? #shorts",
+ "sources": [
+  "FTC Consumer Alert, December 17, 2026: scammers pretending to be FTC Chairman Andrew Ferguson ask people to mail cash in a shoebox"
+ ],
+ "scenes": [
+  {
+   "say": "A caller says he's the head of the FTC. Your money is in danger.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "FTC Chairman",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Your accounts are compromised. I can protect your money."
+   }
+  },
+  {
+   "say": "His fix: put your cash in a shoebox and mail it to him.",
+   "visual": {
+    "type": "rule",
+    "big": "A SHOEBOX",
+    "small": "OF CASH IN THE MAIL",
+    "kicker": "THE ASK"
+   }
+  },
+  {
+   "say": "The FTC says it plainly. That's a lie. Nobody at the FTC will ever ask for that.",
+   "visual": {
+    "type": "headline",
+    "date": "FTC ALERT \u00b7 DEC 17, 2026",
+    "head": "It's a scam.",
+    "sub": "No one at the FTC will tell you to mail cash to protect it."
+   }
+  },
+  {
+   "say": "Hang up. Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

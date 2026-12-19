@@ -1,0 +1,50 @@
+{
+ "channel": "boardroom",
+ "slug": "newcoke_short",
+ "title": "Coca-Cola's Biggest Mistake Lasted 79 Days #shorts",
+ "sources": [
+  "April 23, 1985: Coca-Cola replaces its formula with New Coke; the company reported hundreds of thousands of complaint calls and letters",
+  "July 11, 1985: the original returns as Coca-Cola Classic, 79 days later"
+ ],
+ "scenes": [
+  {
+   "say": "In 1985, Coca-Cola changed its secret formula. It was called New Coke.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "New Coke can",
+     "New Coke 1985"
+    ],
+    "must": [
+     "new coke"
+    ],
+    "chip": "APRIL 1985"
+   }
+  },
+  {
+   "say": "Taste tests loved it. Customers hated it. Angry calls and letters poured in.",
+   "visual": {
+    "type": "stat",
+    "big": "400,000",
+    "small": "CALLS AND LETTERS",
+    "kicker": "THE BACKLASH"
+   }
+  },
+  {
+   "say": "Seventy-nine days later, the original came back as Coca-Cola Classic.",
+   "visual": {
+    "type": "stat",
+    "big": "79 DAYS",
+    "small": "UNTIL THE U-TURN",
+    "kicker": "JULY 1985"
+   }
+  },
+  {
+   "say": "They tested the taste. They forgot to test the love.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

@@ -24,7 +24,8 @@ def test_chunks_cover_the_sentence_in_order():
 
 
 def test_stories_are_valid():
-    for name in ("kodak_short", "bank_call_short", "blockbuster_short", "nokia_short", "voice_clone_short", "toll_text_short"):
+    import glob, os
+    for name in sorted(os.path.basename(p)[:-5] for p in glob.glob("glivarao/doc/stories/*_short.json")):
         st = load_story(name)
         assert st["channel"] in CHANNELS and st["sources"]
         assert all(s["say"] and s["visual"]["type"] for s in st["scenes"])

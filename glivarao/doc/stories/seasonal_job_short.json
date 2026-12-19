@@ -1,0 +1,44 @@
+{
+ "channel": "shield",
+ "slug": "seasonal_job_short",
+ "title": "Scam of the Week: Fake Holiday Jobs Steal Your Identity #shorts",
+ "sources": [
+  "FTC Consumer Alert, December 2026: fake seasonal job postings ask for Social Security and bank details"
+ ],
+ "scenes": [
+  {
+   "say": "A holiday job offer. Hired in minutes, no interview.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "HR Team",
+    "text": "Congrats, you're hired for our holiday warehouse role! Send your SSN and bank details to set up payroll.",
+    "ring_words": "Send your SSN and bank details"
+   }
+  },
+  {
+   "say": "Then they ask for your Social Security number and bank details.",
+   "visual": {
+    "type": "rule",
+    "big": "SSN + BANK",
+    "small": "IS ALL THEY WANTED",
+    "kicker": "THE REAL GOAL"
+   }
+  },
+  {
+   "say": "No real job hires you by text and asks for that first.",
+   "visual": {
+    "type": "rule",
+    "big": "NO INTERVIEW?",
+    "small": "NO JOB",
+    "kicker": "RED FLAG"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

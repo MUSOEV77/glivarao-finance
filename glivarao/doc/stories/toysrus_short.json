@@ -1,0 +1,50 @@
+{
+ "channel": "boardroom",
+ "slug": "toysrus_short",
+ "title": "How Debt, Not Amazon, Killed Toys \"R\" Us #shorts",
+ "sources": [
+  "2005: KKR, Bain Capital and Vornado bought Toys R Us for $6.6 billion, mostly with borrowed money",
+  "Toys R Us filed for bankruptcy in September 2017 and announced liquidation of U.S. stores in March 2018"
+ ],
+ "scenes": [
+  {
+   "say": "In 2005, investors bought Toys R Us for six point six billion. Mostly with borrowed money.",
+   "visual": {
+    "type": "stat",
+    "big": "$6.6B",
+    "small": "MOSTLY BORROWED MONEY",
+    "kicker": "THE 2005 BUYOUT"
+   }
+  },
+  {
+   "say": "Toys R Us had to repay that debt instead of fixing its stores.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Toys R Us store",
+     "Toys R Us"
+    ],
+    "must": [
+     "toys"
+    ],
+    "chip": "THE DEBT TRAP"
+   }
+  },
+  {
+   "say": "It went bankrupt in 2017. Its American stores closed.",
+   "visual": {
+    "type": "headline",
+    "date": "MARCH 2018",
+    "head": "Toys R Us to close U.S. stores.",
+    "sub": "The retailer gives up on a rescue after its 2017 bankruptcy."
+   }
+  },
+  {
+   "say": "Amazon didn't kill Toys R Us. The debt did.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

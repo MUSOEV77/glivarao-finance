@@ -1,0 +1,44 @@
+{
+ "channel": "shield",
+ "slug": "warranty_letter_short",
+ "title": "Scam of the Week: The 'Final Notice' Home Warranty Letter #shorts",
+ "sources": [
+  "FTC Consumer Alert, December 3, 2026: home warranty letters that look like they come from your mortgage or utility company"
+ ],
+ "scenes": [
+  {
+   "say": "A letter says final notice. It looks like it's from your mortgage company.",
+   "visual": {
+    "type": "headline",
+    "date": "FINAL NOTICE",
+    "head": "Your home warranty is expiring.",
+    "sub": "Call now to keep your coverage. Act within 10 days."
+   }
+  },
+  {
+   "say": "It's a sales pitch dressed up as a bill.",
+   "visual": {
+    "type": "rule",
+    "big": "NOT A BILL",
+    "small": "A SALES PITCH IN DISGUISE",
+    "kicker": "RED FLAG"
+   }
+  },
+  {
+   "say": "Call your lender on a number you already know, not the one in the letter.",
+   "visual": {
+    "type": "rule",
+    "big": "CALL BACK",
+    "small": "ON A NUMBER YOU KNOW",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

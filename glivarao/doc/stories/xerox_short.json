@@ -1,0 +1,57 @@
+{
+ "channel": "boardroom",
+ "slug": "xerox_short",
+ "title": "Xerox Invented the Modern Computer. Apple Got Rich. #shorts",
+ "sources": [
+  "Xerox PARC: the Alto computer (1973) with a graphical interface and mouse",
+  "Apple's 1979 visit to Xerox PARC, arranged in exchange for the right to buy pre-IPO Apple shares"
+ ],
+ "scenes": [
+  {
+   "say": "In 1973, Xerox built a computer with windows, icons and a mouse.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Xerox Alto computer",
+     "Xerox Alto"
+    ],
+    "must": [
+     "alto",
+     "xerox"
+    ],
+    "chip": "XEROX PARC \u00b7 1973"
+   }
+  },
+  {
+   "say": "Xerox made its money on copiers. The computer stayed in the lab.",
+   "visual": {
+    "type": "stat",
+    "big": "1973",
+    "small": "THE FIRST GUI COMPUTER",
+    "kicker": "XEROX ALTO"
+   }
+  },
+  {
+   "say": "In 1979, Apple's team toured the lab. A few years later, the Mac changed everything.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Apple Macintosh 1984",
+     "Macintosh 128K"
+    ],
+    "must": [
+     "macintosh",
+     "mac"
+    ],
+    "chip": "1984"
+   }
+  },
+  {
+   "say": "Xerox invented the future, then handed someone else the map.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

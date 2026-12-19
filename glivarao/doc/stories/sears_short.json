@@ -1,0 +1,55 @@
+{
+ "channel": "boardroom",
+ "slug": "sears_short",
+ "title": "Sears Was Amazon Before Amazon #shorts",
+ "sources": [
+  "Sears catalog: mail-order shopping across America from the 1890s",
+  "Sears Holdings filed for Chapter 11 bankruptcy on October 15, 2018"
+ ],
+ "scenes": [
+  {
+   "say": "Long before Amazon, Sears let Americans order almost anything from a catalog.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Sears catalog",
+     "Sears Roebuck catalogue"
+    ],
+    "must": [
+     "sears"
+    ],
+    "chip": "THE 1890s"
+   }
+  },
+  {
+   "say": "It had the brand, the customers and the delivery network.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Sears store",
+     "Sears department store"
+    ],
+    "must": [
+     "sears"
+    ],
+    "chip": "SEARS"
+   }
+  },
+  {
+   "say": "In 2018, Sears filed for bankruptcy.",
+   "visual": {
+    "type": "headline",
+    "date": "OCTOBER 15, 2018",
+    "head": "Sears files for bankruptcy.",
+    "sub": "The retailer that invented shopping from home seeks Chapter 11 protection."
+   }
+  },
+  {
+   "say": "They had the idea first. Then they stopped believing in it.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

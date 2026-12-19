@@ -1,0 +1,51 @@
+{
+ "channel": "boardroom",
+ "slug": "qwikster_short",
+ "title": "The Netflix Mistake That Lost 800,000 Customers #shorts",
+ "sources": [
+  "July 2011: Netflix raises prices up to 60% by splitting DVD and streaming plans",
+  "September 2011: Qwikster announced; cancelled in October 2011",
+  "Netflix lost about 800,000 U.S. subscribers in Q3 2011"
+ ],
+ "scenes": [
+  {
+   "say": "In 2011, Netflix raised some prices by sixty percent overnight.",
+   "visual": {
+    "type": "stat",
+    "big": "60%",
+    "small": "PRICE HIKE, 2011",
+    "kicker": "NETFLIX"
+   }
+  },
+  {
+   "say": "Then it split DVDs into a new company called Qwikster. Customers revolted.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Netflix DVD envelope",
+     "Netflix envelope"
+    ],
+    "must": [
+     "netflix"
+    ],
+    "chip": "SEPTEMBER 2011"
+   }
+  },
+  {
+   "say": "Netflix lost about eight hundred thousand subscribers. Qwikster died within weeks.",
+   "visual": {
+    "type": "stat",
+    "big": "800,000",
+    "small": "SUBSCRIBERS LOST",
+    "kicker": "Q3 2011"
+   }
+  },
+  {
+   "say": "Even giants can lose trust in a single email.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

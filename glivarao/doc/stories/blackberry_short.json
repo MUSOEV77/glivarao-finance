@@ -1,0 +1,50 @@
+{
+ "channel": "boardroom",
+ "slug": "blackberry_short",
+ "title": "BlackBerry Owned the Smartphone. Then Came the Touchscreen. #shorts",
+ "sources": [
+  "Research In Motion market value peaked above $80 billion in 2008",
+  "BlackBerry stopped designing its own phones in 2016"
+ ],
+ "scenes": [
+  {
+   "say": "In 2008, BlackBerry was worth over eighty billion dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$80B",
+    "small": "MARKET VALUE, 2008",
+    "kicker": "BLACKBERRY"
+   }
+  },
+  {
+   "say": "It bet that business users would never give up a real keyboard.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "BlackBerry Bold",
+     "BlackBerry smartphone keyboard"
+    ],
+    "must": [
+     "blackberry"
+    ],
+    "chip": "THE KEYBOARD BET"
+   }
+  },
+  {
+   "say": "By 2016, BlackBerry stopped making its own phones.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 2016",
+    "head": "BlackBerry quits making phones.",
+    "sub": "The former smartphone leader hands hardware to partners."
+   }
+  },
+  {
+   "say": "They protected the keyboard and lost the customer.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}
