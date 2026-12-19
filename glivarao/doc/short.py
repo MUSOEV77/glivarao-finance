@@ -642,7 +642,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         for sent, a, b in sc.spans:
             caps += [(g, s0 + x, s0 + y) for g, x, y in chunks(sent, a, b)]
     silent = out_dir / "video.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+    ff = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                            "-crf", "19", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
     frames = int(math.ceil(total * FPS))
@@ -671,7 +671,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     mix = voice * 0.95 + bed[: len(voice)] * 0.55
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-shortest", str(final)], check=True)
     silent.unlink(missing_ok=True); wav.unlink(missing_ok=True)
