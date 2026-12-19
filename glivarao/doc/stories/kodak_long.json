@@ -27,7 +27,10 @@
      "Kodak Tower Rochester",
      "Kodak Park Rochester"
     ],
-    "chip": "ROCHESTER, NEW YORK \u00b7 1975"
+    "chip": "ROCHESTER, NEW YORK \u00b7 1975",
+    "must": [
+     "kodak"
+    ]
    },
    "chapter": "The camera nobody was allowed to see"
   },
@@ -56,6 +59,9 @@
     "queries": [
      "Kodak camera vintage",
      "Kodak Brownie camera"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },
@@ -67,7 +73,10 @@
      "Rochester New York 1880s",
      "Rochester New York historic"
     ],
-    "chip": "ROCHESTER \u00b7 1880s"
+    "chip": "ROCHESTER \u00b7 1880s",
+    "must": [
+     "rochester"
+    ]
    },
    "chapter": "A camera for everyone"
   },
@@ -78,6 +87,10 @@
     "queries": [
      "glass plate negative camera 19th century",
      "19th century view camera"
+    ],
+    "must": [
+     "plate",
+     "glass"
     ]
    }
   },
@@ -89,7 +102,11 @@
      "Eastman Dry Plate Company",
      "George Eastman house Rochester"
     ],
-    "chip": "1881"
+    "chip": "1881",
+    "must": [
+     "eastman",
+     "kodak"
+    ]
    }
   },
   {
@@ -101,7 +118,10 @@
      "original Kodak camera 1888",
      "Kodak No. 1 camera"
     ],
-    "chip": "1888"
+    "chip": "1888",
+    "must": [
+     "kodak"
+    ]
    }
   },
   {
@@ -121,7 +141,10 @@
      "Kodak Brownie camera",
      "Brownie box camera"
     ],
-    "chip": "THE BROWNIE \u00b7 1900"
+    "chip": "THE BROWNIE \u00b7 1900",
+    "must": [
+     "kodak"
+    ]
    }
   },
   {
@@ -132,6 +155,9 @@
      "Kodak film roll",
      "Kodak film box",
      "Kodachrome film"
+    ],
+    "must": [
+     "kodak"
     ]
    },
    "chapter": "The razor and the blades"
@@ -144,6 +170,9 @@
      "Kodak film box vintage",
      "Kodak photographic paper",
      "35mm film Kodak"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },
@@ -174,7 +203,10 @@
      "Kodak Park Rochester",
      "Kodak headquarters"
     ],
-    "chip": "145,000 EMPLOYEES AT THE PEAK"
+    "chip": "145,000 EMPLOYEES AT THE PEAK",
+    "must": [
+     "kodak"
+    ]
    }
   },
   {
@@ -185,7 +217,10 @@
      "Kodak research laboratory",
      "Kodak Research Laboratories"
     ],
-    "chip": "KODAK APPARATUS DIVISION \u00b7 1974"
+    "chip": "KODAK APPARATUS DIVISION \u00b7 1974",
+    "must": [
+     "kodak"
+    ]
    },
    "chapter": "The invention"
   },
@@ -196,6 +231,10 @@
     "queries": [
      "CCD image sensor",
      "charge-coupled device sensor"
+    ],
+    "must": [
+     "ccd",
+     "charge-coupled"
     ]
    }
   },
@@ -224,6 +263,9 @@
     "queries": [
      "cassette tape",
      "compact cassette"
+    ],
+    "must": [
+     "cassette"
     ]
    }
   },
@@ -243,6 +285,9 @@
     "queries": [
      "Kodak Tower Rochester night",
      "Kodak Tower"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },
@@ -263,7 +308,10 @@
      "Sony Mavica",
      "electronic still camera 1981"
     ],
-    "chip": "1981"
+    "chip": "1981",
+    "must": [
+     "mavica"
+    ]
    },
    "chapter": "The ten-year warning"
   },
@@ -292,6 +340,9 @@
     "queries": [
      "Kodak film canisters",
      "35mm film canister"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },
@@ -311,6 +362,9 @@
     "queries": [
      "Kodak store sign vintage",
      "Kodak sign"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },
@@ -322,7 +376,10 @@
      "Kodak Photo CD",
      "Kodak picture CD"
     ],
-    "chip": "THE 1990s"
+    "chip": "THE 1990s",
+    "must": [
+     "kodak"
+    ]
    },
    "chapter": "Playing it safe"
   },
@@ -391,6 +448,9 @@
     "queries": [
      "Kodak Tower Rochester",
      "Kodak headquarters Rochester"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },
@@ -443,7 +503,10 @@
      "Kodak EasyShare camera",
      "Kodak EasyShare"
     ],
-    "chip": "2005"
+    "chip": "2005",
+    "must": [
+     "kodak"
+    ]
    }
   },
   {
@@ -474,7 +537,10 @@
      "Kodak Park building implosion",
      "Kodak Park"
     ],
-    "chip": "ROCHESTER"
+    "chip": "ROCHESTER",
+    "must": [
+     "kodak"
+    ]
    }
   },
   {
@@ -522,6 +588,9 @@
     "queries": [
      "Kodak Tower Rochester",
      "Kodak sign"
+    ],
+    "must": [
+     "kodak"
     ]
    },
    "chapter": "The lesson"
@@ -543,7 +612,10 @@
      "Fujifilm headquarters Tokyo",
      "Fujifilm"
     ],
-    "chip": "THE RIVAL THAT SURVIVED"
+    "chip": "THE RIVAL THAT SURVIVED",
+    "must": [
+     "fuji"
+    ]
    }
   },
   {
@@ -553,6 +625,9 @@
     "queries": [
      "Rochester New York skyline",
      "Rochester skyline"
+    ],
+    "must": [
+     "rochester"
     ]
    }
   },
@@ -572,6 +647,9 @@
     "queries": [
      "Kodak camera vintage",
      "Kodak Brownie camera"
+    ],
+    "must": [
+     "kodak"
     ]
    }
   },

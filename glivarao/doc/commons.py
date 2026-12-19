@@ -68,14 +68,18 @@ def search(query: str, session=None, limit: int = 25) -> list[dict]:
     return out
 
 
-def fetch(queries: list[str], cache: Path, avoid: set[str] | None = None, session=None) -> dict | None:
-    """First usable image for the first query that finds one; downloaded once into the cache."""
+def fetch(queries: list[str], cache: Path, avoid: set[str] | None = None, session=None,
+          must: list[str] | None = None) -> dict | None:
+    """First usable image for the first query that finds one; downloaded once into the cache.
+    must: the file title has to contain one of these words, so a "Kodak Park" scene never shows some other
+    building that only matched the search loosely. No match: no image (the scene shows its graphic background)."""
     http = session or requests.Session()
     cache.mkdir(parents=True, exist_ok=True)
     avoid = avoid or set()
     for q in queries:
         try:
-            hits = [h for h in search(q, http) if h["title"] not in avoid]
+            hits = [h for h in search(q, http) if h["title"] not in avoid
+                    and (not must or any(w.lower() in h["title"].lower() for w in must))]
         except requests.RequestException:
             continue
         for h in hits[:4]:

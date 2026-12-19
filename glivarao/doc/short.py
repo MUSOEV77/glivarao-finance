@@ -661,7 +661,7 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
     from .commons import fetch
     for sc in scenes:
         if sc.visual["type"] == "photo":
-            sc.image = fetch(sc.visual["queries"], cache, avoid=used)
+            sc.image = fetch(sc.visual["queries"], cache, avoid=used, must=sc.visual.get("must"))
             if sc.image:
                 used.add(sc.image["title"]); credits.append(sc.image["credit"])
     return credits

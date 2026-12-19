@@ -26,7 +26,10 @@
      "Blockbuster store sign",
      "Blockbuster Video"
     ],
-    "chip": "ABOUT 9,000 STORES AT THE PEAK"
+    "chip": "ABOUT 9,000 STORES AT THE PEAK",
+    "must": [
+     "blockbuster"
+    ]
    }
   },
   {

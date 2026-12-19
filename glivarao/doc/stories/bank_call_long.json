@@ -55,7 +55,11 @@
      "Federal Trade Commission building",
      "FTC headquarters Washington"
     ],
-    "chip": "BASED ON FTC AND FBI REPORTS"
+    "chip": "BASED ON FTC AND FBI REPORTS",
+    "must": [
+     "federal trade",
+     "ftc"
+    ]
    }
   },
   {
@@ -266,11 +270,10 @@
   {
    "say": "And it doesn't only happen to older people. Young adults report losing money to fraud too, often through texts and social media.",
    "visual": {
-    "type": "photo",
-    "queries": [
-     "young people smartphones",
-     "students phones"
-    ]
+    "type": "rule",
+    "kicker": "ANY AGE",
+    "big": "YOUNG ADULTS TOO",
+    "small": "LOSE MONEY TO TEXT AND SOCIAL MEDIA SCAMS"
    }
   },
   {
@@ -354,6 +357,10 @@
     "queries": [
      "Federal Trade Commission building",
      "FBI building Washington"
+    ],
+    "must": [
+     "federal trade",
+     "ftc"
     ]
    }
   },
@@ -379,11 +386,10 @@
   {
    "say": "Share this video with someone you love, especially anyone who handles money for a family. One conversation can save their savings.",
    "visual": {
-    "type": "photo",
-    "queries": [
-     "family",
-     "grandparents grandchildren"
-    ]
+    "type": "rule",
+    "kicker": "SHARE THIS",
+    "big": "ONE CONVERSATION",
+    "small": "CAN SAVE SOMEONE'S SAVINGS"
    }
   },
   {

@@ -49,3 +49,10 @@ def test_long_stories_have_chapters_and_length():
         assert 950 <= words <= 1900                                   # about 8-14 minutes spoken
         ch = chapters(st, narrate(st, None, True))
         assert len(ch) >= 3 and ch[0].startswith("0:00 ")
+
+
+def test_must_words_reject_loose_matches(monkeypatch, tmp_path):
+    from glivarao.doc import commons
+    hits = [{"title": "File:Trinity Square car park demolition.JPG", "url": "u1", "license": "PD", "credit": "c", "w": 2000, "h": 1500}]
+    monkeypatch.setattr(commons, "search", lambda q, http=None, limit=25: hits)
+    assert commons.fetch(["Kodak Park demolition"], tmp_path, must=["kodak"]) is None
