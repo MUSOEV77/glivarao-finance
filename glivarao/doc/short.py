@@ -48,6 +48,7 @@ LAYOUTS = {
 }
 L = dict(LAYOUTS["short"])
 SETTINGS = None          # set by build(): lets render() find the owner's music library
+OFFLINE = False
 MUSIC_USED: dict[str, str] = {}
 
 
@@ -136,6 +137,17 @@ class Look:
         self.f_chip = font("Inter-Bold.otf", 34)
         self._caps: dict[str, Image.Image] = {}
         self.brand = self._brand()
+
+    def follow_tag(self) -> Image.Image:
+        if not hasattr(self, "_follow"):
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            f = font("Inter-ExtraBold.otf", 38); t = "FOLLOW FOR MORE"
+            tw = d.textlength(t, font=f)
+            acc = self.ch["accent"]; fg = (14, 14, 17) if sum(acc) > 500 else WHITE
+            d.rounded_rectangle([W / 2 - tw / 2 - 30, 1760, W / 2 + tw / 2 + 30, 1830], radius=35, fill=(*acc, 240))
+            d.text((W / 2, 1795), t, font=f, fill=fg, anchor="mm")
+            self._follow = lay
+        return self._follow
 
     def _brand(self) -> Image.Image:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -632,8 +644,32 @@ def load_story(name: str) -> dict:
     return json.loads(p.read_text())
 
 
+PACE_WPM = {"short": 172, "long": 162}          # brisk enough to hold attention, slow enough for a documentary
+OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
+
+
+def retention_cut(story: dict) -> dict:
+    """Shorts lose viewers at a spoken 'Follow us' ending, which also kills the loop back to the start.
+    Drop an end scene that only says 'Follow ...', and strip that sentence from the last line otherwise;
+    a small FOLLOW tag is drawn on screen instead (render)."""
+    if story.get("format") == "long":
+        return story
+    out = []
+    for sc in story["scenes"]:
+        if sc["visual"]["type"] == "end":
+            say = OUTRO.sub("", sc["say"]).strip()
+            if not say:
+                continue
+            sc = dict(sc, say=say)
+        elif sc is story["scenes"][-1] or sc is story["scenes"][-2]:
+            say = OUTRO.sub("", sc["say"]).strip()
+            sc = dict(sc, say=say or sc["say"])
+        out.append(sc)
+    return dict(story, scenes=out)
+
+
 def narrate(story: dict, settings, dry: bool) -> list[Scene]:
-    scenes = [Scene(s["say"], s["visual"]) for s in story["scenes"]]
+    scenes = [Scene(s["say"], s["visual"]) for s in retention_cut(story)["scenes"]]
     if dry:
         for sc in scenes:
             sc.audio, sc.spans = dry_narration(sc.say)
@@ -647,7 +683,7 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
                           cache_dir=Path(settings.tts_cache_dir),
                           ledger=SpendLedger(Path(settings.tts_spend_ledger_path)),
                           retries=settings.gemini_tts_retries, backoff_sec=settings.gemini_tts_backoff_sec,
-                          target_wpm=float(getattr(settings, "tts_pace_wpm", 160) or 160))
+                          target_wpm=PACE_WPM["long" if story.get("format") == "long" else "short"])
     n.min_sane_wpm = 62          # short punchy sentences with dramatic pauses; pace() still brings them to target
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
     for sc in scenes:
@@ -697,9 +733,20 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
             si += 1
         local = tt - starts[si]
         img = painters[si](local)
+        dur_si = scenes[si].dur
+        if dur_si > 6.0 and scenes[si].visual["type"] != "end":         # a second angle every ~4-6 s
+            seg = int(local // max(4.0, dur_si / math.ceil(dur_si / 5.5)))
+            if seg % 2 == 1:
+                z = 1.12; bw, bh = W / z, H / z
+                ox = (W - bw) * (0.25 if (si + seg) % 4 == 1 else 0.75)
+                oy = (H - bh) * 0.45
+                img = img.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
         if si > 0 and local < 0.16:                                # this video's transition on each cut
             img = transition(img, st["transition"], local)
         img.paste(look.brand, (0, 0), look.brand)
+        if L["captions"] and tt > total - 1.5:
+            fl = look.follow_tag()
+            img.paste(fl, (0, 0), fl)
         while ci < len(caps) - 1 and tt >= caps[ci][2]:
             ci += 1
         cap = caps[ci] if caps and caps[ci][1] <= tt < caps[ci][2] else None
@@ -722,7 +769,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         if lib:
             lib = (lib[0], "")                                          # YouTube Audio Library: no credit line needed
         else:
-            lib = from_commons(SETTINGS, story["channel"], len(voice) / SR, story["slug"])
+            lib = None if OFFLINE else from_commons(SETTINGS, story["channel"], len(voice) / SR, story["slug"])
     music = lib[0] if lib else compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
     MUSIC_USED[story["slug"]] = lib[1] if lib else "generated"
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed[: len(voice)] * 0.3      # music ~17 dB under speech, ~9 dB in pauses
@@ -764,9 +811,9 @@ def chapters(story: dict, scenes: list[Scene]) -> list[str]:
 
 
 def build(settings, story_name: str, dry_voice: bool = False, offline: bool = False) -> dict:
-    global SETTINGS
-    SETTINGS = settings
-    story = load_story(story_name)
+    global SETTINGS, OFFLINE
+    SETTINGS, OFFLINE = settings, offline
+    story = retention_cut(load_story(story_name))
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline)
