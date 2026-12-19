@@ -17,7 +17,7 @@ OPTIONS = {
     "transition": ["dip", "flash", "whip", "punch"],
     "sat": [0.62, 0.74, 0.88],
     "temp": ["warm", "neutral", "cool"],
-    "grain": [5.0, 7.5, 10.0],
+    "grain": [1.5, 3.0, 4.5],
     "vignette": [0.45, 0.55, 0.66],
     "moves": ["in-out", "out-in", "pan"],
     "paper": ["cream", "white", "aged"],

@@ -1,0 +1,586 @@
+{
+ "channel": "boardroom",
+ "format": "long",
+ "slug": "kodak_long",
+ "title": "The Decision That Killed Kodak",
+ "description": "Kodak invented the digital camera in 1975, then spent decades protecting film. This is the story of how the company that taught the world to take pictures went bankrupt.",
+ "hashtags": [
+  "#Kodak",
+  "#BusinessHistory",
+  "#Documentary"
+ ],
+ "sources": [
+  "Steven Sasson, recollections of the 1975 prototype (Kodak; New York Times interviews)",
+  "Vincent Barabba, The Decision Loom (2011): the 1981 internal study on digital photography",
+  "Eastman Kodak annual reports, 1996 to 2011",
+  "Eastman Kodak Chapter 11 announcement, January 19, 2012; emergence, September 2013",
+  "Sale of Kodak digital imaging patents, December 2012 (about $525 million)",
+  "Clayton Christensen, The Innovator's Dilemma (1997)",
+  "Facebook acquisition of Instagram, April 2012"
+ ],
+ "scenes": [
+  {
+   "say": "In 1975, a twenty-something engineer at Kodak built a machine that could take a photograph without film. It was the first digital camera ever made.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Tower Rochester",
+     "Kodak Park Rochester"
+    ],
+    "chip": "ROCHESTER, NEW YORK \u00b7 1975"
+   },
+   "chapter": "The camera nobody was allowed to see"
+  },
+  {
+   "say": "He showed it to his bosses. They told him it was cute, and asked him not to tell anyone about it.",
+   "visual": {
+    "type": "headline",
+    "date": "ROCHESTER, 1975",
+    "head": "Keep it quiet.",
+    "sub": "Management's reaction to the first digital camera, as its inventor later recalled."
+   }
+  },
+  {
+   "say": "Thirty-seven years later, the company that invented digital photography filed for bankruptcy.",
+   "visual": {
+    "type": "headline",
+    "date": "JANUARY 19, 2012",
+    "head": "Kodak files for bankruptcy.",
+    "sub": "Eastman Kodak seeks Chapter 11 protection after 131 years in business."
+   }
+  },
+  {
+   "say": "This is not a story about a company that didn't see the future. Kodak saw it first. This is the story of a company that saw the future, and decided it was safer to look away.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak camera vintage",
+     "Kodak Brownie camera"
+    ]
+   }
+  },
+  {
+   "say": "To understand that decision, we have to go back to the beginning.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Rochester New York 1880s",
+     "Rochester New York historic"
+    ],
+    "chip": "ROCHESTER \u00b7 1880s"
+   },
+   "chapter": "A camera for everyone"
+  },
+  {
+   "say": "In the 1880s, photography was a job for professionals. Cameras were heavy. Glass plates were fragile. You needed chemicals, a dark room, and a lot of patience.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "glass plate negative camera 19th century",
+     "19th century view camera"
+    ]
+   }
+  },
+  {
+   "say": "George Eastman, a bank clerk from Rochester, New York, wanted to change that. In 1881 he started a company to make photographic plates, and a few years later he did something radical.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Eastman Dry Plate Company",
+     "George Eastman house Rochester"
+    ],
+    "chip": "1881"
+   }
+  },
+  {
+   "say": "In 1888 he sold a camera that came loaded with film for one hundred pictures. When you were done, you mailed the whole camera back to the company. They developed your photos, reloaded the camera, and sent it back.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak camera 1888",
+     "original Kodak camera 1888",
+     "Kodak No. 1 camera"
+    ],
+    "chip": "1888"
+   }
+  },
+  {
+   "say": "The slogan was simple. You press the button, we do the rest.",
+   "visual": {
+    "type": "stat",
+    "big": "100",
+    "small": "PICTURES PER CAMERA",
+    "kicker": "THE FIRST KODAK, 1888"
+   }
+  },
+  {
+   "say": "Then, in 1900, Kodak launched the Brownie. A cardboard box camera that cost one dollar. Suddenly anyone could take a photograph. Children. Soldiers. Families on vacation.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Brownie camera",
+     "Brownie box camera"
+    ],
+    "chip": "THE BROWNIE \u00b7 1900"
+   }
+  },
+  {
+   "say": "And here is the important part. Kodak didn't really make its money on cameras. It made its money on what went inside them.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak film roll",
+     "Kodak film box",
+     "Kodachrome film"
+    ]
+   },
+   "chapter": "The razor and the blades"
+  },
+  {
+   "say": "Film. Every photo needed film. Every roll of film had to be developed. And every print needed Kodak paper and Kodak chemicals.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak film box vintage",
+     "Kodak photographic paper",
+     "35mm film Kodak"
+    ]
+   }
+  },
+  {
+   "say": "It's the same idea as cheap razors and expensive blades. Sell the camera at a low price, then earn money every single time someone presses the button.",
+   "visual": {
+    "type": "stat",
+    "big": "1 PHOTO",
+    "small": "= ONE MORE SALE OF FILM",
+    "kicker": "THE BUSINESS MODEL"
+   }
+  },
+  {
+   "say": "For almost a hundred years, the model worked beautifully. By the mid 1970s, Kodak sold around ninety percent of the film bought in the United States.",
+   "visual": {
+    "type": "stat",
+    "big": "90%",
+    "small": "OF U.S. FILM SALES, MID-1970s",
+    "kicker": "MARKET SHARE"
+   }
+  },
+  {
+   "say": "The phrase Kodak moment entered everyday English. The company employed more than one hundred and forty thousand people at its peak. It was one of the most trusted brands in America.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Park aerial",
+     "Kodak Park Rochester",
+     "Kodak headquarters"
+    ],
+    "chip": "145,000 EMPLOYEES AT THE PEAK"
+   }
+  },
+  {
+   "say": "And in the middle of all that success, a young engineer named Steven Sasson was given a small project with almost no budget.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak research laboratory",
+     "Kodak Research Laboratories"
+    ],
+    "chip": "KODAK APPARATUS DIVISION \u00b7 1974"
+   },
+   "chapter": "The invention"
+  },
+  {
+   "say": "His task was to see whether a new kind of electronic sensor could be useful for anything.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "CCD image sensor",
+     "charge-coupled device sensor"
+    ]
+   }
+  },
+  {
+   "say": "He built a device about the size of a toaster. It weighed close to four kilograms. It captured an image of one hundred by one hundred pixels. That's zero point zero one megapixels.",
+   "visual": {
+    "type": "stat",
+    "big": "0.01 MP",
+    "small": "100 \u00d7 100 PIXELS",
+    "kicker": "THE FIRST DIGITAL CAMERA"
+   }
+  },
+  {
+   "say": "Each photo took twenty-three seconds to record onto a cassette tape. To see it, you plugged the tape into a special player connected to a television.",
+   "visual": {
+    "type": "stat",
+    "big": "23 SEC",
+    "small": "TO SAVE ONE PHOTO",
+    "kicker": "1975"
+   }
+  },
+  {
+   "say": "By today's standards it was terrible. But it worked. For the first time, a picture had been taken and shown without a single gram of film or chemicals.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "cassette tape",
+     "compact cassette"
+    ]
+   }
+  },
+  {
+   "say": "When Sasson demonstrated it, the reaction was not excitement. It was worry.",
+   "visual": {
+    "type": "headline",
+    "date": "1975",
+    "head": "A camera with no film.",
+    "sub": "Kodak's own engineers had built the machine that could one day replace Kodak's biggest business."
+   }
+  },
+  {
+   "say": "The executives asked practical questions. Who would want to look at photos on a television? How would people store them? And the question nobody said out loud. If cameras don't need film, what happens to the company that sells film?",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Tower Rochester night",
+     "Kodak Tower"
+    ]
+   }
+  },
+  {
+   "say": "Kodak patented the digital camera in 1978. And then, for the most part, it waited.",
+   "visual": {
+    "type": "stat",
+    "big": "1978",
+    "small": "DIGITAL CAMERA PATENT",
+    "kicker": "KODAK"
+   }
+  },
+  {
+   "say": "It would be easy to say Kodak's leaders were simply blind. But that's not what happened. In 1981, after Sony announced an electronic still camera, Kodak studied the threat carefully.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Sony Mavica",
+     "electronic still camera 1981"
+    ],
+    "chip": "1981"
+   },
+   "chapter": "The ten-year warning"
+  },
+  {
+   "say": "The internal research reportedly reached a clear conclusion. Digital photography would eventually replace film. But it would take time, maybe about ten years, before it became a real threat.",
+   "visual": {
+    "type": "headline",
+    "date": "1981",
+    "head": "Ten years to prepare.",
+    "sub": "An internal Kodak study, as later described by its author, on how long film had left."
+   }
+  },
+  {
+   "say": "Ten years was a gift. It was enough time to change. The question was what Kodak would do with it.",
+   "visual": {
+    "type": "stat",
+    "big": "10 YEARS",
+    "small": "THE WARNING TIME",
+    "kicker": "1981"
+   }
+  },
+  {
+   "say": "And this is where the real problem appears. Film was not just a product. It was a money machine. Every roll sold earned a high profit. Digital cameras, by comparison, earned very little.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak film canisters",
+     "35mm film canister"
+    ]
+   }
+  },
+  {
+   "say": "If Kodak pushed digital hard, it would be competing against its own best business. Every digital photo taken was a roll of film not sold.",
+   "visual": {
+    "type": "stat",
+    "big": "\u22121 ROLL",
+    "small": "FOR EVERY DIGITAL PHOTO",
+    "kicker": "THE TRAP"
+   }
+  },
+  {
+   "say": "Economists have a name for this. The innovator's dilemma. Successful companies listen to their best customers and protect their most profitable products. It's the logical thing to do. And it's exactly what makes them vulnerable to something new.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak store sign vintage",
+     "Kodak sign"
+    ]
+   }
+  },
+  {
+   "say": "So Kodak did something that looked smart. It invested in digital, but carefully. Digital would be used to help film, not to replace it.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Photo CD",
+     "Kodak picture CD"
+    ],
+    "chip": "THE 1990s"
+   },
+   "chapter": "Playing it safe"
+  },
+  {
+   "say": "Kodak scientists built one of the first megapixel sensors in 1986. In the early 1990s Kodak sold professional digital cameras to news photographers. It created Photo CD, so people could see their film photos on a screen.",
+   "visual": {
+    "type": "stat",
+    "big": "1986",
+    "small": "FIRST MEGAPIXEL SENSOR",
+    "kicker": "KODAK RESEARCH"
+   }
+  },
+  {
+   "say": "Notice the pattern. Almost every digital project still started with film. Shoot on film, then scan it. The old business stayed at the center.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "film scanner",
+     "negative film strip"
+    ]
+   }
+  },
+  {
+   "say": "And for a while, the numbers made the strategy look brilliant. In 1996, Kodak's revenue reached about sixteen billion dollars. The next year, the stock hit an all-time high.",
+   "visual": {
+    "type": "chart",
+    "label": "KODAK REVENUE, $ BILLIONS",
+    "points": [
+     [
+      1996,
+      16.0
+     ],
+     [
+      2000,
+      14.0
+     ],
+     [
+      2005,
+      14.3
+     ],
+     [
+      2008,
+      9.4
+     ],
+     [
+      2011,
+      6.0
+     ]
+    ]
+   },
+   "chapter": "The peak"
+  },
+  {
+   "say": "Kodak was worth around thirty billion dollars. It looked unstoppable.",
+   "visual": {
+    "type": "stat",
+    "big": "$30B",
+    "small": "MARKET VALUE, 1997",
+    "kicker": "THE PEAK"
+   }
+  },
+  {
+   "say": "But the ten years were almost over.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Tower Rochester",
+     "Kodak headquarters Rochester"
+    ]
+   }
+  },
+  {
+   "say": "By the early 2000s, digital cameras were cheap, small, and good enough. Then they started appearing inside phones.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "digital camera 2000s compact",
+     "compact digital camera"
+    ],
+    "chip": "THE 2000s"
+   },
+   "chapter": "The collapse"
+  },
+  {
+   "say": "Film sales didn't decline slowly. They fell off a cliff. A business that had earned profits for a century started losing ground every single year.",
+   "visual": {
+    "type": "chart",
+    "label": "KODAK REVENUE, $ BILLIONS",
+    "points": [
+     [
+      2000,
+      14.0
+     ],
+     [
+      2003,
+      13.3
+     ],
+     [
+      2005,
+      14.3
+     ],
+     [
+      2008,
+      9.4
+     ],
+     [
+      2011,
+      6.0
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Here's the strange twist. Kodak actually became good at digital cameras. In 2005 its EasyShare cameras were among the best-selling digital cameras in the United States.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak EasyShare camera",
+     "Kodak EasyShare"
+    ],
+    "chip": "2005"
+   }
+  },
+  {
+   "say": "But winning there didn't save it. Digital cameras were a low-margin business, full of competitors from Japan and Korea. And very soon, the phone in everyone's pocket would replace the camera entirely.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "camera phone 2000s",
+     "mobile phone camera"
+    ]
+   }
+  },
+  {
+   "say": "In 2004, Kodak was removed from the Dow Jones Industrial Average after more than seventy years on the list.",
+   "visual": {
+    "type": "headline",
+    "date": "APRIL 2004",
+    "head": "Kodak dropped from the Dow.",
+    "sub": "The photography pioneer loses its place among America's 30 blue-chip companies."
+   }
+  },
+  {
+   "say": "Factories closed. Tens of thousands of jobs disappeared in Rochester. Buildings at the giant Kodak Park campus were demolished.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Park demolition",
+     "Kodak Park building implosion",
+     "Kodak Park"
+    ],
+    "chip": "ROCHESTER"
+   }
+  },
+  {
+   "say": "On January 19, 2012, Eastman Kodak filed for Chapter 11 bankruptcy protection.",
+   "visual": {
+    "type": "headline",
+    "date": "JANUARY 19, 2012",
+    "head": "Kodak files for bankruptcy.",
+    "sub": "Eastman Kodak seeks Chapter 11 protection after 131 years in business."
+   },
+   "chapter": "The bankruptcy"
+  },
+  {
+   "say": "To raise money, it sold more than a thousand digital imaging patents. Many of them grew out of the same research that started with Sasson's toaster-sized camera. The buyers included some of the biggest technology companies in the world. The price was about five hundred and twenty-five million dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$525M",
+    "small": "FOR KODAK'S DIGITAL IMAGING PATENTS",
+    "kicker": "DECEMBER 2012"
+   }
+  },
+  {
+   "say": "And in the same year Kodak went bankrupt, a photo-sharing app called Instagram was bought for one billion dollars. It had thirteen employees.",
+   "visual": {
+    "type": "stat",
+    "big": "13",
+    "small": "EMPLOYEES AT INSTAGRAM, 2012",
+    "kicker": "THE SAME YEAR"
+   }
+  },
+  {
+   "say": "A company with thirteen people was worth more than the company that taught the world to take pictures.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "smartphone photo",
+     "taking photo with smartphone"
+    ]
+   }
+  },
+  {
+   "say": "So what actually killed Kodak? It wasn't a lack of ideas. Kodak invented the digital camera. It wasn't a lack of warning. Its own research gave it about ten years.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Tower Rochester",
+     "Kodak sign"
+    ]
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "What killed Kodak was success. Film was so profitable that every decision protected it. Each choice made sense on its own. Together, they were fatal.",
+   "visual": {
+    "type": "stat",
+    "big": "SUCCESS",
+    "small": "THE REAL CAUSE OF DEATH",
+    "kicker": "THE VERDICT"
+   }
+  },
+  {
+   "say": "Compare that with Fujifilm, Kodak's great rival. Fujifilm faced the same collapse of film. But it took its chemistry and materials knowledge into new markets, like medical imaging and even skin care. It survived and grew.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Fujifilm headquarters Tokyo",
+     "Fujifilm"
+    ],
+    "chip": "THE RIVAL THAT SURVIVED"
+   }
+  },
+  {
+   "say": "The lesson is uncomfortable for every successful company. The biggest threat is often not the competitor you can see. It's the product you are protecting.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Rochester New York skyline",
+     "Rochester skyline"
+    ]
+   }
+  },
+  {
+   "say": "Kodak came out of bankruptcy in 2013 as a much smaller company, focused on commercial printing. The name still exists. The empire does not.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 2013",
+    "head": "Kodak emerges from bankruptcy.",
+    "sub": "A smaller company focused on commercial printing leaves the consumer camera era behind."
+   }
+  },
+  {
+   "say": "In 1975, Kodak held the future in its hands. It was eight pounds, it took twenty-three seconds per photo, and it was asked to keep quiet. They didn't miss the future. They buried it.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak camera vintage",
+     "Kodak Brownie camera"
+    ]
+   }
+  },
+  {
+   "say": "If you want more stories like this, the decisions that built and broke the world's biggest companies, subscribe to GLIVARAO Boardroom. Next case file: the night Blockbuster laughed at Netflix.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

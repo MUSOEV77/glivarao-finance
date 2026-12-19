@@ -38,3 +38,14 @@ def test_styles_differ_between_videos_and_stay_fixed_per_video(tmp_path):
     for a, b in zip(styles, styles[1:]):
         assert sum(a[k] != b[k] for k in OPTIONS) >= len(OPTIONS) // 2      # neighbours look clearly different
     assert pick("boardroom", "v2", p) == styles[2]                           # re-render keeps its look
+
+
+def test_long_stories_have_chapters_and_length():
+    from glivarao.doc.short import narrate, chapters
+    for name in ("kodak_long", "bank_call_long"):
+        st = load_story(name)
+        assert st["format"] == "long" and st["sources"]
+        words = sum(len(s["say"].split()) for s in st["scenes"])
+        assert 950 <= words <= 1900                                   # about 8-14 minutes spoken
+        ch = chapters(st, narrate(st, None, True))
+        assert len(ch) >= 3 and ch[0].startswith("0:00 ")

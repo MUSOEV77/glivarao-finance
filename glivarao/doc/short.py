@@ -30,6 +30,30 @@ STORIES = Path(__file__).with_name("stories")
 W, H, FPS = 1080, 1920, 30
 SR = 24_000
 
+# Layouts for the two canvases. Painters read L[...] so the same scenes render as a vertical Short or a 16:9 long.
+LAYOUTS = {
+    "short": {"W": 1080, "H": 1920, "captions": True, "brand_y": 120, "brand_size": 40, "brand_x": 70,
+              "photo_chip_y": 300, "head_y": 560, "head_scale": 1.0,
+              "stat_kick_y": 520, "stat_y": 860, "stat_small_y": 1040, "stat_big": 210, "stat_small": 66,
+              "left_x": 80, "left_top": 560, "left_bottom": 1100, "left_kick_y": 600, "left_num_y": 760, "left_small_y": 930,
+              "chart": (110, 970, 1180, 560), "chart_chip_y": 400, "chart_val_y": 1330,
+              "phone_scale": 0.78, "phone_y": 215, "end_y": (820, 950, 1080), "glow": (30, 120, 240, 340)},
+    "long": {"W": 1920, "H": 1080, "captions": False, "brand_y": 46, "brand_size": 30, "brand_x": 60,
+             "photo_chip_y": 900, "head_y": 120, "head_scale": 1.0,
+             "stat_kick_y": 290, "stat_y": 520, "stat_small_y": 700, "stat_big": 230, "stat_small": 66,
+             "left_x": 300, "left_top": 300, "left_bottom": 780, "left_kick_y": 330, "left_num_y": 500, "left_small_y": 640,
+             "chart": (300, 1620, 840, 260), "chart_chip_y": 130, "chart_val_y": 990,
+             "phone_scale": 0.6, "phone_y": 70, "end_y": (420, 550, 690), "glow": (90, 40, 390, 230)},
+}
+L = dict(LAYOUTS["short"])
+
+
+def use_canvas(kind: str) -> None:
+    """Switch every painter to the vertical Short or the 16:9 long layout."""
+    global W, H
+    L.clear(); L.update(LAYOUTS[kind])
+    W, H = L["W"], L["H"]
+
 CHANNELS = {
     "boardroom": {"name": "GLIVARAO", "sub": "BOARDROOM", "voice": "Charon",
                   "direction": "Say like a gripping, serious documentary narrator",
@@ -100,7 +124,8 @@ class Look:
         self.ch = ch
         self.st = st = st or {k: v[0] for k, v in OPTIONS.items()}
         rng = np.random.default_rng(seed)
-        self.grain = [rng.normal(0, st["grain"], (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
+        amp = min(float(st["grain"]), 4.5) * (0.0 if not L["captions"] else 1.0)   # no grain in longs: keeps files small
+        self.grain = [rng.normal(0, amp, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
         self.vignette = np.clip(1.08 - st["vignette"] * r ** 2, 0.36, 1.0)[..., None].astype(np.float32)
@@ -111,12 +136,13 @@ class Look:
 
     def _brand(self) -> Image.Image:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        f1, f2 = font("InterDisplay-Black.otf", 40), font("Inter-Bold.otf", 40)
+        f1, f2 = font("InterDisplay-Black.otf", L["brand_size"]), font("Inter-Bold.otf", L["brand_size"])
         w1 = d.textlength(self.ch["name"] + " ", font=f1); w2 = d.textlength(self.ch["sub"], font=f2)
-        x = W / 2 - (w1 + w2) / 2 if self.st["brand"] == "center" else 70
+        x = W / 2 - (w1 + w2) / 2 if (self.st["brand"] == "center" and L["captions"]) else L["brand_x"]
+        by = L["brand_y"]
         for dx, dy, c in ((2, 2, (0, 0, 0, 160)), (0, 0, None)):
-            d.text((x + dx, 120 + dy), self.ch["name"], font=f1, fill=c or (*WHITE, 230))
-            d.text((x + w1 + dx, 120 + dy), self.ch["sub"], font=f2, fill=c or (*self.ch["accent"], 240))
+            d.text((x + dx, by + dy), self.ch["name"], font=f1, fill=c or (*WHITE, 230))
+            d.text((x + w1 + dx, by + dy), self.ch["sub"], font=f2, fill=c or (*self.ch["accent"], 240))
         return lay
 
     def caption(self, text: str, active: int = -1) -> Image.Image:
@@ -153,7 +179,7 @@ class Look:
 
     def finish(self, img: Image.Image, frame_no: int) -> np.ndarray:
         a = np.asarray(img, dtype=np.float32)
-        g = self.grain[frame_no % len(self.grain)]
+        g = self.grain[(frame_no // 4) % len(self.grain)]          # grain changes 7-8 times a second: film look, sane file size
         g = np.repeat(np.repeat(g, 2, axis=0), 2, axis=1)
         return np.clip(a * self.vignette + g, 0, 255).astype(np.uint8)
 
@@ -199,7 +225,7 @@ class Painter:
             for y in range(0, H, 72):
                 d2.line([0, y, W, y], fill=tuple(c + 9 for c in self.ch["bg"]), width=2)
         glow = Image.new("L", (W // 4, H // 4), 0)
-        ImageDraw.Draw(glow).ellipse([30, 120, W // 4 - 30, 340], fill=170 if kind == "glow" else 120)
+        ImageDraw.Draw(glow).ellipse(list(L["glow"]), fill=170 if kind == "glow" else 120)
         glow = glow.filter(ImageFilter.GaussianBlur(40)).resize((W, H))
         acc = tuple(int(c * 0.45) for c in self.ch["accent"])
         return Image.composite(Image.new("RGB", (W, H), acc), img, glow)
@@ -239,7 +265,7 @@ class Painter:
             img = big.resize((W, H), Image.BILINEAR, box=box)
             if chip and t > 0.25:
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                self._chip(ImageDraw.Draw(lay), chip, 300, ease((t - 0.25) / 0.3))
+                self._chip(ImageDraw.Draw(lay), chip, L["photo_chip_y"], ease((t - 0.25) / 0.3))
                 img.paste(lay, (0, 0), lay)
             return img
         return frame
@@ -285,7 +311,7 @@ class Painter:
             pz = paper.resize((int(paper.width * s), int(paper.height * s)), Image.BILINEAR)
             mz = mask.resize(pz.size, Image.BILINEAR)
             sz = shadow.resize(pz.size, Image.BILINEAR)
-            x, y = (W - pz.width) // 2, int(560 - drop)
+            x, y = (W - pz.width) // 2, int(L["head_y"] - drop)
             img.paste(sz, (x + 18, y + 26), sz)
             img.paste(pz, (x, y), mz)
             return img
@@ -295,7 +321,7 @@ class Painter:
     def p_stat(self, sc: Scene, v: dict, k: int):
         bg = self._dark(k + 200)
         big = v["big"]; m = re.match(r"([^\d]*)(\d[\d.,]*)(.*)", big)
-        fb, fs = font("InterDisplay-Black.otf", 210), font("InterDisplay-Black.otf", 66)
+        fb, fs = font("InterDisplay-Black.otf", L["stat_big"]), font("InterDisplay-Black.otf", L["stat_small"])
         dur = sc.dur
 
         def frame(t):
@@ -304,10 +330,11 @@ class Painter:
             if left:
                 kf = self.look.f_chip; kt = v.get("kicker", "")
                 a0 = int(255 * ease(t / 0.3))
-                d.rectangle([80, 560, 92, 1100], fill=(*self.ch["accent"], a0))
-                d.text((120, 600), kt, font=kf, fill=(*WHITE, a0))
+                lx = L["left_x"]
+                d.rectangle([lx, L["left_top"], lx + 12, L["left_bottom"]], fill=(*self.ch["accent"], a0))
+                d.text((lx + 40, L["left_kick_y"]), kt, font=kf, fill=(*WHITE, a0))
             else:
-                self._chip(d, v.get("kicker", ""), 520, ease(t / 0.3))
+                self._chip(d, v.get("kicker", ""), L["stat_kick_y"], ease(t / 0.3))
             p = ease(t / 0.9)
             if m:
                 num = float(m.group(2).replace(",", "")); dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
@@ -316,20 +343,20 @@ class Painter:
                 shown = big
             sz = 1.0 + 0.04 * (t / dur)
             f = font("InterDisplay-Black.otf", int(fb.size * sz))
-            while d.textlength(shown, font=f) > W - (220 if left else 80):
+            while d.textlength(shown, font=f) > W - (2 * L["left_x"] + 60 if left else 80):
                 f = font("InterDisplay-Black.otf", f.size - 8)
             if left:
-                d.text((116, 760), shown, font=f, fill=self.ch["accent"], anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0))
+                d.text((L["left_x"] + 36, L["left_num_y"]), shown, font=f, fill=self.ch["accent"], anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0))
             else:
-                d.text((W / 2, 860), shown, font=f, fill=self.ch["accent"], anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+                d.text((W / 2, L["stat_y"]), shown, font=f, fill=self.ch["accent"], anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
             if t > 1.0:
                 a = int(255 * ease((t - 1.0) / 0.3))
                 small = v.get("small", "")
                 if left:
-                    for i, ln in enumerate(_wrap(d, small, fs, W - 240)):
-                        d.text((120, 930 + i * 78), ln, font=fs, fill=(*WHITE, a))
+                    for i, ln in enumerate(_wrap(d, small, fs, W - 2 * L["left_x"] - 80)):
+                        d.text((L["left_x"] + 40, L["left_small_y"] + i * 78), ln, font=fs, fill=(*WHITE, a))
                 else:
-                    d.text((W / 2, 1040), small, font=fs, fill=(*WHITE, a), anchor="mm")
+                    d.text((W / 2, L["stat_small_y"]), small, font=fs, fill=(*WHITE, a), anchor="mm")
             return img
         return frame
 
@@ -339,16 +366,16 @@ class Painter:
     def p_chart(self, sc: Scene, v: dict, k: int):
         bg = self._dark(k + 300)
         pts = v["points"]; xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-        x0, x1, y0, y1 = 110, W - 110, 1180, 560
+        x0, x1, y0, y1 = L["chart"]
         lo, hi = 0, max(ys) * 1.15
         P = [(x0 + (x - xs[0]) / (xs[-1] - xs[0]) * (x1 - x0), y0 - (y - lo) / (hi - lo) * (y0 - y1)) for x, y in pts]
-        peak = ys.index(max(ys))
+        peak = -1 if v.get("bad") == "rise" else ys.index(max(ys))      # "rise": growth is the bad news (losses)
         fl, fv = font("Inter-Bold.otf", 34), font("InterDisplay-Black.otf", 64)
         dur = sc.dur
 
         def frame(t):
             img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
-            self._chip(d, v.get("label", ""), 400, ease(t / 0.3))
+            self._chip(d, v.get("label", ""), L["chart_chip_y"], ease(t / 0.3))
             for gy in range(5):
                 yy = y0 - gy * (y0 - y1) / 4
                 d.line([x0, yy, x1, yy], fill=(255, 255, 255, 28), width=2)
@@ -381,7 +408,7 @@ class Painter:
                 cur = ys[0] + (ys[min(len(ys) - 1, n + 1)] - ys[n]) * (p - n) if n < len(ys) - 1 else ys[-1]
                 if n < len(ys) - 1:
                     cur = ys[n] + (ys[n + 1] - ys[n]) * (p - n)
-                d.text((W / 2, 1330), f"${cur:,.1f}B", font=fv, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+                d.text((W / 2, L["chart_val_y"]), f"{v.get('prefix', '$')}{cur:,.1f}{v.get('suffix', 'B')}", font=fv, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
             return img
         return frame
 
@@ -416,11 +443,11 @@ class Painter:
             paint(ImageDraw.Draw(screen, "RGBA"), screen, t, (sx0, sy0, sx1, sy1))
             self._status(ImageDraw.Draw(screen), sx0, sy0, sx1)
             phone = ph_img.copy(); phone.paste(screen, (0, 0), mask)
-            s = 0.78 * (1.0 + 0.04 * (t / dur))
+            s = L["phone_scale"] * (1.0 + 0.04 * (t / dur))
             pz = phone.resize((int(phone.width * s), int(phone.height * s)), Image.BILINEAR)
             img = bg.copy()
             rise = (1 - ease(t / 0.4)) * 80 if k == 0 else 0
-            img.paste(pz, ((W - pz.width) // 2, int(215 + rise)), pz)
+            img.paste(pz, ((W - pz.width) // 2, int(L["phone_y"] + rise)), pz)
             return img
         return frame
 
@@ -514,10 +541,11 @@ class Painter:
         def frame(t):
             img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
             a = ease(t / 0.4)
-            d.text((W / 2, 820), self.ch["name"], font=f1, fill=(*WHITE, int(255 * a)), anchor="mm")
-            d.text((W / 2, 950), self.ch["sub"], font=f1, fill=(*self.ch["accent"], int(255 * a)), anchor="mm")
+            y1, y2, y3 = L["end_y"]
+            d.text((W / 2, y1), self.ch["name"], font=f1, fill=(*WHITE, int(255 * a)), anchor="mm")
+            d.text((W / 2, y2), self.ch["sub"], font=f1, fill=(*self.ch["accent"], int(255 * a)), anchor="mm")
             if t > 0.6:
-                self._chip(d, v.get("line", ""), 1080, ease((t - 0.6) / 0.3))
+                self._chip(d, v.get("line", ""), y3, ease((t - 0.6) / 0.3))
             return img
         return frame
 
@@ -640,6 +668,8 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
 
 
 def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = None) -> Path:
+    long = story.get("format") == "long"
+    use_canvas("long" if long else "short")
     ch = dict(CHANNELS[story["channel"]])
     look = Look(ch, st); paint = Painter(look); st = look.st
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -654,10 +684,10 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     silent = out_dir / "video.mp4"
     ff = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                           "-crf", "19", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
+                           "-crf", "22" if long else "19", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
     frames = int(math.ceil(total * FPS))
     painters = [paint(sc, k) for k, sc in enumerate(scenes)]
-    si = 0
+    si, ci = 0, 0
     for f in range(frames):
         tt = f / FPS
         while si < len(scenes) - 1 and tt >= starts[si + 1]:
@@ -667,8 +697,10 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         if si > 0 and local < 0.16:                                # this video's transition on each cut
             img = transition(img, st["transition"], local)
         img.paste(look.brand, (0, 0), look.brand)
-        cap = next((c for c in caps if c[1] <= tt < c[2]), None)
-        if cap and scenes[si].visual["type"] != "end":
+        while ci < len(caps) - 1 and tt >= caps[ci][2]:
+            ci += 1
+        cap = caps[ci] if caps and caps[ci][1] <= tt < caps[ci][2] else None
+        if L["captions"] and cap and scenes[si].visual["type"] != "end":
             g, a, b = cap
             words = g.split(); frac = (tt - a) / max(1e-6, b - a)
             lay = look.caption(g, min(len(words) - 1, int(frac * len(words))))
@@ -685,7 +717,35 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-shortest", str(final)], check=True)
     silent.unlink(missing_ok=True); wav.unlink(missing_ok=True)
+    if long:
+        _write_srt(out_dir / f"{story['slug']}.srt", scenes, starts)
     return final
+
+
+def _ts(t: float, sep: str = ",") -> str:
+    h, rem = divmod(t, 3600); m, s = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{int(s):02d}{sep}{int((s % 1) * 1000):03d}"
+
+
+def _write_srt(path: Path, scenes: list[Scene], starts: list[float]) -> None:
+    """Subtitles for YouTube (uploaded as a file, not burned in): one cue per sentence, split if long."""
+    cues = []
+    for sc, s0 in zip(scenes, starts):
+        for sent, a, b in sc.spans:
+            for g, x, y in chunks(sent, a, b, max_words=12):
+                cues.append((s0 + x, s0 + y, g))
+    path.write_text("\n".join(f"{i}\n{_ts(a)} --> {_ts(b)}\n{g}\n" for i, (a, b, g) in enumerate(cues, 1)))
+
+
+def chapters(story: dict, scenes: list[Scene]) -> list[str]:
+    """YouTube chapters from scenes marked with "chapter" (first must be 0:00, each at least 10 s)."""
+    out, t, last = [], 0.0, -99.0
+    for raw, sc in zip(story["scenes"], scenes):
+        if raw.get("chapter") and (t - last >= 10 or not out):
+            m, s_ = divmod(int(0 if not out else t), 60)
+            out.append(f"{m}:{s_:02d} {raw['chapter']}"); last = t
+        t += sc.dur
+    return out if len(out) >= 3 else []
 
 
 def build(settings, story_name: str, dry_voice: bool = False, offline: bool = False) -> dict:
@@ -696,28 +756,65 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     from .style import pick
     st = pick(story["channel"], story["slug"], Path(settings.db_path).with_name("doc_styles.json"))
     path = render(story, scenes, out_dir, st)
-    desc = [story["title"].replace(" #shorts", ""), "", "Sources:"] + [f"- {s}" for s in story["sources"]]
+    long = story.get("format") == "long"
+    desc = [story.get("description", story["title"].replace(" #shorts", ""))]
+    if long and chapters(story, scenes):
+        desc += ["", "Chapters:"] + chapters(story, scenes)
+    desc += ["", "Sources:"] + [f"- {s}" for s in story["sources"]]
     if credits:
         desc += ["", "Images (Wikimedia Commons, free licenses):"] + [f"- {c}" for c in credits]
-    desc += ["", "#shorts"]
+    desc += ["", "Narration: AI voice. Script researched and written with AI assistance and checked against the sources above."]
+    desc += ["", "#shorts"] if not long else ["", " ".join(story.get("hashtags", []))]
     (out_dir / "description.txt").write_text("\n".join(desc))
     return {"path": str(path), "title": story["title"], "channel": story["channel"], "credits": credits,
             "missing_images": [s.visual.get("queries", [""])[0] for s in scenes if s.visual["type"] == "photo" and not s.image],
             "seconds": round(sum(s.dur for s in scenes), 1), "description": str(out_dir / "description.txt"),
-            "style": st}
+            "style": st, "format": "long" if long else "short",
+            "srt": str(out_dir / f"{story['slug']}.srt") if long else None}
+
+
+def preview(src: Path, max_mb: float) -> Path:
+    """A smaller copy that fits the bot's upload limit, for watching in Telegram."""
+    secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+                                capture_output=True, text=True, check=True).stdout.strip() or 1)
+    kbps = max(250, int(max_mb * 8 * 1024 * 0.92 / secs) - 64)
+    out = src.with_name(src.stem + "_preview.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=-2:540",
+                    "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{kbps}k", "-maxrate", f"{kbps}k",
+                    "-bufsize", f"{kbps * 2}k", "-c:a", "aac", "-b:a", "64k", str(out)], check=True)
+    return out
 
 
 def send(settings, res: dict, client=None) -> None:
     from ..publish.telegram import _client
     c = _client(settings, client)
     ch = CHANNELS[res["channel"]]
-    cap = (f"🎬 {ch['name']} {ch['sub'].title()}: sample Short ({res['seconds']} s)\n{res['title']}\n"
+    chat = settings.telegram_approver_chat_id
+    kind = "long video" if res.get("format") == "long" else "Short"
+    mins = f"{res['seconds'] / 60:.1f} min" if res.get("format") == "long" else f"{res['seconds']} s"
+    cap = (f"🎬 {ch['name']} {ch['sub'].title()}: {kind} ({mins})\n{res['title']}\n"
            f"Voice: {ch['voice']}. Review only, nothing is uploaded.")
-    with open(res["path"], "rb") as fh:
-        c.call("sendVideo", files={"video": (Path(res["path"]).name, fh)}, chat_id=settings.telegram_approver_chat_id,
-               caption=cap[:1024], supports_streaming=True)
+    path = Path(res["path"]); limit = settings.telegram_max_upload_mb - 1
+    size = path.stat().st_size / 1024 / 1024
+    if size <= limit:
+        with open(path, "rb") as fh:
+            c.call("sendVideo", files={"video": (path.name, fh)}, chat_id=chat, caption=cap[:1024], supports_streaming=True)
+        if res.get("format") == "long":
+            with open(path, "rb") as fh:
+                c.call("sendDocument", files={"document": (path.name, fh)}, chat_id=chat,
+                       caption="Full-quality file for upload (save it: ⋮ → Save to Downloads).")
+    else:
+        pv = preview(path, limit)
+        with open(pv, "rb") as fh:
+            c.call("sendVideo", files={"video": (pv.name, fh)}, chat_id=chat, supports_streaming=True,
+                   caption=(cap + f"\n\nPreview (540p). The full file is {size:.0f} MB, above this bot's "
+                            f"{settings.telegram_max_upload_mb} MB limit; it stays on the server at {path}.")[:1024])
+    if res.get("srt") and Path(res["srt"]).exists():
+        with open(res["srt"], "rb") as fh:
+            c.call("sendDocument", files={"document": (Path(res["srt"]).name, fh)}, chat_id=chat,
+                   caption="Subtitles (English). YouTube Studio → Subtitles → Upload file → With timing.")
     c.call("sendMessage", chat_id=settings.telegram_approver_chat_id,
            text=("Description for upload:\n\n" + Path(res["description"]).read_text())[:4000])
 
 
-__all__ = ["build", "send", "chunks", "CHANNELS", "load_story"]
+__all__ = ["build", "send", "chunks", "chapters", "use_canvas", "CHANNELS", "load_story"]

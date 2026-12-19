@@ -1,0 +1,397 @@
+{
+ "channel": "shield",
+ "format": "long",
+ "slug": "bank_call_long",
+ "title": "Your Bank Will Never Call Like This: The Fake Fraud Alert Scam, Step by Step",
+ "description": "A text about a suspicious charge, a call from your bank's fraud department, a code to read out. A step-by-step breakdown of the bank impersonation scam, why it works on smart people, and the five rules that stop it.",
+ "hashtags": [
+  "#ScamAwareness",
+  "#BankScam",
+  "#FraudPrevention"
+ ],
+ "sources": [
+  "FTC: imposter scams the most reported fraud in 2025; $3.5 billion reported lost; highest business-impersonator losses to bank impersonators (press release, June 2026)",
+  "FTC testimony to the Joint Economic Committee (March 2026): $15.9 billion reported fraud losses in 2025",
+  "FTC press releases on annual Consumer Sentinel data (reported fraud losses 2021 to 2024)",
+  "FTC Data Spotlight (June 2023): bank impersonation the most reported text scam",
+  "FCC Consumer Alert: bank impersonation scams; banks never ask you to move money to protect it",
+  "FTC Consumer Alert: what a verification code is and why someone would ask you for it",
+  "Report fraud: ReportFraud.ftc.gov and the FBI's IC3.gov"
+ ],
+ "scenes": [
+  {
+   "say": "It's a Tuesday evening. Your phone buzzes with a text from your bank. Did you just try to spend twelve hundred dollars at an electronics store? Reply yes or no.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "BANK ALERT",
+    "text": "Fraud Alert: Did you attempt a purchase of $1,263.89 at an electronics store? Reply YES or NO.",
+    "ring_words": "Reply YES or NO."
+   },
+   "chapter": "The text"
+  },
+  {
+   "say": "You didn't. So you reply no. Thirty seconds later, your phone rings. The caller ID shows your bank's name.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Dept",
+    "sub": "incoming call...",
+    "ring": "caller"
+   }
+  },
+  {
+   "say": "What happens in the next twenty minutes can empty your account. And at no point will it feel like a scam.",
+   "visual": {
+    "type": "rule",
+    "big": "20 MIN",
+    "small": "FROM TEXT TO EMPTY ACCOUNT",
+    "kicker": "THE BANK IMPERSONATION SCAM"
+   }
+  },
+  {
+   "say": "This is a reconstruction of one of the most common scams in America. The names are invented, but every step comes from real reports to the Federal Trade Commission and the FBI. Let's take it apart, piece by piece, so it never works on you.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Federal Trade Commission building",
+     "FTC headquarters Washington"
+    ],
+    "chip": "BASED ON FTC AND FBI REPORTS"
+   }
+  },
+  {
+   "say": "First, how big is this problem? In 2025, Americans reported losing almost sixteen billion dollars to fraud. That's a record.",
+   "visual": {
+    "type": "chart",
+    "label": "REPORTED FRAUD LOSSES, $ BILLIONS (FTC)",
+    "points": [
+     [
+      2021,
+      5.8
+     ],
+     [
+      2022,
+      8.8
+     ],
+     [
+      2023,
+      10.0
+     ],
+     [
+      2024,
+      12.5
+     ],
+     [
+      2025,
+      15.9
+     ]
+    ],
+    "bad": "rise"
+   },
+   "chapter": "How big is this?"
+  },
+  {
+   "say": "Imposter scams, where someone pretends to be a person or company you trust, were the most reported type of fraud, for the ninth year in a row.",
+   "visual": {
+    "type": "headline",
+    "date": "FTC DATA \u00b7 2025",
+    "head": "Imposter scams: number one again.",
+    "sub": "More than a million reports and $3.5 billion in reported losses."
+   }
+  },
+  {
+   "say": "And among business impersonators, the highest losses came from scammers pretending to be banks.",
+   "visual": {
+    "type": "stat",
+    "big": "$3.5B",
+    "small": "LOST TO IMPOSTER SCAMS IN 2025",
+    "kicker": "FTC"
+   }
+  },
+  {
+   "say": "These are only the losses people reported. Most victims never report at all, often because they feel ashamed. The real number is much higher.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "credit card",
+     "credit cards wallet"
+    ]
+   }
+  },
+  {
+   "say": "Let's go back to the call. The voice is calm and professional. Hello, this is the fraud department. We blocked a suspicious charge on your card. I just need to verify a few details.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Dept",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "We blocked a suspicious charge. I just need to verify a few details."
+   },
+   "chapter": "Step one: the setup"
+  },
+  {
+   "say": "Notice what already happened. The text came first. You replied. So when the call arrives, it feels like the bank is following up on your own message. You are not suspicious. You are relieved.",
+   "visual": {
+    "type": "rule",
+    "big": "THE TEXT",
+    "small": "MAKES THE CALL FEEL EXPECTED",
+    "kicker": "WHY IT WORKS"
+   }
+  },
+  {
+   "say": "And the caller ID? Scammers can fake it. It's called spoofing. The name on your screen proves nothing.",
+   "visual": {
+    "type": "rule",
+    "big": "CALLER ID",
+    "small": "CAN BE FAKED",
+    "kicker": "RED FLAG #1"
+   }
+  },
+  {
+   "say": "Often they already know your name, your bank, and the last four digits of your card, collected from old data breaches. That makes them sound even more real.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "data breach",
+     "computer security lock"
+    ]
+   }
+  },
+  {
+   "say": "Then comes the urgency. Someone is trying to drain your account right now, they say. We need to act fast to protect your money.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Dept",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Someone is trying to drain your account right now. We have to act fast."
+   },
+   "chapter": "Step two: the pressure"
+  },
+  {
+   "say": "Fear and time pressure are the scammer's best tools. When you're scared and rushed, the thinking part of your brain slows down. You stop asking questions and start following instructions.",
+   "visual": {
+    "type": "rule",
+    "big": "URGENCY",
+    "small": "STOPS YOU FROM THINKING",
+    "kicker": "RED FLAG #2"
+   }
+  },
+  {
+   "say": "Then the request. To confirm you are the account owner, we just sent a code to your phone. Please read it to me.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "BANK",
+    "text": "Your verification code is 482913. Never share this code. We will never call to ask for it.",
+    "ring_words": "Never share this code."
+   },
+   "chapter": "Step three: the code"
+  },
+  {
+   "say": "Read the text carefully. In many cases the message itself says it. Never share this code. We will never ask for it.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "BANK",
+    "text": "Your verification code is 482913. Never share this code. We will never call to ask for it.",
+    "ring_words": "We will never call to ask for it."
+   }
+  },
+  {
+   "say": "That code is not for confirming who you are. It's the key that lets the scammer log into your account, reset your password, or approve a payment. The moment you read it out, they are inside.",
+   "visual": {
+    "type": "rule",
+    "big": "ONE CODE",
+    "small": "= THE KEY TO YOUR ACCOUNT",
+    "kicker": "RED FLAG #3"
+   }
+  },
+  {
+   "say": "Sometimes the scam goes even further. The caller says your account is compromised, and the only way to protect your money is to move it to a new, safe account.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Dept",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Your account is compromised. Move your money to this safe account now."
+   },
+   "chapter": "Step four: the safe account"
+  },
+  {
+   "say": "They might ask you to send it with a payment app, by wire transfer, or even to withdraw cash or buy gold. The safe account belongs to the scammer.",
+   "visual": {
+    "type": "rule",
+    "big": "SAFE ACCOUNT",
+    "small": "ALWAYS BELONGS TO THE SCAMMER",
+    "kicker": "RED FLAG #4"
+   }
+  },
+  {
+   "say": "The Federal Communications Commission is blunt about this. Banks will never call or text and ask you to move your money to protect it. Whatever the pitch, it's always a scam.",
+   "visual": {
+    "type": "headline",
+    "date": "FCC CONSUMER ALERT",
+    "head": "Banks never ask you to move money.",
+    "sub": "Any call or text asking you to move money to protect it is a scam."
+   }
+  },
+  {
+   "say": "And here's the painful part. When you send the money yourself, even if you were tricked, getting it back can be very hard. The bank may see it as a payment you authorized.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "bank branch",
+     "bank building"
+    ]
+   }
+  },
+  {
+   "say": "So how does someone smart fall for this? The answer is that the scam doesn't attack your intelligence. It attacks your trust.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "smartphone in hand",
+     "person holding smartphone"
+    ]
+   },
+   "chapter": "Why smart people fall for it"
+  },
+  {
+   "say": "Every step uses something you were taught is good. Respond to fraud alerts. Cooperate with your bank. Act quickly to protect your money. The scammer turns your good habits into the weapon.",
+   "visual": {
+    "type": "rule",
+    "big": "YOUR HABITS",
+    "small": "TURNED INTO THE WEAPON",
+    "kicker": "THE PSYCHOLOGY"
+   }
+  },
+  {
+   "say": "And it doesn't only happen to older people. Young adults report losing money to fraud too, often through texts and social media.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "young people smartphones",
+     "students phones"
+    ]
+   }
+  },
+  {
+   "say": "Now, the part that matters most. Here are the rules that stop this scam every single time.",
+   "visual": {
+    "type": "rule",
+    "big": "5 RULES",
+    "small": "THAT STOP THIS SCAM",
+    "kicker": "PROTECT YOURSELF"
+   },
+   "chapter": "The five rules"
+  },
+  {
+   "say": "Rule one. If someone calls saying they're your bank, hang up. Then call the number printed on the back of your card, or the one on your bank's official website that you type in yourself.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 1",
+    "small": "HANG UP. CALL THE NUMBER ON YOUR CARD",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "A real bank will never be upset that you hung up and called back. A scammer will try everything to keep you on the line.",
+   "visual": {
+    "type": "rule",
+    "big": "REAL BANK",
+    "small": "IS FINE WITH YOU CALLING BACK",
+    "kicker": "GOOD SIGN"
+   }
+  },
+  {
+   "say": "Rule two. Never share a verification code with anyone who contacts you. Not by phone, not by text, not by email. The code is for you to type, never to say.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 2",
+    "small": "NEVER SHARE A CODE",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Rule three. Never move money to protect it. There is no such thing as a safe account that a caller sets up for you.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 3",
+    "small": "NEVER MOVE MONEY TO PROTECT IT",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Rule four. Don't trust the caller ID or the text thread. Both can be faked. Trust only the contact details you look up yourself.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 4",
+    "small": "DON'T TRUST CALLER ID",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Rule five. Slow down. Any message that says you must act right now is pressure. Pressure is the signal.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 5",
+    "small": "URGENCY IS THE SIGNAL",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "And if it already happened, act fast. Call your bank using the number on your card and tell them it's fraud. Change your passwords. Then report it to the FTC at report fraud dot f t c dot gov, and to the FBI at i c three dot gov.",
+   "visual": {
+    "type": "rule",
+    "big": "REPORT",
+    "small": "REPORTFRAUD.FTC.GOV \u00b7 IC3.GOV",
+    "kicker": "IF IT HAPPENED"
+   },
+   "chapter": "If it already happened"
+  },
+  {
+   "say": "Reporting matters. It helps investigators connect cases, and it may help you recover money. You have nothing to be ashamed of. These criminals do this all day, to thousands of people.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Federal Trade Commission building",
+     "FBI building Washington"
+    ]
+   }
+  },
+  {
+   "say": "Let's go back to that Tuesday evening. The text. The calm voice. The code. Now you know what each step is for.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "BANK ALERT",
+    "text": "Fraud Alert: Did you attempt a purchase of $1,263.89 at an electronics store? Reply YES or NO.",
+    "ring_words": "Reply YES or NO."
+   },
+   "chapter": "Back to Tuesday"
+  },
+  {
+   "say": "This time, you don't reply to the text. You open your banking app yourself, or you call the number on your card. And the scam ends before it starts.",
+   "visual": {
+    "type": "rule",
+    "big": "HANG UP",
+    "small": "AND CALL THE NUMBER YOU KNOW",
+    "kicker": "THE ENDING THAT MATTERS"
+   }
+  },
+  {
+   "say": "Share this video with someone you love, especially anyone who handles money for a family. One conversation can save their savings.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "family",
+     "grandparents grandchildren"
+    ]
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Shield. Every week we take apart a real scam, so you can see it coming. Next: the voice on the phone that sounds exactly like your mother.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}
