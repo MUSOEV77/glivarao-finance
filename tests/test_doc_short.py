@@ -29,3 +29,12 @@ def test_stories_are_valid():
         assert st["channel"] in CHANNELS and st["sources"]
         assert all(s["say"] and s["visual"]["type"] for s in st["scenes"])
         assert sum(len(s["say"].split()) for s in st["scenes"]) < 110      # about 30-40 s spoken
+
+
+def test_styles_differ_between_videos_and_stay_fixed_per_video(tmp_path):
+    from glivarao.doc.style import pick, OPTIONS
+    p = tmp_path / "styles.json"
+    styles = [pick("boardroom", f"v{i}", p) for i in range(6)]
+    for a, b in zip(styles, styles[1:]):
+        assert sum(a[k] != b[k] for k in OPTIONS) >= len(OPTIONS) // 2      # neighbours look clearly different
+    assert pick("boardroom", "v2", p) == styles[2]                           # re-render keeps its look

@@ -22,6 +22,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+from .style import OPTIONS, PAPER, TEMP
+
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "assets" / "fonts"
 STORIES = Path(__file__).with_name("stories")
@@ -94,13 +96,14 @@ def dry_narration(text: str) -> tuple[np.ndarray, list]:
 
 # ---------------------------------------------------------------------------------------------- look: shared layers
 class Look:
-    def __init__(self, ch: dict, seed: int = 7):
+    def __init__(self, ch: dict, st: dict | None = None, seed: int = 7):
         self.ch = ch
+        self.st = st = st or {k: v[0] for k, v in OPTIONS.items()}
         rng = np.random.default_rng(seed)
-        self.grain = [rng.normal(0, 7.5, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
+        self.grain = [rng.normal(0, st["grain"], (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
-        self.vignette = np.clip(1.08 - 0.55 * r ** 2, 0.38, 1.0)[..., None].astype(np.float32)
+        self.vignette = np.clip(1.08 - st["vignette"] * r ** 2, 0.36, 1.0)[..., None].astype(np.float32)
         self.f_cap = font("InterDisplay-Black.otf", 84)
         self.f_chip = font("Inter-Bold.otf", 34)
         self._caps: dict[str, Image.Image] = {}
@@ -110,25 +113,43 @@ class Look:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         f1, f2 = font("InterDisplay-Black.otf", 40), font("Inter-Bold.otf", 40)
         w1 = d.textlength(self.ch["name"] + " ", font=f1); w2 = d.textlength(self.ch["sub"], font=f2)
-        x = W / 2 - (w1 + w2) / 2
+        x = W / 2 - (w1 + w2) / 2 if self.st["brand"] == "center" else 70
         for dx, dy, c in ((2, 2, (0, 0, 0, 160)), (0, 0, None)):
             d.text((x + dx, 120 + dy), self.ch["name"], font=f1, fill=c or (*WHITE, 230))
             d.text((x + w1 + dx, 120 + dy), self.ch["sub"], font=f2, fill=c or (*self.ch["accent"], 240))
         return lay
 
-    def caption(self, text: str) -> Image.Image:
-        if text not in self._caps:
+    def caption(self, text: str, active: int = -1) -> Image.Image:
+        """Three caption styles: bold stroke, text on a box, or karaoke (the spoken word lights up)."""
+        style = self.st["caption"]
+        key = (text, active if style == "karaoke" else -1)
+        if key not in self._caps:
             up = text.upper()
-            f = self.f_cap
+            f = self.f_cap if style != "karaoke" else font("InterDisplay-Black.otf", 76)
             d0 = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-            while d0.textlength(up, font=f) > W - 120:
+            while d0.textlength(up, font=f) > W - 140:
                 f = font("InterDisplay-Black.otf", f.size - 4)
             lay = Image.new("RGBA", (W, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
             has_num = bool(re.search(r"\d|\$|BILLION|MILLION|NEVER|BANKRUPT", up))
-            col = self.ch["accent"] if has_num else WHITE
-            d.text((W / 2, 100), up, font=f, fill=col, anchor="mm", stroke_width=9, stroke_fill=(0, 0, 0))
-            self._caps[text] = lay
-        return self._caps[text]
+            acc = self.ch["accent"]
+            if style == "box":
+                tw = d.textlength(up, font=f)
+                dark = sum(acc) > 500
+                d.rounded_rectangle([W / 2 - tw / 2 - 30, 40, W / 2 + tw / 2 + 30, 162], radius=14,
+                                    fill=(*acc, 245) if has_num else (12, 12, 14, 225))
+                d.text((W / 2, 100), up, font=f, fill=(14, 14, 17) if (has_num and dark) else WHITE, anchor="mm")
+            elif style == "karaoke":
+                words = up.split()
+                x = W / 2 - d.textlength(up, font=f) / 2
+                for i, w in enumerate(words):
+                    col = acc if i == active else WHITE
+                    d.text((x, 100), w, font=f, fill=col, anchor="lm", stroke_width=8, stroke_fill=(0, 0, 0))
+                    x += d.textlength(w + " ", font=f)
+            else:
+                col = acc if has_num else WHITE
+                d.text((W / 2, 100), up, font=f, fill=col, anchor="mm", stroke_width=9, stroke_fill=(0, 0, 0))
+            self._caps[key] = lay
+        return self._caps[key]
 
     def finish(self, img: Image.Image, frame_no: int) -> np.ndarray:
         a = np.asarray(img, dtype=np.float32)
@@ -137,12 +158,13 @@ class Look:
         return np.clip(a * self.vignette + g, 0, 255).astype(np.uint8)
 
 
-def grade(img: Image.Image, ch: dict) -> Image.Image:
-    """Documentary grade: lower saturation, channel tint, a little contrast."""
+def grade(img: Image.Image, ch: dict, st: dict | None = None) -> Image.Image:
+    """Documentary grade: lower saturation, channel tint plus this video's temperature, a little contrast."""
+    st = st or {"sat": ch["sat"], "temp": "neutral"}
     img = ImageOps.autocontrast(img.convert("RGB"), cutoff=1)
     grey = ImageOps.grayscale(img).convert("RGB")
-    img = Image.blend(grey, img, ch["sat"])
-    a = np.asarray(img, dtype=np.float32) * np.array(ch["tint"], np.float32)
+    img = Image.blend(grey, img, st["sat"])
+    a = np.asarray(img, dtype=np.float32) * np.array(ch["tint"], np.float32) * np.array(TEMP[st["temp"]], np.float32)
     a = (a - 128) * 1.08 + 122
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
@@ -167,8 +189,17 @@ class Painter:
             c = tuple(min(255, int(b + rng.uniform(8, 26))) for b in self.ch["bg"])
             d.ellipse([x - r, y - r, x + r, y + r], fill=c)
         img = img.filter(ImageFilter.GaussianBlur(14)).resize((W, H), Image.BICUBIC)
+        kind = self.look.st.get("bg", "bokeh")
+        if kind != "bokeh":
+            img = Image.new("RGB", (W, H), self.ch["bg"])
+        if kind == "grid":
+            d2 = ImageDraw.Draw(img)
+            for x in range(0, W, 72):
+                d2.line([x, 0, x, H], fill=tuple(c + 9 for c in self.ch["bg"]), width=2)
+            for y in range(0, H, 72):
+                d2.line([0, y, W, y], fill=tuple(c + 9 for c in self.ch["bg"]), width=2)
         glow = Image.new("L", (W // 4, H // 4), 0)
-        ImageDraw.Draw(glow).ellipse([30, 120, W // 4 - 30, 340], fill=120)
+        ImageDraw.Draw(glow).ellipse([30, 120, W // 4 - 30, 340], fill=170 if kind == "glow" else 120)
         glow = glow.filter(ImageFilter.GaussianBlur(40)).resize((W, H))
         acc = tuple(int(c * 0.45) for c in self.ch["accent"])
         return Image.composite(Image.new("RGB", (W, H), acc), img, glow)
@@ -184,20 +215,22 @@ class Painter:
     # -- archive photo with a slow camera move
     def p_photo(self, sc: Scene, v: dict, k: int):
         if sc.image and Path(sc.image["path"]).exists():
-            src = grade(Image.open(sc.image["path"]), self.ch)
+            src = grade(Image.open(sc.image["path"]), self.ch, self.look.st)
         else:                                                      # placeholder (offline test)
             src = self._dark(k).filter(ImageFilter.GaussianBlur(2))
         scale = max(W / src.width, H / src.height) * 1.16
         big = src.resize((int(src.width * scale), int(src.height * scale)), Image.LANCZOS)
         rng = random.Random(k)
-        zoom_in = k % 2 == 0
-        dx = rng.choice((-1, 1)) * 0.5
+        mv = self.look.st["moves"]
+        zoom_in = (k % 2 == 0) if mv == "in-out" else (k % 2 == 1)
+        dx = rng.choice((-1, 1)) * (1.0 if mv == "pan" else 0.5)
+        zamt = 0.05 if mv == "pan" else 0.10
         dur = sc.dur
         chip = v.get("chip")
 
         def frame(t):
             p = ease(t / dur) * 0.85 + 0.15 * (t / dur)
-            z = 1.0 + 0.10 * (p if zoom_in else 1 - p)
+            z = 1.0 + zamt * (p if zoom_in else 1 - p)
             cw, chh = big.width / (1.16 * z) * 1.0, big.height / (1.16 * z)
             cw, chh = min(cw, big.width), min(chh, big.height)
             cx = big.width / 2 + dx * (big.width - cw) * (p - 0.5)
@@ -215,7 +248,7 @@ class Painter:
     def p_headline(self, sc: Scene, v: dict, k: int):
         bg = self._dark(k + 100)
         pw, ph = 900, 760
-        paper = Image.new("RGB", (pw, ph), (236, 229, 212))
+        paper = Image.new("RGB", (pw, ph), PAPER[self.look.st["paper"]])
         rng = np.random.default_rng(k)
         noise = rng.normal(0, 9, (ph, pw, 1))
         pa = np.clip(np.asarray(paper, np.float32) + noise, 0, 255).astype(np.uint8)
@@ -238,8 +271,9 @@ class Painter:
                 x0 = 40 + col * (pw - 80) / 2 + (12 if col else 0)
                 d.rectangle([x0, y, x0 + (pw - 80) / 2 - 24 - rr.uniform(0, 60), y + 10], fill=(150, 145, 135))
             y += 26
-        paper = paper.rotate(-2.2, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0))
-        mask = Image.new("L", (pw, ph), 255).rotate(-2.2, expand=True, resample=Image.BICUBIC)
+        tilt = self.look.st["tilt"]
+        paper = paper.rotate(tilt, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0))
+        mask = Image.new("L", (pw, ph), 255).rotate(tilt, expand=True, resample=Image.BICUBIC)
         shadow = Image.new("RGBA", paper.size, (0, 0, 0, 0))
         shadow.putalpha(mask.filter(ImageFilter.GaussianBlur(18)).point(lambda a: int(a * 0.7)))
         dur = sc.dur
@@ -266,7 +300,14 @@ class Painter:
 
         def frame(t):
             img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
-            self._chip(d, v.get("kicker", ""), 520, ease(t / 0.3))
+            left = self.look.st.get("layout") == "left"
+            if left:
+                kf = self.look.f_chip; kt = v.get("kicker", "")
+                a0 = int(255 * ease(t / 0.3))
+                d.rectangle([80, 560, 92, 1100], fill=(*self.ch["accent"], a0))
+                d.text((120, 600), kt, font=kf, fill=(*WHITE, a0))
+            else:
+                self._chip(d, v.get("kicker", ""), 520, ease(t / 0.3))
             p = ease(t / 0.9)
             if m:
                 num = float(m.group(2).replace(",", "")); dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
@@ -275,12 +316,20 @@ class Painter:
                 shown = big
             sz = 1.0 + 0.04 * (t / dur)
             f = font("InterDisplay-Black.otf", int(fb.size * sz))
-            while d.textlength(shown, font=f) > W - 80:
+            while d.textlength(shown, font=f) > W - (220 if left else 80):
                 f = font("InterDisplay-Black.otf", f.size - 8)
-            d.text((W / 2, 860), shown, font=f, fill=self.ch["accent"], anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+            if left:
+                d.text((116, 760), shown, font=f, fill=self.ch["accent"], anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0))
+            else:
+                d.text((W / 2, 860), shown, font=f, fill=self.ch["accent"], anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
             if t > 1.0:
                 a = int(255 * ease((t - 1.0) / 0.3))
-                d.text((W / 2, 1040), v.get("small", ""), font=fs, fill=(*WHITE, a), anchor="mm")
+                small = v.get("small", "")
+                if left:
+                    for i, ln in enumerate(_wrap(d, small, fs, W - 240)):
+                        d.text((120, 930 + i * 78), ln, font=fs, fill=(*WHITE, a))
+                else:
+                    d.text((W / 2, 1040), small, font=fs, fill=(*WHITE, a), anchor="mm")
             return img
         return frame
 
@@ -305,6 +354,18 @@ class Painter:
                 d.line([x0, yy, x1, yy], fill=(255, 255, 255, 28), width=2)
             for (x, _), yr in zip(P, xs):
                 d.text((x, y0 + 40), str(yr), font=fl, fill=(*WHITE, 170), anchor="mm")
+            if self.look.st.get("chart") == "bars":
+                bw = (x1 - x0) / len(P) * 0.55
+                for i, ((x, y), val) in enumerate(zip(P, ys)):
+                    g = ease((t - i * 0.25) / 0.5)
+                    if g <= 0:
+                        continue
+                    top = y0 - (y0 - y) * g
+                    col = (90, 130, 200) if i <= peak else self.ch["accent"]
+                    d.rectangle([x - bw / 2, top, x + bw / 2, y0], fill=col)
+                    if g > 0.9:
+                        d.text((x, top - 40), f"{val:g}", font=fl, fill=WHITE, anchor="mm")
+                return img
             p = ease(t / max(1.2, dur * 0.7)) * (len(P) - 1)
             n = int(p)
             seg = P[:n + 1]
@@ -476,14 +537,29 @@ def _wrap(d, text: str, f, width: float) -> list[str]:
     return out
 
 
+def transition(img: Image.Image, kind: str, local: float) -> Image.Image:
+    p = local / 0.16
+    if kind == "flash":
+        return Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.5 * (1 - p))
+    if kind == "whip":
+        off = int((1 - ease(p)) * W * 0.35)
+        out = Image.new("RGB", (W, H)); out.paste(img.filter(ImageFilter.GaussianBlur(10 * (1 - p))), (off, 0))
+        return out
+    if kind == "punch":
+        z = 1 + 0.12 * (1 - ease(p))
+        bw, bh = W / z, H / z
+        return img.resize((W, H), Image.BILINEAR, box=((W - bw) / 2, (H - bh) / 2, (W + bw) / 2, (H + bh) / 2))
+    return Image.blend(Image.new("RGB", (W, H)), img, 0.35 + 0.65 * min(1.0, local / 0.1))
+
+
 # ---------------------------------------------------------------------------------------------- audio
-def ambient(seconds: float, kind: str, cuts: list[float]) -> np.ndarray:
+def ambient(seconds: float, kind: str, cuts: list[float], bed_style: str = "low") -> np.ndarray:
     """Original bed: a low drone with a slow pulse, a soft whoosh on every cut (no samples, no licensing)."""
     n = int(seconds * SR); t = np.arange(n) / SR
-    base = 49.0 if kind == "boardroom" else 61.7
+    base = {"low": 49.0, "mid": 58.3, "pulse": 65.4}[bed_style] * (1.0 if kind == "boardroom" else 1.12)
     bed = (0.10 * np.sin(2 * np.pi * base * t) + 0.05 * np.sin(2 * np.pi * base * 1.5 * t)
            + 0.035 * np.sin(2 * np.pi * base * 2.01 * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.08 * t))
-    beat = 60 / (72 if kind == "boardroom" else 92)
+    beat = 60 / ({"low": 66, "mid": 78, "pulse": 96}[bed_style] + (14 if kind == "shield" else 0))
     for s in np.arange(0, seconds, beat):                         # heartbeat-like pulse
         i = int(s * SR); L = min(n - i, int(0.25 * SR))
         if L > 0:
@@ -553,9 +629,9 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
     return credits
 
 
-def render(story: dict, scenes: list[Scene], out_dir: Path) -> Path:
+def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = None) -> Path:
     ch = dict(CHANNELS[story["channel"]])
-    look = Look(ch); paint = Painter(look)
+    look = Look(ch, st); paint = Painter(look); st = look.st
     out_dir.mkdir(parents=True, exist_ok=True)
     starts, t = [], 0.0
     for sc in scenes:
@@ -578,18 +654,20 @@ def render(story: dict, scenes: list[Scene], out_dir: Path) -> Path:
             si += 1
         local = tt - starts[si]
         img = painters[si](local)
-        if local < 0.1 and si > 0:                                 # dip on each cut
-            img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, 0.35 + 0.65 * local / 0.1)
+        if si > 0 and local < 0.16:                                # this video's transition on each cut
+            img = transition(img, st["transition"], local)
         img.paste(look.brand, (0, 0), look.brand)
         cap = next((c for c in caps if c[1] <= tt < c[2]), None)
         if cap and scenes[si].visual["type"] != "end":
-            lay = look.caption(cap[0])
-            img.paste(lay, (0, 1430), lay)
+            g, a, b = cap
+            words = g.split(); frac = (tt - a) / max(1e-6, b - a)
+            lay = look.caption(g, min(len(words) - 1, int(frac * len(words))))
+            img.paste(lay, (0, st["cap_y"]), lay)
         ff.stdin.write(look.finish(img, f).tobytes())
     ff.stdin.close(); ff.wait()
     voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
                             else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
-    bed = ambient(len(voice) / SR, story["channel"], starts)
+    bed = ambient(len(voice) / SR, story["channel"], starts, st["bed"])
     mix = voice * 0.95 + bed[: len(voice)] * 0.55
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
@@ -605,7 +683,9 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline)
-    path = render(story, scenes, out_dir)
+    from .style import pick
+    st = pick(story["channel"], story["slug"], Path(settings.db_path).with_name("doc_styles.json"))
+    path = render(story, scenes, out_dir, st)
     desc = [story["title"].replace(" #shorts", ""), "", "Sources:"] + [f"- {s}" for s in story["sources"]]
     if credits:
         desc += ["", "Images (Wikimedia Commons, free licenses):"] + [f"- {c}" for c in credits]
@@ -613,7 +693,8 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     (out_dir / "description.txt").write_text("\n".join(desc))
     return {"path": str(path), "title": story["title"], "channel": story["channel"], "credits": credits,
             "missing_images": [s.visual.get("queries", [""])[0] for s in scenes if s.visual["type"] == "photo" and not s.image],
-            "seconds": round(sum(s.dur for s in scenes), 1), "description": str(out_dir / "description.txt")}
+            "seconds": round(sum(s.dur for s in scenes), 1), "description": str(out_dir / "description.txt"),
+            "style": st}
 
 
 def send(settings, res: dict, client=None) -> None:
