@@ -47,6 +47,8 @@ LAYOUTS = {
              "phone_scale": 0.6, "phone_y": 70, "end_y": (420, 550, 690), "glow": (90, 40, 390, 230)},
 }
 L = dict(LAYOUTS["short"])
+SETTINGS = None          # set by build(): lets render() find the owner's music library
+MUSIC_USED: dict[str, str] = {}
 
 
 def use_canvas(kind: str) -> None:
@@ -711,10 +713,12 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
                             else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
     bed = ambient(len(voice) / SR, story["channel"], starts, st["bed"])
-    from .music import compose, duck
+    from .music import compose, duck, from_library
     seed = int(hashlib.sha1(story["slug"].encode()).hexdigest()[:8], 16)
     key = 52 + seed % 9                                              # each video in its own key (E3 to C4)
-    music = compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
+    lib = from_library(SETTINGS, story["channel"], len(voice) / SR, story["slug"]) if SETTINGS else None
+    music = lib[0] if lib else compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
+    MUSIC_USED[story["slug"]] = lib[1] if lib else "generated"
     mix = voice * 0.95 + duck(music, voice) * 0.42 + bed[: len(voice)] * 0.3
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
@@ -754,6 +758,8 @@ def chapters(story: dict, scenes: list[Scene]) -> list[str]:
 
 
 def build(settings, story_name: str, dry_voice: bool = False, offline: bool = False) -> dict:
+    global SETTINGS
+    SETTINGS = settings
     story = load_story(story_name)
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)

@@ -135,4 +135,41 @@ def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.28, high: float = 
     return music[:n] * gain
 
 
-__all__ = ["compose", "duck"]
+def library_dir(settings, channel: str):
+    from pathlib import Path
+    return Path(settings.db_path).with_name("music") / channel
+
+
+def from_library(settings, channel: str, seconds: float, slug: str) -> tuple[np.ndarray, str] | None:
+    """A track the owner added (YouTube Audio Library), chosen per video so neighbours differ; looped with a
+    crossfade if the video is longer than the track. None if the library is empty or the file can't be read."""
+    import hashlib
+    import subprocess
+
+    d = library_dir(settings, channel)
+    tracks = sorted(p for p in d.glob("*") if p.is_file()) if d.exists() else []
+    if not tracks:
+        return None
+    pick = tracks[int(hashlib.sha1(slug.encode()).hexdigest()[:8], 16) % len(tracks)]
+    try:
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(pick), "-ac", "1", "-ar", str(SR),
+                              "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    except (subprocess.CalledProcessError, OSError):
+        return None
+    x = np.frombuffer(raw, np.float32).copy()
+    if len(x) < SR * 5:
+        return None
+    n = int(seconds * SR); xf = int(2 * SR)
+    out = x.copy()
+    while len(out) < n:                                             # loop with a 2 s crossfade
+        ramp = np.linspace(0, 1, xf, dtype=np.float32)
+        out[-xf:] = out[-xf:] * (1 - ramp) + x[:xf] * ramp
+        out = np.concatenate([out, x[xf:]])
+    out = out[:n]
+    fade = min(n // 4, int(2.5 * SR))
+    out[:fade] *= np.linspace(0, 1, fade); out[-fade:] *= np.linspace(1, 0, fade)
+    peak = float(np.abs(out).max()) or 1.0
+    return out / peak * 0.9, pick.name
+
+
+__all__ = ["compose", "duck", "from_library", "library_dir"]

@@ -57,3 +57,24 @@ def test_must_words_reject_loose_matches(monkeypatch, tmp_path):
     hits = [{"title": "File:Trinity Square car park demolition.JPG", "url": "u1", "license": "PD", "credit": "c", "w": 2000, "h": 1500}]
     monkeypatch.setattr(commons, "search", lambda q, http=None, limit=25: hits)
     assert commons.fetch(["Kodak Park demolition"], tmp_path, must=["kodak"]) is None
+
+
+def test_music_upload_saved_to_channel_library(tmp_path):
+    from types import SimpleNamespace
+    from glivarao.studio.bot import _music_upload
+
+    sent = []
+
+    class C:
+        def call(self, method, **kw):
+            sent.append((method, kw))
+            return {"file_path": "x/y.mp3"} if method == "getFile" else {}
+
+        def download(self, path, dst):
+            dst.write_bytes(b"ID3")
+
+    s = SimpleNamespace(telegram_approver_chat_id=1, db_path=str(tmp_path / "data" / "glivarao.db"))
+    msg = {"message_id": 5, "audio": {"file_id": "f", "file_name": "Dark Cinematic.mp3"}, "caption": "shield"}
+    assert _music_upload(msg, "shield", s, C()) == "music_saved"
+    assert (tmp_path / "data" / "music" / "shield" / "Dark Cinematic.mp3").exists()
+    assert _music_upload({"audio": {"file_id": "f"}}, "", s, C()) is None          # no caption: not music
