@@ -719,7 +719,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     lib = from_library(SETTINGS, story["channel"], len(voice) / SR, story["slug"]) if SETTINGS else None
     music = lib[0] if lib else compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
     MUSIC_USED[story["slug"]] = lib[1] if lib else "generated"
-    mix = voice * 0.95 + duck(music, voice) * 0.42 + bed[: len(voice)] * 0.3
+    mix = voice * 0.95 + duck(music, voice) * 0.5 + bed[: len(voice)] * 0.3      # music ~17 dB under speech, ~9 dB in pauses
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
