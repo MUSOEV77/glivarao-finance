@@ -1,25 +1,45 @@
 {
-  "channel": "shield",
-  "slug": "bank_call_short",
-  "title": "Your Bank Will Never Call Like This #shorts",
-  "sources": [
-    "FTC Consumer Advice: bank and fraud-department impersonation calls; never share a one-time passcode",
-    "FBI IC3: government and bank impersonation fraud reports"
-  ],
-  "scenes": [
-    {"say": "Your phone rings. The screen says: Bank Fraud Department.",
-     "visual": {"type": "phone_call", "caller": "Bank Fraud Dept", "sub": "incoming call...", "ring": "caller"}},
-    {"say": "A calm voice says someone just tried to spend twelve hundred dollars on your card.",
-     "visual": {"type": "phone_call", "caller": "Bank Fraud Dept", "sub": "00:{t}", "active": true,
-                "bubble": "Someone tried to charge $1,200 on your card."}},
-    {"say": "To block it, they only need the code they just texted you.",
-     "visual": {"type": "phone_sms", "from": "BANK", "text": "Your verification code is 482913. Never share this code. We will never call to ask for it.",
-                "ring_words": "Never share this code."}},
-    {"say": "That code is the key to your account. A real bank will never ask you for it.",
-     "visual": {"type": "rule", "kicker": "RED FLAG", "big": "THEY ASK FOR THE CODE", "small": "A REAL BANK NEVER WILL"}},
-    {"say": "Hang up. Then call the number on the back of your card.",
-     "visual": {"type": "rule", "kicker": "DO THIS", "big": "HANG UP", "small": "CALL THE NUMBER ON YOUR CARD"}},
-    {"say": "Follow GLIVARAO Shield, before it happens to you.",
-     "visual": {"type": "end", "line": "FOLLOW BEFORE IT HAPPENS TO YOU"}}
-  ]
+ "channel": "shield",
+ "slug": "bank_call_short",
+ "title": "Your Bank Will Never Call Like This #shorts",
+ "sources": [
+  "FTC Consumer Advice: bank and fraud-department impersonation calls; never share a one-time passcode",
+  "FBI IC3: government and bank impersonation fraud reports"
+ ],
+ "scenes": [
+  {
+   "say": "Your bank's fraud department calls.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Dept",
+    "sub": "incoming call...",
+    "ring": "caller"
+   }
+  },
+  {
+   "say": "They just need the code they texted you.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "BANK",
+    "text": "Your verification code is 482913. Never share this code. We will never call to ask for it.",
+    "ring_words": "Never share this code."
+   }
+  },
+  {
+   "say": "A real bank never asks for it. Hang up. Call the number on your card.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "HANG UP",
+    "small": "CALL THE NUMBER ON YOUR CARD"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
 }

@@ -28,7 +28,7 @@ def test_stories_are_valid():
         st = load_story(name)
         assert st["channel"] in CHANNELS and st["sources"]
         assert all(s["say"] and s["visual"]["type"] for s in st["scenes"])
-        assert sum(len(s["say"].split()) for s in st["scenes"]) < 110      # about 30-40 s spoken
+        assert sum(len(s["say"].split()) for s in st["scenes"]) <= 50       # 15-20 s Shorts
 
 
 def test_styles_differ_between_videos_and_stay_fixed_per_video(tmp_path):

@@ -8,7 +8,7 @@
  ],
  "scenes": [
   {
-   "say": "You get a text. You owe four dollars in unpaid tolls.",
+   "say": "A text says you owe four dollars in tolls.",
    "visual": {
     "type": "phone_sms",
     "from": "+1 (877) 555-0142",
@@ -17,16 +17,7 @@
    }
   },
   {
-   "say": "It looks small. It looks urgent. That's the trick.",
-   "visual": {
-    "type": "rule",
-    "kicker": "THE TRICK",
-    "big": "SMALL + URGENT",
-    "small": "SO YOU PAY WITHOUT THINKING"
-   }
-  },
-  {
-   "say": "The link opens a fake payment page. It doesn't want four dollars. It wants your card number.",
+   "say": "The link doesn't want four dollars. It wants your card.",
    "visual": {
     "type": "rule",
     "kicker": "WHAT THEY WANT",
@@ -35,25 +26,7 @@
    }
   },
   {
-   "say": "The FBI has warned about this exact text across the country.",
-   "visual": {
-    "type": "headline",
-    "date": "APRIL 2024 \u00b7 FBI WARNING",
-    "head": "Unpaid toll texts are a scam.",
-    "sub": "Smishing messages claiming unpaid tolls have been reported in states across the U.S."
-   }
-  },
-  {
-   "say": "Don't tap. Check your toll account on the official website you type in yourself.",
-   "visual": {
-    "type": "rule",
-    "kicker": "DO THIS",
-    "big": "DON'T TAP THE LINK",
-    "small": "TYPE THE OFFICIAL SITE YOURSELF"
-   }
-  },
-  {
-   "say": "Then forward the text to seven seven two six, and delete it.",
+   "say": "Don't tap. Forward it to seven seven two six.",
    "visual": {
     "type": "stat",
     "big": "7726",
@@ -62,7 +35,7 @@
    }
   },
   {
-   "say": "Follow GLIVARAO Shield, before it happens to you.",
+   "say": "Follow GLIVARAO Shield.",
    "visual": {
     "type": "end",
     "line": "FOLLOW BEFORE IT HAPPENS TO YOU"

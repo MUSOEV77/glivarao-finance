@@ -9,7 +9,7 @@
  ],
  "scenes": [
   {
-   "say": "In 2007, almost four out of every ten phones on Earth were made by one company.",
+   "say": "In 2007, almost four in ten phones on Earth were Nokias.",
    "visual": {
     "type": "stat",
     "big": "~40%",
@@ -18,19 +18,7 @@
    }
   },
   {
-   "say": "Nokia. Indestructible phones, made in Finland.",
-   "visual": {
-    "type": "photo",
-    "queries": [
-     "Nokia 3310",
-     "Nokia mobile phone",
-     "Nokia 6230"
-    ],
-    "chip": "ESPOO, FINLAND"
-   }
-  },
-  {
-   "say": "That same year, a computer company showed a phone with no keyboard.",
+   "say": "Then a phone with no keyboard arrived.",
    "visual": {
     "type": "photo",
     "queries": [
@@ -42,16 +30,7 @@
    }
   },
   {
-   "say": "Nokia kept betting on its own old software, while touch screens took over.",
-   "visual": {
-    "type": "headline",
-    "date": "2008 TO 2010",
-    "head": "Nokia sticks with Symbian.",
-    "sub": "While touchscreen rivals grew, Nokia kept its own aging software platform."
-   }
-  },
-  {
-   "say": "Six years later, Nokia sold its phone business to Microsoft for about five billion euros.",
+   "say": "Six years later, Nokia sold its phone business to Microsoft.",
    "visual": {
     "type": "headline",
     "date": "SEPTEMBER 2013",

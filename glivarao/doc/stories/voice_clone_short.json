@@ -9,16 +9,7 @@
  ],
  "scenes": [
   {
-   "say": "Your phone rings. It's Mom.",
-   "visual": {
-    "type": "phone_call",
-    "caller": "Mom",
-    "sub": "mobile",
-    "ring": "caller"
-   }
-  },
-  {
-   "say": "She's crying. She says she's in trouble and needs money right now.",
+   "say": "It's Mom. She's crying and needs money now.",
    "visual": {
     "type": "phone_call",
     "caller": "Mom",
@@ -28,7 +19,7 @@
    }
   },
   {
-   "say": "It's her voice. But it isn't her. Scammers can clone a voice from a few seconds of video.",
+   "say": "It's her voice. It isn't her. AI can clone a voice from seconds of audio.",
    "visual": {
     "type": "rule",
     "kicker": "AI VOICE CLONE",
@@ -37,25 +28,7 @@
    }
   },
   {
-   "say": "Panic, secrecy, and money right now. That's the pattern.",
-   "visual": {
-    "type": "rule",
-    "kicker": "RED FLAGS",
-    "big": "URGENT. SECRET. PAY NOW.",
-    "small": "THE SCAM PATTERN"
-   }
-  },
-  {
-   "say": "Hang up. Call her back on the number you already have.",
-   "visual": {
-    "type": "rule",
-    "kicker": "DO THIS",
-    "big": "HANG UP. CALL BACK.",
-    "small": "USE THE NUMBER YOU KNOW"
-   }
-  },
-  {
-   "say": "And pick a family code word today. A clone won't know it.",
+   "say": "Hang up and call her back. Agree on a family code word.",
    "visual": {
     "type": "rule",
     "kicker": "DO THIS TODAY",
@@ -64,7 +37,7 @@
    }
   },
   {
-   "say": "Follow GLIVARAO Shield, before it happens to you.",
+   "say": "Follow GLIVARAO Shield.",
    "visual": {
     "type": "end",
     "line": "FOLLOW BEFORE IT HAPPENS TO YOU"

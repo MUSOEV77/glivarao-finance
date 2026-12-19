@@ -1,27 +1,49 @@
 {
-  "channel": "boardroom",
-  "slug": "blockbuster_short",
-  "title": "Blockbuster Could Have Bought Netflix for $50 Million #shorts",
-  "sources": [
-    "Marc Randolph, That Will Never Work (2019): the 2000 meeting where Blockbuster declined to buy Netflix for $50 million",
-    "Blockbuster Inc. filings: about 9,000 stores at its 2004 peak; Chapter 11 filing, September 23, 2010",
-    "The last Blockbuster store, Bend, Oregon"
-  ],
-  "scenes": [
-    {"say": "In the year 2000, two founders flew to Dallas with an offer.",
-     "visual": {"type": "photo", "queries": ["Dallas skyline 2000", "Dallas Texas skyline", "Renaissance Tower Dallas"], "chip": "DALLAS, TEXAS · 2000"}},
-    {"say": "Their tiny company mailed DVDs. It was called Netflix. The price: fifty million dollars.",
-     "visual": {"type": "stat", "big": "$50M", "small": "THE PRICE OF NETFLIX", "kicker": "THE OFFER"}},
-    {"say": "Blockbuster had thousands of stores. Its executives reportedly laughed them out of the room.",
-     "visual": {"type": "photo", "queries": ["Blockbuster video store", "Blockbuster store sign", "Blockbuster Video"], "chip": "ABOUT 9,000 STORES AT THE PEAK"}},
-    {"say": "Ten years later, Blockbuster filed for bankruptcy.",
-     "visual": {"type": "headline", "date": "SEPTEMBER 23, 2010", "head": "Blockbuster files for bankruptcy.",
-                "sub": "The video rental giant seeks Chapter 11 protection as customers move to mail and streaming."}},
-    {"say": "Netflix became one of the most valuable media companies on Earth.",
-     "visual": {"type": "photo", "queries": ["Netflix DVD envelope", "Netflix red envelope", "Netflix headquarters Los Gatos"], "chip": "NETFLIX"}},
-    {"say": "Today, one Blockbuster store is left. In Bend, Oregon.",
-     "visual": {"type": "photo", "queries": ["last Blockbuster Bend Oregon", "Blockbuster Bend Oregon"], "chip": "BEND, OREGON"}},
-    {"say": "The cheapest deal in history was the one they said no to.",
-     "visual": {"type": "end", "line": "FOLLOW FOR THE NEXT CASE FILE"}}
-  ]
+ "channel": "boardroom",
+ "slug": "blockbuster_short",
+ "title": "Blockbuster Could Have Bought Netflix for $50 Million #shorts",
+ "sources": [
+  "Marc Randolph, That Will Never Work (2019): the 2000 meeting where Blockbuster declined to buy Netflix for $50 million",
+  "Blockbuster Inc. filings: about 9,000 stores at its 2004 peak; Chapter 11 filing, September 23, 2010",
+  "The last Blockbuster store, Bend, Oregon"
+ ],
+ "scenes": [
+  {
+   "say": "In 2000, Netflix offered itself to Blockbuster for fifty million dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$50M",
+    "small": "THE PRICE OF NETFLIX",
+    "kicker": "THE OFFER"
+   }
+  },
+  {
+   "say": "Blockbuster said no.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Blockbuster video store",
+     "Blockbuster store sign",
+     "Blockbuster Video"
+    ],
+    "chip": "ABOUT 9,000 STORES AT THE PEAK"
+   }
+  },
+  {
+   "say": "Ten years later, Blockbuster was bankrupt.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 23, 2010",
+    "head": "Blockbuster files for bankruptcy.",
+    "sub": "The video rental giant seeks Chapter 11 protection as customers move to mail and streaming."
+   }
+  },
+  {
+   "say": "The cheapest deal in history was the one they refused.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
 }

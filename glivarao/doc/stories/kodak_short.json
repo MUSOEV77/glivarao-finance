@@ -1,30 +1,49 @@
 {
-  "channel": "boardroom",
-  "slug": "kodak_short",
-  "title": "Kodak Invented the Digital Camera. Then Buried It. #shorts",
-  "sources": [
-    "Steven Sasson (Kodak engineer) on the 1975 prototype: 0.01 megapixels, 23 seconds to record one image",
-    "Eastman Kodak annual reports: revenue $16.0B (1996), $14.0B (2000), $14.3B (2005), $9.4B (2008), $6.0B (2011)",
-    "Eastman Kodak Chapter 11 filing, January 19, 2012"
-  ],
-  "scenes": [
-    {"say": "In 1975, inside Kodak, a young engineer built something that would change the world.",
-     "visual": {"type": "photo", "queries": ["Kodak Tower Rochester", "Kodak Park Rochester", "Eastman Kodak building"],
-                "chip": "ROCHESTER, NEW YORK · 1975"}},
-    {"say": "The first digital camera. Zero point zero one megapixels. Twenty-three seconds to save one photo.",
-     "visual": {"type": "stat", "big": "0.01 MP", "small": "23 SECONDS PER PHOTO", "kicker": "THE FIRST DIGITAL CAMERA"}},
-    {"say": "Kodak's bosses saw it. Their answer: keep it quiet.",
-     "visual": {"type": "headline", "date": "ROCHESTER, 1975", "head": "Keep it quiet.",
-                "sub": "Management's reaction to the first digital camera, as its inventor later recalled."}},
-    {"say": "Why? Because Kodak made its fortune selling film. And digital needed none.",
-     "visual": {"type": "photo", "queries": ["Kodak film roll", "Kodak film box", "35mm film Kodak"],
-                "chip": "THE FILM BUSINESS"}},
-    {"say": "Revenue fell from sixteen billion dollars to six.",
-     "visual": {"type": "chart", "label": "KODAK REVENUE, $ BILLIONS", "points": [[1996, 16.0], [2000, 14.0], [2005, 14.3], [2008, 9.4], [2011, 6.0]]}},
-    {"say": "In January 2012, the company that invented digital photography filed for bankruptcy.",
-     "visual": {"type": "headline", "date": "JANUARY 19, 2012", "head": "Kodak files for bankruptcy.",
-                "sub": "Eastman Kodak seeks Chapter 11 protection after 131 years in business."}},
-    {"say": "They didn't miss the future. They buried it.",
-     "visual": {"type": "end", "line": "FOLLOW FOR THE NEXT CASE FILE"}}
-  ]
+ "channel": "boardroom",
+ "slug": "kodak_short",
+ "title": "Kodak Invented the Digital Camera. Then Buried It. #shorts",
+ "sources": [
+  "Steven Sasson (Kodak engineer) on the 1975 prototype: 0.01 megapixels, 23 seconds to record one image",
+  "Eastman Kodak annual reports: revenue $16.0B (1996), $14.0B (2000), $14.3B (2005), $9.4B (2008), $6.0B (2011)",
+  "Eastman Kodak Chapter 11 filing, January 19, 2012"
+ ],
+ "scenes": [
+  {
+   "say": "In 1975, Kodak invented the digital camera.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Kodak Tower Rochester",
+     "Kodak Park Rochester",
+     "Eastman Kodak building"
+    ],
+    "chip": "ROCHESTER, NEW YORK \u00b7 1975"
+   }
+  },
+  {
+   "say": "Their bosses' answer: keep it quiet. Film made the money.",
+   "visual": {
+    "type": "headline",
+    "date": "ROCHESTER, 1975",
+    "head": "Keep it quiet.",
+    "sub": "Management's reaction to the first digital camera, as its inventor later recalled."
+   }
+  },
+  {
+   "say": "In 2012, Kodak went bankrupt.",
+   "visual": {
+    "type": "headline",
+    "date": "JANUARY 19, 2012",
+    "head": "Kodak files for bankruptcy.",
+    "sub": "Eastman Kodak seeks Chapter 11 protection after 131 years in business."
+   }
+  },
+  {
+   "say": "They didn't miss the future. They buried it.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
 }
