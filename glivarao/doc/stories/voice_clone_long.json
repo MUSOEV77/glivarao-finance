@@ -1,0 +1,406 @@
+{
+ "channel": "shield",
+ "title": "It Sounds Like Mom. It's Not: How AI Voice Clone Scams Work",
+ "description": "A phone call in your mother's voice, crying, asking for money right now. It isn't her. How AI voice cloning scams work, where scammers get your family's voice, why it fools smart people, and the one simple habit that defeats it.",
+ "hashtags": [
+  "#AIScam",
+  "#VoiceCloning",
+  "#ScamAwareness"
+ ],
+ "sources": [
+  "FBI IC3 Public Service Announcement I-120324-PSA (December 3, 2024): criminals use generative AI, including vocal cloning; create a secret word or phrase with your family",
+  "McAfee, Beware the Artificial Impostor (May 2023): survey of 7,054 adults in seven countries; 1 in 4 experienced an AI voice scam or knew someone who had; 77% of targeted victims lost money; 3 seconds of audio gave an 85% voice match",
+  "FTC Consumer Alert (March 2023): scammers use AI to enhance family emergency schemes",
+  "Arup confirmed (May 2024) that an employee in Hong Kong sent about $25 million after a video call with deepfaked colleagues",
+  "Wall Street Journal (2019): a UK energy firm lost about $243,000 after a call imitating its parent company's chief executive"
+ ],
+ "slug": "voice_clone_long",
+ "format": "long",
+ "scenes": [
+  {
+   "say": "Your phone rings. It's your mother. She's crying. She's been in an accident, and she needs money right now. Please, don't tell anyone.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Mom",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "I've been in an accident. Please, I need money right now. Don't tell anyone."
+   },
+   "chapter": "The call"
+  },
+  {
+   "say": "Every part of you wants to help. It's her voice. Her way of talking. But it isn't her. Your mother is at home, safe, and has no idea this call exists.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Mom",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Please hurry. They said they'll only wait an hour."
+   }
+  },
+  {
+   "say": "This is an AI voice clone scam. And by the end of this video, you'll know exactly how it works, and the one simple habit that makes it fail every single time.",
+   "visual": {
+    "type": "rule",
+    "big": "1 HABIT",
+    "small": "THAT DEFEATS THIS SCAM",
+    "kicker": "STAY TO THE END"
+   }
+  },
+  {
+   "say": "This used to be science fiction. Today, the tools to copy a voice are free, fast, and available to anyone with an internet connection.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "studio microphone",
+     "condenser microphone"
+    ],
+    "must": [
+     "microphone",
+     "mic"
+    ],
+    "chip": "VOICE CLONING"
+   },
+   "chapter": "How a voice gets cloned"
+  },
+  {
+   "say": "Security researchers at McAfee tested these tools in 2023. With just three seconds of audio, they produced a clone that matched the original voice by eighty-five percent.",
+   "visual": {
+    "type": "stat",
+    "big": "3 SEC",
+    "small": "OF AUDIO FOR AN 85% VOICE MATCH",
+    "kicker": "MCAFEE LABS, 2023"
+   }
+  },
+  {
+   "say": "Three seconds. That's less than it takes to say hello and introduce yourself on a voicemail greeting.",
+   "visual": {
+    "type": "rule",
+    "big": "3 SEC",
+    "small": "LESS THAN A VOICEMAIL GREETING",
+    "kicker": "THINK ABOUT IT"
+   }
+  },
+  {
+   "say": "The software learns the shape of a voice. The pitch, the accent, the rhythm, the little pauses. Then it can make that voice say anything the scammer types.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "audio waveform",
+     "sound wave"
+    ],
+    "must": [
+     "wave",
+     "audio",
+     "sound"
+    ]
+   }
+  },
+  {
+   "say": "So where does a scammer get your mother's voice? Usually, from places you would never think about.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "smartphone in hand",
+     "phone screen"
+    ],
+    "must": [
+     "phone",
+     "smartphone"
+    ]
+   },
+   "chapter": "Where they get your voice"
+  },
+  {
+   "say": "Videos posted on social media. A birthday clip. A voice message in a group chat. A voicemail greeting. Even a short phone call where they keep her talking for a few seconds.",
+   "visual": {
+    "type": "rule",
+    "big": "SOCIAL MEDIA",
+    "small": "VIDEOS, VOICE NOTES, VOICEMAIL",
+    "kicker": "THE SOURCE"
+   }
+  },
+  {
+   "say": "Then they look for the family. Names, relationships and phone numbers are often public too, on profiles, in comments, or from old data breaches.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "social media apps smartphone",
+     "social network icons"
+    ],
+    "must": [
+     "social",
+     "app",
+     "phone"
+    ]
+   }
+  },
+  {
+   "say": "Now they have the voice and the target. All they need is a story.",
+   "visual": {
+    "type": "rule",
+    "big": "VOICE + STORY",
+    "small": "= THE SCAM",
+    "kicker": "THE RECIPE"
+   }
+  },
+  {
+   "say": "The story is almost always an emergency. A car accident. An arrest. A hospital bill. Sometimes even a fake kidnapping, with a demand for ransom.",
+   "visual": {
+    "type": "headline",
+    "date": "THE SCRIPT",
+    "head": "An emergency. Right now.",
+    "sub": "Accident, arrest, hospital or kidnapping: the story changes, the pressure does not."
+   },
+   "chapter": "The script"
+  },
+  {
+   "say": "Then comes secrecy. Don't tell Dad. Don't call anyone. I'm so embarrassed. Secrecy cuts you off from the one thing that would stop the scam, a second opinion.",
+   "visual": {
+    "type": "rule",
+    "big": "SECRECY",
+    "small": "CUTS YOU OFF FROM HELP",
+    "kicker": "RED FLAG"
+   }
+  },
+  {
+   "say": "Then the payment. Always fast, and always hard to reverse. A wire transfer. Gift cards. Cryptocurrency. Sometimes a courier comes to your door to pick up cash.",
+   "visual": {
+    "type": "rule",
+    "big": "FAST + FINAL",
+    "small": "WIRE, GIFT CARDS, CRYPTO, CASH",
+    "kicker": "RED FLAG"
+   }
+  },
+  {
+   "say": "Often a second voice takes over. A fake lawyer, police officer, or doctor, calm and official, explaining exactly where to send the money.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Attorney",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "I represent your daughter. Bail must be paid today, in cash or gift cards."
+   }
+  },
+  {
+   "say": "Emergency. Secrecy. Fast payment. Remember these three. They are the fingerprint of this scam, no matter whose voice you hear.",
+   "visual": {
+    "type": "rule",
+    "big": "3 SIGNS",
+    "small": "EMERGENCY \u00b7 SECRECY \u00b7 FAST PAYMENT",
+    "kicker": "THE FINGERPRINT"
+   }
+  },
+  {
+   "say": "How common is this? In McAfee's survey of more than seven thousand adults in seven countries, one in four said they had experienced an AI voice scam, or knew someone who had.",
+   "visual": {
+    "type": "stat",
+    "big": "1 IN 4",
+    "small": "EXPERIENCED IT OR KNOW SOMEONE",
+    "kicker": "MCAFEE SURVEY, 2023"
+   },
+   "chapter": "How common is it?"
+  },
+  {
+   "say": "And among people who were targeted directly, seventy-seven percent said they lost money.",
+   "visual": {
+    "type": "stat",
+    "big": "77%",
+    "small": "OF TARGETED VICTIMS LOST MONEY",
+    "kicker": "MCAFEE SURVEY, 2023"
+   }
+  },
+  {
+   "say": "The FBI has warned about it too. In a public service announcement, it said criminals are using AI generated audio to impersonate loved ones in emergencies, and to demand payments.",
+   "visual": {
+    "type": "headline",
+    "date": "FBI WARNING \u00b7 DEC 3, 2024",
+    "head": "Criminals clone voices.",
+    "sub": "Generative AI is used to impersonate family members in emergencies and demand money."
+   }
+  },
+  {
+   "say": "And it's not only families. Businesses are targets too.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "office building glass",
+     "corporate office tower"
+    ],
+    "must": [
+     "office",
+     "building",
+     "tower"
+    ]
+   },
+   "chapter": "It's not only families"
+  },
+  {
+   "say": "In 2019, the boss of a British energy company got a call from what sounded like his chief executive. He sent about two hundred and forty thousand dollars. The voice was fake.",
+   "visual": {
+    "type": "stat",
+    "big": "$243,000",
+    "small": "ONE FAKE CEO PHONE CALL",
+    "kicker": "UK, 2019"
+   }
+  },
+  {
+   "say": "In 2024, the engineering firm Arup confirmed that an employee in Hong Kong sent about twenty-five million dollars, after a video call where the other participants were deepfakes.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Hong Kong skyline",
+     "Hong Kong Victoria Harbour"
+    ],
+    "must": [
+     "hong kong"
+    ],
+    "chip": "HONG KONG \u00b7 2024"
+   }
+  },
+  {
+   "say": "If a voice, and even a face, can be faked, you can't trust what you hear. You have to trust a process.",
+   "visual": {
+    "type": "rule",
+    "big": "TRUST A PROCESS",
+    "small": "NOT A VOICE",
+    "kicker": "THE LESSON"
+   }
+  },
+  {
+   "say": "Why does this work on smart people? Because it doesn't attack your intelligence. It attacks your love.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "smartphone in hand",
+     "phone screen dark"
+    ],
+    "must": [
+     "phone",
+     "smartphone"
+    ]
+   },
+   "chapter": "Why it works"
+  },
+  {
+   "say": "When you hear someone you love in pain, your body goes into alarm mode. Your heart races. The part of your brain that asks careful questions goes quiet. Scammers know this, and they keep you talking so you never calm down.",
+   "visual": {
+    "type": "rule",
+    "big": "FEAR",
+    "small": "SWITCHES OFF CAREFUL THINKING",
+    "kicker": "THE PSYCHOLOGY"
+   }
+  },
+  {
+   "say": "That's why the defense has to be simple. Something you can do even when you're scared.",
+   "visual": {
+    "type": "rule",
+    "big": "KEEP IT SIMPLE",
+    "small": "SO IT WORKS WHEN YOU'RE SCARED",
+    "kicker": "THE DEFENSE"
+   }
+  },
+  {
+   "say": "Here's the habit I promised. Create a secret family code word. A word only your family knows, never posted online. The FBI itself recommends it.",
+   "visual": {
+    "type": "rule",
+    "big": "CODE WORD",
+    "small": "A SECRET WORD ONLY FAMILY KNOWS",
+    "kicker": "THE HABIT"
+   },
+   "chapter": "The habit that beats it"
+  },
+  {
+   "say": "If someone calls in an emergency, ask for the code word. A clone can copy a voice. It can't copy a secret it never heard.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Mom",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "What's our family code word?"
+   }
+  },
+  {
+   "say": "Second. Hang up, and call back on the number you already have saved. If your mother is really in trouble, she will answer, or someone who is with her will.",
+   "visual": {
+    "type": "rule",
+    "big": "HANG UP",
+    "small": "CALL BACK ON THE NUMBER YOU KNOW",
+    "kicker": "RULE 2"
+   }
+  },
+  {
+   "say": "Third. Ask a question only the real person would know. Not something on social media. Something from your life together.",
+   "visual": {
+    "type": "rule",
+    "big": "ASK",
+    "small": "A QUESTION ONLY THEY'D KNOW",
+    "kicker": "RULE 3"
+   }
+  },
+  {
+   "say": "Fourth. Any demand for gift cards, crypto, wire transfers or a cash courier is a scam. Real emergencies don't work that way.",
+   "visual": {
+    "type": "rule",
+    "big": "GIFT CARDS?",
+    "small": "CRYPTO? COURIER? IT'S A SCAM",
+    "kicker": "RULE 4"
+   }
+  },
+  {
+   "say": "And fifth. Slow down. Real emergencies can wait the two minutes it takes to call back. Scams can't.",
+   "visual": {
+    "type": "rule",
+    "big": "SLOW DOWN",
+    "small": "REAL EMERGENCIES CAN WAIT 2 MINUTES",
+    "kicker": "RULE 5"
+   }
+  },
+  {
+   "say": "If you already sent money, act fast. Call your bank or the payment service right away and ask them to stop or reverse it. Then report it to the FBI at I C three dot gov, and to the FTC at report fraud dot f t c dot gov.",
+   "visual": {
+    "type": "rule",
+    "big": "REPORT",
+    "small": "IC3.GOV \u00b7 REPORTFRAUD.FTC.GOV",
+    "kicker": "IF IT HAPPENED"
+   },
+   "chapter": "If it already happened"
+  },
+  {
+   "say": "Let's go back to that call. Your mother's voice, crying, asking for money. Now you know what to do.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Mom",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Please, I need money right now."
+   },
+   "chapter": "Back to the call"
+  },
+  {
+   "say": "You ask for the code word. Silence. The call ends. And your real mother is at home, safe, watching television.",
+   "visual": {
+    "type": "rule",
+    "big": "NO CODE WORD",
+    "small": "NO MONEY",
+    "kicker": "THE ENDING THAT MATTERS"
+   }
+  },
+  {
+   "say": "Tonight, pick a code word with your family. It takes one minute, and it could save everything. Then share this video with someone you love.",
+   "visual": {
+    "type": "rule",
+    "big": "TONIGHT",
+    "small": "PICK YOUR FAMILY CODE WORD",
+    "kicker": "DO THIS"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Shield. Every week, we take apart a real scam, so you can see it coming.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

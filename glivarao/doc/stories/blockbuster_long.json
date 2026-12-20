@@ -1,0 +1,418 @@
+{
+ "channel": "boardroom",
+ "title": "The Night Blockbuster Laughed at Netflix",
+ "description": "In 2000, Netflix offered itself to Blockbuster for $50 million. Blockbuster said no. Ten years later it was bankrupt. The full story of the video rental empire, the deal it refused, the comeback that almost worked, and the decision that sealed its fate.",
+ "hashtags": [
+  "#Blockbuster",
+  "#Netflix",
+  "#BusinessHistory"
+ ],
+ "sources": [
+  "Marc Randolph, That Will Never Work (2019): the 2000 Dallas meeting and the $50 million offer; his account of Netflix's origin",
+  "Blockbuster Inc. annual reports and filings: about 9,000 stores at the 2004 peak; late-fee revenue; Chapter 11 filing, September 23, 2010",
+  "Viacom acquisition of Blockbuster, 1994 (about $8.4 billion)",
+  "Blockbuster Online (2004), end of late fees (January 2005), Total Access (2006)",
+  "Dish Network purchase of Blockbuster's assets at auction, April 2011 (about $320 million)",
+  "The last Blockbuster store, Bend, Oregon"
+ ],
+ "slug": "blockbuster_long",
+ "format": "long",
+ "scenes": [
+  {
+   "say": "In the year 2000, two tired founders flew to Dallas with an offer. Their company was small, losing money, and mailing DVDs in red envelopes. They wanted to sell it to the biggest name in home entertainment.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Dallas skyline",
+     "Dallas Texas downtown"
+    ],
+    "must": [
+     "dallas"
+    ],
+    "chip": "DALLAS, TEXAS \u00b7 2000"
+   },
+   "chapter": "The meeting"
+  },
+  {
+   "say": "The price was fifty million dollars. The buyer said no. And ten years later, the buyer was bankrupt, while the little company was on its way to becoming one of the most valuable media companies on Earth.",
+   "visual": {
+    "type": "stat",
+    "big": "$50M",
+    "small": "THE PRICE BLOCKBUSTER REFUSED",
+    "kicker": "2000"
+   }
+  },
+  {
+   "say": "This is the story of Blockbuster and Netflix. But the most surprising part isn't the meeting. It's what happened afterwards, when Blockbuster almost won.",
+   "visual": {
+    "type": "rule",
+    "big": "ALMOST",
+    "small": "BLOCKBUSTER NEARLY WON",
+    "kicker": "STAY FOR THE TWIST"
+   }
+  },
+  {
+   "say": "To understand why Blockbuster said no, you have to understand how big it was.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Blockbuster video store",
+     "Blockbuster store sign"
+    ],
+    "must": [
+     "blockbuster"
+    ],
+    "chip": "THE EMPIRE"
+   },
+   "chapter": "The empire"
+  },
+  {
+   "say": "The first Blockbuster opened in Dallas in 1985. Its idea was simple. Big, bright stores with thousands of movies, open late, run with computers so you could find a film fast.",
+   "visual": {
+    "type": "stat",
+    "big": "1985",
+    "small": "THE FIRST BLOCKBUSTER, DALLAS",
+    "kicker": "THE START"
+   }
+  },
+  {
+   "say": "It grew at astonishing speed. At one point, a new store was opening somewhere every day. In 1994, the media giant Viacom bought Blockbuster for about eight point four billion dollars.",
+   "visual": {
+    "type": "headline",
+    "date": "1994",
+    "head": "Viacom buys Blockbuster.",
+    "sub": "The media giant pays about $8.4 billion for the video rental chain."
+   }
+  },
+  {
+   "say": "By 2004, there were about nine thousand Blockbuster stores around the world. Friday night meant one thing for millions of families. A trip to Blockbuster.",
+   "visual": {
+    "type": "stat",
+    "big": "9,000",
+    "small": "STORES AT THE PEAK, 2004",
+    "kicker": "BLOCKBUSTER"
+   }
+  },
+  {
+   "say": "But inside that empire was a secret everyone knew. Late fees.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "VHS tapes",
+     "VHS cassette tapes"
+    ],
+    "must": [
+     "vhs"
+    ]
+   },
+   "chapter": "The secret weapon"
+  },
+  {
+   "say": "Return a movie late, and you paid extra. Customers hated it. But for Blockbuster, late fees were a gold mine. Around the year 2000, they brought in roughly eight hundred million dollars a year.",
+   "visual": {
+    "type": "stat",
+    "big": "$800M",
+    "small": "A YEAR FROM LATE FEES, ABOUT 2000",
+    "kicker": "THE GOLD MINE"
+   }
+  },
+  {
+   "say": "That's important. Blockbuster's business depended partly on making its own customers unhappy. And an angry customer is an opportunity for someone else.",
+   "visual": {
+    "type": "rule",
+    "big": "ANGRY CUSTOMERS",
+    "small": "= AN OPENING FOR A RIVAL",
+    "kicker": "THE WEAKNESS"
+   }
+  },
+  {
+   "say": "In 1997, in California, Reed Hastings and Marc Randolph started a company to rent movies by mail. It was called Netflix.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Netflix DVD envelope",
+     "Netflix red envelope"
+    ],
+    "must": [
+     "netflix"
+    ],
+    "chip": "1997"
+   },
+   "chapter": "The challenger"
+  },
+  {
+   "say": "Hastings later told a story that he started Netflix after paying a forty dollar late fee on a movie. Randolph has said the real origin was less dramatic. But either way, the message landed. No late fees.",
+   "visual": {
+    "type": "headline",
+    "date": "THE ORIGIN STORY",
+    "head": "The $40 late fee.",
+    "sub": "The legend Netflix told about its own beginning, which its co-founder later said was simplified."
+   }
+  },
+  {
+   "say": "Netflix's early years were hard. DVDs were new. The company was losing money. And then the dot-com crash hit, and investors stopped funding companies like it.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "DVD disc",
+     "DVD discs"
+    ],
+    "must": [
+     "dvd"
+    ]
+   }
+  },
+  {
+   "say": "So the founders came up with a bold idea. Sell to Blockbuster. Netflix would run Blockbuster's online business, and Blockbuster's stores would handle the rest.",
+   "visual": {
+    "type": "rule",
+    "big": "THE PITCH",
+    "small": "NETFLIX RUNS BLOCKBUSTER ONLINE",
+    "kicker": "2000"
+   }
+  },
+  {
+   "say": "According to Randolph, they met Blockbuster's chief executive John Antioco in Dallas. They named their price. Fifty million dollars.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Dallas skyline night",
+     "Dallas downtown night"
+    ],
+    "must": [
+     "dallas"
+    ],
+    "chip": "THE OFFER"
+   },
+   "chapter": "The offer"
+  },
+  {
+   "say": "Randolph wrote that Antioco was struggling not to laugh. The answer was no. To Blockbuster, Netflix looked like a tiny niche business that would never matter.",
+   "visual": {
+    "type": "headline",
+    "date": "DALLAS, 2000",
+    "head": "Blockbuster says no.",
+    "sub": "The video giant turns down a $50 million offer for Netflix."
+   }
+  },
+  {
+   "say": "And honestly, in 2000, that decision didn't look crazy. Most people still didn't have fast internet. Netflix was small and unprofitable. Blockbuster was making billions.",
+   "visual": {
+    "type": "stat",
+    "big": "~$5B",
+    "small": "BLOCKBUSTER'S YEARLY REVENUE THEN",
+    "kicker": "CONTEXT"
+   }
+  },
+  {
+   "say": "But the founders flew home determined. And Netflix kept growing, subscriber by subscriber, red envelope by red envelope.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Netflix DVD envelope",
+     "Netflix envelope mail"
+    ],
+    "must": [
+     "netflix"
+    ]
+   }
+  },
+  {
+   "say": "Here's the part most people don't know. Blockbuster eventually saw the threat, and it fought back hard.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Blockbuster store",
+     "Blockbuster video sign"
+    ],
+    "must": [
+     "blockbuster"
+    ],
+    "chip": "THE COUNTERATTACK"
+   },
+   "chapter": "The comeback that almost worked"
+  },
+  {
+   "say": "In 2004, it launched Blockbuster Online. Then, in January 2005, it did something radical. It ended late fees, giving up a huge stream of income to win customers back.",
+   "visual": {
+    "type": "headline",
+    "date": "JANUARY 2005",
+    "head": "Blockbuster ends late fees.",
+    "sub": "The chain drops the fees customers hated, at a cost of hundreds of millions of dollars."
+   }
+  },
+  {
+   "say": "In 2006 came its best idea. Total Access. Rent DVDs by mail like Netflix, but return them at any Blockbuster store and get a new movie on the spot.",
+   "visual": {
+    "type": "stat",
+    "big": "TOTAL ACCESS",
+    "small": "MAIL + STORES IN ONE PLAN",
+    "kicker": "2006"
+   }
+  },
+  {
+   "say": "It worked. Customers loved it. Blockbuster's online service grew fast, and Netflix was genuinely worried. For a moment, the giant was winning.",
+   "visual": {
+    "type": "stat",
+    "big": "WINNING",
+    "small": "BLOCKBUSTER'S ONLINE SERVICE SURGED",
+    "kicker": "2006 TO 2007"
+   }
+  },
+  {
+   "say": "But the comeback was expensive. Ending late fees and subsidizing Total Access cost a fortune. Some investors were furious about the spending.",
+   "visual": {
+    "type": "rule",
+    "big": "$$$",
+    "small": "THE PRICE OF THE COMEBACK",
+    "kicker": "THE PROBLEM"
+   },
+   "chapter": "The boardroom fight"
+  },
+  {
+   "say": "After a battle in the boardroom, Antioco left the company in 2007. The new leadership changed direction. It cut back the online push and focused on the stores again.",
+   "visual": {
+    "type": "headline",
+    "date": "2007",
+    "head": "Blockbuster changes course.",
+    "sub": "New leadership pulls back from the costly online strategy and refocuses on stores."
+   }
+  },
+  {
+   "say": "It was the exact moment the world was moving the other way.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "video rental store shelves",
+     "video store interior"
+    ],
+    "must": [
+     "video",
+     "rental"
+    ]
+   }
+  },
+  {
+   "say": "In January 2007, Netflix started streaming movies over the internet. At the same time, Redbox kiosks were renting DVDs for about a dollar a night outside supermarkets.",
+   "visual": {
+    "type": "stat",
+    "big": "$1",
+    "small": "A NIGHT AT A REDBOX KIOSK",
+    "kicker": "THE SQUEEZE"
+   },
+   "chapter": "Squeezed from both sides"
+  },
+  {
+   "say": "Blockbuster was trapped in the middle. Too expensive compared with kiosks. Too slow compared with streaming. And still paying rent on thousands of stores.",
+   "visual": {
+    "type": "rule",
+    "big": "TRAPPED",
+    "small": "BETWEEN KIOSKS AND STREAMING",
+    "kicker": "2008 TO 2010"
+   }
+  },
+  {
+   "say": "Revenue fell. Debt piled up. Stores closed by the hundreds.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Blockbuster store closing",
+     "Blockbuster closing sale"
+    ],
+    "must": [
+     "blockbuster"
+    ]
+   }
+  },
+  {
+   "say": "On September 23, 2010, Blockbuster filed for bankruptcy.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 23, 2010",
+    "head": "Blockbuster files for bankruptcy.",
+    "sub": "The former king of video rental seeks Chapter 11 protection."
+   },
+   "chapter": "The bankruptcy"
+  },
+  {
+   "say": "The next year, its remaining business was sold at auction to the satellite company Dish, for about three hundred and twenty million dollars in total. Less than a twentieth of what Viacom had paid.",
+   "visual": {
+    "type": "stat",
+    "big": "$320M",
+    "small": "WHAT WAS LEFT, SOLD IN 2011",
+    "kicker": "DISH NETWORK"
+   }
+  },
+  {
+   "say": "Meanwhile, Netflix, the company Blockbuster could have bought for fifty million dollars, became one of the most valuable media companies in the world.",
+   "visual": {
+    "type": "stat",
+    "big": "$50M",
+    "small": "\u2192 ONE OF THE BIGGEST MEDIA COMPANIES",
+    "kicker": "NETFLIX"
+   }
+  },
+  {
+   "say": "So what really killed Blockbuster? It's tempting to say it was the night it laughed at Netflix. But that's too simple.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Blockbuster store sign",
+     "Blockbuster video"
+    ],
+    "must": [
+     "blockbuster"
+    ]
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "Blockbuster did see the future. It built a service that was beating Netflix. What it couldn't do was accept the cost of switching. Late fees, stores and short-term profits were too comfortable to give up.",
+   "visual": {
+    "type": "rule",
+    "big": "COMFORT",
+    "small": "THE REAL KILLER",
+    "kicker": "THE VERDICT"
+   }
+  },
+  {
+   "say": "Netflix had nothing to protect. Blockbuster had everything to protect. And in a world that's changing fast, having everything to protect can be the most dangerous position of all.",
+   "visual": {
+    "type": "rule",
+    "big": "NOTHING TO LOSE",
+    "small": "BEATS EVERYTHING TO PROTECT",
+    "kicker": "THE LESSON"
+   }
+  },
+  {
+   "say": "Today, one Blockbuster store is still open. In Bend, Oregon. It's become a tourist attraction, a museum of how people used to spend their Friday nights.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "last Blockbuster Bend Oregon",
+     "Blockbuster Bend Oregon"
+    ],
+    "must": [
+     "blockbuster"
+    ],
+    "chip": "BEND, OREGON"
+   }
+  },
+  {
+   "say": "In 2000, the future walked into Blockbuster's office and asked for fifty million dollars. They laughed. The cheapest deal in history was the one they refused.",
+   "visual": {
+    "type": "stat",
+    "big": "$50M",
+    "small": "THE CHEAPEST DEAL IN HISTORY",
+    "kicker": "2000"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Boardroom for the decisions that built and broke the world's biggest companies. Next case file: how Nokia lost the smartphone war.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}
