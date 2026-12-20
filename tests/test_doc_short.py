@@ -97,3 +97,10 @@ def test_audio_must_be_public_domain(monkeypatch, tmp_path):
         def get(self, url, **kw): return R(page(self.lic)) if "api.php" in url else type("D", (), {"content": b"x", "raise_for_status": lambda s: None})()
     assert commons.fetch_audio("Satie", ["gymnop"], tmp_path, session=S("CC BY-SA 4.0")) is None
     assert commons.fetch_audio("Satie", ["gymnop"], tmp_path, session=S("Public domain"))["license"] == "Public domain"
+
+
+def test_no_photos_of_people():
+    assert not usable(_info("Public domain"), "File:Steve Jobs and Macintosh computer, January 1984.jpg")[0]
+    assert not usable(_info("CC BY 4.0"), "File:Bill Gates speaking at an event.jpg")[0]
+    assert usable(_info("CC BY-SA 4.0"), "File:Macintosh 128k transparency.png".replace(".png", ".jpg"))[0]
+    assert usable(_info("CC BY-SA 3.0"), "File:Kodak Tower Morrie Silver Way.JPG")[0]

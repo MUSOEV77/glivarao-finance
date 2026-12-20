@@ -18,6 +18,12 @@ UA = "GLIVARAO-doc/1.0 (faceless documentary renderer; https://www.youtube.com/@
 OK_LICENSE = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]by(-sa)?[ -]?\d)", re.I)
 BAD_LICENSE = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
 BAD_TITLE = re.compile(r"portrait|headshot|selfie|logo|\.svg$|\.gif$|\.tif", re.I)
+# Real, recognisable people must never appear (channel rule). Commons' personality-rights tag is often missing on
+# public-domain press photos, so also reject titles that name well-known business figures or describe a person.
+PEOPLE = re.compile(r"\b(steve jobs|jobs and|wozniak|bill gates|gates and|zuckerberg|musk|bezos|george eastman|"
+                    r"sasson|antioco|hastings|randolph|ellison|buffett|ceo|chairman|founder|president|senator|"
+                    r"speaking|speech|interview|keynote|press conference|meets|with his|with her|"
+                    r"man|woman|people|crowd|family|child|girl|boy)\b", re.I)
 
 
 def _plain(s: str) -> str:
@@ -35,6 +41,8 @@ def usable(info: dict, title: str = "") -> tuple[bool, str]:
         return False, "identifiable people"
     if BAD_TITLE.search(title):
         return False, "portrait/logo/format"
+    if PEOPLE.search(title.replace("_", " ")):
+        return False, "shows a person"
     if info.get("mime") not in ("image/jpeg", "image/png"):
         return False, f"mime {info.get('mime')}"
     if min(info.get("width", 0), info.get("height", 0)) < 700:
