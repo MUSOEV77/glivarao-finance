@@ -188,16 +188,28 @@ def from_commons(settings, channel: str, seconds: float, slug: str) -> tuple[np.
     pieces = PD_PIECES.get(channel) or []
     if not pieces:
         return None
+    import json
     start = int(hashlib.sha1(slug.encode()).hexdigest()[:8], 16) % len(pieces)
     cache = Path(settings.db_path).with_name("music_cache")
+    log = Path(settings.db_path).with_name("music_used.json")
+    used = json.loads(log.read_text()) if log.exists() else {}
+    recent = [v for k, v in used.get(channel, {}).items() if k != slug][-3:]     # the channel's last 3 videos
+    if slug in used.get(channel, {}):
+        recent = []                                                    # re-render keeps its own piece
     for i in range(len(pieces)):
         q, must = pieces[(start + i) % len(pieces)]
         hit = fetch_audio(q, must, cache)
-        if hit:
-            x = _decode(hit["path"])
-            if x is not None:
-                return _fit(x, seconds), hit["title"].removeprefix("File:")
-    return None
+        if not hit:
+            continue
+        name = hit["title"].removeprefix("File:")
+        if name in recent:                                             # same piece as a recent video: skip it
+            continue
+        x = _decode(hit["path"])
+        if x is not None:
+            used.setdefault(channel, {})[slug] = name
+            log.write_text(json.dumps(used, indent=1))
+            return _fit(x, seconds), name
+    return None                                                        # -> generated music, so it still differs
 
 
 def library_dir(settings, channel: str):
