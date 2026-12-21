@@ -14,7 +14,12 @@
   "The New York Times (September 2010): former Nokia manager Ari Hakkarainen on the 2004 touchscreen web phone prototype; a former employee on an app store idea rejected in 2004",
   "The Wall Street Journal (July 2012): Nokia's drop test and internal decision-making",
   "Stephen Elop became CEO in September 2010; 'burning platform' memo, February 2011; Microsoft partnership announced February 11, 2011",
-  "Microsoft agreed in September 2013 to buy Nokia's devices and services business and license its patents for about €5.44 billion"
+  "Microsoft agreed in September 2013 to buy Nokia's devices and services business and license its patents for about €5.44 billion",
+  "Irish Times Nokia timeline: first GSM call with Nokia equipment (1991), first GSM handheld (1992), sales €6.5bn (1996) to €31bn (2001), first camera phone Nokia 7650 (2001)",
+  "Apple App Store launch, July 2008; Nokia Ovi Store launch, 2009; Nokia acquires full ownership of Symbian, 2008",
+  "Nokia N9 (MeeGo) launched 2011 and was not continued after the Windows Phone partnership",
+  "Microsoft July 2015: about $7.6 billion impairment on the Nokia phone business and job cuts",
+  "HMD Global licensed the Nokia phone brand in 2016 and reintroduced the Nokia 3310 in 2017"
  ],
  "slug": "nokia_long",
  "format": "long",
@@ -76,12 +81,53 @@
    }
   },
   {
+   "say": "Nokia was there at the very start of digital mobile phones. In 1991, the world's first call on the new GSM network was made in Finland, using Nokia equipment.",
+   "visual": {
+    "type": "headline",
+    "date": "1991",
+    "head": "The first GSM call.",
+    "sub": "Finland's prime minister makes the call on a network built with Nokia equipment."
+   }
+  },
+  {
+   "say": "A year later, Nokia launched its first handheld GSM phone. The race had begun, and Nokia was running in front.",
+   "visual": {
+    "type": "stat",
+    "big": "1992",
+    "small": "NOKIA'S FIRST GSM HANDHELD",
+    "kicker": "THE START OF THE RACE"
+   }
+  },
+  {
    "say": "The bet worked better than anyone imagined. In 1998, Nokia passed Motorola to become the world's largest maker of mobile phones.",
    "visual": {
     "type": "headline",
     "date": "1998",
     "head": "Nokia becomes number one.",
     "sub": "The Finnish company overtakes Motorola as the world's largest mobile phone maker."
+   }
+  },
+  {
+   "say": "The money poured in. Between 1996 and 2001, Nokia's yearly sales grew almost five times, from six and a half billion euros to thirty one billion.",
+   "visual": {
+    "type": "stat",
+    "big": "€6.5B → €31B",
+    "small": "NOKIA SALES, 1996 TO 2001",
+    "kicker": "ALMOST FIVE TIMES"
+   }
+  },
+  {
+   "say": "In 2001, it launched its first phone with a built-in camera. Nokia wasn't afraid of new ideas. At least, not yet.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia 7650",
+     "Nokia 7650 camera phone"
+    ],
+    "must": [
+     "7650"
+    ],
+    "chip": "2001"
    }
   },
   {
@@ -159,6 +205,15 @@
    }
   },
   {
+   "say": "Back then, nobody really knew what a touchscreen could do. That's exactly the point. The future always looks risky, right up until someone else builds it.",
+   "visual": {
+    "type": "rule",
+    "big": "RISKY",
+    "small": "UNTIL SOMEONE ELSE BUILDS IT",
+    "kicker": "THE FUTURE"
+   }
+  },
+  {
    "say": "Another former employee said Nokia also rejected an idea for an online app store. Also in 2004.",
    "visual": {
     "type": "rule",
@@ -198,6 +253,42 @@
     "big": "NOT IMPRESSED",
     "small": "EXPENSIVE, WEAK BATTERY",
     "kicker": "THE INDUSTRY'S VIEW"
+   }
+  },
+  {
+   "say": "Nokia's phones were famous for one thing above all. They almost never broke. People joked a Nokia could survive anything. That strength was about to become a blind spot.",
+   "visual": {
+    "type": "rule",
+    "big": "UNBREAKABLE",
+    "small": "NOKIA'S PRIDE, AND BLIND SPOT",
+    "kicker": "THE LEGEND"
+   }
+  },
+  {
+   "say": "Even the head of Microsoft laughed on television at the iPhone's five hundred dollar price, and said it would not appeal to business customers.",
+   "visual": {
+    "type": "rule",
+    "big": "THEY LAUGHED",
+    "small": "AT A $500 PHONE",
+    "kicker": "2007"
+   }
+  },
+  {
+   "say": "But in July 2008, Apple opened the App Store. Suddenly anyone could build software for the iPhone, and sell it to millions of people with one tap.",
+   "visual": {
+    "type": "headline",
+    "date": "JULY 2008",
+    "head": "Apple opens the App Store.",
+    "sub": "Developers can now sell apps directly to iPhone owners around the world."
+   }
+  },
+  {
+   "say": "Remember, Nokia had rejected its own app store idea four years earlier. Now it was watching a rival build exactly that.",
+   "visual": {
+    "type": "rule",
+    "big": "4 YEARS LATE",
+    "small": "THE IDEA NOKIA REJECTED",
+    "kicker": "2004 VS 2008"
    }
   },
   {
@@ -248,6 +339,24 @@
      "symbian"
     ],
     "chip": "SYMBIAN"
+   }
+  },
+  {
+   "say": "In 2008, Nokia took full control of Symbian and promised to make it open and free. It was a bold move. But updating old software for the touch era proved painfully slow.",
+   "visual": {
+    "type": "headline",
+    "date": "JUNE 2008",
+    "head": "Nokia takes over Symbian.",
+    "sub": "The company plans to turn its smartphone software into an open platform."
+   }
+  },
+  {
+   "say": "Nokia launched its own app store, called Ovi, in 2009. By then, developers were already busy building for Apple and Android.",
+   "visual": {
+    "type": "rule",
+    "big": "OVI STORE",
+    "small": "LAUNCHED 2009, TOO LATE",
+    "kicker": "CATCHING UP"
    }
   },
   {
@@ -311,6 +420,38 @@
    }
   },
   {
+   "say": "There was a painful twist. Nokia had just finished a promising new phone, the N nine, running its own MeeGo software. Reviewers loved it.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia N9",
+     "Nokia N9 MeeGo"
+    ],
+    "must": [
+     "n9"
+    ],
+    "chip": "2011"
+   }
+  },
+  {
+   "say": "But with the Microsoft deal signed, the N nine had no future. Nokia had once again shelved its own best idea.",
+   "visual": {
+    "type": "rule",
+    "big": "SHELVED AGAIN",
+    "small": "THE NOKIA N9",
+    "kicker": "HISTORY REPEATS"
+   }
+  },
+  {
+   "say": "Microsoft paid Nokia billions to make Windows Phone its main platform. Google gave Android away for free. Nokia chose the cheque, and the much smaller ecosystem.",
+   "visual": {
+    "type": "rule",
+    "big": "THE CHOICE",
+    "small": "MICROSOFT'S MONEY OVER ANDROID",
+    "kicker": "2011"
+   }
+  },
+  {
    "say": "The new Lumia phones looked beautiful. But Windows Phone had very few apps, and very few customers. The jump landed in freezing water.",
    "visual": {
     "type": "photo",
@@ -333,6 +474,15 @@
     "sub": "Nokia's 14 years as the world's largest phone maker come to an end."
    },
    "chapter": "The sale"
+  },
+  {
+   "say": "Samsung had bet early and heavily on Android, and sold phones at every price, from cheap to premium. It did what Nokia once did best. It was everywhere.",
+   "visual": {
+    "type": "rule",
+    "big": "EVERYWHERE",
+    "small": "SAMSUNG + ANDROID",
+    "kicker": "THE NEW KING"
+   }
   },
   {
    "say": "In September 2013, Microsoft agreed to buy Nokia's phone business for about five point four billion euros, including patents.",
@@ -364,6 +514,29 @@
      "nokia"
     ],
     "chip": "ESPOO, FINLAND"
+   }
+  },
+  {
+   "say": "The deal didn't work out for Microsoft either. In 2015, it wrote down about seven point six billion dollars on the phone business, and announced thousands of job cuts.",
+   "visual": {
+    "type": "headline",
+    "date": "JULY 2015",
+    "head": "Microsoft writes down Nokia phones.",
+    "sub": "About $7.6 billion is written off, and thousands of jobs are cut."
+   }
+  },
+  {
+   "say": "In 2016, a new Finnish company licensed the Nokia name for phones. A year later it brought back the famous thirty three ten, as a nostalgia phone.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia 3310 2017",
+     "Nokia 3310 (2017)"
+    ],
+    "must": [
+     "3310"
+    ],
+    "chip": "2017"
    }
   },
   {
@@ -410,6 +583,15 @@
     "big": "THE DANGER",
     "small": "THE IDEA YOU SAW AND SHELVED",
     "kicker": "REMEMBER THIS"
+   }
+  },
+  {
+   "say": "Today, Apple and Google face the same question Nokia did. What comes after the phone? And will they be brave enough to build it, even if it hurts the product that made them rich?",
+   "visual": {
+    "type": "rule",
+    "big": "NEXT?",
+    "small": "WHAT COMES AFTER THE PHONE",
+    "kicker": "THE SAME QUESTION"
    }
   },
   {

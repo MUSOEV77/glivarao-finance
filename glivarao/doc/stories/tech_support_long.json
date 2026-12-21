@@ -11,7 +11,10 @@
   "FBI IC3 2024 Internet Crime Report: about $1.4 billion in reported tech support scam losses; Americans 60 and over reported more than $982 million in tech support losses",
   "FBI IC3 Public Service Announcement I-092923-PSA (September 29, 2023): 'Phantom Hacker' scams in three phases (tech support, financial institution, government impersonator)",
   "FTC consumer guidance, How to Spot, Avoid, and Report Tech Support Scams: real security warnings never ask you to call a phone number; legitimate companies don't call out of the blue",
-  "Microsoft support guidance: Microsoft does not make unsolicited phone calls to provide technical support to fix your computer"
+  "Microsoft support guidance: Microsoft does not make unsolicited phone calls to provide technical support to fix your computer",
+  "FBI IC3 Public Service Announcement I-012924-PSA (January 29, 2024): scammers use couriers to collect cash and precious metals from victims of tech support and government impersonation scams",
+  "Microsoft: its error and warning messages never include phone numbers",
+  "FTC: anyone who demands payment by gift card, wire transfer or cryptocurrency is a scammer"
  ],
  "slug": "tech_support_long",
  "format": "long",
@@ -69,6 +72,24 @@
    }
   },
   {
+   "say": "Some pop-ups take over the whole screen, and hide the close button, so it feels like your computer is frozen. It isn't. It's a trick of the browser.",
+   "visual": {
+    "type": "rule",
+    "big": "FROZEN?",
+    "small": "NO. A FULL-SCREEN TRICK",
+    "kicker": "THE TRAP"
+   }
+  },
+  {
+   "say": "Microsoft says its real error and warning messages never include a phone number. That single fact defeats most of these pop-ups.",
+   "visual": {
+    "type": "rule",
+    "big": "NO NUMBERS",
+    "small": "IN REAL MICROSOFT WARNINGS",
+    "kicker": "REMEMBER THIS"
+   }
+  },
+  {
    "say": "The second way is a phone call. Someone says they're from Microsoft, Apple, or your internet provider, and they've detected a problem on your computer.",
    "visual": {
     "type": "phone_call",
@@ -85,6 +106,29 @@
     "from": "Billing Support",
     "text": "Your annual antivirus plan renewed: $399.99. Not you? Call 1-888-555-0193 to cancel within 24h.",
     "ring_words": "1-888-555-0193"
+   }
+  },
+  {
+   "say": "There's a fourth way too. You search online for your printer or bank's support number, and click the first result. Sometimes it's a scammer's paid ad.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "computer mouse",
+     "computer mouse on desk"
+    ],
+    "must": [
+     "mouse"
+    ],
+    "chip": "SEARCH ADS"
+   }
+  },
+  {
+   "say": "So when you need help, get the number from the company's official website, or from your bill, or from the back of your card. Not from an ad.",
+   "visual": {
+    "type": "rule",
+    "big": "THE REAL NUMBER",
+    "small": "FROM THE OFFICIAL SITE OR YOUR CARD",
+    "kicker": "SAFE HABIT"
    }
   },
   {
@@ -118,6 +162,24 @@
     "big": "REMOTE ACCESS",
     "small": "THEY CONTROL YOUR SCREEN",
     "kicker": "STEP TWO"
+   }
+  },
+  {
+   "say": "These are often real, legal remote access apps, the same tools honest IT teams use. That's why your computer doesn't stop them. The danger is who's on the other end.",
+   "visual": {
+    "type": "rule",
+    "big": "REAL APPS",
+    "small": "USED BY THE WRONG PEOPLE",
+    "kicker": "WHY ANTIVIRUS IS SILENT"
+   }
+  },
+  {
+   "say": "Some will even ask you to log in to your online banking, to check if the hackers took anything. Never do that while a stranger can see your screen.",
+   "visual": {
+    "type": "rule",
+    "big": "NEVER",
+    "small": "OPEN YOUR BANK WHILE THEY WATCH",
+    "kicker": "THE MOMENT IT GOES WRONG"
    }
   },
   {
@@ -163,6 +225,24 @@
     "big": "FAKE MONEY",
     "small": "YOUR OWN MONEY, MOVED",
     "kicker": "THE TRUTH"
+   }
+  },
+  {
+   "say": "And they'll ask you to send it in ways that can't be reversed. Gift cards. Wire transfers. Cryptocurrency. The FTC is clear. Anyone who demands payment like that is a scammer.",
+   "visual": {
+    "type": "rule",
+    "big": "GIFT CARDS, WIRE, CRYPTO",
+    "small": "= A SCAMMER",
+    "kicker": "FTC RULE OF THUMB"
+   }
+  },
+  {
+   "say": "Sometimes they ask you to stay on the phone for hours, so you can't call your bank or your family. Isolation is part of the plan.",
+   "visual": {
+    "type": "rule",
+    "big": "STAY ON THE LINE",
+    "small": "SO NOBODY CAN WARN YOU",
+    "kicker": "ISOLATION"
    }
   },
   {
@@ -215,6 +295,15 @@
    }
   },
   {
+   "say": "In 2024, the FBI warned that scammers were sending couriers to victims' homes, to collect cash, gold, or silver, after convincing them their savings were in danger.",
+   "visual": {
+    "type": "headline",
+    "date": "FBI WARNING, 2024",
+    "head": "Couriers sent to collect cash and gold.",
+    "sub": "Victims of tech support and government impersonation scams are told to hand over savings."
+   }
+  },
+  {
    "say": "Some people have lost their entire life savings this way. Not small amounts. Everything.",
    "visual": {
     "type": "rule",
@@ -249,6 +338,24 @@
     "big": "ACT NOW",
     "small": "BEFORE YOU THINK",
     "kicker": "THE GOAL"
+   }
+  },
+  {
+   "say": "Scammers also use secrecy. They say the bank teller may be involved, so don't tell them why you're withdrawing money. Real investigators never ask you to hide things from your bank.",
+   "visual": {
+    "type": "rule",
+    "big": "SECRECY",
+    "small": "'DON'T TELL YOUR BANK'",
+    "kicker": "A HUGE RED FLAG"
+   }
+  },
+  {
+   "say": "And they're patient. Some cases go on for weeks, with friendly calls every day, until the victim trusts them completely.",
+   "visual": {
+    "type": "rule",
+    "big": "WEEKS",
+    "small": "OF FRIENDLY CALLS",
+    "kicker": "PATIENCE"
    }
   },
   {
@@ -289,6 +396,24 @@
    }
   },
   {
+   "say": "On a Windows computer, you can also press control, shift and escape together to open Task Manager, and close the browser from there.",
+   "visual": {
+    "type": "rule",
+    "big": "CTRL + SHIFT + ESC",
+    "small": "OPEN TASK MANAGER, CLOSE THE BROWSER",
+    "kicker": "WINDOWS TIP"
+   }
+  },
+  {
+   "say": "On a phone or tablet, the same rule applies. Close the tab, and never call a number from a pop-up.",
+   "visual": {
+    "type": "rule",
+    "big": "PHONES TOO",
+    "small": "CLOSE THE TAB",
+    "kicker": "SAME RULE"
+   }
+  },
+  {
    "say": "Rule three. Never give remote access to anyone who contacted you first.",
    "visual": {
     "type": "rule",
@@ -304,6 +429,24 @@
     "big": "RULE 4",
     "small": "THERE IS NO SAFE ACCOUNT",
     "kicker": "EVER"
+   }
+  },
+  {
+   "say": "One more habit protects older relatives. Ask their bank about adding a trusted contact, someone the bank can call if it sees something unusual.",
+   "visual": {
+    "type": "rule",
+    "big": "TRUSTED CONTACT",
+    "small": "ASK YOUR BANK TO ADD ONE",
+    "kicker": "FOR OLDER RELATIVES"
+   }
+  },
+  {
+   "say": "And have one calm conversation with them this week. Tell them: if anyone ever says you've been hacked, hang up and call me first.",
+   "visual": {
+    "type": "rule",
+    "big": "CALL ME FIRST",
+    "small": "ONE SENTENCE THAT SAVES SAVINGS",
+    "kicker": "THIS WEEK"
    }
   },
   {
@@ -323,6 +466,24 @@
     "big": "NEXT",
     "small": "NEW PASSWORDS, CLEAN COMPUTER",
     "kicker": "STEP TWO"
+   }
+  },
+  {
+   "say": "If you paid with a credit card, call the card company and dispute the charge. If you paid with a gift card, contact the gift card company right away, and keep the receipt.",
+   "visual": {
+    "type": "rule",
+    "big": "PAID ALREADY?",
+    "small": "DISPUTE IT, CALL THE CARD COMPANY",
+    "kicker": "ACT FAST"
+   }
+  },
+  {
+   "say": "And don't be ashamed. These are professional criminals, working in organized call centers. Reporting it can protect the next person.",
+   "visual": {
+    "type": "rule",
+    "big": "NO SHAME",
+    "small": "THEY ARE PROFESSIONALS",
+    "kicker": "REPORT IT"
    }
   },
   {
