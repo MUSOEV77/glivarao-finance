@@ -111,7 +111,7 @@ def _download_voice(msg: dict, client, workdir: Path) -> Path | None:
 
 def _music_upload(msg: dict, text: str, settings, client) -> str | None:
     """Background music for the documentary channels: send an audio file (from YouTube's Audio Library) with the
-    caption "boardroom" or "shield". /music lists what's saved. None = not a music message."""
+    caption "boardroom", "shield" or "money". /music lists what's saved. None = not a music message."""
     import re as _re
 
     from ..doc.music import library_dir
@@ -120,15 +120,15 @@ def _music_upload(msg: dict, text: str, settings, client) -> str | None:
     low = text.lower()
     if low.startswith("/music"):
         lines = []
-        for ch in ("boardroom", "shield"):
+        for ch in ("boardroom", "shield", "money"):
             d = library_dir(settings, ch)
             names = sorted(p.name for p in d.glob("*")) if d.exists() else []
             lines.append(f"{ch}: {len(names)} track(s)" + ("".join(f"\n  • {n}" for n in names[:20]) if names else ""))
         client.call("sendMessage", chat_id=chat, text="🎵 Music library\n" + "\n".join(lines) +
-                    "\n\nTo add: send an audio file with the caption boardroom or shield.")
+                    "\n\nTo add: send an audio file with the caption boardroom, shield or money.")
         return "music_list"
     media = msg.get("audio") or (msg.get("document") if str((msg.get("document") or {}).get("mime_type", "")).startswith("audio/") else None)
-    ch = "boardroom" if "boardroom" in low else "shield" if "shield" in low else None
+    ch = "boardroom" if "boardroom" in low else "shield" if "shield" in low else "money" if "money" in low else None
     if not media or not ch:
         return None
     name = media.get("file_name") or f"{media.get('title') or 'track'}_{msg.get('message_id', 0)}.mp3"

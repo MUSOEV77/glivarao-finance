@@ -65,6 +65,9 @@ CHANNELS = {
     "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
                "direction": "Say like a calm, trustworthy security expert",
                "accent": (255, 196, 0), "bg": (14, 14, 17), "tint": (0.96, 1.0, 1.06), "sat": 0.8},
+    "money": {"name": "GLIVARAO", "sub": "MONEY", "voice": "Kore",
+              "direction": "Say like a clear, friendly personal finance explainer who talks straight",
+              "accent": (46, 204, 128), "bg": (10, 18, 15), "tint": (0.98, 1.03, 0.98), "sat": 0.8},
 }
 # Each video's own colour world (background + accent), so a channel page is not a wall of the same navy and red.
 # The GLIVARAO name bar keeps the channel colour.
@@ -73,6 +76,8 @@ PALETTES = {
                   ((8, 16, 36), (70, 180, 235)), ((24, 10, 14), (236, 228, 214))],
     "shield": [((14, 14, 17), (255, 196, 0)), ((10, 14, 26), (255, 196, 0)), ((16, 10, 10), (238, 62, 52)),
                ((8, 18, 14), (70, 220, 130)), ((8, 14, 22), (60, 200, 235))],
+    "money": [((10, 18, 15), (46, 204, 128)), ((12, 14, 24), (46, 204, 128)), ((18, 16, 10), (240, 190, 60)),
+              ((10, 16, 20), (90, 200, 240)), ((20, 12, 12), (238, 90, 80))],
 }
 WHITE = (242, 242, 238)
 RED = (228, 48, 56)

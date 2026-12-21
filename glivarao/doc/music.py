@@ -143,6 +143,9 @@ PD_PIECES = {
                   ("Beethoven Moonlight Sonata first movement", ["moonlight", "27"]), ("Debussy Reverie", ["reverie", "rêverie"])],
     "shield": [("Chopin Prelude Op. 28 No. 2", ["28", "prelude"]), ("Satie Gnossienne No. 1", ["gnossienne"]),
                ("Chopin Prelude Op. 28 No. 20", ["28", "prelude"]), ("Rachmaninoff Prelude C-sharp minor", ["rachmaninoff", "rachmaninov"])],
+    "money": [("Debussy Arabesque No. 1", ["arabesque"]), ("Bach Prelude in C major BWV 846", ["846", "prelude"]),
+              ("Satie Gymnopedie No. 1", ["gymnop"]), ("Schumann Traumerei", ["traumerei", "träumerei"]),
+              ("Mozart Piano Sonata K. 545", ["545"])],
 }
 
 
