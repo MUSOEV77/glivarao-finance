@@ -60,4 +60,13 @@ def pick(channel: str, slug: str, path: Path, recent: int = 4) -> dict:
     return best
 
 
-__all__ = ["pick", "OPTIONS", "TEMP", "PAPER"]
+def forget(path: Path, slugs: list[str]) -> None:
+    """Drop the stored look of these videos so the next render picks a new one."""
+    if not path.exists():
+        return
+    data = json.loads(path.read_text())
+    data["videos"] = [v for v in data["videos"] if v["slug"] not in set(slugs)]
+    path.write_text(json.dumps(data, indent=1))
+
+
+__all__ = ["pick", "forget", "OPTIONS", "TEMP", "PAPER"]

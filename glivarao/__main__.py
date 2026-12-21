@@ -260,6 +260,9 @@ def cmd_doc_short(args, s):
         print("to make: " + (", ".join(names) or "nothing new"))
     else:
         names = [n.strip() for n in args.story.split(",") if n.strip()]
+    if getattr(args, "restyle", False):
+        from .doc.style import forget
+        forget(Path(s.db_path).with_name("doc_styles.json"), names)
     for name in names:
         try:
             res = short.build(s, name, dry_voice=args.dry_voice, offline=args.offline)
@@ -1458,6 +1461,7 @@ def main(argv=None):
     ds.add_argument("--dry-voice", action="store_true", help="silent timing test, no voice cost")
     ds.add_argument("--offline", action="store_true", help="no image download (placeholders)")
     ds.add_argument("--no-telegram", action="store_true")
+    ds.add_argument("--restyle", action="store_true", help="forget the stored look and pick a new one (new colours)")
     ds.set_defaults(fn=cmd_doc_short)
     vp = sub.add_parser("voice-pick", help="lock a voice from the last audition")
     vp.add_argument("voice")
