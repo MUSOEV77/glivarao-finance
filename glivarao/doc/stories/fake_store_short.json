@@ -1,0 +1,50 @@
+{
+ "channel": "shield",
+ "slug": "fake_store_short",
+ "title": "90% Off? The Store Isn't Real #shorts",
+ "hook": [
+  "90% off?",
+  "The store isn't real."
+ ],
+ "sources": [
+  "FBI IC3 2024 Internet Crime Report: non-delivery and non-payment scams, more than $785 million in losses",
+  "U.S. Treasury OCCIP 2026 Seasonal Scam Advisory: online sales fraud",
+  "OCC (U.S. Treasury): Holiday and Gift Card Scams"
+ ],
+ "scenes": [
+  {
+   "say": "An ad shows this year's hottest gift at ninety percent off. Today only.",
+   "visual": {
+    "type": "stat",
+    "big": "90% OFF",
+    "small": "TODAY ONLY",
+    "kicker": "THE AD"
+   }
+  },
+  {
+   "say": "You pay. The package never comes. The site disappears.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE ENDING",
+    "big": "NO PACKAGE",
+    "small": "NO REFUND"
+   }
+  },
+  {
+   "say": "Check the seller first, and pay by credit card, so you can dispute the charge.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "PAY BY CREDIT CARD",
+    "small": "SO YOU CAN DISPUTE IT"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

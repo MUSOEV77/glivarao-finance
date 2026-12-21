@@ -1,0 +1,50 @@
+{
+ "channel": "shield",
+ "slug": "gift_card_short",
+ "title": "Scam of the Week: 'Pay Your Bill With Gift Cards' #shorts",
+ "hook": [
+  "Pay with gift cards?",
+  "It's a scam."
+ ],
+ "sources": [
+  "FTC: Avoiding and reporting gift card scams (anyone who demands payment by gift card is a scammer)",
+  "OCC (U.S. Treasury): Holiday and Gift Card Scams"
+ ],
+ "scenes": [
+  {
+   "say": "A caller says your power will be cut off in one hour, unless you pay with gift cards.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Power Company",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Your power will be shut off in 1 hour. Buy gift cards and read me the numbers."
+   }
+  },
+  {
+   "say": "No real company or agency demands gift cards.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE RULE",
+    "big": "GIFT CARDS",
+    "small": "ARE FOR GIFTS. NOT BILLS."
+   }
+  },
+  {
+   "say": "Once you read the numbers, the money is gone. Hang up. Call the number on your real bill.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "HANG UP",
+    "small": "CALL THE NUMBER ON YOUR BILL"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

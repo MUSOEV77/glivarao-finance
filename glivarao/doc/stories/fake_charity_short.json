@@ -1,0 +1,51 @@
+{
+ "channel": "shield",
+ "slug": "fake_charity_short",
+ "title": "Scam of the Week: The Fake Christmas Charity #shorts",
+ "hook": [
+  "Donating this week?",
+  "Check first."
+ ],
+ "sources": [
+  "FCC Consumer Warning, December 15, 2025: holiday charity scams",
+  "FTC consumer guidance on charity scams: pressure to give right away and requests for gift cards or wire transfers are warning signs",
+  "U.S. Treasury OCCIP 2026 Seasonal Scam Advisory: charity scams"
+ ],
+ "scenes": [
+  {
+   "say": "A caller asks you to help families this Christmas. Today. By gift card or wire.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Holiday Relief Fund",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Help a family this Christmas. Can you give $100 today by gift card or wire?"
+   }
+  },
+  {
+   "say": "Real charities don't rush you, and don't ask for gift cards or wire transfers.",
+   "visual": {
+    "type": "rule",
+    "kicker": "RED FLAG",
+    "big": "GIVE TODAY",
+    "small": "BY GIFT CARD OR WIRE"
+   }
+  },
+  {
+   "say": "Look the charity up yourself. Then give on its own website.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "LOOK IT UP",
+    "small": "GIVE ON THE REAL SITE"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

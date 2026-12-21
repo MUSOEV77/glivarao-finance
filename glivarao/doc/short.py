@@ -774,7 +774,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         hooking = bool(hook) and tt < HOOK_SEC
         if hooking:                                                # opening text: dim the picture, slam the words in
             k = 1.0 if tt < HOOK_SEC - 0.2 else (HOOK_SEC - tt) / 0.2
-            img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.58 * k)
+            img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.7 * k)
             lay = look.hook(hook)
             if tt < 0.14:
                 z = 1.08 - 0.08 * (tt / 0.14); bw, bh = W / z, H / z
@@ -811,7 +811,9 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
             lib = None if OFFLINE else from_commons(SETTINGS, story["channel"], len(voice) / SR, story["slug"])
     music = lib[0] if lib else compose(len(voice) / SR, st["bed"], key=key, seed=seed, tense=story["channel"] == "shield")
     MUSIC_USED[story["slug"]] = lib[1] if lib else "generated"
-    mix = voice * 0.95 + duck(music, voice) * 0.5 + bed[: len(voice)] * 0.3      # music ~17 dB under speech, ~9 dB in pauses
+    music = music[: len(voice)] if len(music) >= len(voice) else np.pad(music, (0, len(voice) - len(music)))  # rounding can differ by a sample
+    bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
+    mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music ~17 dB under speech, ~9 dB in pauses
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),

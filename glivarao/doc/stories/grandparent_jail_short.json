@@ -1,0 +1,50 @@
+{
+ "channel": "shield",
+ "slug": "grandparent_jail_short",
+ "title": "Scam of the Week: 'Grandma, I'm in Jail' #shorts",
+ "hook": [
+  "\"Grandma, I'm in jail.\"",
+  "Hang up."
+ ],
+ "sources": [
+  "FTC Consumer Alert, November 2026: how to spot and avoid grandkid scams (bail money, urgency, secrecy)",
+  "AARP: law enforcement will never contact a family member to collect bail money on behalf of someone else"
+ ],
+ "scenes": [
+  {
+   "say": "Grandma, I'm in jail. I need bail money. Please don't tell Mom.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Grandson",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Grandma, it's me. I'm in jail. I need bail money. Please don't tell Mom."
+   }
+  },
+  {
+   "say": "Then a lawyer calls. Cash, a wire, or gift cards.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE SECOND CALL",
+    "big": "\"I'M HIS LAWYER\"",
+    "small": "CASH, WIRE OR GIFT CARDS"
+   }
+  },
+  {
+   "say": "Hang up. Call your grandchild on the number you already know.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "CALL THEM BACK",
+    "small": "ON A NUMBER YOU KNOW"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "channel": "shield",
+ "slug": "package_hold_short",
+ "title": "Package on Hold? Don't Pay This Fee #shorts",
+ "hook": [
+  "Package on hold?",
+  "Don't pay this."
+ ],
+ "sources": [
+  "FTC consumer guidance: fake package delivery texts and emails that ask you to click a link or pay a fee",
+  "FCC Consumer Warning, December 15, 2025: holiday package delivery and charity scams",
+  "OCC (U.S. Treasury): Holiday and Gift Card Scams"
+ ],
+ "scenes": [
+  {
+   "say": "A text says your holiday package is on hold. Pay a small fee to release it.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (844) 555-0193",
+    "text": "Delivery notice: your package is on hold due to an incomplete address. Pay a $1.99 redelivery fee within 24h: parcel-redeliver[.]top",
+    "ring_words": "parcel-redeliver[.]top"
+   }
+  },
+  {
+   "say": "That fee is bait. They want your card number.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE TRAP",
+    "big": "THE $1.99 FEE",
+    "small": "IS BAIT FOR YOUR CARD"
+   }
+  },
+  {
+   "say": "Don't tap the link. Track packages only in the carrier's own app or website.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "USE THE REAL APP",
+    "small": "NEVER THE TEXT LINK"
+   }
+  },
+  {
+   "say": "Follow GLIVARAO Shield.",
+   "visual": {
+    "type": "end",
+    "line": "FOLLOW BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}
