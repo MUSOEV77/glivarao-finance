@@ -2,6 +2,10 @@
  "channel": "boardroom",
  "slug": "yahoo_short",
  "title": "Yahoo Could Have Bought Google for $1 Million #shorts",
+ "hook": [
+  "Google for",
+  "$1 million?"
+ ],
  "sources": [
   "1998: Google's founders offered their technology to Yahoo for about $1 million (widely reported)",
   "2008: Yahoo rejected Microsoft's $44.6 billion offer",

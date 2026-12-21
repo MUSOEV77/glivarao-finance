@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "shoebox_short",
  "title": "Scam of the Week: Mail Your Cash in a Shoebox? #shorts",
+ "hook": [
+  "Cash in a shoebox?",
+  "It's a scam."
+ ],
  "sources": [
   "FTC Consumer Alert, December 17, 2026: scammers pretending to be FTC Chairman Andrew Ferguson ask people to mail cash in a shoebox"
  ],
@@ -29,7 +33,7 @@
    "say": "The FTC says it plainly. That's a lie. Nobody at the FTC will ever ask for that.",
    "visual": {
     "type": "headline",
-    "date": "FTC ALERT \u00b7 DEC 17, 2026",
+    "date": "FTC ALERT · DEC 17, 2026",
     "head": "It's a scam.",
     "sub": "No one at the FTC will tell you to mail cash to protect it."
    }

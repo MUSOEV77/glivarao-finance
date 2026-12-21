@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "job_check_short",
  "title": "Scam of the Week: The Job That Sends You a Check #shorts",
+ "hook": [
+  "Dream job?",
+  "It's a trap."
+ ],
  "sources": [
   "FTC Consumer Alert, December 14, 2026: fake work-from-home jobs send a check, then ask you to send part of the money back"
  ],

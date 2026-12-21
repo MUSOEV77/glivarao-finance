@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "warranty_letter_short",
  "title": "Scam of the Week: The 'Final Notice' Home Warranty Letter #shorts",
+ "hook": [
+  "\"Final notice\"?",
+  "Read this first"
+ ],
  "sources": [
   "FTC Consumer Alert, December 3, 2026: home warranty letters that look like they come from your mortgage or utility company"
  ],

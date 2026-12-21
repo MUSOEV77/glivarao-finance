@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "bank_call_short",
  "title": "Your Bank Will Never Call Like This #shorts",
+ "hook": [
+  "Your bank",
+  "will never do this"
+ ],
  "sources": [
   "FTC Consumer Advice: bank and fraud-department impersonation calls; never share a one-time passcode",
   "FBI IC3: government and bank impersonation fraud reports"

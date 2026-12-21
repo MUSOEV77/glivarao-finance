@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "recovery_scam_short",
  "title": "Scam of the Week: The Second Scam After the First #shorts",
+ "hook": [
+  "Scammed once?",
+  "Here comes round 2"
+ ],
  "sources": [
   "FBI IC3 Public Service Announcement (2026 update): scammers impersonating the IC3 offer to recover stolen money"
  ],

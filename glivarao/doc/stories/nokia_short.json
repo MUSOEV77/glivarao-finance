@@ -2,6 +2,10 @@
  "channel": "boardroom",
  "slug": "nokia_short",
  "title": "Nokia Ruled the World. Then Came 2007. #shorts",
+ "hook": [
+  "40% of all phones.",
+  "Then 2007."
+ ],
  "sources": [
   "Nokia annual reports: roughly 4 in 10 mobile phones sold worldwide in 2007 were Nokias",
   "Apple introduced the iPhone on January 9, 2007",
@@ -14,7 +18,7 @@
     "type": "stat",
     "big": "~40%",
     "small": "OF ALL PHONES SOLD",
-    "kicker": "NOKIA \u00b7 2007"
+    "kicker": "NOKIA · 2007"
    }
   },
   {

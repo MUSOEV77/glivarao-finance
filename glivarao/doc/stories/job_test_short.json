@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "job_test_short",
  "title": "Scam of the Week: The Job Interview That Installs Malware #shorts",
+ "hook": [
+  "This job test",
+  "is malware"
+ ],
  "sources": [
   "FBI IC3 Public Service Announcement I-121726-PSA, December 17, 2026: a fake firm used hiring tests to install malware on crypto workers' computers"
  ],
@@ -19,7 +23,7 @@
    "say": "The FBI says the test secretly installed malware.",
    "visual": {
     "type": "headline",
-    "date": "FBI WARNING \u00b7 DEC 17, 2026",
+    "date": "FBI WARNING · DEC 17, 2026",
     "head": "The coding test was the trap.",
     "sub": "A fake company used hiring tests to infect crypto workers' computers."
    }

@@ -149,6 +149,31 @@ class Look:
             self._follow = lay
         return self._follow
 
+    def hook(self, lines: list[str]) -> Image.Image:
+        """Big opening text for the first ~2 s of a Short: says in one glance why to stay (sound-off viewers too)."""
+        if not hasattr(self, "_hook"):
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            acc = self.ch["accent"]; dark = sum(acc) > 500
+            fit = []
+            for line in lines[:2]:
+                up = line.upper(); f = font("InterDisplay-Black.otf", 132)
+                while d.textlength(up, font=f) > W - 230:
+                    f = font("InterDisplay-Black.otf", f.size - 4)
+                fit.append((up, f))
+            y = int(H * 0.34)
+            for i, (up, f) in enumerate(fit):
+                tw = d.textlength(up, font=f); hh = f.size
+                if i == 1:
+                    d.rounded_rectangle([W / 2 - tw / 2 - 34, y - hh * 0.62, W / 2 + tw / 2 + 34, y + hh * 0.62],
+                                        radius=18, fill=(*acc, 250))
+                    d.text((W / 2, y), up, font=f, fill=(14, 14, 17) if dark else WHITE, anchor="mm")
+                else:
+                    d.text((W / 2, y), up, font=f, fill=WHITE, anchor="mm", stroke_width=10, stroke_fill=(0, 0, 0))
+                if i + 1 < len(fit):
+                    y += int(hh * 0.62 + fit[i + 1][1].size * 0.62 + 34)
+            self._hook = lay
+        return self._hook
+
     def _brand(self) -> Image.Image:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         f1, f2 = font("InterDisplay-Black.otf", L["brand_size"]), font("Inter-Bold.otf", L["brand_size"])
@@ -644,6 +669,7 @@ def load_story(name: str) -> dict:
     return json.loads(p.read_text())
 
 
+HOOK_SEC = 1.9                                   # how long a Short's opening text stays on screen
 PACE_WPM = {"short": 172, "long": 162}          # brisk enough to hold attention, slow enough for a documentary
 OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
 
@@ -686,8 +712,9 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
                           target_wpm=PACE_WPM["long" if story.get("format") == "long" else "short"])
     n.min_sane_wpm = 62          # short punchy sentences with dramatic pauses; pace() still brings them to target
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
-    for sc in scenes:
-        nar = n.narrate(sc.say, lead_in=0.12, tail=0.28)
+    first_lead = 0.12 if story.get("format") == "long" else 0.0      # Shorts: voice from the very first frame
+    for i, sc in enumerate(scenes):
+        nar = n.narrate(sc.say, lead_in=first_lead if i == 0 else 0.12, tail=0.28)
         sc.audio = nar.audio.astype(np.float32)
         sc.spans = [(s.text, s.start, s.end) for s in nar.sentences]
     return scenes
@@ -726,6 +753,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
                            "-crf", "22" if long else "19", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
     frames = int(math.ceil(total * FPS))
     painters = [paint(sc, k) for k, sc in enumerate(scenes)]
+    hook = None if long else story.get("hook")
     si, ci = 0, 0
     for f in range(frames):
         tt = f / FPS
@@ -743,6 +771,17 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
                 img = img.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
         if si > 0 and local < 0.16:                                # this video's transition on each cut
             img = transition(img, st["transition"], local)
+        hooking = bool(hook) and tt < HOOK_SEC
+        if hooking:                                                # opening text: dim the picture, slam the words in
+            k = 1.0 if tt < HOOK_SEC - 0.2 else (HOOK_SEC - tt) / 0.2
+            img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.58 * k)
+            lay = look.hook(hook)
+            if tt < 0.14:
+                z = 1.08 - 0.08 * (tt / 0.14); bw, bh = W / z, H / z
+                lay = lay.resize((W, H), Image.BILINEAR, box=((W - bw) / 2, (H - bh) / 2, (W + bw) / 2, (H + bh) / 2))
+            if k < 1.0:
+                lay = lay.copy(); lay.putalpha(lay.getchannel("A").point(lambda v: int(v * k)))
+            img.paste(lay, (0, 0), lay)
         img.paste(look.brand, (0, 0), look.brand)
         if L["captions"] and tt > total - 1.5:
             fl = look.follow_tag()
@@ -750,7 +789,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         while ci < len(caps) - 1 and tt >= caps[ci][2]:
             ci += 1
         cap = caps[ci] if caps and caps[ci][1] <= tt < caps[ci][2] else None
-        if L["captions"] and cap and scenes[si].visual["type"] != "end":
+        if L["captions"] and cap and scenes[si].visual["type"] != "end" and not hooking:
             g, a, b = cap
             words = g.split(); frac = (tt - a) / max(1e-6, b - a)
             lay = look.caption(g, min(len(words) - 1, int(frac * len(words))))

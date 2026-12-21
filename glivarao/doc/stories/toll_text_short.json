@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "toll_text_short",
  "title": "Don't Tap This Link: The Unpaid Toll Text Scam #shorts",
+ "hook": [
+  "Don't tap",
+  "this text"
+ ],
  "sources": [
   "FBI IC3 Public Service Announcement (2024): smishing texts claiming unpaid road tolls",
   "FTC Consumer Alert (2025): how to spot unpaid toll text scams; report spam texts to 7726"

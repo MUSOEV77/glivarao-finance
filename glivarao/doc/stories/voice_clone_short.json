@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "voice_clone_short",
  "title": "It Sounds Like Mom. It's Not. #shorts",
+ "hook": [
+  "It sounds like Mom.",
+  "It's not."
+ ],
  "sources": [
   "FTC Consumer Alert (2023): scammers use AI to clone a family member's voice in emergency scams",
   "FTC advice: hang up and call the person back on a number you know; agree on a family code word",

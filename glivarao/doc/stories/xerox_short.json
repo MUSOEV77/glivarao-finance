@@ -2,6 +2,10 @@
  "channel": "boardroom",
  "slug": "xerox_short",
  "title": "Xerox Invented the Modern Computer. Apple Got Rich. #shorts",
+ "hook": [
+  "Xerox built it.",
+  "Apple got rich."
+ ],
  "sources": [
   "Xerox PARC: the Alto computer (1973) with a graphical interface and mouse",
   "Apple's 1979 visit to Xerox PARC, arranged in exchange for the right to buy pre-IPO Apple shares"
@@ -19,7 +23,7 @@
      "alto",
      "xerox"
     ],
-    "chip": "XEROX PARC \u00b7 1973"
+    "chip": "XEROX PARC · 1973"
    }
   },
   {

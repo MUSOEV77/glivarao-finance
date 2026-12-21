@@ -2,6 +2,10 @@
  "channel": "boardroom",
  "slug": "kodak_short",
  "title": "Kodak Invented the Digital Camera. Then Buried It. #shorts",
+ "hook": [
+  "They had it",
+  "in 1975."
+ ],
  "sources": [
   "Steven Sasson (Kodak engineer) on the 1975 prototype: 0.01 megapixels, 23 seconds to record one image",
   "Eastman Kodak annual reports: revenue $16.0B (1996), $14.0B (2000), $14.3B (2005), $9.4B (2008), $6.0B (2011)",
@@ -17,7 +21,7 @@
      "Kodak Park Rochester",
      "Eastman Kodak building"
     ],
-    "chip": "ROCHESTER, NEW YORK \u00b7 1975",
+    "chip": "ROCHESTER, NEW YORK · 1975",
     "must": [
      "kodak"
     ]

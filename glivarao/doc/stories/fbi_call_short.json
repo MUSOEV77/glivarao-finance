@@ -2,6 +2,10 @@
  "channel": "shield",
  "slug": "fbi_call_short",
  "title": "Scam of the Week: 'This Is the FBI' #shorts",
+ "hook": [
+  "\"This is the FBI.\"",
+  "Hang up."
+ ],
  "sources": [
   "FBI warnings (December 2026): the FBI will not call to demand money, ask for financial information, or threaten arrest by phone"
  ],
