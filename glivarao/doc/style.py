@@ -27,13 +27,14 @@ OPTIONS = {
     "bg": ["bokeh", "grid", "glow"],
     "layout": ["center", "left"],
     "chart": ["line", "bars"],
+    "palette": [0, 1, 2, 3, 4],
 }
 TEMP = {"warm": (1.05, 1.0, 0.9), "neutral": (1.0, 1.0, 1.0), "cool": (0.94, 1.0, 1.07)}
 PAPER = {"cream": (236, 229, 212), "white": (244, 242, 236), "aged": (226, 212, 182)}
 
 
 def _sig(st: dict) -> tuple:
-    return tuple(st[k] for k in OPTIONS)
+    return tuple(st.get(k) for k in OPTIONS)
 
 
 def pick(channel: str, slug: str, path: Path, recent: int = 4) -> dict:
@@ -47,7 +48,7 @@ def pick(channel: str, slug: str, path: Path, recent: int = 4) -> dict:
     for _ in range(60):
         cand = {k: rng.choice(v) for k, v in OPTIONS.items()}
         # differ from every recent video, weighting the newest most
-        score = sum((i + 1) * sum(cand[k] != old[k] for k in OPTIONS) for i, old in enumerate(last))
+        score = sum((i + 1) * sum(cand[k] != old.get(k) for k in OPTIONS) + 3 * (cand["palette"] != old.get("palette")) for i, old in enumerate(last))
         score += rng.random() * 0.5
         if not last:
             score = rng.random()

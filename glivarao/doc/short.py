@@ -66,6 +66,14 @@ CHANNELS = {
                "direction": "Say like a calm, trustworthy security expert",
                "accent": (255, 196, 0), "bg": (14, 14, 17), "tint": (0.96, 1.0, 1.06), "sat": 0.8},
 }
+# Each video's own colour world (background + accent), so a channel page is not a wall of the same navy and red.
+# The GLIVARAO name bar keeps the channel colour.
+PALETTES = {
+    "boardroom": [((10, 14, 24), (205, 44, 54)), ((8, 22, 18), (226, 178, 60)), ((20, 18, 16), (240, 124, 44)),
+                  ((8, 16, 36), (70, 180, 235)), ((24, 10, 14), (236, 228, 214))],
+    "shield": [((14, 14, 17), (255, 196, 0)), ((10, 14, 26), (255, 196, 0)), ((16, 10, 10), (238, 62, 52)),
+               ((8, 18, 14), (70, 220, 130)), ((8, 14, 22), (60, 200, 235))],
+}
 WHITE = (242, 242, 238)
 RED = (228, 48, 56)
 
@@ -182,7 +190,7 @@ class Look:
         by = L["brand_y"]
         for dx, dy, c in ((2, 2, (0, 0, 0, 160)), (0, 0, None)):
             d.text((x + dx, by + dy), self.ch["name"], font=f1, fill=c or (*WHITE, 230))
-            d.text((x + w1 + dx, by + dy), self.ch["sub"], font=f2, fill=c or (*self.ch["accent"], 240))
+            d.text((x + w1 + dx, by + dy), self.ch["sub"], font=f2, fill=c or (*self.ch.get("brand_accent", self.ch["accent"]), 240))
         return lay
 
     def caption(self, text: str, active: int = -1) -> Image.Image:
@@ -736,7 +744,9 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
 def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = None) -> Path:
     long = story.get("format") == "long"
     use_canvas("long" if long else "short")
-    ch = dict(CHANNELS[story["channel"]])
+    ch = dict(CHANNELS[story["channel"]]); ch["brand_accent"] = ch["accent"]
+    if st:
+        ch["bg"], ch["accent"] = PALETTES[story["channel"]][int(st.get("palette", 0)) % 5]
     look = Look(ch, st); paint = Painter(look); st = look.st
     out_dir.mkdir(parents=True, exist_ok=True)
     starts, t = [], 0.0
