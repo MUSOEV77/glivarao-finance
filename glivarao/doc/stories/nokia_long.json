@@ -1,0 +1,423 @@
+{
+ "channel": "boardroom",
+ "title": "How Nokia Lost the Smartphone War (It Saw the Future First)",
+ "description": "In 2007, about four in ten phones sold on Earth were Nokias. Six years later, Nokia sold its phone business to Microsoft. The full story: the touchscreen prototype it killed in 2004, the iPhone it underestimated, the burning platform memo, and the bet on Windows Phone.",
+ "hashtags": [
+  "#Nokia",
+  "#BusinessHistory",
+  "#Smartphone"
+ ],
+ "sources": [
+  "Nokia market share peaked around 40% of mobile phone sales worldwide in 2007 (industry analysts; Springer case study, 2014)",
+  "Nokia became the world's largest mobile phone maker in 1998 and remained so until 2012 (Samsung)",
+  "Nokia's billionth phone, a Nokia 1100, sold in Nigeria in 2005 (Irish Times Nokia timeline)",
+  "The New York Times (September 2010): former Nokia manager Ari Hakkarainen on the 2004 touchscreen web phone prototype; a former employee on an app store idea rejected in 2004",
+  "The Wall Street Journal (July 2012): Nokia's drop test and internal decision-making",
+  "Stephen Elop became CEO in September 2010; 'burning platform' memo, February 2011; Microsoft partnership announced February 11, 2011",
+  "Microsoft agreed in September 2013 to buy Nokia's devices and services business and license its patents for about €5.44 billion"
+ ],
+ "slug": "nokia_long",
+ "format": "long",
+ "scenes": [
+  {
+   "say": "In 2007, if you owned a mobile phone, there was a very good chance it said Nokia on the front. About four in every ten phones sold on Earth were made by one company from Finland.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia 3310",
+     "Nokia 1100 mobile phone"
+    ],
+    "must": [
+     "nokia"
+    ],
+    "chip": "2007"
+   },
+   "chapter": "The giant"
+  },
+  {
+   "say": "Five years later, Nokia had lost its crown. Six years later, it sold its phone business entirely.",
+   "visual": {
+    "type": "stat",
+    "big": "~40%",
+    "small": "OF ALL PHONES SOLD, 2007",
+    "kicker": "NOKIA"
+   }
+  },
+  {
+   "say": "This is how the most successful phone company in history lost everything. And the strangest part is this. Nokia saw the future first.",
+   "visual": {
+    "type": "rule",
+    "big": "FIRST",
+    "small": "NOKIA SAW THE FUTURE",
+    "kicker": "STAY FOR THE TWIST"
+   }
+  },
+  {
+   "say": "Nokia didn't start with phones. It started in 1865 as a paper mill in Finland. Over the next century it made rubber boots, tires and cables.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia Finland town",
+     "Nokianvirta river Nokia"
+    ],
+    "must": [
+     "nokia"
+    ],
+    "chip": "FINLAND · 1865"
+   }
+  },
+  {
+   "say": "In the 1990s, its leaders made a huge bet. Sell everything else. Become a mobile phone company.",
+   "visual": {
+    "type": "rule",
+    "big": "ONE BET",
+    "small": "MOBILE PHONES ONLY",
+    "kicker": "THE 1990s"
+   }
+  },
+  {
+   "say": "The bet worked better than anyone imagined. In 1998, Nokia passed Motorola to become the world's largest maker of mobile phones.",
+   "visual": {
+    "type": "headline",
+    "date": "1998",
+    "head": "Nokia becomes number one.",
+    "sub": "The Finnish company overtakes Motorola as the world's largest mobile phone maker."
+   }
+  },
+  {
+   "say": "In 2000, at the height of the dot com bubble, Nokia was briefly the most valuable company in Europe.",
+   "visual": {
+    "type": "stat",
+    "big": "#1",
+    "small": "MOST VALUABLE COMPANY IN EUROPE, 2000",
+    "kicker": "NOKIA"
+   }
+  },
+  {
+   "say": "Its phones were tough, simple, and everywhere. In 2005, the company sold its one billionth phone. A Nokia eleven hundred, in Nigeria.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia 1100",
+     "Nokia 1100 phone"
+    ],
+    "must": [
+     "1100"
+    ],
+    "chip": "2005"
+   }
+  },
+  {
+   "say": "For millions of people, their first phone was a Nokia, their first ringtone was a Nokia tune, and their first mobile game was Snake, which came built into Nokia phones from the late nineteen nineties.",
+   "visual": {
+    "type": "rule",
+    "big": "SNAKE",
+    "small": "A WHOLE GENERATION'S FIRST MOBILE GAME",
+    "kicker": "NOKIA EVERYWHERE"
+   }
+  },
+  {
+   "say": "By 2007, Nokia was shipping more than four hundred million phones a year. It looked untouchable.",
+   "visual": {
+    "type": "stat",
+    "big": "400M+",
+    "small": "PHONES SHIPPED IN A YEAR",
+    "kicker": "2007"
+   }
+  },
+  {
+   "say": "Here is the part most people don't know. Nokia had a touchscreen phone with internet access years before Apple.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia 7710",
+     "Nokia 770 Internet Tablet"
+    ],
+    "must": [
+     "nokia"
+    ],
+    "chip": "2004"
+   },
+   "chapter": "The prototype"
+  },
+  {
+   "say": "A former Nokia manager later told The New York Times that the company demonstrated a large touchscreen phone with web access in 2004. Three years before the iPhone.",
+   "visual": {
+    "type": "headline",
+    "date": "2004",
+    "head": "Nokia demos a touchscreen web phone.",
+    "sub": "A former manager said the prototype was shown three years before the iPhone."
+   }
+  },
+  {
+   "say": "It was expensive to build, and nobody knew if customers wanted it. So, in his words, management did the usual. They killed it.",
+   "visual": {
+    "type": "rule",
+    "big": "KILLED",
+    "small": "TOO EXPENSIVE, TOO RISKY",
+    "kicker": "THE DECISION"
+   }
+  },
+  {
+   "say": "Another former employee said Nokia also rejected an idea for an online app store. Also in 2004.",
+   "visual": {
+    "type": "rule",
+    "big": "2004",
+    "small": "AN APP STORE, REJECTED",
+    "kicker": "THE SECOND MISS"
+   }
+  },
+  {
+   "say": "Why would a company say no to the future? Because the present was making too much money. Simple phones were selling by the hundreds of millions.",
+   "visual": {
+    "type": "rule",
+    "big": "THE TRAP",
+    "small": "THE PRESENT PAID TOO WELL",
+    "kicker": "WHY"
+   }
+  },
+  {
+   "say": "On January ninth, 2007, Apple introduced the iPhone. One screen. Almost no buttons. A real web browser.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "iPhone first generation",
+     "original iPhone 2007"
+    ],
+    "must": [
+     "iphone"
+    ],
+    "chip": "JANUARY 2007"
+   },
+   "chapter": "January 2007"
+  },
+  {
+   "say": "Many people in the phone industry were not impressed. It was expensive. Its battery was weak. It didn't even support the fastest mobile networks of the time.",
+   "visual": {
+    "type": "rule",
+    "big": "NOT IMPRESSED",
+    "small": "EXPENSIVE, WEAK BATTERY",
+    "kicker": "THE INDUSTRY'S VIEW"
+   }
+  },
+  {
+   "say": "The Wall Street Journal later reported a telling detail. Nokia tested its phones by dropping them onto concrete. The iPhone would not have come close to passing.",
+   "visual": {
+    "type": "headline",
+    "date": "THE DROP TEST",
+    "head": "A phone should survive concrete.",
+    "sub": "Nokia judged phones like hardware. Apple was selling software."
+   }
+  },
+  {
+   "say": "That was the real mistake. Nokia was judging a computer as if it were a phone.",
+   "visual": {
+    "type": "rule",
+    "big": "THE MISTAKE",
+    "small": "A COMPUTER, JUDGED AS A PHONE",
+    "kicker": "IN ONE LINE"
+   }
+  },
+  {
+   "say": "Then, in late 2007, Google announced Android, a free operating system any phone maker could use. Now Nokia faced two new rivals at once.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Android robot logo",
+     "HTC Dream T-Mobile G1"
+    ],
+    "must": [
+     "android",
+     "g1",
+     "dream"
+    ],
+    "chip": "NOVEMBER 2007"
+   },
+   "chapter": "Two enemies"
+  },
+  {
+   "say": "Nokia's own software, called Symbian, had powered smartphones for years. But it was built for keypads, not fingers.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Symbian smartphone",
+     "Nokia N95"
+    ],
+    "must": [
+     "nokia",
+     "symbian"
+    ],
+    "chip": "SYMBIAN"
+   }
+  },
+  {
+   "say": "Nokia did release touchscreen phones, like the fifty eight hundred and the N ninety seven. But reviewers found them clumsy next to the iPhone.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia N97",
+     "Nokia 5800 XpressMusic"
+    ],
+    "must": [
+     "nokia"
+    ],
+    "chip": "2008 · 2009"
+   }
+  },
+  {
+   "say": "Developers wanted to build apps where the customers were going. More and more, that meant Apple and Android.",
+   "visual": {
+    "type": "rule",
+    "big": "THE APPS",
+    "small": "WENT TO APPLE AND ANDROID",
+    "kicker": "THE REAL WAR"
+   }
+  },
+  {
+   "say": "Inside Nokia, teams worked on competing software projects at the same time. Decisions were slow. The market was not.",
+   "visual": {
+    "type": "rule",
+    "big": "TOO SLOW",
+    "small": "COMPETING TEAMS, NO DIRECTION",
+    "kicker": "INSIDE NOKIA"
+   }
+  },
+  {
+   "say": "By September 2010, Nokia's share of the phone market had fallen below thirty percent. The board brought in a new chief executive from Microsoft, Stephen Elop.",
+   "visual": {
+    "type": "stat",
+    "big": "<30%",
+    "small": "NOKIA'S SHARE BY 2010",
+    "kicker": "THE SLIDE"
+   },
+   "chapter": "The burning platform"
+  },
+  {
+   "say": "In February 2011, he sent his staff a famous memo. He compared Nokia to a man standing on a burning oil platform, forced to jump into icy water.",
+   "visual": {
+    "type": "headline",
+    "date": "FEBRUARY 2011",
+    "head": "'We are standing on a burning platform.'",
+    "sub": "Nokia's new chief executive tells staff the company must change or die."
+   }
+  },
+  {
+   "say": "Days later, Nokia announced its jump. It would drop its own smartphone software and bet on Microsoft's Windows Phone.",
+   "visual": {
+    "type": "headline",
+    "date": "FEBRUARY 11, 2011",
+    "head": "Nokia picks Windows Phone.",
+    "sub": "The company partners with Microsoft for its future smartphones."
+   }
+  },
+  {
+   "say": "The new Lumia phones looked beautiful. But Windows Phone had very few apps, and very few customers. The jump landed in freezing water.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia Lumia 920",
+     "Nokia Lumia 800"
+    ],
+    "must": [
+     "lumia"
+    ],
+    "chip": "LUMIA"
+   }
+  },
+  {
+   "say": "In 2012, Samsung passed Nokia as the world's biggest phone maker. Nokia's fourteen year run at the top was over.",
+   "visual": {
+    "type": "headline",
+    "date": "2012",
+    "head": "Samsung takes the crown.",
+    "sub": "Nokia's 14 years as the world's largest phone maker come to an end."
+   },
+   "chapter": "The sale"
+  },
+  {
+   "say": "In September 2013, Microsoft agreed to buy Nokia's phone business for about five point four billion euros, including patents.",
+   "visual": {
+    "type": "stat",
+    "big": "€5.4B",
+    "small": "MICROSOFT BUYS NOKIA'S PHONE BUSINESS",
+    "kicker": "2013"
+   }
+  },
+  {
+   "say": "Compare that to the company that was once the most valuable in Europe. Most of that value was simply gone.",
+   "visual": {
+    "type": "rule",
+    "big": "GONE",
+    "small": "MOST OF NOKIA'S PHONE EMPIRE",
+    "kicker": "THE PRICE OF WAITING"
+   }
+  },
+  {
+   "say": "Nokia itself survived. Today it builds the networks that mobile phones run on. But the phones that made it famous were no longer its own.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Nokia headquarters Espoo",
+     "Nokia House Keilaniemi"
+    ],
+    "must": [
+     "nokia"
+    ],
+    "chip": "ESPOO, FINLAND"
+   }
+  },
+  {
+   "say": "So what really killed Nokia's phones? Not a lack of ideas. Nokia had the touchscreen. It had the app store idea. It had the engineers.",
+   "visual": {
+    "type": "rule",
+    "big": "NOT IDEAS",
+    "small": "NOKIA HAD THEM ALL",
+    "kicker": "THE LESSON"
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "What it didn't have was the courage to hurt a business that was still making money, to build the one that would replace it.",
+   "visual": {
+    "type": "rule",
+    "big": "COURAGE",
+    "small": "TO REPLACE YOUR OWN WINNER",
+    "kicker": "WHAT WAS MISSING"
+   }
+  },
+  {
+   "say": "Ask yourself the hard question every leader should ask. If a rival launched our best idea tomorrow, would we be ready? Nokia's honest answer, in 2007, was no.",
+   "visual": {
+    "type": "rule",
+    "big": "ARE WE READY?",
+    "small": "IF A RIVAL LAUNCHED OUR IDEA",
+    "kicker": "THE QUESTION"
+   }
+  },
+  {
+   "say": "Kodak hid its digital camera to protect film. Blockbuster laughed at Netflix to protect its stores. Nokia shelved its touchscreen to protect its keypads.",
+   "visual": {
+    "type": "rule",
+    "big": "SAME STORY",
+    "small": "PROTECT TODAY, LOSE TOMORROW",
+    "kicker": "THE PATTERN"
+   }
+  },
+  {
+   "say": "The pattern is always the same. The danger is rarely the idea you can't see. It's the idea you see clearly, and decide is too risky.",
+   "visual": {
+    "type": "rule",
+    "big": "THE DANGER",
+    "small": "THE IDEA YOU SAW AND SHELVED",
+    "kicker": "REMEMBER THIS"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Boardroom for the decisions that built and broke the world's biggest companies. Next case file: the startup that was worth forty seven billion dollars on paper.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

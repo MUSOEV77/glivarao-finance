@@ -1,0 +1,372 @@
+{
+ "channel": "shield",
+ "title": "Your Computer Is NOT Infected: How Tech Support Scams Steal Billions",
+ "description": "A red screen, a loud alarm, and a number to call Microsoft. It's a scam, and it cost Americans about $1.4 billion in 2024. How fake pop-ups, calls and refund tricks work, the FBI's 'phantom hacker' warning, and four rules that beat every version.",
+ "hashtags": [
+  "#TechSupportScam",
+  "#ScamAwareness",
+  "#CyberSecurity"
+ ],
+ "sources": [
+  "FBI IC3 2024 Internet Crime Report: about $1.4 billion in reported tech support scam losses; Americans 60 and over reported more than $982 million in tech support losses",
+  "FBI IC3 Public Service Announcement I-092923-PSA (September 29, 2023): 'Phantom Hacker' scams in three phases (tech support, financial institution, government impersonator)",
+  "FTC consumer guidance, How to Spot, Avoid, and Report Tech Support Scams: real security warnings never ask you to call a phone number; legitimate companies don't call out of the blue",
+  "Microsoft support guidance: Microsoft does not make unsolicited phone calls to provide technical support to fix your computer"
+ ],
+ "slug": "tech_support_long",
+ "format": "long",
+ "scenes": [
+  {
+   "say": "You're reading the news on your computer. Suddenly the screen turns red. A loud alarm. A warning says your computer is infected, and you must call Microsoft right now.",
+   "visual": {
+    "type": "headline",
+    "date": "SECURITY ALERT",
+    "head": "Your computer has been blocked.",
+    "sub": "Do not restart. Call Microsoft Support immediately at 1-888-555-0147."
+   },
+   "chapter": "The pop-up"
+  },
+  {
+   "say": "There is no virus. That warning is a web page. And the number on it doesn't reach Microsoft. It reaches a scam call center.",
+   "visual": {
+    "type": "rule",
+    "big": "NO VIRUS",
+    "small": "JUST A WEB PAGE",
+    "kicker": "THE TRUTH"
+   }
+  },
+  {
+   "say": "This is a tech support scam. In 2024, Americans reported losing about one point four billion dollars to it. By the end of this video, you'll know every step of it, and how to stop it in seconds.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.4B",
+    "small": "LOST TO TECH SUPPORT SCAMS, 2024",
+    "kicker": "FBI IC3"
+   }
+  },
+  {
+   "say": "Tech support scams start in a few different ways. The most common is the fake pop-up you just saw.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "laptop computer screen",
+     "laptop on desk"
+    ],
+    "must": [
+     "laptop"
+    ],
+    "chip": "HOW IT STARTS"
+   },
+   "chapter": "Three ways in"
+  },
+  {
+   "say": "It can appear after you click a bad ad, or mistype a website address. It's designed to look official, with logos, alarms, and a countdown clock.",
+   "visual": {
+    "type": "rule",
+    "big": "LOGOS, ALARMS",
+    "small": "AND A COUNTDOWN CLOCK",
+    "kicker": "THE DISGUISE"
+   }
+  },
+  {
+   "say": "The second way is a phone call. Someone says they're from Microsoft, Apple, or your internet provider, and they've detected a problem on your computer.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Windows Support",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "We detected viruses on your computer. I need remote access to fix it."
+   }
+  },
+  {
+   "say": "The third way is an email or text. A fake receipt for software you never bought, with a number to call for a refund.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "Billing Support",
+    "text": "Your annual antivirus plan renewed: $399.99. Not you? Call 1-888-555-0193 to cancel within 24h.",
+    "ring_words": "1-888-555-0193"
+   }
+  },
+  {
+   "say": "All three have the same goal. Get you on the phone. Because on the phone, a trained scammer can control the conversation.",
+   "visual": {
+    "type": "rule",
+    "big": "ONE GOAL",
+    "small": "GET YOU ON THE PHONE",
+    "kicker": "THE PATTERN"
+   }
+  },
+  {
+   "say": "Once you call, a calm, friendly agent answers. They sound professional. They ask you to install a program so they can look at your computer.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "computer keyboard close up",
+     "computer keyboard"
+    ],
+    "must": [
+     "keyboard"
+    ],
+    "chip": "THE CALL"
+   },
+   "chapter": "Inside the call"
+  },
+  {
+   "say": "That program gives them remote access. They can now see your screen, move your mouse, and open your files.",
+   "visual": {
+    "type": "rule",
+    "big": "REMOTE ACCESS",
+    "small": "THEY CONTROL YOUR SCREEN",
+    "kicker": "STEP TWO"
+   }
+  },
+  {
+   "say": "Next comes the show. They open technical-looking windows full of red errors and say, look, hackers are inside your computer. These are normal system messages.",
+   "visual": {
+    "type": "rule",
+    "big": "THE SHOW",
+    "small": "NORMAL FILES, CALLED VIRUSES",
+    "kicker": "STEP THREE"
+   }
+  },
+  {
+   "say": "While you watch, they may quietly look through your files, your saved passwords, and your online banking. You think they're fixing your computer. They're studying your money.",
+   "visual": {
+    "type": "rule",
+    "big": "WATCHING YOU",
+    "small": "FILES, PASSWORDS, BANKING",
+    "kicker": "WHAT THEY REALLY DO"
+   }
+  },
+  {
+   "say": "Then the bill. A few hundred dollars for a security plan, or a fake refund that goes wrong.",
+   "visual": {
+    "type": "stat",
+    "big": "$299",
+    "small": "FOR A FAKE SECURITY PLAN",
+    "kicker": "STEP FOUR"
+   }
+  },
+  {
+   "say": "The refund trick is clever. They say they'll refund you one hundred dollars. Then they claim they typed an extra zero by mistake, and sent you ten thousand.",
+   "visual": {
+    "type": "rule",
+    "big": "THE REFUND TRICK",
+    "small": "$100 BECOMES $10,000",
+    "kicker": "THE TWIST"
+   }
+  },
+  {
+   "say": "They beg you to send back the difference. But no money was ever sent to you. They moved your own money between your accounts, and edited what you see on the screen.",
+   "visual": {
+    "type": "rule",
+    "big": "FAKE MONEY",
+    "small": "YOUR OWN MONEY, MOVED",
+    "kicker": "THE TRUTH"
+   }
+  },
+  {
+   "say": "In 2023, the FBI warned about an even bigger version. It calls it the phantom hacker scam, and it comes in three acts.",
+   "visual": {
+    "type": "headline",
+    "date": "FBI WARNING, 2023",
+    "head": "The 'Phantom Hacker' scam.",
+    "sub": "Fake tech support, a fake bank, and a fake government agent, working together."
+   },
+   "chapter": "The phantom hacker"
+  },
+  {
+   "say": "Act one. Fake tech support says a hacker has broken into your computer and your bank account.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Tech Support",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "A hacker is in your computer. He's targeting your bank account."
+   }
+  },
+  {
+   "say": "Act two. Someone calls pretending to be from your bank's fraud department. They say your savings are at risk, and you must move them to a safe account.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Dept",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "Your savings are at risk. Move them to a safe account today."
+   }
+  },
+  {
+   "say": "Act three. A fake government agent confirms the story, to make it feel official. Sometimes they say they're from the Federal Reserve.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Federal Agent",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "This is a federal matter. Do not tell your bank staff."
+   }
+  },
+  {
+   "say": "The safe account belongs to the scammers. Victims have been told to wire money, buy crypto, or even hand cash or gold to a courier.",
+   "visual": {
+    "type": "rule",
+    "big": "THE SAFE ACCOUNT",
+    "small": "BELONGS TO THE SCAMMERS",
+    "kicker": "THE ENDING"
+   }
+  },
+  {
+   "say": "Some people have lost their entire life savings this way. Not small amounts. Everything.",
+   "visual": {
+    "type": "rule",
+    "big": "EVERYTHING",
+    "small": "LIFE SAVINGS, GONE",
+    "kicker": "THE COST"
+   }
+  },
+  {
+   "say": "Older adults are hit hardest. In 2024, Americans aged sixty and over reported nearly one billion dollars in losses to tech support scams alone.",
+   "visual": {
+    "type": "stat",
+    "big": "~$1B",
+    "small": "LOST BY AMERICANS 60+, 2024",
+    "kicker": "FBI IC3"
+   },
+   "chapter": "Why it works"
+  },
+  {
+   "say": "But don't think this only happens to grandparents. These scams work because they create panic, and panic switches off careful thinking.",
+   "visual": {
+    "type": "rule",
+    "big": "PANIC",
+    "small": "SWITCHES OFF THINKING",
+    "kicker": "THE WEAPON"
+   }
+  },
+  {
+   "say": "The alarm, the countdown, the word hacker. Every part is designed to make you act before you stop to think.",
+   "visual": {
+    "type": "rule",
+    "big": "ACT NOW",
+    "small": "BEFORE YOU THINK",
+    "kicker": "THE GOAL"
+   }
+  },
+  {
+   "say": "Here's how to beat it. Four rules.",
+   "visual": {
+    "type": "rule",
+    "big": "4 RULES",
+    "small": "TO BEAT EVERY VERSION",
+    "kicker": "HOW TO WIN"
+   },
+   "chapter": "How to beat it"
+  },
+  {
+   "say": "Rule one. Real tech companies don't call you out of the blue about a problem on your computer. Microsoft says it does not make unsolicited calls to fix your computer.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 1",
+    "small": "THEY DON'T CALL YOU",
+    "kicker": "MICROSOFT, APPLE, YOUR ISP"
+   }
+  },
+  {
+   "say": "Rule two. A real security warning will never ask you to call a phone number. If a pop-up shows a number, it's a scam. Close the browser.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 2",
+    "small": "A POP-UP WITH A NUMBER = SCAM",
+    "kicker": "CLOSE IT"
+   }
+  },
+  {
+   "say": "If the browser won't close, restart the computer. The scary page is just a web page. Restarting makes it disappear.",
+   "visual": {
+    "type": "rule",
+    "big": "STUCK?",
+    "small": "RESTART THE COMPUTER",
+    "kicker": "SIMPLE FIX"
+   }
+  },
+  {
+   "say": "Rule three. Never give remote access to anyone who contacted you first.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 3",
+    "small": "NO REMOTE ACCESS",
+    "kicker": "TO STRANGERS"
+   }
+  },
+  {
+   "say": "Rule four. No real bank, and no government agency, will ever ask you to move money to a safe account. Ever.",
+   "visual": {
+    "type": "rule",
+    "big": "RULE 4",
+    "small": "THERE IS NO SAFE ACCOUNT",
+    "kicker": "EVER"
+   }
+  },
+  {
+   "say": "If you already gave someone access, act fast. Disconnect from the internet. Then call your bank using the number on the back of your card.",
+   "visual": {
+    "type": "rule",
+    "big": "ALREADY CALLED?",
+    "small": "DISCONNECT, THEN CALL YOUR BANK",
+    "kicker": "DO THIS NOW"
+   },
+   "chapter": "If it already happened"
+  },
+  {
+   "say": "Change your passwords from a different device, and have a trusted local shop check your computer.",
+   "visual": {
+    "type": "rule",
+    "big": "NEXT",
+    "small": "NEW PASSWORDS, CLEAN COMPUTER",
+    "kicker": "STEP TWO"
+   }
+  },
+  {
+   "say": "Then report it at ic3 dot gov, and to the FTC at report fraud dot f t c dot gov. Reports help investigators find these call centers.",
+   "visual": {
+    "type": "stat",
+    "big": "IC3.GOV",
+    "small": "REPORT IT HERE",
+    "kicker": "AND REPORTFRAUD.FTC.GOV"
+   }
+  },
+  {
+   "say": "And be careful of anyone who later offers to recover your money for a fee. That's often the same scammers, coming back for round two.",
+   "visual": {
+    "type": "rule",
+    "big": "ROUND TWO",
+    "small": "THE RECOVERY SCAM",
+    "kicker": "WATCH OUT"
+   }
+  },
+  {
+   "say": "So next time your screen screams that you've been hacked, remember. It's a web page. Close it. Breathe. Nobody legitimate wants you to call.",
+   "visual": {
+    "type": "rule",
+    "big": "BREATHE",
+    "small": "IT'S JUST A WEB PAGE",
+    "kicker": "REMEMBER"
+   }
+  },
+  {
+   "say": "Share this with the person in your family who always calls you for computer help. They're exactly who these scammers are looking for.",
+   "visual": {
+    "type": "rule",
+    "big": "SHARE THIS",
+    "small": "WITH YOUR FAMILY'S 'COMPUTER PERSON'",
+    "kicker": "ONE MINUTE"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Shield. Every week, we take apart a real scam, so you can see it coming.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}
