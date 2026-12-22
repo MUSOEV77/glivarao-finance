@@ -1,0 +1,42 @@
+{
+ "channel": "boardroom",
+ "slug": "excite_short",
+ "title": "Excite Could Have Bought Google for $750,000 #shorts",
+ "hook": [
+  "Google for",
+  "$750,000?"
+ ],
+ "loop": true,
+ "sources": [
+  "1999: Google's founders offered their search engine to Excite; the price discussed fell to about $750,000 and Excite declined (widely reported, including by Excite investor Vinod Khosla)"
+ ],
+ "scenes": [
+  {
+   "say": "In 1999, Google's founders offered their search engine to Excite, for seven hundred fifty thousand dollars.",
+   "visual": {
+    "type": "headline",
+    "date": "1999",
+    "head": "Google, for sale.",
+    "sub": "The asking price: about $750,000."
+   }
+  },
+  {
+   "say": "Excite said no.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE ANSWER",
+    "big": "NO.",
+    "small": "EXCITE PASSED"
+   }
+  },
+  {
+   "say": "Google became one of the most valuable companies on Earth. And Excite? The company that could have owned Google.",
+   "visual": {
+    "type": "rule",
+    "kicker": "TODAY",
+    "big": "TRILLIONS VS. FORGOTTEN",
+    "small": "GOOGLE / EXCITE"
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "channel": "boardroom",
+ "slug": "petscom_short",
+ "title": "Pets.com: From Wall Street to Nothing in 9 Months #shorts",
+ "hook": [
+  "IPO in February.",
+  "Gone by November."
+ ],
+ "loop": true,
+ "sources": [
+  "Pets.com went public on February 11, 2000",
+  "Pets.com announced its liquidation on November 7, 2000",
+  "Reports at the time described the company selling many products below cost while paying to ship heavy goods"
+ ],
+ "scenes": [
+  {
+   "say": "In February 2000, Pets.com went public, a star of the dot com boom.",
+   "visual": {
+    "type": "headline",
+    "date": "FEBRUARY 2000",
+    "head": "Pets.com goes public.",
+    "sub": "A star of the dot com boom."
+   }
+  },
+  {
+   "say": "It sold pet food below cost, and paid to ship heavy bags.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE MATH",
+    "big": "EVERY SALE LOST MONEY",
+    "small": "THE PROBLEM"
+   }
+  },
+  {
+   "say": "By November, it was gone. Nine months. It began in February 2000.",
+   "visual": {
+    "type": "rule",
+    "kicker": "NOVEMBER 2000",
+    "big": "SHUT DOWN",
+    "small": "NINE MONTHS"
+   }
+  }
+ ]
+}

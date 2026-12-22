@@ -1,0 +1,43 @@
+{
+ "channel": "shield",
+ "slug": "irs_call_short",
+ "title": "Scam of the Week: 'This Is the IRS' #shorts",
+ "hook": [
+  "\"This is the IRS.\"",
+  "Hang up."
+ ],
+ "loop": true,
+ "sources": [
+  "IRS guidance: the IRS does not call to demand immediate payment using gift cards, prepaid debit cards or wire transfers, and does not threaten to have people arrested"
+ ],
+ "scenes": [
+  {
+   "say": "This is the IRS. You owe back taxes. Pay today with gift cards, or you'll be arrested.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "IRS Agent",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "You owe back taxes. Pay today with gift cards or you will be arrested."
+   }
+  },
+  {
+   "say": "The real IRS doesn't call to demand payment, and never asks for gift cards.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE REAL IRS",
+    "big": "NEVER ASKS FOR GIFT CARDS",
+    "small": "REMEMBER"
+   }
+  },
+  {
+   "say": "So hang up the second you hear the words...",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "HANG UP",
+    "small": "THE SECOND YOU HEAR IT"
+   }
+  }
+ ]
+}

@@ -104,3 +104,14 @@ def test_no_photos_of_people():
     assert not usable(_info("CC BY 4.0"), "File:Bill Gates speaking at an event.jpg")[0]
     assert usable(_info("CC BY-SA 4.0"), "File:Macintosh 128k transparency.png".replace(".png", ".jpg"))[0]
     assert usable(_info("CC BY-SA 3.0"), "File:Kodak Tower Morrie Silver Way.JPG")[0]
+
+
+def test_loop_shorts_are_about_15_seconds():
+    """Loop Shorts (15-20 s) stay at 40 spoken words or fewer and carry an on-screen hook."""
+    import json
+    from pathlib import Path
+    for p in Path("glivarao/doc/stories").glob("*_short.json"):
+        d = json.loads(p.read_text())
+        if d.get("loop"):
+            assert sum(len(s["say"].split()) for s in d["scenes"]) <= 40, p.name
+            assert len(d.get("hook", [])) == 2, p.name

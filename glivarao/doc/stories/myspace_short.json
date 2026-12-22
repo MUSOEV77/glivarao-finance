@@ -1,0 +1,43 @@
+{
+ "channel": "boardroom",
+ "slug": "myspace_short",
+ "title": "MySpace: $580 Million to $35 Million #shorts",
+ "hook": [
+  "$580 million.",
+  "Then $35 million."
+ ],
+ "loop": true,
+ "sources": [
+  "2005: News Corp bought MySpace's parent company for $580 million",
+  "2011: MySpace was sold for about $35 million"
+ ],
+ "scenes": [
+  {
+   "say": "In 2005, News Corp bought MySpace for five hundred eighty million dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$580M",
+    "small": "MYSPACE, 2005",
+    "kicker": "THE DEAL"
+   }
+  },
+  {
+   "say": "Then Facebook took its users.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THEN",
+    "big": "FACEBOOK",
+    "small": "THE USERS LEFT"
+   }
+  },
+  {
+   "say": "Six years later, MySpace sold for about thirty five million. It all started with one deal.",
+   "visual": {
+    "type": "stat",
+    "big": "$35M",
+    "small": "MYSPACE, 2011",
+    "kicker": "SIX YEARS LATER"
+   }
+  }
+ ]
+}

@@ -373,7 +373,7 @@ class GeminiTTSNarrator:
         unreliable). Logs before/after."""
         before = spoken_wpm(text, raw)
         if len(text.split()) >= PACE_MIN_WORDS and before > 0:
-            factor = min(PACE_MAX, max(PACE_MIN, self.target_wpm / before))
+            factor = min(getattr(self, "pace_max", PACE_MAX), max(PACE_MIN, self.target_wpm / before))
         else:
             done = sorted(x["factor"] for x in self.pace_log) or [self.speed]
             factor = done[len(done) // 2]

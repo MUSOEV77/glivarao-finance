@@ -1,0 +1,43 @@
+{
+ "channel": "boardroom",
+ "slug": "quibi_short",
+ "title": "Quibi Burned $1.75 Billion in Six Months #shorts",
+ "hook": [
+  "$1.75 billion.",
+  "Six months."
+ ],
+ "loop": true,
+ "sources": [
+  "Quibi raised about $1.75 billion before its launch on April 6, 2020",
+  "Quibi announced it was shutting down on October 21, 2020"
+ ],
+ "scenes": [
+  {
+   "say": "Quibi raised one point seven five billion dollars, to make short shows for people on the go.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.75B",
+    "small": "RAISED BEFORE LAUNCH",
+    "kicker": "QUIBI"
+   }
+  },
+  {
+   "say": "It launched in April 2020, when everyone was stuck at home.",
+   "visual": {
+    "type": "headline",
+    "date": "APRIL 2020",
+    "head": "Quibi launches.",
+    "sub": "A mobile app for commutes, in a world with no commutes."
+   }
+  },
+  {
+   "say": "Six months later, it shut down. All that money, gone.",
+   "visual": {
+    "type": "rule",
+    "kicker": "OCTOBER 2020",
+    "big": "SHUT DOWN",
+    "small": "SIX MONTHS"
+   }
+  }
+ ]
+}

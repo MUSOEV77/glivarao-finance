@@ -1,0 +1,43 @@
+{
+ "channel": "shield",
+ "slug": "medicare_card_short",
+ "title": "Scam of the Week: The Free New Medicare Card #shorts",
+ "hook": [
+  "Free new",
+  "Medicare card?"
+ ],
+ "loop": true,
+ "sources": [
+  "Medicare.gov: Medicare will never call you uninvited to ask for your Medicare number or other personal information"
+ ],
+ "scenes": [
+  {
+   "say": "A caller offers a free new Medicare card. First, confirm your Medicare number.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Medicare Office",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "We're sending new Medicare cards. Please confirm your Medicare number."
+   }
+  },
+  {
+   "say": "Medicare won't call for your number. Scammers use it to bill fake services.",
+   "visual": {
+    "type": "rule",
+    "kicker": "MEDICARE",
+    "big": "WON'T CALL FOR YOUR NUMBER",
+    "small": "THE RULE"
+   }
+  },
+  {
+   "say": "Hang up, and warn your parents. They're next.",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "WARN YOUR PARENTS",
+    "small": "SHARE THIS"
+   }
+  }
+ ]
+}

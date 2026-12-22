@@ -683,7 +683,8 @@ def load_story(name: str) -> dict:
 
 
 HOOK_SEC = 1.9                                   # how long a Short's opening text stays on screen
-PACE_WPM = {"short": 172, "long": 162}          # brisk enough to hold attention, slow enough for a documentary
+PACE_WPM = {"short": 190, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
+SHORT_PACE_MAX = 1.45                            # Shorts may speed a slow take up this far (pitch preserved)
 OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
 
 
@@ -724,10 +725,14 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
                           retries=settings.gemini_tts_retries, backoff_sec=settings.gemini_tts_backoff_sec,
                           target_wpm=PACE_WPM["long" if story.get("format") == "long" else "short"])
     n.min_sane_wpm = 62          # short punchy sentences with dramatic pauses; pace() still brings them to target
+    long = story.get("format") == "long"
+    if not long:
+        n.pace_max = SHORT_PACE_MAX
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
     first_lead = 0.12 if story.get("format") == "long" else 0.0      # Shorts: voice from the very first frame
     for i, sc in enumerate(scenes):
-        nar = n.narrate(sc.say, lead_in=first_lead if i == 0 else 0.12, tail=0.28)
+        gap_in, gap_out = (0.12, 0.28) if long else (0.04, 0.12)      # Shorts: almost no air between scenes
+        nar = n.narrate(sc.say, lead_in=first_lead if i == 0 else gap_in, tail=gap_out)
         sc.audio = nar.audio.astype(np.float32)
         sc.spans = [(s.text, s.start, s.end) for s in nar.sentences]
     return scenes

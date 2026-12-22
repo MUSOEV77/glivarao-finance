@@ -1,0 +1,43 @@
+{
+ "channel": "shield",
+ "slug": "jury_duty_short",
+ "title": "Scam of the Week: 'You Missed Jury Duty' #shorts",
+ "hook": [
+  "Missed jury duty?",
+  "It's a scam."
+ ],
+ "loop": true,
+ "sources": [
+  "U.S. Marshals Service warnings: officials will never call to demand payment of fines for missed jury duty or ask for gift cards, prepaid cards or cryptocurrency"
+ ],
+ "scenes": [
+  {
+   "say": "You missed jury duty. Pay the fine now, or we'll issue a warrant for your arrest.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "U.S. Marshal",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "You missed jury duty. Pay the fine now or a warrant will be issued."
+   }
+  },
+  {
+   "say": "Real courts don't collect fines by phone, and never ask for gift cards or crypto.",
+   "visual": {
+    "type": "rule",
+    "kicker": "REAL COURTS",
+    "big": "DON'T COLLECT FINES BY PHONE",
+    "small": "THE RULE"
+   }
+  },
+  {
+   "say": "Hang up, the moment a caller says...",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "HANG UP",
+    "small": "THE MOMENT YOU HEAR IT"
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "channel": "shield",
+ "slug": "zelle_self_short",
+ "title": "Scam of the Week: 'Send the Money to Yourself' #shorts",
+ "hook": [
+  "Your bank says:",
+  "Zelle yourself?"
+ ],
+ "loop": true,
+ "sources": [
+  "CFPB and bank guidance: banks will never ask you to send money to yourself to stop fraud; scammers impersonate bank fraud departments by text and phone"
+ ],
+ "scenes": [
+  {
+   "say": "A text asks: did you send nine hundred dollars on Zelle? You reply no.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "Bank Alert",
+    "text": "Did you attempt a $900 Zelle payment? Reply YES or NO.",
+    "ring_words": "$900 Zelle payment"
+   }
+  },
+  {
+   "say": "Then a fraud agent calls. To stop it, send the money to yourself.",
+   "visual": {
+    "type": "phone_call",
+    "caller": "Bank Fraud Team",
+    "sub": "00:{t}",
+    "active": true,
+    "bubble": "To stop it, send the money to yourself on Zelle. I'll guide you."
+   }
+  },
+  {
+   "say": "Your bank will never ask that. Hang up, before the next text arrives.",
+   "visual": {
+    "type": "rule",
+    "kicker": "NEVER",
+    "big": "A BANK ASKING YOU TO ZELLE YOURSELF",
+    "small": "THE RULE"
+   }
+  }
+ ]
+}
