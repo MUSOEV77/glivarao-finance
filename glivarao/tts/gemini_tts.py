@@ -427,6 +427,8 @@ class GeminiTTSNarrator:
                     f"speech came back abnormally slow twice ({spoken_wpm(text, raw):.0f} spoken words/min, "
                     f"{active_speech_seconds(raw):.1f} s for {n_words} words) in the scene: \"{text[:160]}\"; "
                     "the video is held instead of using it")
+        if getattr(self, "max_pause", None):               # Shorts: no dramatic pauses inside a scene
+            raw = squeeze_pauses(raw, max_pause=self.max_pause)
         audio, info = self.pace(text, raw)
         self.pace_log.append(info)
         idx = np.where(np.abs(audio) > 0.004)[0]  # trim leading/trailing silence, keep GLIVARAO lead-in/tail

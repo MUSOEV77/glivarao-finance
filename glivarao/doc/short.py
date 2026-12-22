@@ -728,6 +728,7 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
     long = story.get("format") == "long"
     if not long:
         n.pace_max = SHORT_PACE_MAX
+        n.max_pause = 0.16       # cut Gemini's long pauses between short sentences (still >=120 ms for caption timing)
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
     first_lead = 0.12 if story.get("format") == "long" else 0.0      # Shorts: voice from the very first frame
     for i, sc in enumerate(scenes):
