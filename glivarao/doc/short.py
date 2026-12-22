@@ -645,6 +645,38 @@ def transition(img: Image.Image, kind: str, local: float) -> Image.Image:
 
 
 # ---------------------------------------------------------------------------------------------- audio
+def _band_noise(L: int, lo: float, hi: float, rng) -> np.ndarray:
+    """White noise kept between lo and hi Hz (FFT mask): audible on phone speakers, unlike sub-bass."""
+    spec = np.fft.rfft(rng.normal(0, 1, L))
+    f = np.fft.rfftfreq(L, 1 / SR)
+    spec[(f < lo) | (f > hi)] = 0
+    x = np.fft.irfft(spec, L)
+    return x / (np.abs(x).max() or 1.0)
+
+
+def sfx(seconds: float, cuts: list[float], hook: bool) -> np.ndarray:
+    """Original sound effects for Shorts (no samples, no licensing): an impact on the opening hook and a rising
+    swoosh into every cut, voiced in the 300-6000 Hz band so a phone speaker actually plays them."""
+    n = int(seconds * SR); out = np.zeros(n, np.float32); rng = np.random.default_rng(11)
+    if hook:                                                     # impact: click + mid thump + short noise tail
+        L = int(0.5 * SR); t = np.arange(L) / SR
+        thump = np.sin(2 * np.pi * (180 * np.exp(-t * 9) + 90) * t) * np.exp(-t * 9)
+        burst = _band_noise(L, 300, 5000, rng) * np.exp(-t * 22)
+        out[:L] += (0.55 * thump + 0.35 * burst).astype(np.float32)
+    for c in cuts[1:]:                                           # swoosh: band rises 600->5000 Hz, peaks on the cut
+        L = int(0.32 * SR); i = int(c * SR) - int(0.24 * SR)
+        if i < 0 or i + L > n:
+            continue
+        parts = 8; seg = L // parts; w = np.zeros(L)
+        for k in range(parts):
+            lo = 600 * (8 ** (k / parts)); x = _band_noise(seg * 2, lo, lo * 1.8, rng)
+            a = k * seg; b = min(L, a + seg * 2)
+            w[a:b] += (x[: b - a] * np.hanning(seg * 2)[: b - a])
+        env = np.concatenate([np.linspace(0, 1, int(L * 0.75)) ** 2, np.linspace(1, 0, L - int(L * 0.75))])
+        out[i:i + L] += (0.32 * w * env).astype(np.float32)
+    return out
+
+
 def ambient(seconds: float, kind: str, cuts: list[float], bed_style: str = "low") -> np.ndarray:
     """Original bed: a low drone with a slow pulse, a soft whoosh on every cut (no samples, no licensing)."""
     n = int(seconds * SR); t = np.arange(n) / SR
@@ -799,8 +831,9 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         local = tt - starts[si]
         img = painters[si](local)
         dur_si = scenes[si].dur
-        if dur_si > 6.0 and scenes[si].visual["type"] != "end":         # a second angle every ~4-6 s
-            seg = int(local // max(4.0, dur_si / math.ceil(dur_si / 5.5)))
+        beat, min_shot = (5.5, 6.0) if long else (2.2, 3.0)        # Shorts: a new angle every ~2 s holds the eye
+        if dur_si > min_shot and scenes[si].visual["type"] != "end" and not (hook and tt < HOOK_SEC):
+            seg = int(local // max(beat * 0.75, dur_si / math.ceil(dur_si / beat)))
             if seg % 2 == 1:
                 z = 1.12; bw, bh = W / z, H / z
                 ox = (W - bw) * (0.25 if (si + seg) % 4 == 1 else 0.75)
@@ -851,6 +884,10 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     music = music[: len(voice)] if len(music) >= len(voice) else np.pad(music, (0, len(voice) - len(music)))  # rounding can differ by a sample
     bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music ~17 dB under speech, ~9 dB in pauses
+    if not long:                                                 # Shorts: audible impact + swooshes on the cuts
+        fx = sfx(len(voice) / SR, starts, hook=bool(hook))
+        fx = fx[: len(voice)] if len(fx) >= len(voice) else np.pad(fx, (0, len(voice) - len(fx)))
+        mix = mix + fx * 0.45
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
