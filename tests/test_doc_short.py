@@ -43,7 +43,7 @@ def test_styles_differ_between_videos_and_stay_fixed_per_video(tmp_path):
 
 def test_long_stories_have_chapters_and_length():
     from glivarao.doc.short import narrate, chapters
-    for name in ("kodak_long", "bank_call_long", "voice_clone_long", "blockbuster_long", "nokia_long", "tech_support_long"):
+    for name in ("kodak_long", "bank_call_long", "voice_clone_long", "blockbuster_long", "nokia_long", "tech_support_long", "wework_long", "yahoo_long", "pig_butchering_long"):
         st = load_story(name)
         assert st["format"] == "long" and st["sources"]
         words = sum(len(s["say"].split()) for s in st["scenes"])

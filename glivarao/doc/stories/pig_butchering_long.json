@@ -1,0 +1,448 @@
+{
+ "channel": "shield",
+ "slug": "pig_butchering_long",
+ "title": "'Wrong Number' Texts That Steal Life Savings: Pig Butchering Explained",
+ "description": "It starts with 'Hi, is this Emma?' and can end with your savings gone. How pig butchering scams work, stage by stage: the wrong-number text, weeks of friendship, the fake crypto platform, the withdrawal 'tax', and who is really behind it. Plus four exits that stop it.",
+ "hashtags": [
+  "#PigButchering",
+  "#CryptoScam",
+  "#ScamAwareness"
+ ],
+ "sources": [
+  "FBI IC3 2024 Internet Crime Report: about $9.3 billion in cryptocurrency-related losses; cryptocurrency investment fraud was the largest category (over $6.5 billion); people over 60 were hit hardest",
+  "FBI IC3: pig butchering schemes build online relationships before introducing a fraudulent cryptocurrency investment",
+  "FBI warning: the trading apps used in these scams are often not available on official app stores",
+  "Operation Level Up (launched January 2024) notified victims of cryptocurrency investment fraud and prevented an estimated $285 million in further losses",
+  "UN Human Rights Office report (August 2023): hundreds of thousands of people trafficked into online scam operations in Southeast Asia",
+  "FBI (2025): the bureau notified more than 5,400 cryptocurrency fraud victims between January 2024 and April 2025, most of whom did not know they were being targeted"
+ ],
+ "format": "long",
+ "scenes": [
+  {
+   "say": "It starts with a text from a stranger. Hi, is this Emma? Are we still on for dinner? Wrong number. You reply to be polite.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (415) 555-0172",
+    "text": "Hi, is this Emma? Are we still on for dinner tomorrow? 😊",
+    "ring_words": "Hi, is this Emma?"
+   },
+   "chapter": "The wrong number"
+  },
+  {
+   "say": "Months later, you may have lost your entire savings. This scam has a brutal name. Pig butchering.",
+   "visual": {
+    "type": "rule",
+    "big": "PIG BUTCHERING",
+    "small": "THE NAME OF THE SCAM",
+    "kicker": "WHY IT'S CALLED THAT"
+   }
+  },
+  {
+   "say": "The name comes from the criminals themselves. First, they fatten the pig with attention and trust. Then they take everything.",
+   "visual": {
+    "type": "rule",
+    "big": "FATTEN, THEN SLAUGHTER",
+    "small": "THEIR WORDS, NOT OURS",
+    "kicker": "THE METHOD"
+   }
+  },
+  {
+   "say": "In 2024, Americans reported more than nine billion dollars in losses involving cryptocurrency. Investment scams like this one were the biggest part.",
+   "visual": {
+    "type": "stat",
+    "big": "$9.3B",
+    "small": "CRYPTO-RELATED LOSSES REPORTED, 2024",
+    "kicker": "FBI IC3"
+   }
+  },
+  {
+   "say": "By the end of this video, you will know every stage of this scam, and exactly where to stop it.",
+   "visual": {
+    "type": "rule",
+    "big": "STAY TO THE END",
+    "small": "EVERY STAGE, EVERY EXIT",
+    "kicker": "THIS VIDEO"
+   }
+  },
+  {
+   "say": "We'll follow one typical case, from the first text to the last dollar, based on FBI warnings.",
+   "visual": {
+    "type": "rule",
+    "big": "ONE CASE",
+    "small": "FROM FIRST TEXT TO LAST DOLLAR",
+    "kicker": "BASED ON FBI WARNINGS"
+   }
+  },
+  {
+   "say": "The first message often looks like a mistake. A wrong number. A dating app match. A friendly comment on social media.",
+   "visual": {
+    "type": "rule",
+    "big": "STAGE 1",
+    "small": "THE ACCIDENTAL HELLO",
+    "kicker": "WRONG NUMBER, DATING, SOCIAL"
+   },
+   "chapter": "The friendship"
+  },
+  {
+   "say": "When you say, sorry, wrong number, they apologize warmly. And keep talking.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (415) 555-0172",
+    "text": "Oh no, so sorry! 😅 You seem really kind though. Where are you from?",
+    "ring_words": "You seem really kind"
+   }
+  },
+  {
+   "say": "Their photos show an attractive, successful person. Often the photos are stolen from someone else's real profile.",
+   "visual": {
+    "type": "rule",
+    "big": "THE PROFILE",
+    "small": "STOLEN PHOTOS",
+    "kicker": "A PERFECT LIFE"
+   }
+  },
+  {
+   "say": "They ask about your family, your job, your dreams. They remember every detail. It can feel like the best friend you've made in years.",
+   "visual": {
+    "type": "rule",
+    "big": "THE FRIEND",
+    "small": "THEY REMEMBER EVERYTHING",
+    "kicker": "IT FEELS REAL"
+   }
+  },
+  {
+   "say": "They usually live far away, so you can never meet. And a live video call is always somehow impossible.",
+   "visual": {
+    "type": "rule",
+    "big": "NO VIDEO CALLS",
+    "small": "ALWAYS AN EXCUSE",
+    "kicker": "A RED FLAG"
+   }
+  },
+  {
+   "say": "Then comes patience. Good morning messages. Questions about your day. Photos of their meals and travels. Sometimes for weeks or months.",
+   "visual": {
+    "type": "rule",
+    "big": "STAGE 2",
+    "small": "WEEKS OF FRIENDSHIP",
+    "kicker": "PATIENCE IS THE WEAPON"
+   }
+  },
+  {
+   "say": "They often move you to another app, like WhatsApp or Telegram, away from the platform where you met.",
+   "visual": {
+    "type": "rule",
+    "big": "MOVE APPS",
+    "small": "AWAY FROM WHERE YOU MET",
+    "kicker": "A RED FLAG"
+   }
+  },
+  {
+   "say": "They never ask you for money. That is the trick. They wait for you to trust them completely.",
+   "visual": {
+    "type": "rule",
+    "big": "NO REQUESTS",
+    "small": "THEY NEVER ASK FOR MONEY",
+    "kicker": "THAT'S THE TRICK"
+   }
+  },
+  {
+   "say": "Eventually, your new friend mentions how well they are doing. An uncle, or a mentor, taught them a special way to trade cryptocurrency.",
+   "visual": {
+    "type": "rule",
+    "big": "STAGE 3",
+    "small": "'MY UNCLE TEACHES ME TO TRADE'",
+    "kicker": "THE HOOK"
+   },
+   "chapter": "The investment"
+  },
+  {
+   "say": "They don't push. They just show screenshots of their profits. They offer to teach you, if you want.",
+   "visual": {
+    "type": "rule",
+    "big": "SCREENSHOTS",
+    "small": "PROFITS YOU CAN'T VERIFY",
+    "kicker": "NO PRESSURE, YET"
+   }
+  },
+  {
+   "say": "Sometimes there is urgency. The special trading window is only open for a few hours today.",
+   "visual": {
+    "type": "rule",
+    "big": "URGENCY",
+    "small": "'ONLY OPEN FOR A FEW HOURS'",
+    "kicker": "PRESSURE"
+   }
+  },
+  {
+   "say": "They send you to a trading website or app. It looks professional, with real looking charts and live prices.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "laptop trading chart",
+     "stock chart laptop screen"
+    ],
+    "must": [
+     "chart",
+     "laptop",
+     "trading"
+    ],
+    "chip": "THE PLATFORM"
+   }
+  },
+  {
+   "say": "Some victims are first helped to buy coins on a real, well known exchange. Then they are told to move the coins to the fake platform. That real first step makes it all feel safe.",
+   "visual": {
+    "type": "rule",
+    "big": "THE REAL STEP",
+    "small": "A REAL EXCHANGE FIRST",
+    "kicker": "THEN THE FAKE ONE"
+   }
+  },
+  {
+   "say": "But the platform is fake. The FBI warns that these apps are often not found in official app stores. The scammers control every number you see.",
+   "visual": {
+    "type": "rule",
+    "big": "FAKE PLATFORM",
+    "small": "THEY CONTROL EVERY NUMBER",
+    "kicker": "FBI WARNING"
+   }
+  },
+  {
+   "say": "You start small. A few hundred dollars. And the balance grows fast. You may even be allowed to withdraw a little money, to prove it's real.",
+   "visual": {
+    "type": "stat",
+    "big": "+30%",
+    "small": "YOUR 'PROFIT' IN WEEKS",
+    "kicker": "IT'S NOT REAL"
+   }
+  },
+  {
+   "say": "Now you trust it. So you invest more. Your savings. Your retirement account. Sometimes money borrowed from family.",
+   "visual": {
+    "type": "rule",
+    "big": "STAGE 4",
+    "small": "MORE AND MORE MONEY",
+    "kicker": "THE FATTENING"
+   }
+  },
+  {
+   "say": "Your friend celebrates every gain with you. Sometimes they even offer to add some of their own money to your account.",
+   "visual": {
+    "type": "rule",
+    "big": "CELEBRATION",
+    "small": "THEY CHEER EVERY GAIN",
+    "kicker": "TO KEEP YOU IN"
+   }
+  },
+  {
+   "say": "Then you try to take your money out. And suddenly, there is a problem.",
+   "visual": {
+    "type": "rule",
+    "big": "STAGE 5",
+    "small": "YOU TRY TO WITHDRAW",
+    "kicker": "THE TRAP CLOSES"
+   },
+   "chapter": "The withdrawal"
+  },
+  {
+   "say": "You must pay a tax first. Or a fee. Or a deposit to unlock your account. Each payment leads to another one.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "Platform Support",
+    "text": "Withdrawal pending. Please pay 15% tax ($18,450) to release your funds.",
+    "ring_words": "15% tax"
+   }
+  },
+  {
+   "say": "Others are told their account is frozen for suspected money laundering, and they must pay to clear it.",
+   "visual": {
+    "type": "rule",
+    "big": "FROZEN",
+    "small": "'PAY TO UNFREEZE YOUR ACCOUNT'",
+    "kicker": "ANOTHER TRAP"
+   }
+  },
+  {
+   "say": "No matter how much you pay, the money never comes out. Then the friend disappears. The website disappears.",
+   "visual": {
+    "type": "rule",
+    "big": "GONE",
+    "small": "THE FRIEND. THE WEBSITE. THE MONEY.",
+    "kicker": "THE ENDING"
+   }
+  },
+  {
+   "say": "And often, a final cruelty follows. Someone contacts you, promising to recover your lost money. For a fee. That is the same criminals, coming back.",
+   "visual": {
+    "type": "rule",
+    "big": "ROUND TWO",
+    "small": "THE 'RECOVERY' SCAM",
+    "kicker": "DON'T PAY AGAIN"
+   }
+  },
+  {
+   "say": "Older Americans have been hit especially hard. People over sixty reported billions in losses to investment scams in 2024.",
+   "visual": {
+    "type": "stat",
+    "big": "60+",
+    "small": "HIT HARDEST",
+    "kicker": "FBI IC3 2024"
+   },
+   "chapter": "Who is behind it"
+  },
+  {
+   "say": "And the person texting you may also be a victim. A 2023 United Nations human rights report described hundreds of thousands of people trafficked into scam centers in Southeast Asia, forced to run these schemes.",
+   "visual": {
+    "type": "headline",
+    "date": "UNITED NATIONS, 2023",
+    "head": "Hundreds of thousands forced into online scam operations.",
+    "sub": "Trafficked workers are made to run fraud schemes in Southeast Asia."
+   }
+  },
+  {
+   "say": "These are industrial operations, with scripts, targets, and quotas. You are not talking to one lonely scammer. You are talking to a business.",
+   "visual": {
+    "type": "rule",
+    "big": "AN INDUSTRY",
+    "small": "SCRIPTS. QUOTAS. TARGETS.",
+    "kicker": "NOT ONE PERSON"
+   }
+  },
+  {
+   "say": "The FBI says many victims don't know they are being targeted until agents contact them.",
+   "visual": {
+    "type": "rule",
+    "big": "UNAWARE",
+    "small": "VICTIMS OFTEN DON'T KNOW",
+    "kicker": "FBI"
+   }
+  },
+  {
+   "say": "The good news? Every stage has an exit. Here is how to stop it.",
+   "visual": {
+    "type": "rule",
+    "big": "THE GOOD NEWS",
+    "small": "EVERY STAGE HAS AN EXIT",
+    "kicker": "HOW TO WIN"
+   },
+   "chapter": "How to stop it"
+  },
+  {
+   "say": "Exit one. Don't keep chatting with wrong number strangers. A polite no reply is enough.",
+   "visual": {
+    "type": "rule",
+    "big": "EXIT 1",
+    "small": "DON'T CHAT WITH WRONG NUMBERS",
+    "kicker": "STOP AT HELLO"
+   }
+  },
+  {
+   "say": "Exit two. If someone you've never met in person talks about investing, stop. Online romance plus crypto equals a scam.",
+   "visual": {
+    "type": "rule",
+    "big": "EXIT 2",
+    "small": "ROMANCE + CRYPTO = SCAM",
+    "kicker": "NO EXCEPTIONS"
+   }
+  },
+  {
+   "say": "Exit three. Never use a trading app or website that someone sent you. Check it yourself, and only use well known platforms from official app stores.",
+   "visual": {
+    "type": "rule",
+    "big": "EXIT 3",
+    "small": "NEVER USE THEIR APP",
+    "kicker": "CHECK IT YOURSELF"
+   }
+  },
+  {
+   "say": "Exit four. If you are asked to pay a fee or tax to withdraw your own money, you are being scammed. Real platforms don't work that way.",
+   "visual": {
+    "type": "rule",
+    "big": "EXIT 4",
+    "small": "PAY TO WITHDRAW = SCAM",
+    "kicker": "ALWAYS"
+   }
+  },
+  {
+   "say": "Exit five. Talk to someone. Scammers ask you to keep it secret. A trusted friend or family member can see what you can't.",
+   "visual": {
+    "type": "rule",
+    "big": "EXIT 5",
+    "small": "TELL SOMEONE YOU TRUST",
+    "kicker": "SECRECY IS THEIR TOOL"
+   }
+  },
+  {
+   "say": "And one simple test. Ask for a live video call, right now. If there is always an excuse, you have your answer.",
+   "visual": {
+    "type": "rule",
+    "big": "THE TEST",
+    "small": "LIVE VIDEO CALL. NOW.",
+    "kicker": "EXCUSES = ANSWER"
+   }
+  },
+  {
+   "say": "And if it already happened, stop sending money. Report it to the FBI at ic3 dot gov, and tell your bank right away. Don't pay anyone who promises recovery.",
+   "visual": {
+    "type": "stat",
+    "big": "IC3.GOV",
+    "small": "REPORT IT",
+    "kicker": "AND CALL YOUR BANK"
+   },
+   "chapter": "If it already happened"
+  },
+  {
+   "say": "Save every message, screenshot, and wallet address. Investigators need them.",
+   "visual": {
+    "type": "rule",
+    "big": "SAVE EVERYTHING",
+    "small": "MESSAGES, SCREENSHOTS, WALLETS",
+    "kicker": "FOR INVESTIGATORS"
+   }
+  },
+  {
+   "say": "And please, don't blame yourself. These criminals are professionals, and this is all they do.",
+   "visual": {
+    "type": "rule",
+    "big": "NO SHAME",
+    "small": "THEY ARE PROFESSIONALS",
+    "kicker": "REPORT IT"
+   }
+  },
+  {
+   "say": "In 2024, an FBI effort called Operation Level Up contacted thousands of victims, many of whom did not know they were being scammed, and helped prevent an estimated two hundred eighty five million dollars in further losses.",
+   "visual": {
+    "type": "stat",
+    "big": "$285M",
+    "small": "LOSSES PREVENTED",
+    "kicker": "OPERATION LEVEL UP"
+   }
+  },
+  {
+   "say": "So the next time a stranger texts, is this Emma? Remember. The friendliest message can be the first step of the most expensive mistake.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (415) 555-0172",
+    "text": "Hi, is this Emma? Are we still on for dinner tomorrow? 😊",
+    "ring_words": "Hi, is this Emma?"
+   }
+  },
+  {
+   "say": "Share this with someone who is lonely, or new to investing. They are exactly who these scammers are looking for.",
+   "visual": {
+    "type": "rule",
+    "big": "SHARE THIS",
+    "small": "WITH SOMEONE WHO NEEDS IT",
+    "kicker": "ONE MINUTE"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Shield. Every week, we take apart a real scam, so you can see it coming.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE BEFORE IT HAPPENS TO YOU"
+   }
+  }
+ ]
+}

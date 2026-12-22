@@ -1,0 +1,543 @@
+{
+ "channel": "boardroom",
+ "slug": "wework_long",
+ "title": "WeWork: How a $47 Billion Startup Went Bankrupt",
+ "description": "In January 2019 WeWork was valued at $47 billion. In November 2023 it filed for bankruptcy, worth about $45 million on the stock market. The long leases, the 'tech company' story, the IPO filing that changed everything, SoftBank's rescue, and four lessons for anyone who builds or invests.",
+ "hashtags": [
+  "#WeWork",
+  "#BusinessHistory",
+  "#Startups"
+ ],
+ "sources": [
+  "Fortune: WeWork's January 2019 investment valued it at $47 billion, more than every U.S. startup except Uber",
+  "CNBC (November 7, 2023): WeWork was worth $47 billion at its January 2019 peak and about $45 million when it filed for bankruptcy protection",
+  "SoftBank Vision Fund invested $4.4 billion in WeWork in August 2017 at a valuation of about $20 billion",
+  "WeWork IPO filing (August 14, 2019): 2018 net loss of about $1.9 billion",
+  "Widely reported (2019): Adam Neumann's entity received $5.9 million for the 'We' trademark, later returned",
+  "Fortune (September 2019): the planned valuation was reportedly set to fall to as little as $15 billion; the IPO was postponed",
+  "October 2019: SoftBank rescue at a valuation of about $8 billion; Neumann exit package reported at up to $1.7 billion",
+  "Fortune (November 2023): SoftBank's Masayoshi Son valued WeWork at $2.9 billion in March 2020",
+  "WeWork went public through a SPAC merger in October 2021",
+  "August 2023: WeWork warned of 'substantial doubt' about continuing as a going concern",
+  "November 6, 2023: WeWork filed for Chapter 11 bankruptcy; filings reported about $19 billion in debts and obligations",
+  "WeWork emerged from Chapter 11 in 2024",
+  "2018 bond offering: WeWork promoted 'community-adjusted EBITDA', which excluded major costs (widely reported)",
+  "WeWork IPO filing (2019): mission 'to elevate the world's consciousness'; leases on properties in which Adam Neumann held interests",
+  "Business Insider (2019): banks had floated potential market values well above $47 billion before the IPO",
+  "Fortune (November 2023): WeWork had 777 locations at the time of its bankruptcy filing",
+  "Business Insider: SoftBank invested more than $10 billion in WeWork",
+  "WeWork's October 2021 SPAC listing valued the company at about $9 billion (widely reported)"
+ ],
+ "format": "long",
+ "scenes": [
+  {
+   "say": "In January 2019, a company that rented desks in shared offices was valued at forty seven billion dollars. Only one American startup was worth more, and that was Uber.",
+   "visual": {
+    "type": "stat",
+    "big": "$47B",
+    "small": "WEWORK'S VALUE, JANUARY 2019",
+    "kicker": "ON PAPER"
+   },
+   "chapter": "The promise"
+  },
+  {
+   "say": "Less than five years later, the same company filed for bankruptcy. In the week it collapsed, the stock market valued it at about forty five million dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$45M",
+    "small": "WEWORK'S MARKET VALUE, NOVEMBER 2023",
+    "kicker": "THE SAME COMPANY"
+   }
+  },
+  {
+   "say": "How do you lose more than ninety nine percent of forty seven billion dollars? This is the story of WeWork.",
+   "visual": {
+    "type": "rule",
+    "big": "99%",
+    "small": "OF $47 BILLION, GONE",
+    "kicker": "THE QUESTION"
+   }
+  },
+  {
+   "say": "To understand it, we have to go back to the beginning, to a simple idea that almost everyone liked.",
+   "visual": {
+    "type": "rule",
+    "big": "THE BEGINNING",
+    "small": "A SIMPLE IDEA",
+    "kicker": "BACK TO 2010"
+   }
+  },
+  {
+   "say": "WeWork was founded in New York in 2010. The idea was simple. Shared offices, with free coffee, good design, and a sense of community.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "WeWork office building",
+     "WeWork coworking space"
+    ],
+    "must": [
+     "wework"
+    ],
+    "chip": "NEW YORK · 2010"
+   }
+  },
+  {
+   "say": "At first, its members were freelancers and young startups. Later, big companies rented whole floors too. Cool offices, without the hassle of building them.",
+   "visual": {
+    "type": "rule",
+    "big": "THE CUSTOMERS",
+    "small": "FREELANCERS TO GIANTS",
+    "kicker": "WHO RENTED"
+   }
+  },
+  {
+   "say": "The business model was also simple. WeWork signed long leases on whole buildings, often for ten or fifteen years.",
+   "visual": {
+    "type": "rule",
+    "big": "STEP 1",
+    "small": "SIGN LONG LEASES",
+    "kicker": "10-15 YEARS"
+   }
+  },
+  {
+   "say": "Then it rented desks and small offices to members, often month to month.",
+   "visual": {
+    "type": "rule",
+    "big": "STEP 2",
+    "small": "RENT DESKS MONTH TO MONTH",
+    "kicker": "SHORT CONTRACTS"
+   }
+  },
+  {
+   "say": "Read that again. Long promises to landlords. Short promises from customers. If customers ever left in large numbers, WeWork would still owe the rent.",
+   "visual": {
+    "type": "rule",
+    "big": "THE RISK",
+    "small": "LONG COSTS, SHORT INCOME",
+    "kicker": "READ IT AGAIN"
+   }
+  },
+  {
+   "say": "That is how a real estate company works. But WeWork did not describe itself as a real estate company. It described itself as a technology company, and a community.",
+   "visual": {
+    "type": "rule",
+    "big": "THE STORY",
+    "small": "NOT REAL ESTATE. TECH.",
+    "kicker": "HOW IT SOLD ITSELF"
+   }
+  },
+  {
+   "say": "In 2018, when WeWork borrowed money from investors, it even promoted its own measure of profit, called community adjusted earnings. It left out many of the company's biggest costs.",
+   "visual": {
+    "type": "rule",
+    "big": "CREATIVE MATH",
+    "small": "'COMMUNITY ADJUSTED' EARNINGS",
+    "kicker": "2018"
+   }
+  },
+  {
+   "say": "Why does that matter? Because investors pay far more for technology companies than for landlords. The story set the price.",
+   "visual": {
+    "type": "rule",
+    "big": "THE PRICE",
+    "small": "TECH VALUES, LANDLORD BUSINESS",
+    "kicker": "WHY IT MATTERED"
+   }
+  },
+  {
+   "say": "The biggest believer was SoftBank, the Japanese investment giant. In 2017, its Vision Fund put four point four billion dollars into WeWork, at a value of about twenty billion.",
+   "visual": {
+    "type": "stat",
+    "big": "$4.4B",
+    "small": "SOFTBANK VISION FUND, 2017",
+    "kicker": "THE BIG BET"
+   },
+   "chapter": "The money"
+  },
+  {
+   "say": "With that money, WeWork grew at incredible speed. New buildings, new cities, new countries, almost every week.",
+   "visual": {
+    "type": "rule",
+    "big": "GROWTH",
+    "small": "AT ANY COST",
+    "kicker": "2017-2019"
+   }
+  },
+  {
+   "say": "By the end, WeWork had locations in more than a hundred cities around the world. In total, SoftBank put more than ten billion dollars into the company.",
+   "visual": {
+    "type": "stat",
+    "big": "$10B+",
+    "small": "SOFTBANK'S TOTAL INVESTMENT",
+    "kicker": "THE BIGGEST BELIEVER"
+   }
+  },
+  {
+   "say": "It also started businesses that had little to do with offices, including apartments, and even a private school.",
+   "visual": {
+    "type": "rule",
+    "big": "SIDE BETS",
+    "small": "APARTMENTS. A SCHOOL.",
+    "kicker": "FAR FROM OFFICES"
+   }
+  },
+  {
+   "say": "In January 2019, SoftBank invested again. The new deal valued WeWork at forty seven billion dollars.",
+   "visual": {
+    "type": "headline",
+    "date": "JANUARY 2019",
+    "head": "WeWork valued at $47 billion.",
+    "sub": "SoftBank's new investment makes it one of the most valuable startups in America."
+   }
+  },
+  {
+   "say": "WeWork renamed its parent company The We Company. It wanted to be bigger than offices. It wanted to sell a way of living.",
+   "visual": {
+    "type": "rule",
+    "big": "THE WE COMPANY",
+    "small": "BIGGER THAN OFFICES",
+    "kicker": "THE NEW NAME"
+   }
+  },
+  {
+   "say": "Its public filing later described its mission in remarkable words: to elevate the world's consciousness. For a company that rented desks.",
+   "visual": {
+    "type": "rule",
+    "big": "THE MISSION",
+    "small": "'ELEVATE THE WORLD'S CONSCIOUSNESS'",
+    "kicker": "IN THE FILING"
+   }
+  },
+  {
+   "say": "And the bankers believed it too. Before the offering, big Wall Street banks had reportedly floated values far above forty seven billion dollars.",
+   "visual": {
+    "type": "rule",
+    "big": "THE HYPE",
+    "small": "BANKS DREAMED EVEN BIGGER",
+    "kicker": "2019"
+   }
+  },
+  {
+   "say": "There was just one problem. The company was losing enormous amounts of money.",
+   "visual": {
+    "type": "rule",
+    "big": "ONE PROBLEM",
+    "small": "IT LOST MONEY. A LOT.",
+    "kicker": "THE CATCH"
+   }
+  },
+  {
+   "say": "In August 2019, WeWork filed to sell its shares to the public. To do that, a company must publish detailed financial documents. And now, everyone could read them.",
+   "visual": {
+    "type": "headline",
+    "date": "AUGUST 2019",
+    "head": "WeWork files for its IPO.",
+    "sub": "For the first time, the public sees the numbers."
+   },
+   "chapter": "The filing"
+  },
+  {
+   "say": "The numbers were shocking. In 2018, WeWork reported a loss of nearly two billion dollars, on revenue of under two billion.",
+   "visual": {
+    "type": "stat",
+    "big": "~$1.9B",
+    "small": "LOSS IN 2018",
+    "kicker": "AS REVENUE NEARED $1.8B"
+   }
+  },
+  {
+   "say": "Investors also found unusual arrangements around its founder and chief executive, Adam Neumann.",
+   "visual": {
+    "type": "rule",
+    "big": "GOVERNANCE",
+    "small": "QUESTIONS AT THE TOP",
+    "kicker": "THE FILING REVEALED"
+   }
+  },
+  {
+   "say": "For example, the filing showed that WeWork rented some buildings in which Neumann himself had an ownership stake. The company was paying rent to its own boss.",
+   "visual": {
+    "type": "rule",
+    "big": "CONFLICT",
+    "small": "RENT PAID TO THE FOUNDER'S BUILDINGS",
+    "kicker": "IN THE FILING"
+   }
+  },
+  {
+   "say": "One detail became famous. An entity controlled by Neumann had sold the trademark for the word We to his own company, for nearly six million dollars. After the criticism, he gave it back.",
+   "visual": {
+    "type": "stat",
+    "big": "$5.9M",
+    "small": "FOR THE TRADEMARK 'WE'",
+    "kicker": "LATER RETURNED"
+   }
+  },
+  {
+   "say": "Investors started to ask a simple question. Is this a tech company worth fifty billion dollars? Or an office landlord that loses money?",
+   "visual": {
+    "type": "rule",
+    "big": "THE QUESTION",
+    "small": "TECH GIANT, OR LANDLORD?",
+    "kicker": "WALL STREET ASKS"
+   }
+  },
+  {
+   "say": "Look at the line. Forty seven billion in 2019. Two point nine billion a year later. Almost nothing by 2023. But first, the planned price had to fall, fast.",
+   "visual": {
+    "type": "chart",
+    "label": "WEWORK VALUE, $ BILLIONS",
+    "points": [
+     [
+      2019,
+      47.0
+     ],
+     [
+      2020,
+      2.9
+     ],
+     [
+      2023,
+      0.05
+     ]
+    ],
+    "bad": "fall"
+   }
+  },
+  {
+   "say": "In September 2019, WeWork cancelled its public offering. Days later, Neumann stepped down as chief executive.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 2019",
+    "head": "WeWork pulls its IPO.",
+    "sub": "The founder steps down as chief executive."
+   },
+   "chapter": "The fall"
+  },
+  {
+   "say": "The company was running out of cash. In October, SoftBank stepped in with a rescue, at a value of about eight billion dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "~$8B",
+    "small": "RESCUE VALUE, OCTOBER 2019",
+    "kicker": "FROM $47B"
+   }
+  },
+  {
+   "say": "Inside the company, many employees had been paid partly in shares. They watched the value of those shares collapse.",
+   "visual": {
+    "type": "rule",
+    "big": "EMPLOYEES",
+    "small": "SHARES THAT LOST THEIR VALUE",
+    "kicker": "THE HUMAN COST"
+   }
+  },
+  {
+   "say": "As part of the deal, Neumann was set to receive a package reported at up to one point seven billion dollars. Thousands of employees were later laid off.",
+   "visual": {
+    "type": "rule",
+    "big": "THE CONTRAST",
+    "small": "A HUGE EXIT, MASS LAYOFFS",
+    "kicker": "OCTOBER 2019"
+   }
+  },
+  {
+   "say": "Then came 2020. The pandemic emptied offices around the world. Shared desks were the last thing anyone wanted.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "empty office building",
+     "empty coworking office"
+    ],
+    "must": [
+     "office"
+    ],
+    "chip": "2020"
+   }
+  },
+  {
+   "say": "Many companies switched to working from home. Some never fully came back to the office.",
+   "visual": {
+    "type": "rule",
+    "big": "WORK FROM HOME",
+    "small": "SOME NEVER CAME BACK",
+    "kicker": "THE NEW NORMAL"
+   }
+  },
+  {
+   "say": "SoftBank's own boss valued the company at just two point nine billion dollars in March 2020.",
+   "visual": {
+    "type": "stat",
+    "big": "$2.9B",
+    "small": "SOFTBANK'S VALUE, MARCH 2020",
+    "kicker": "FROM $47B"
+   }
+  },
+  {
+   "say": "WeWork finally reached the stock market in 2021, through a merger with a special purpose acquisition company. But the losses continued.",
+   "visual": {
+    "type": "rule",
+    "big": "2021",
+    "small": "PUBLIC AT LAST",
+    "kicker": "THROUGH A SPAC"
+   }
+  },
+  {
+   "say": "This time, the deal valued WeWork at about nine billion dollars, a fraction of the old dream.",
+   "visual": {
+    "type": "stat",
+    "big": "~$9B",
+    "small": "VALUE AT THE 2021 LISTING",
+    "kicker": "FROM $47B"
+   }
+  },
+  {
+   "say": "In August 2023, WeWork warned there was substantial doubt it could stay in business.",
+   "visual": {
+    "type": "headline",
+    "date": "AUGUST 2023",
+    "head": "WeWork warns it may not survive.",
+    "sub": "The company says there is substantial doubt about its future."
+   },
+   "chapter": "The bankruptcy"
+  },
+  {
+   "say": "On November sixth, 2023, WeWork filed for bankruptcy, with about nineteen billion dollars in debts and obligations reported.",
+   "visual": {
+    "type": "headline",
+    "date": "NOVEMBER 6, 2023",
+    "head": "WeWork files for bankruptcy.",
+    "sub": "About $19 billion in debts and obligations reported."
+   }
+  },
+  {
+   "say": "At the time, WeWork had hundreds of locations around the world. Many of their leases were cut or cancelled in the bankruptcy.",
+   "visual": {
+    "type": "stat",
+    "big": "777",
+    "small": "WEWORK LOCATIONS AT BANKRUPTCY",
+    "kicker": "REPORTED"
+   }
+  },
+  {
+   "say": "For SoftBank, WeWork became one of the most expensive mistakes in its history.",
+   "visual": {
+    "type": "rule",
+    "big": "SOFTBANK",
+    "small": "BILLIONS LOST",
+    "kicker": "THE BIGGEST BELIEVER"
+   }
+  },
+  {
+   "say": "Remember the business model. Long leases, short customers. When members left, the rent did not.",
+   "visual": {
+    "type": "rule",
+    "big": "THE TRAP",
+    "small": "THE RENT STAYED",
+    "kicker": "WHEN MEMBERS LEFT"
+   }
+  },
+  {
+   "say": "WeWork came out of bankruptcy in 2024 as a much smaller company. Its offices still exist. But the forty seven billion dollar story does not.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "WeWork sign",
+     "WeWork logo building"
+    ],
+    "must": [
+     "wework"
+    ],
+    "chip": "TODAY"
+   }
+  },
+  {
+   "say": "So what really happened? A real estate business was priced like a technology company, because everyone wanted to believe the story.",
+   "visual": {
+    "type": "rule",
+    "big": "THE STORY",
+    "small": "PRICED LIKE TECH",
+    "kicker": "THE REAL MISTAKE"
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "Lesson one. A valuation is not money. It is an opinion, set by whoever pays last.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 1",
+    "small": "VALUATION IS AN OPINION",
+    "kicker": "NOT MONEY"
+   }
+  },
+  {
+   "say": "So before you trust a big number, ask three questions. Who paid it? Why did they pay it? And what happens if they are wrong?",
+   "visual": {
+    "type": "rule",
+    "big": "3 QUESTIONS",
+    "small": "WHO PAID? WHY? WHAT IF WRONG?",
+    "kicker": "BEFORE YOU TRUST A NUMBER"
+   }
+  },
+  {
+   "say": "Lesson two. Growth is not success. WeWork grew fastest exactly when it was losing the most.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 2",
+    "small": "GROWTH IS NOT PROFIT",
+    "kicker": "FASTER, NOT BETTER"
+   }
+  },
+  {
+   "say": "If a company needs a special definition of profit to look profitable, that is your warning sign. Real profit needs no adjectives.",
+   "visual": {
+    "type": "rule",
+    "big": "WARNING SIGN",
+    "small": "PROFIT WITH ADJECTIVES",
+    "kicker": "WATCH FOR IT"
+   }
+  },
+  {
+   "say": "Lesson three. Watch the mismatch. Long costs and short income can look fine in good times, and destroy a company in bad ones.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 3",
+    "small": "WATCH THE MISMATCH",
+    "kicker": "LONG COSTS, SHORT INCOME"
+   }
+  },
+  {
+   "say": "And lesson four. When a company calls itself something it is not, ask why. Usually, the answer is the price.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 4",
+    "small": "ASK WHY",
+    "kicker": "WHEN THE LABEL DOESN'T FIT"
+   }
+  },
+  {
+   "say": "WeWork did change how many people work. Flexible offices are now everywhere. The idea was good. The price, the speed, and the story were not.",
+   "visual": {
+    "type": "rule",
+    "big": "THE IRONY",
+    "small": "A GOOD IDEA, BADLY PRICED",
+    "kicker": "WHAT LASTED"
+   }
+  },
+  {
+   "say": "Because in the end, every business is judged by one thing. Does it make more money than it spends?",
+   "visual": {
+    "type": "rule",
+    "big": "ONE TEST",
+    "small": "MORE IN THAN OUT",
+    "kicker": "EVERY BUSINESS"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Boardroom for the decisions that built and broke the world's biggest companies. Next case file: how Yahoo said no to Google, Facebook, and Microsoft.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}

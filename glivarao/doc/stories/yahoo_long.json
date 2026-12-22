@@ -1,0 +1,498 @@
+{
+ "channel": "boardroom",
+ "slug": "yahoo_long",
+ "title": "How Yahoo Said No to Google, Facebook and Microsoft",
+ "description": "In 2000 Yahoo was worth about $125 billion. It turned down Google for about $1 million, failed to buy Facebook, rejected Microsoft's $44.6 billion offer, and sold its core business for $4.48 billion. The full story, the twist with Alibaba, and four lessons.",
+ "hashtags": [
+  "#Yahoo",
+  "#BusinessHistory",
+  "#Google"
+ ],
+ "sources": [
+  "Timeline of Yahoo: January 1994 'Jerry and David's Guide to the World Wide Web'; renamed Yahoo in March 1994; Broadcast.com acquired for $5.7 billion in stock (1999); 40% of Alibaba for $1 billion (August 2005)",
+  "Axios (2021): Yahoo was valued at more than $125 billion at its dot-com peak; it rejected Microsoft's $44.6 billion offer in 2008; Verizon acquired Yahoo for $4.48 billion in 2017",
+  "TechSpot, What Went Wrong With Yahoo: Google's founders offered their technology for $1 million in 1998; Yahoo used Google as its search provider from 2000; a 2002 attempt to buy Google failed over price",
+  "2006: Yahoo's roughly $1 billion offer for Facebook fell apart after Yahoo sought a lower price (widely reported)",
+  "Yahoo acquired Tumblr for about $1.1 billion in 2013 (later written down)",
+  "Yahoo disclosed data breaches in 2016; in 2017 it said all 3 billion accounts were affected by the 2013 breach; Verizon cut the purchase price by $350 million",
+  "After the Verizon deal closed in June 2017, the remaining company holding the Alibaba stake was renamed Altaba",
+  "Yahoo dropped Google as its search provider in 2004 and switched to its own search technology",
+  "Alibaba's September 2014 IPO was one of the largest stock market debuts in history"
+ ],
+ "format": "long",
+ "scenes": [
+  {
+   "say": "In the year 2000, one website was the front door of the internet for millions of people. It was worth about one hundred and twenty five billion dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$125B",
+    "small": "YAHOO'S VALUE, 2000",
+    "kicker": "THE FRONT DOOR OF THE INTERNET"
+   },
+   "chapter": "The front door"
+  },
+  {
+   "say": "In 2017, its core business was sold for about four and a half billion. Along the way, it had the chance to buy Google. Twice. Facebook. And it said no to Microsoft.",
+   "visual": {
+    "type": "stat",
+    "big": "$4.48B",
+    "small": "VERIZON BUYS YAHOO, 2017",
+    "kicker": "FROM $125B"
+   }
+  },
+  {
+   "say": "This is the story of Yahoo, the company that kept saying no to the future.",
+   "visual": {
+    "type": "rule",
+    "big": "YAHOO",
+    "small": "THE COMPANY THAT SAID NO",
+    "kicker": "THIS CASE FILE"
+   }
+  },
+  {
+   "say": "In January 1994, two Stanford students made a list of their favorite websites. They called it Jerry and David's Guide to the World Wide Web.",
+   "visual": {
+    "type": "headline",
+    "date": "JANUARY 1994",
+    "head": "A list of websites.",
+    "sub": "Two Stanford students start a guide to the World Wide Web."
+   }
+  },
+  {
+   "say": "Two months later, it got a catchier name. Yahoo.",
+   "visual": {
+    "type": "rule",
+    "big": "MARCH 1994",
+    "small": "YAHOO",
+    "kicker": "THE NEW NAME"
+   }
+  },
+  {
+   "say": "Back then, the internet had no good way to find anything. Yahoo's human editors sorted websites into categories, like a giant library catalog.",
+   "visual": {
+    "type": "rule",
+    "big": "THE IDEA",
+    "small": "A HUMAN-MADE MAP OF THE WEB",
+    "kicker": "1994"
+   }
+  },
+  {
+   "say": "Businesses even paid Yahoo to have their websites reviewed and listed faster. Yahoo was making money from the start.",
+   "visual": {
+    "type": "rule",
+    "big": "MONEY",
+    "small": "PAID TO BE LISTED",
+    "kicker": "EARLY REVENUE"
+   }
+  },
+  {
+   "say": "It worked. Yahoo added email, news, sports, finance, games, and chat. For millions of people, the internet started at Yahoo.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Yahoo headquarters Sunnyvale",
+     "Yahoo campus"
+    ],
+    "must": [
+     "yahoo"
+    ],
+    "chip": "SUNNYVALE, CALIFORNIA"
+   }
+  },
+  {
+   "say": "At the height of the dot com boom, Yahoo was among the most valuable companies on Earth.",
+   "visual": {
+    "type": "stat",
+    "big": "$125B",
+    "small": "PEAK VALUE",
+    "kicker": "DOT COM BOOM"
+   }
+  },
+  {
+   "say": "It spent like it. In 1999 it bought the website host GeoCities, and the streaming service Broadcast dot com, for billions of dollars in stock. Both were later shut down.",
+   "visual": {
+    "type": "stat",
+    "big": "$5.7B",
+    "small": "FOR BROADCAST.COM, 1999",
+    "kicker": "LATER SHUT DOWN"
+   }
+  },
+  {
+   "say": "But the most expensive decision Yahoo ever made did not cost it a cent at the time.",
+   "visual": {
+    "type": "rule",
+    "big": "THE BIGGEST COST",
+    "small": "A DECISION, NOT A PURCHASE",
+    "kicker": "WAIT FOR IT"
+   }
+  },
+  {
+   "say": "In 1998, two other Stanford students offered Yahoo their search technology. Their price was about one million dollars. Their names were Larry Page and Sergey Brin.",
+   "visual": {
+    "type": "headline",
+    "date": "1998",
+    "head": "Google, for about $1 million.",
+    "sub": "The founders offer their search technology to Yahoo."
+   },
+   "chapter": "Google, twice"
+  },
+  {
+   "say": "Yahoo said no. Its business was keeping people on Yahoo's own pages. A search engine that sent people away to other websites did not fit the plan.",
+   "visual": {
+    "type": "rule",
+    "big": "NO",
+    "small": "IT DIDN'T FIT THE PLAN",
+    "kicker": "1998"
+   }
+  },
+  {
+   "say": "Then Yahoo did something surprising. In 2000, it chose Google to power its own search results.",
+   "visual": {
+    "type": "headline",
+    "date": "2000",
+    "head": "Yahoo picks Google for search.",
+    "sub": "Millions of Yahoo users now search with Google technology."
+   }
+  },
+  {
+   "say": "That deal helped make Google famous. Yahoo was introducing its future rival to its own users.",
+   "visual": {
+    "type": "rule",
+    "big": "THE IRONY",
+    "small": "YAHOO MADE GOOGLE FAMOUS",
+    "kicker": "2000"
+   }
+  },
+  {
+   "say": "Google's simple white page, with one search box, quietly started taking Yahoo's users.",
+   "visual": {
+    "type": "rule",
+    "big": "ONE BOX",
+    "small": "GOOGLE'S WHITE PAGE",
+    "kicker": "THE QUIET THREAT"
+   }
+  },
+  {
+   "say": "In 2002, Yahoo tried to buy Google again. This time the price was in the billions, and Yahoo again decided it was too much.",
+   "visual": {
+    "type": "headline",
+    "date": "2002",
+    "head": "Yahoo tries again.",
+    "sub": "The price is now in the billions. Yahoo walks away."
+   }
+  },
+  {
+   "say": "In 2004, Yahoo finally dropped Google and switched to its own search engine. It was too late.",
+   "visual": {
+    "type": "headline",
+    "date": "2004",
+    "head": "Yahoo drops Google.",
+    "sub": "It switches to its own search technology. Google is already a household name."
+   }
+  },
+  {
+   "say": "Today, Google is worth trillions.",
+   "visual": {
+    "type": "stat",
+    "big": "TRILLIONS",
+    "small": "GOOGLE TODAY",
+    "kicker": "THE ONE THAT GOT AWAY"
+   }
+  },
+  {
+   "say": "But Yahoo did make one brilliant bet. In 2005, it paid one billion dollars for about forty percent of a young Chinese company called Alibaba.",
+   "visual": {
+    "type": "stat",
+    "big": "$1B",
+    "small": "FOR 40% OF ALIBABA, 2005",
+    "kicker": "THE BRILLIANT BET"
+   },
+   "chapter": "Facebook"
+  },
+  {
+   "say": "Remember that number. It will come back at the end of our story.",
+   "visual": {
+    "type": "rule",
+    "big": "REMEMBER",
+    "small": "$1 BILLION, 40%",
+    "kicker": "IT COMES BACK"
+   }
+  },
+  {
+   "say": "In 2006, Yahoo had another chance. A small social network for college students called Facebook was growing fast. Yahoo offered about one billion dollars.",
+   "visual": {
+    "type": "headline",
+    "date": "2006",
+    "head": "Yahoo offers about $1 billion for Facebook.",
+    "sub": "The social network is two years old."
+   }
+  },
+  {
+   "say": "At the time, many people thought one billion dollars for a website for college students was crazy.",
+   "visual": {
+    "type": "rule",
+    "big": "CRAZY?",
+    "small": "$1 BILLION FOR A COLLEGE SITE",
+    "kicker": "2006"
+   }
+  },
+  {
+   "say": "The deal fell apart. Reports said that after Yahoo's stock fell, it tried to lower the price. Facebook's young founder walked away.",
+   "visual": {
+    "type": "rule",
+    "big": "NO DEAL",
+    "small": "THE PRICE WENT DOWN. FACEBOOK LEFT.",
+    "kicker": "2006"
+   }
+  },
+  {
+   "say": "Facebook later became one of the biggest companies in the world.",
+   "visual": {
+    "type": "stat",
+    "big": "$1B",
+    "small": "WHAT YAHOO OFFERED",
+    "kicker": "FOR FACEBOOK"
+   }
+  },
+  {
+   "say": "By 2008, Yahoo was in trouble. Google was winning search and advertising. Then a giant knocked on the door.",
+   "visual": {
+    "type": "rule",
+    "big": "2008",
+    "small": "YAHOO IS IN TROUBLE",
+    "kicker": "GOOGLE IS WINNING"
+   },
+   "chapter": "Microsoft's offer"
+  },
+  {
+   "say": "Microsoft offered to buy Yahoo for forty four point six billion dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$44.6B",
+    "small": "MICROSOFT'S OFFER, 2008",
+    "kicker": "FOR YAHOO"
+   }
+  },
+  {
+   "say": "It was a huge offer, far above Yahoo's share price at the time. But Yahoo's leaders said the company was worth more.",
+   "visual": {
+    "type": "rule",
+    "big": "TOO LOW?",
+    "small": "YAHOO SAID: WE'RE WORTH MORE",
+    "kicker": "THE ANSWER"
+   }
+  },
+  {
+   "say": "After months of back and forth, Microsoft walked away.",
+   "visual": {
+    "type": "headline",
+    "date": "2008",
+    "head": "Microsoft withdraws its offer.",
+    "sub": "Yahoo stays independent."
+   }
+  },
+  {
+   "say": "Yahoo had said no again. This time, to the buyer, not the seller.",
+   "visual": {
+    "type": "rule",
+    "big": "NO AGAIN",
+    "small": "THIS TIME TO A BUYER",
+    "kicker": "THE PATTERN"
+   }
+  },
+  {
+   "say": "In the months that followed, the financial crisis hit, and Yahoo's share price fell far below what Microsoft had offered.",
+   "visual": {
+    "type": "rule",
+    "big": "AFTER",
+    "small": "FAR BELOW THE OFFER",
+    "kicker": "2008 CRISIS"
+   }
+  },
+  {
+   "say": "After that, Yahoo changed leaders again and again. Each one had a new plan. None of them lasted.",
+   "visual": {
+    "type": "rule",
+    "big": "THE SLOW FADE",
+    "small": "NEW BOSS, NEW PLAN",
+    "kicker": "AGAIN AND AGAIN"
+   },
+   "chapter": "The slow fade"
+  },
+  {
+   "say": "Google had search. Facebook had friends. Apple had phones. Yahoo had a homepage, in a world moving to apps.",
+   "visual": {
+    "type": "rule",
+    "big": "THE WORLD MOVED",
+    "small": "TO SEARCH, SOCIAL, APPS",
+    "kicker": "YAHOO HAD A HOMEPAGE"
+   }
+  },
+  {
+   "say": "In 2012, Yahoo hired a star executive from Google as its new chief executive. The company bought dozens of startups, trying to catch up.",
+   "visual": {
+    "type": "rule",
+    "big": "2012",
+    "small": "DOZENS OF STARTUPS",
+    "kicker": "CATCHING UP"
+   }
+  },
+  {
+   "say": "In 2013, Yahoo paid about one point one billion dollars for the blogging site Tumblr. Its value later collapsed.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.1B",
+    "small": "FOR TUMBLR, 2013",
+    "kicker": "LATER WRITTEN DOWN"
+   }
+  },
+  {
+   "say": "Then came the worst news of all. In 2016, Yahoo revealed huge data breaches. Later it said that every one of its three billion user accounts had been affected in 2013.",
+   "visual": {
+    "type": "stat",
+    "big": "3B",
+    "small": "ACCOUNTS AFFECTED BY THE 2013 BREACH",
+    "kicker": "DISCLOSED LATER"
+   }
+  },
+  {
+   "say": "By then, Yahoo had already agreed to sell its core business to Verizon. After the breaches came out, the price was cut by three hundred fifty million dollars.",
+   "visual": {
+    "type": "rule",
+    "big": "PRICE CUT",
+    "small": "$350 MILLION LESS",
+    "kicker": "AFTER THE BREACHES"
+   }
+  },
+  {
+   "say": "In June 2017, the deal closed. Yahoo's core business went for about four point four eight billion dollars. Less than a tenth of what Microsoft had offered.",
+   "visual": {
+    "type": "headline",
+    "date": "JUNE 2017",
+    "head": "Verizon completes Yahoo deal.",
+    "sub": "About $4.48 billion for the core business."
+   }
+  },
+  {
+   "say": "And here is the twist. Remember the one billion dollar bet on Alibaba?",
+   "visual": {
+    "type": "rule",
+    "big": "THE TWIST",
+    "small": "REMEMBER ALIBABA?",
+    "kicker": "THE END OF THE STORY"
+   }
+  },
+  {
+   "say": "By then, Yahoo's stake in Alibaba was worth far more than Yahoo's own business. The leftover company that held it was renamed Altaba.",
+   "visual": {
+    "type": "rule",
+    "big": "ALTABA",
+    "small": "THE STAKE OUTGREW YAHOO",
+    "kicker": "2017"
+   }
+  },
+  {
+   "say": "Alibaba had gone public in 2014, in one of the biggest stock market debuts in history.",
+   "visual": {
+    "type": "headline",
+    "date": "SEPTEMBER 2014",
+    "head": "Alibaba goes public.",
+    "sub": "One of the biggest stock market debuts in history."
+   }
+  },
+  {
+   "say": "In other words, Yahoo's smartest move was owning part of someone else's company.",
+   "visual": {
+    "type": "rule",
+    "big": "THE IRONY",
+    "small": "ITS BEST BET WASN'T YAHOO",
+    "kicker": "IN ONE LINE"
+   }
+  },
+  {
+   "say": "So what went wrong? Yahoo never decided what it was. A search company? A media company? A tech platform? It tried to be all of them.",
+   "visual": {
+    "type": "rule",
+    "big": "THE REAL PROBLEM",
+    "small": "IT NEVER DECIDED WHAT IT WAS",
+    "kicker": "THE LESSON"
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "Google decided to be the best at search. Facebook decided to be the best at connecting people. Yahoo tried to be good at everything, and became great at nothing.",
+   "visual": {
+    "type": "rule",
+    "big": "FOCUS",
+    "small": "GREAT AT ONE THING",
+    "kicker": "BEATS GOOD AT EVERYTHING"
+   }
+  },
+  {
+   "say": "Lesson one. Saying no can be the biggest decision you ever make. Yahoo's no to Google cost more than any purchase it ever made.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 1",
+    "small": "'NO' IS ALSO A DECISION",
+    "kicker": "THE MOST EXPENSIVE ONE"
+   }
+  },
+  {
+   "say": "Lesson two. Don't fall in love with today's business model. Yahoo rejected Google because search would send users away. That fear was about today, not tomorrow.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 2",
+    "small": "DON'T PROTECT TODAY'S MODEL",
+    "kicker": "FROM TOMORROW"
+   }
+  },
+  {
+   "say": "Lesson three. Price is not the only thing in a deal. Yahoo lost Facebook and Microsoft by arguing about the number.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 3",
+    "small": "THE NUMBER ISN'T EVERYTHING",
+    "kicker": "FACEBOOK, MICROSOFT"
+   }
+  },
+  {
+   "say": "And lesson four. Trust is the real product. When three billion accounts were exposed, Yahoo lost more than data.",
+   "visual": {
+    "type": "rule",
+    "big": "LESSON 4",
+    "small": "TRUST IS THE PRODUCT",
+    "kicker": "3 BILLION ACCOUNTS"
+   }
+  },
+  {
+   "say": "Kodak, Blockbuster, Nokia, Yahoo. Different industries, same mistake. They protected what they had, instead of building what was next.",
+   "visual": {
+    "type": "rule",
+    "big": "THE PATTERN",
+    "small": "PROTECT TODAY, LOSE TOMORROW",
+    "kicker": "EVERY CASE FILE"
+   }
+  },
+  {
+   "say": "Yahoo still exists today. But it is no longer the front door of the internet. It is a reminder of how many doors you can close.",
+   "visual": {
+    "type": "photo",
+    "queries": [
+     "Yahoo logo sign",
+     "Yahoo sign building"
+    ],
+    "must": [
+     "yahoo"
+    ],
+    "chip": "TODAY"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Boardroom for the decisions that built and broke the world's biggest companies. Next case file: the bank that was too big to fail, until it failed.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}
