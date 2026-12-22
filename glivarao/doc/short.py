@@ -740,10 +740,26 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
     from .commons import fetch
     for sc in scenes:
         if sc.visual["type"] == "photo":
-            sc.image = fetch(sc.visual["queries"], cache, avoid=used, must=sc.visual.get("must"))
+            v = sc.visual; must = v.get("must")
+            sc.image = fetch(v["queries"], cache, avoid=used, must=must)
+            if not sc.image:                       # second try: plainer searches, and an image used earlier is allowed
+                plain = [" ".join(must)] if must else []
+                sc.image = fetch(v["queries"] + plain, cache, avoid=set(), must=must)
             if sc.image:
-                used.add(sc.image["title"]); credits.append(sc.image["credit"])
+                if sc.image["title"] not in used:
+                    used.add(sc.image["title"]); credits.append(sc.image["credit"])
+            else:                                  # never an empty dark frame: turn the scene into a text card
+                sc.visual = text_card(sc.say, v.get("chip"))
     return credits
+
+
+def text_card(say: str, chip: str | None) -> dict:
+    """A designed card from the narration, for a photo scene with no usable free image."""
+    words = re.sub(r"[^\w$%'’.,\- ]", "", say).split()
+    first = re.split(r"(?<=[.!?])\s", say)[0].replace(",", "").split()
+    big = (chip or " ".join(first[:3])).upper()
+    small = " ".join(first[3:10] if not chip else first[:7]).upper().strip(" ,.")
+    return {"type": "rule", "kicker": "", "big": big[:28], "small": small[:44] or " ".join(words[:5]).upper()}
 
 
 def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = None) -> Path:
