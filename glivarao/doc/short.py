@@ -61,6 +61,7 @@ def use_canvas(kind: str) -> None:
 CHANNELS = {
     "boardroom": {"name": "GLIVARAO", "sub": "BOARDROOM", "voice": "Charon",
                   "direction": "Say like a gripping, serious documentary narrator",
+                  "short_direction": "Say fast and punchy, like a gripping business short, with no long pauses",
                   "accent": (205, 44, 54), "bg": (10, 14, 24), "tint": (1.04, 1.0, 0.92), "sat": 0.72},
     "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
                "direction": "Say like a calm, trustworthy security expert",
@@ -716,8 +717,9 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
         return scenes
     from ..tts.gemini_tts import GeminiTTSNarrator, SpendLedger
     ch = CHANNELS[story["channel"]]
+    direction = ch["direction"] if story.get("format") == "long" else ch.get("short_direction", ch["direction"])
     n = GeminiTTSNarrator(settings.gemini_api_key, model=settings.gemini_tts_model, voice=ch["voice"],
-                          direction=ch["direction"], price_per_m_audio=settings.gemini_tts_price,
+                          direction=direction, price_per_m_audio=settings.gemini_tts_price,
                           tokens_per_sec=settings.gemini_tts_tokens_per_sec,
                           monthly_budget_usd=settings.tts_monthly_budget_usd,
                           cache_dir=Path(settings.tts_cache_dir),
