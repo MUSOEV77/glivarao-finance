@@ -742,12 +742,10 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
         if sc.visual["type"] == "photo":
             v = sc.visual; must = v.get("must")
             sc.image = fetch(v["queries"], cache, avoid=used, must=must)
-            if not sc.image:                       # second try: plainer searches, and an image used earlier is allowed
-                plain = [" ".join(must)] if must else []
-                sc.image = fetch(v["queries"] + plain, cache, avoid=set(), must=must)
+            if not sc.image and must:              # second try: plainer searches; still never an image used before
+                sc.image = fetch([" ".join(must)] + [w for w in must], cache, avoid=used, must=must)
             if sc.image:
-                if sc.image["title"] not in used:
-                    used.add(sc.image["title"]); credits.append(sc.image["credit"])
+                used.add(sc.image["title"]); credits.append(sc.image["credit"])
             else:                                  # never an empty dark frame: turn the scene into a text card
                 sc.visual = text_card(sc.say, v.get("chip"))
     return credits
