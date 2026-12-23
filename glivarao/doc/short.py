@@ -163,18 +163,18 @@ class Look:
             self._follow = lay
         return self._follow
 
-    def hook(self, lines: list[str]) -> Image.Image:
+    def hook(self, lines: list[str], top: bool = False) -> Image.Image:
         """Big opening text for the first ~2 s of a Short: says in one glance why to stay (sound-off viewers too)."""
         if not hasattr(self, "_hook"):
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
             acc = self.ch["accent"]; dark = sum(acc) > 500
             fit = []
             for line in lines[:2]:
-                up = line.upper(); f = font("InterDisplay-Black.otf", 132)
+                up = line.upper(); f = font("InterDisplay-Black.otf", 112 if top else 132)
                 while d.textlength(up, font=f) > W - 230:
                     f = font("InterDisplay-Black.otf", f.size - 4)
                 fit.append((up, f))
-            y = int(H * 0.34)
+            y = H - 370 if top else int(H * 0.34)            # top mode: under the phone, where captions sit later
             for i, (up, f) in enumerate(fit):
                 tw = d.textlength(up, font=f); hh = f.size
                 if i == 1:
@@ -587,6 +587,41 @@ class Painter:
                 self._ring(d, ring_box, t, 1.1)
         return self._phone_scene(sc, k, paint)
 
+    def p_phone_lock(self, sc: Scene, v: dict, k: int):
+        """A phone lock screen; a message notification drops in at frame one (the scroll-stopper)."""
+        fbig, fdate = font("Inter-SemiBold.otf", 190), font("Inter-Medium.otf", 40)
+        fapp, ftitle, fbody = font("Inter-SemiBold.otf", 28), font("Inter-Bold.otf", 36), font("Inter-Medium.otf", 34)
+
+        def paint(d, screen, t, box):
+            sx0, sy0, sx1, sy1 = box; cx = (sx0 + sx1) / 2
+            g = Image.new("RGB", (1, 3)); g.putpixel((0, 0), (40, 52, 110)); g.putpixel((0, 1), (86, 44, 110)); g.putpixel((0, 2), (18, 14, 30))
+            screen.paste(g.resize((sx1 - sx0, sy1 - sy0), Image.BICUBIC), (sx0, sy0))
+            d.text((cx, sy0 + 190), v.get("date", "Wednesday, December 24"), font=fdate, fill=(235, 235, 245), anchor="mm")
+            d.text((cx, sy0 + 330), "9:41", font=fbig, fill=(245, 245, 250), anchor="mm")
+            p = ease(min(1.0, max(0.0, (t - 0.05) / 0.28)))           # slide down + fade in
+            nx0, nx1 = sx0 + 28, sx1 - 28
+            lines = _wrap(d, v["text"], fbody, nx1 - nx0 - 60)[:4]
+            nh = 140 + 44 * len(lines)
+            ny = sy0 + 470 - (1 - p) * 220
+            a = int(235 * p)
+            d.rounded_rectangle([nx0, ny, nx1, ny + nh], radius=40, fill=(245, 245, 248, a))
+            d.rounded_rectangle([nx0 + 26, ny + 26, nx0 + 76, ny + 76], radius=12, fill=(52, 199, 89, int(255 * p)))
+            d.ellipse([nx0 + 36, ny + 36, nx0 + 66, ny + 62], fill=(255, 255, 255, int(255 * p)))
+            d.text((nx0 + 92, ny + 51), "MESSAGES", font=fapp, fill=(110, 110, 118, int(255 * p)), anchor="lm")
+            d.text((nx1 - 30, ny + 51), "now", font=fapp, fill=(110, 110, 118, int(255 * p)), anchor="rm")
+            d.text((nx0 + 30, ny + 92), v["from"], font=ftitle, fill=(20, 20, 24, int(255 * p)))
+            ring_box = None; target = v.get("ring_words", "")
+            for i, ln in enumerate(lines):
+                y = ny + 140 + i * 44
+                d.text((nx0 + 30, y), ln, font=fbody, fill=(30, 30, 34, int(255 * p)))
+                if target and target.split()[0] in ln and ring_box is None:
+                    x = nx0 + 30 + d.textlength(ln[:ln.index(target.split()[0])], font=fbody)
+                    rest = ln[ln.index(target.split()[0]):]
+                    ring_box = (x, y, x + d.textlength(rest[:len(target)], font=fbody), y + 40)
+            if ring_box:
+                self._ring(d, ring_box, t, 0.9)
+        return self._phone_scene(sc, k, paint)
+
     # -- end card
     def p_end(self, sc: Scene, v: dict, k: int):
         bg = self._dark(k + 500)
@@ -654,7 +689,7 @@ def _band_noise(L: int, lo: float, hi: float, rng) -> np.ndarray:
     return x / (np.abs(x).max() or 1.0)
 
 
-def sfx(seconds: float, cuts: list[float], hook: bool) -> np.ndarray:
+def sfx(seconds: float, cuts: list[float], hook: bool, ding_at: float | None = None) -> np.ndarray:
     """Original sound effects for Shorts (no samples, no licensing): an impact on the opening hook and a rising
     swoosh into every cut, voiced in the 300-6000 Hz band so a phone speaker actually plays them."""
     n = int(seconds * SR); out = np.zeros(n, np.float32); rng = np.random.default_rng(11)
@@ -663,6 +698,10 @@ def sfx(seconds: float, cuts: list[float], hook: bool) -> np.ndarray:
         thump = np.sin(2 * np.pi * (180 * np.exp(-t * 9) + 90) * t) * np.exp(-t * 9)
         burst = _band_noise(L, 300, 5000, rng) * np.exp(-t * 22)
         out[:L] += (0.55 * thump + 0.35 * burst).astype(np.float32)
+    if ding_at is not None:                                      # message chime: two bright partials, quick decay
+        i = int(ding_at * SR); L = int(0.6 * SR); t = np.arange(L) / SR
+        tone = np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 7) + 0.6 * np.sin(2 * np.pi * 1760 * t) * np.exp(-t * 9) * (t > 0.09)
+        out[i:i + L] += (0.35 * tone[: max(0, min(L, n - i))]).astype(np.float32)
     for c in cuts[1:]:                                           # swoosh: band rises 600->5000 Hz, peaks on the cut
         L = int(0.32 * SR); i = int(c * SR) - int(0.24 * SR)
         if i < 0 or i + L > n:
@@ -823,6 +862,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     frames = int(math.ceil(total * FPS))
     painters = [paint(sc, k) for k, sc in enumerate(scenes)]
     hook = None if long else story.get("hook")
+    hook_top = story.get("hook_mode") == "top"
     si, ci = 0, 0
     for f in range(frames):
         tt = f / FPS
@@ -841,18 +881,21 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
                 img = img.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
         if si > 0 and local < 0.16:                                # this video's transition on each cut
             img = transition(img, st["transition"], local)
-        hooking = bool(hook) and tt < HOOK_SEC
-        if hooking:                                                # opening text: dim the picture, slam the words in
-            k = 1.0 if tt < HOOK_SEC - 0.2 else (HOOK_SEC - tt) / 0.2
-            img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.7 * k)
-            lay = look.hook(hook)
+        hook_end = min(starts[1], 3.2) if (hook_top and len(starts) > 1) else HOOK_SEC
+        hooking = bool(hook) and tt < hook_end
+        if hooking:                                                # opening text: slam the words in
+            k = 1.0 if tt < hook_end - 0.2 else (hook_end - tt) / 0.2
+            if not hook_top:                                       # centred hook: dim the picture behind it
+                img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.7 * k)
+            lay = look.hook(hook, top=hook_top)
             if tt < 0.14:
                 z = 1.08 - 0.08 * (tt / 0.14); bw, bh = W / z, H / z
                 lay = lay.resize((W, H), Image.BILINEAR, box=((W - bw) / 2, (H - bh) / 2, (W + bw) / 2, (H + bh) / 2))
             if k < 1.0:
                 lay = lay.copy(); lay.putalpha(lay.getchannel("A").point(lambda v: int(v * k)))
             img.paste(lay, (0, 0), lay)
-        img.paste(look.brand, (0, 0), look.brand)
+        if not hooking:                                            # no logo bar on the opening frames
+            img.paste(look.brand, (0, 0), look.brand)
         if L["captions"] and tt > total - 1.5:
             fl = look.follow_tag()
             img.paste(fl, (0, 0), fl)
@@ -885,7 +928,8 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music ~17 dB under speech, ~9 dB in pauses
     if not long:                                                 # Shorts: audible impact + swooshes on the cuts
-        fx = sfx(len(voice) / SR, starts, hook=bool(hook))
+        ding = 0.2 if scenes and scenes[0].visual["type"] == "phone_lock" else None
+        fx = sfx(len(voice) / SR, starts, hook=bool(hook) and not ding, ding_at=ding)
         fx = fx[: len(voice)] if len(fx) >= len(voice) else np.pad(fx, (0, len(voice) - len(fx)))
         mix = mix + fx * 0.45
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))

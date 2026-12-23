@@ -1,0 +1,54 @@
+{
+ "channel": "shield",
+ "slug": "toll_text_v2_short",
+ "title": "Got This Text? Don't Tap It. #shorts",
+ "hook": [
+  "Got this text?",
+  "Don't tap it."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "FTC consumer alert: unpaid toll text scams use fake links to steal payment information",
+  "FBI IC3 Public Service Announcement (April 2024): smishing texts claiming unpaid road tolls",
+  "FCC / FTC: report spam texts by forwarding them to 7726 (SPAM)"
+ ],
+ "scenes": [
+  {
+   "say": "Got this text? Don't tap it.",
+   "visual": {
+    "type": "phone_lock",
+    "from": "+1 (877) 555-0142",
+    "text": "Toll Services: FINAL NOTICE. Unpaid toll balance $4.15. Pay now to avoid a $50 late fee: ezpass-tolls[.]help",
+    "ring_words": "ezpass-tolls[.]help"
+   }
+  },
+  {
+   "say": "That link is fake. It steals your card.",
+   "visual": {
+    "type": "phone_sms",
+    "from": "+1 (877) 555-0142",
+    "text": "Toll Services: FINAL NOTICE. Unpaid toll balance $4.15. Pay now to avoid a $50 late fee: ezpass-tolls[.]help",
+    "ring_words": "ezpass-tolls[.]help"
+   }
+  },
+  {
+   "say": "Real toll agencies don't threaten you by text.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE TELL",
+    "big": "$4.15 + A THREAT",
+    "small": "REAL AGENCIES DON'T TEXT LIKE THIS"
+   }
+  },
+  {
+   "say": "Forward it to seven seven two six. Delete it. And next time you see...",
+   "visual": {
+    "type": "rule",
+    "kicker": "DO THIS",
+    "big": "FORWARD TO 7726",
+    "small": "THEN DELETE IT"
+   }
+  }
+ ]
+}
