@@ -115,3 +115,12 @@ def test_loop_shorts_are_about_15_seconds():
         if d.get("loop"):
             assert sum(len(s["say"].split()) for s in d["scenes"]) <= 40, p.name
             assert len(d.get("hook", [])) == 2, p.name
+
+
+def test_voice_directions_fit_the_tts_limit():
+    """Gemini TTS rejects a direction over 10 words; every channel's long and short direction must fit."""
+    from glivarao.doc.short import CHANNELS
+    for ch in CHANNELS.values():
+        for key in ("direction", "short_direction"):
+            if key in ch:
+                assert len(ch[key].split()) <= 10, (key, ch[key])

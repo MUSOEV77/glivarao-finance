@@ -61,7 +61,7 @@ def use_canvas(kind: str) -> None:
 CHANNELS = {
     "boardroom": {"name": "GLIVARAO", "sub": "BOARDROOM", "voice": "Charon",
                   "direction": "Say like a gripping, serious documentary narrator",
-                  "short_direction": "Say fast and punchy, like a gripping business short, with no long pauses",
+                  "short_direction": "Say fast and punchy, like a gripping business short",
                   "accent": (205, 44, 54), "bg": (10, 14, 24), "tint": (1.04, 1.0, 0.92), "sat": 0.72},
     "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
                "direction": "Say like a calm, trustworthy security expert",
