@@ -1,0 +1,55 @@
+{
+ "channel": "boardroom",
+ "slug": "apple_800_short",
+ "title": "He Walked Away From 10% of Apple for $800 #shorts",
+ "hook": [
+  "10% of Apple",
+  "for $800?"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Wikipedia, Ronald Wayne: co-founded Apple on April 1, 1976 with a 10% share; twelve days later exited for $800, later accepted $1,500 to forfeit future claims",
+  "Fortune (Jan 2026): the 10% stake would be worth up to about $400 billion at Apple's ~$4 trillion valuation (before dilution)",
+  "Wayne has said he has no regrets and that his exit was leaving a partnership, not a typical stock sale"
+ ],
+ "scenes": [
+  {
+   "say": "Eight hundred dollars. For ten percent of Apple.",
+   "visual": {
+    "type": "stat",
+    "kicker": "10% OF APPLE · 1976",
+    "big": "$800",
+    "layout": "center",
+    "scale": 1.9
+   }
+  },
+  {
+   "say": "Ronald Wayne co-founded Apple with Jobs and Wozniak.",
+   "visual": {
+    "type": "headline",
+    "date": "APRIL 1, 1976",
+    "head": "Apple's third founder.",
+    "sub": "Ronald Wayne owned 10%."
+   }
+  },
+  {
+   "say": "Twelve days later, scared of debt, he walked away.",
+   "visual": {
+    "type": "rule",
+    "kicker": "12 DAYS LATER",
+    "big": "HE WALKED AWAY",
+    "small": "WITH $800"
+   }
+  },
+  {
+   "say": "Today that stake could be worth up to four hundred billion. Would you take...",
+   "visual": {
+    "type": "stat",
+    "kicker": "THAT 10% TODAY",
+    "big": "$400 BILLION",
+    "layout": "center"
+   }
+  }
+ ]
+}

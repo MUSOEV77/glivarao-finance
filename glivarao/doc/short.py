@@ -380,7 +380,7 @@ class Painter:
 
         def frame(t):
             img = bg.copy(); d = ImageDraw.Draw(img, "RGBA")
-            left = self.look.st.get("layout") == "left"
+            left = v.get("layout", self.look.st.get("layout")) == "left"
             if left:
                 kf = self.look.f_chip; kt = v.get("kicker", "")
                 a0 = int(255 * ease(t / 0.3))
@@ -395,7 +395,7 @@ class Painter:
                 shown = f"{m.group(1)}{num * p:{',' if ',' in m.group(2) else ''}.{dec}f}{m.group(3)}"
             else:
                 shown = big
-            sz = 1.0 + 0.04 * (t / dur)
+            sz = (1.0 + 0.04 * (t / dur)) * v.get("scale", 1.0)
             f = font("InterDisplay-Black.otf", int(fb.size * sz))
             while d.textlength(shown, font=f) > W - (2 * L["left_x"] + 60 if left else 80):
                 f = font("InterDisplay-Black.otf", f.size - 8)
