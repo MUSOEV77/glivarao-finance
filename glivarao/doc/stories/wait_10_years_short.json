@@ -1,0 +1,54 @@
+{
+ "channel": "money",
+ "slug": "wait_10_years_short",
+ "title": "Waiting 10 Years Costs You $200,000 #shorts",
+ "hook": [
+  "Waiting 10 years",
+  "costs $200,000"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Math: $100 invested monthly at an assumed 7% average annual return (compounded monthly). Age 20 to 65 = 540 months ≈ $379,000; age 30 to 65 = 420 months ≈ $180,000. Illustration only, returns are not guaranteed, not financial advice."
+ ],
+ "scenes": [
+  {
+   "say": "A hundred a month from age twenty: about three hundred eighty thousand.",
+   "visual": {
+    "type": "stat",
+    "kicker": "$100/MONTH · AGE 20 → 65",
+    "big": "$379,000",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Start at thirty? About one hundred eighty thousand.",
+   "visual": {
+    "type": "stat",
+    "kicker": "SAME $100 · AGE 30 → 65",
+    "big": "$180,000",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Ten years of waiting cost two hundred thousand dollars.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE COST OF WAITING",
+    "big": "-$199,000",
+    "small": "SAME $100 A MONTH"
+   }
+  },
+  {
+   "say": "Assuming seven percent a year. So don't wait. Start with...",
+   "visual": {
+    "type": "rule",
+    "kicker": "ASSUMES 7%/YR · NOT GUARANTEED",
+    "big": "START NOW",
+    "small": "TIME BEATS AMOUNT"
+   }
+  }
+ ]
+}
