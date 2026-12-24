@@ -313,6 +313,11 @@ class Painter:
             src = self._dark(k).filter(ImageFilter.GaussianBlur(2))
         scale = max(W / src.width, H / src.height) * 1.16
         big = src.resize((int(src.width * scale), int(src.height * scale)), Image.LANCZOS)
+        bigs = [big]
+        for fp in (sc.image or {}).get("frames", [])[1:]:
+            if Path(fp).exists():
+                im = Image.open(fp).convert("RGB").resize(src.size, Image.LANCZOS)
+                bigs.append(im.resize(big.size, Image.LANCZOS))
         rng = random.Random(k)
         mv = self.look.st["moves"]
         zoom_in = (k % 2 == 0) if mv == "in-out" else (k % 2 == 1)
@@ -329,7 +334,8 @@ class Painter:
             cx = big.width / 2 + dx * (big.width - cw) * (p - 0.5)
             cy = big.height / 2
             box = (cx - cw / 2, cy - chh / 2, cx + cw / 2, cy + chh / 2)
-            img = big.resize((W, H), Image.BILINEAR, box=box)
+            src_big = bigs[int(t / POSE_HOLD) % len(bigs)] if len(bigs) > 1 else big
+            img = src_big.resize((W, H), Image.BILINEAR, box=box)
             if chip and t > 0.25:
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 self._chip(ImageDraw.Draw(lay), chip, L["photo_chip_y"], ease((t - 0.25) / 0.3))
@@ -772,7 +778,8 @@ def load_story(name: str) -> dict:
 
 HOOK_SEC = 1.9                                   # how long a Short's opening text stays on screen
 PACE_WPM = {"short": 190, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
-SHORT_PACE_MAX = 1.45                            # Shorts may speed a slow take up this far (pitch preserved)
+SHORT_PACE_MAX = 1.45   # Shorts may speed a slow take up this far (pitch preserved)
+SHORT_TARGET_SEC, SHORT_FIT_MAX = 15.5, 1.3     # final squeeze so every Short is ~15 s
 OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
 
 
@@ -825,6 +832,15 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
         nar = n.narrate(sc.say, lead_in=first_lead if i == 0 else gap_in, tail=gap_out)
         sc.audio = nar.audio.astype(np.float32)
         sc.spans = [(s.text, s.start, s.end) for s in nar.sentences]
+    if not long:                                                   # Shorts must land at ~15 s, whatever the voice
+        total = sum(len(sc.audio) for sc in scenes) / SR
+        if total > SHORT_TARGET_SEC:
+            from ..tts.gemini_tts import apply_tempo
+            f = min(SHORT_FIT_MAX, total / SHORT_TARGET_SEC)
+            for sc in scenes:
+                sc.audio = apply_tempo(sc.audio, f, SR).astype(np.float32)
+                sc.spans = [(t, a / f, b / f) for t, a, b in sc.spans]
+            log.info("Short fit: %.1f s -> %.1f s (x%.2f)", total, sum(len(x.audio) for x in scenes) / SR, f)
     return scenes
 
 
@@ -847,7 +863,12 @@ ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no l
              "or words anywhere unless the scene asks for them (then only a short plain sign). Scene: ")
 
 
-ART_CAP_LONG, ART_CAP_SHORT = 30, 4      # AI images per video (cost: ~$0.034 each at 1K)
+ART_CAP_LONG, ART_CAP_SHORT = 30, 4      # AI scenes per video (cost: ~$0.034 per image at 1K)
+ART_FRAMES = 3                           # Shorts: 3 poses per character scene, swapped like cartoon animation
+POSE_HOLD = 0.42                         # seconds each pose stays on screen
+MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. Keep exactly the same art style, "
+             "place, camera, background, colours and the same characters with the same clothes. Only the faceless "
+             "figures move: clearly change their arms, hands, heads and body poses to continue the action. No text.")
 
 
 def art_maker(settings, long: bool, channel: str = "boardroom"):
@@ -869,6 +890,23 @@ def art_maker(settings, long: bool, channel: str = "boardroom"):
         except ImageUnavailable as exc:
             log.warning("AI art failed: %s", exc); return None
         return str(gi._cache_path(full, settings.image_scene_size, aspect, []))
+
+    def frames(prompt: str, n: int = ART_FRAMES) -> list[str]:
+        """Limited animation: the scene, then n-1 'next moment' edits of it (same place, new poses)."""
+        first = make(prompt)
+        if not first:
+            return []
+        out = [first]
+        for i in range(1, n):
+            ref = Path(out[-1]).read_bytes()
+            edit = MOVE_EDIT + f" (step {i})"
+            try:
+                gi.generate(edit, size=settings.image_scene_size, aspect=aspect, refs=[ref])
+            except ImageUnavailable as exc:
+                log.warning("AI motion frame failed: %s", exc); break
+            out.append(str(gi._cache_path(edit, settings.image_scene_size, aspect, [ref])))
+        return out
+    make.frames = frames
     return make
 
 
@@ -898,9 +936,12 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
                     sc.image = {"path": path, "ai": True, "title": path}; have += 1
     for sc in scenes:
         if sc.visual["type"] == "art":
-            path = art(sc.visual["prompt"]) if art else None
+            fr = []
+            if art and len(scenes) <= 20 and hasattr(art, "frames"):
+                fr = art.frames(sc.visual["prompt"])
+            path = fr[0] if fr else (art(sc.visual["prompt"]) if art else None)
             if path:
-                sc.image = {"path": path, "ai": True, "title": path}
+                sc.image = {"path": path, "ai": True, "title": path, "frames": fr or [path]}
             elif sc.visual.get("queries"):                 # no AI art: fall back to a free photo search
                 sc.visual = dict(sc.visual, type="photo")
             else:
