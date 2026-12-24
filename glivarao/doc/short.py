@@ -340,8 +340,37 @@ class Painter:
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 self._chip(ImageDraw.Draw(lay), chip, L["photo_chip_y"], ease((t - 0.25) / 0.3))
                 img.paste(lay, (0, 0), lay)
+            if v.get("big"):
+                img.paste(band, (0, 0), band)
+                self._overlay_text(img, v, t)
             return img
+        if v.get("big"):                                            # number/words over the moving cartoon
+            band = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(band)
+            y0, y1 = (L["photo_chip_y"] - 120, L["photo_chip_y"] + 420)
+            for y in range(max(0, y0), min(H, y1)):
+                a = 1 - abs((y - (y0 + y1) / 2) / ((y1 - y0) / 2))
+                bd.line([(0, y), (W, y)], fill=(0, 0, 0, int(170 * min(1, a * 1.6))))
         return frame
+
+    def _overlay_text(self, img: Image.Image, v: dict, t: float):
+        d = ImageDraw.Draw(img, "RGBA")
+        y = L["photo_chip_y"]
+        if v.get("kicker"):
+            self._chip(d, v["kicker"], y, ease(t / 0.3))
+        big = v["big"]; m = re.match(r"([^\d]*)(\d[\d.,]*)(.*)", big)
+        p = ease(t / 0.9)
+        if m and v.get("count", True):
+            num = float(m.group(2).replace(",", "")); dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
+            big = f"{m.group(1)}{num * p:{',' if ',' in m.group(2) else ''}.{dec}f}{m.group(3)}"
+        size = 170
+        f = font("InterDisplay-Black.otf", size)
+        while d.textlength(big, font=f) > W - 90 and size > 60:
+            size -= 8; f = font("InterDisplay-Black.otf", size)
+        d.text((W / 2, y + 170), big, font=f, fill=self.ch["accent"], anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0))
+        if v.get("small"):
+            fs = font("Inter-Bold.otf", 50)
+            d.text((W / 2, y + 290), v["small"], font=fs, fill=(*WHITE, int(255 * ease(t / 0.4))), anchor="mm",
+                   stroke_width=4, stroke_fill=(0, 0, 0))
 
     # -- newspaper-style headline card (no real masthead: date + headline + standfirst on paper)
     def p_headline(self, sc: Scene, v: dict, k: int):
@@ -863,7 +892,7 @@ ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no l
              "or words anywhere unless the scene asks for them (then only a short plain sign). Scene: ")
 
 
-ART_CAP_LONG, ART_CAP_SHORT = 30, 4      # AI scenes per video (cost: ~$0.034 per image at 1K)
+ART_CAP_LONG, ART_CAP_SHORT = 30, 6      # AI scenes per video (cost: ~$0.034 per image at 1K)
 ART_FRAMES = 3                           # Shorts: 3 poses per character scene, swapped like cartoon animation
 POSE_HOLD = 0.42                         # seconds each pose stays on screen
 MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. Keep exactly the same art style, "
@@ -929,11 +958,13 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
         for sc in scenes:
             if have >= cap:
                 break
-            if sc.visual["type"] in ("stat", "rule", "headline") and not sc.image:
-                path = art(sc.visual.get("art") or ("Illustrate this moment; show every person only as a faceless "
-                                                    "figure; keep the center calm for big text: " + sc.say))
-                if path:
-                    sc.image = {"path": path, "ai": True, "title": path}; have += 1
+            if sc.visual["type"] in ("stat", "rule") and not sc.image:
+                v = sc.visual
+                sc.visual = {"type": "art", "big": v.get("big"), "kicker": v.get("kicker"), "small": v.get("small"),
+                             "count": v["type"] == "stat", "orig": v,
+                             "prompt": v.get("art") or ("Illustrate this moment with faceless figures acting it "
+                                                        "out; keep the upper third simple for big text: " + sc.say)}
+                have += 1
     for sc in scenes:
         if sc.visual["type"] == "art":
             fr = []
@@ -942,6 +973,8 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
             path = fr[0] if fr else (art(sc.visual["prompt"]) if art else None)
             if path:
                 sc.image = {"path": path, "ai": True, "title": path, "frames": fr or [path]}
+            elif sc.visual.get("orig"):                    # no AI art: the number card it came from
+                sc.visual = sc.visual["orig"]; continue
             elif sc.visual.get("queries"):                 # no AI art: fall back to a free photo search
                 sc.visual = dict(sc.visual, type="photo")
             else:
@@ -1106,6 +1139,11 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     scenes = narrate(story, settings, dry_voice)
     art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"])
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
+    if art and story.get("format") != "long":
+        plain = [sc.say[:30] for sc in scenes if sc.visual["type"] not in ("art", "end", "phone_lock", "phone_sms",
+                                                                         "phone_call") and not sc.image]
+        if plain:
+            raise RuntimeError("AI art missing (no plain Shorts are made): " + "; ".join(plain))
     from .style import pick
     st = pick(story["channel"], story["slug"], Path(settings.db_path).with_name("doc_styles.json"))
     path = render(story, scenes, out_dir, st)
