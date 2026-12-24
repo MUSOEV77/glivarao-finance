@@ -904,12 +904,13 @@ LIGHTS = ["warm golden-hour light", "cool blue night light with neon accents", "
           "dramatic low sunlight with long shadows", "moody lamplight interiors", "crisp bright morning light"]
 
 
-def wardrobe(channel: str, slug: str) -> str:
-    """The clothing and light for this video: picked from the slug, so each video has its own look."""
+def wardrobe(channel: str, slug: str, override: str | None = None) -> str:
+    """The clothing and light for this video: picked from the slug, so each video has its own look.
+    A story can set 'wardrobe' itself (period pieces: 1889 Kyoto, 1976 garage...)."""
     import hashlib
     h = int(hashlib.md5(slug.encode()).hexdigest(), 16)
     w = WARDROBES.get(channel, WARDROBES["boardroom"])
-    return (f"In this video the characters wear {w[h % len(w)]}; lighting: {LIGHTS[(h // 7) % len(LIGHTS)]}. "
+    return (f"In this video the characters wear {override or w[h % len(w)]}; lighting: {LIGHTS[(h // 7) % len(LIGHTS)]}. "
             "Keep these clothes the same in every scene of this video. ")
 
 
@@ -926,7 +927,7 @@ MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. K
              "figures move: clearly change their arms, hands, heads and body poses to continue the action. No text.")
 
 
-def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = ""):
+def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", dress: str | None = None):
     """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
     if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
         return None
@@ -939,7 +940,7 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = ""):
     aspect = "16:9" if long else "9:16"
 
     def make(prompt: str) -> str | None:
-        full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, slug) + ART_RULES + prompt
+        full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, slug, dress) + ART_RULES + prompt
         try:
             gi.generate(full, size=settings.image_scene_size, aspect=aspect)
         except ImageUnavailable as exc:
@@ -1165,7 +1166,8 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     story = retention_cut(load_story(story_name))
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
-    art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"], story["slug"])
+    art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"], story["slug"],
+                                    story.get("wardrobe"))
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
     if art and story.get("format") != "long":
         plain = [sc.say[:30] for sc in scenes if sc.visual["type"] not in ("art", "end", "phone_lock", "phone_sms",
