@@ -1,5 +1,5 @@
 {
- "channel": "shield",
+ "channel": "money",
  "slug": "pig_butchering_long",
  "title": "'Wrong Number' Texts Behind $6.5 Billion in Losses: Pig Butchering",
  "description": "It starts with 'Hi, is this Emma?' and can end with your savings gone. How pig butchering scams work, stage by stage: the wrong-number text, weeks of friendship, the fake crypto platform, the withdrawal 'tax', and who is really behind it. Plus four exits that stop it.",
@@ -438,7 +438,7 @@
    }
   },
   {
-   "say": "Subscribe to GLIVARAO Shield. Every week, we take apart a real scam, so you can see it coming.",
+   "say": "Subscribe to GLIVARAO Money. Every week, we take apart a real scam, so you can see it coming.",
    "visual": {
     "type": "end",
     "line": "SUBSCRIBE BEFORE IT HAPPENS TO YOU"
