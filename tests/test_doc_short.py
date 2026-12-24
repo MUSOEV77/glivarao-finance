@@ -124,3 +124,14 @@ def test_voice_directions_fit_the_tts_limit():
         for key in ("direction", "short_direction"):
             if key in ch:
                 assert len(ch[key].split()) <= 10, (key, ch[key])
+
+
+def test_art_scenes_use_ai_image_or_fall_back(tmp_path):
+    from PIL import Image
+    from glivarao.doc import short
+    img = tmp_path / "a.png"; Image.new("RGB", (90, 160)).save(img)
+    mk = lambda: [short.Scene(say="One two three four five.", visual={"type": "art", "prompt": "x"})]
+    sc = mk(); short.attach_images(sc, tmp_path, False, art=lambda p: str(img))
+    assert sc[0].image["ai"] and sc[0].visual["type"] == "art"
+    sc = mk(); short.attach_images(sc, tmp_path, False, art=None)
+    assert sc[0].visual["type"] == "rule"

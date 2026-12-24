@@ -191,6 +191,8 @@ class Settings:
     tts_alert_ratio: float = field(default_factory=lambda: float(_env("TTS_ALERT_RATIO", "0.8")))
     gemini_tts_price: float = field(default_factory=lambda: float(_env("GEMINI_TTS_PRICE_PER_M_AUDIO", "18")))
     # AI images (Nano Banana 2.1, same GEMINI_API_KEY): long videos only; code-drawn visuals if anything fails
+    # Doc channels: AI cartoon scenes ("art" visuals) on the owner-approved image budget (2026-12-24)
+    doc_art: bool = field(default_factory=lambda: _bool("DOC_ART", False))
     image_provider: str = field(default_factory=lambda: _env("IMAGE_PROVIDER", "gemini"))   # gemini | none
     image_model: str = field(default_factory=lambda: _env("IMAGE_MODEL", "gemini-nano-banana-2.1"))
     image_monthly_budget_usd: float = field(default_factory=lambda: float(_env("IMAGE_MONTHLY_BUDGET_USD", "20")))

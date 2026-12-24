@@ -26,19 +26,15 @@
   {
    "say": "Everything else got more expensive. This didn't.",
    "visual": {
-    "type": "rule",
-    "kicker": "1985 → TODAY",
-    "big": "STILL $1.50",
-    "small": "40+ YEARS"
+    "type": "art",
+    "prompt": "A busy warehouse-store food court, stick figures happily eating hot dogs, a big price board reading $1.50, while in the background a calendar flips from 1985 to today and prices on other signs climb higher."
    }
   },
   {
    "say": "Because it's not there to make money. It's there to bring you inside.",
    "visual": {
-    "type": "rule",
-    "kicker": "THE TRICK",
-    "big": "BAIT",
-    "small": "$1.50 IN. $200 OUT."
+    "type": "art",
+    "prompt": "A stick figure walks out of a giant warehouse store pushing an overflowing shopping cart, holding a tiny hot dog in one hand and an extremely long receipt trailing on the floor, looking shocked."
    }
   },
   {

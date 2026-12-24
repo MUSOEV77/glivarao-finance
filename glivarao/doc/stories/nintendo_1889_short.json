@@ -26,19 +26,15 @@
   {
    "say": "Not games. Playing cards, made by hand.",
    "visual": {
-    "type": "rule",
-    "kicker": "THE FIRST PRODUCT",
-    "big": "PLAYING CARDS",
-    "small": "HANDMADE · KYOTO"
+    "type": "art",
+    "prompt": "An old Kyoto workshop in 1889, lantern light, a stick figure craftsman hand-painting colorful flower playing cards at a wooden table, stacks of cards drying on racks."
    }
   },
   {
    "say": "It tried taxis, hotels, even instant rice, before video games saved it.",
    "visual": {
-    "type": "rule",
-    "kicker": "BEFORE MARIO",
-    "big": "TAXIS. HOTELS. RICE.",
-    "small": "ALL FAILED"
+    "type": "art",
+    "prompt": "A comic split scene: a stick figure taxi driver, a stick figure at a tiny love-hotel desk, and a stick figure holding a box of instant rice, all looking defeated, while in the corner a glowing game console lights up hope."
    }
   },
   {

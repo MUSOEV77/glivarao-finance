@@ -10,6 +10,7 @@ ambient bed. Images come from Wikimedia Commons (free licenses only, credits kep
 """
 from __future__ import annotations
 
+import logging
 import hashlib
 import json
 import math
@@ -19,6 +20,8 @@ import subprocess
 import wave
 from dataclasses import dataclass, field
 from pathlib import Path
+
+log = logging.getLogger(__name__)
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -294,7 +297,9 @@ class Painter:
 
     # -- archive photo with a slow camera move
     def p_photo(self, sc: Scene, v: dict, k: int):
-        if sc.image and Path(sc.image["path"]).exists():
+        if sc.image and sc.image.get("ai") and Path(sc.image["path"]).exists():
+            src = Image.open(sc.image["path"]).convert("RGB")         # AI art keeps its own colours
+        elif sc.image and Path(sc.image["path"]).exists():
             src = grade(Image.open(sc.image["path"]), self.ch, self.look.st)
         else:                                                      # placeholder (offline test)
             src = self._dark(k).filter(ImageFilter.GaussianBlur(2))
@@ -587,6 +592,9 @@ class Painter:
                 self._ring(d, ring_box, t, 1.1)
         return self._phone_scene(sc, k, paint)
 
+    def p_art(self, sc: Scene, v: dict, k: int):
+        return self.p_photo(sc, v, k)
+
     def p_phone_lock(self, sc: Scene, v: dict, k: int):
         """A phone lock screen; a message notification drops in at frame one (the scroll-stopper)."""
         fbig, fdate = font("Inter-SemiBold.otf", 190), font("Inter-Medium.otf", 40)
@@ -812,12 +820,49 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
     return scenes
 
 
-def attach_images(scenes: list[Scene], cache: Path, offline: bool) -> list[str]:
+ART_STYLE = ("Hand-drawn cartoon illustration, bold comic style: simple stick-figure people with round white heads, "
+             "dot eyes, expressive faces and black bodies; richly detailed, colorful background with thick clean "
+             "outlines and a slightly gritty texture. Not photorealistic. No real or famous people, no "
+             "celebrities, no logos, no watermarks; any text is a short plain sign. Scene: ")
+
+
+def art_maker(settings, long: bool):
+    """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
+    if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
+        return None
+    import dataclasses
+    from ..art.gemini_image import GeminiImage, ImageUnavailable
+    try:
+        gi = GeminiImage(dataclasses.replace(settings, allow_paid_apis=True))
+    except ImageUnavailable as exc:
+        log.warning("AI art off: %s", exc); return None
+    aspect = "16:9" if long else "9:16"
+
+    def make(prompt: str) -> str | None:
+        full = ART_STYLE + prompt
+        try:
+            gi.generate(full, size=settings.image_scene_size, aspect=aspect)
+        except ImageUnavailable as exc:
+            log.warning("AI art failed: %s", exc); return None
+        return str(gi._cache_path(full, settings.image_scene_size, aspect, []))
+    return make
+
+
+def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> list[str]:
     credits, used = [], set()
     if offline:
         return credits
     from .commons import fetch
     for sc in scenes:
+        if sc.visual["type"] == "art":
+            path = art(sc.visual["prompt"]) if art else None
+            if path:
+                sc.image = {"path": path, "ai": True, "title": path}
+            elif sc.visual.get("queries"):                 # no AI art: fall back to a free photo search
+                sc.visual = dict(sc.visual, type="photo")
+            else:
+                sc.visual = text_card(sc.say, sc.visual.get("chip"))
+                continue
         if sc.visual["type"] == "photo":
             v = sc.visual; must = v.get("must")
             sc.image = fetch(v["queries"], cache, avoid=used, must=must)
@@ -975,7 +1020,8 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     story = retention_cut(load_story(story_name))
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
-    credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline)
+    art = None if offline else art_maker(settings, story.get("format") == "long")
+    credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
     from .style import pick
     st = pick(story["channel"], story["slug"], Path(settings.db_path).with_name("doc_styles.json"))
     path = render(story, scenes, out_dir, st)
