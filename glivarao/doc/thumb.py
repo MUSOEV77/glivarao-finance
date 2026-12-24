@@ -53,7 +53,8 @@ def make(settings, name: str) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     paths = []
     for i, t in enumerate([th] + list(story.get("thumb_variants", []))[:2], 1):
-        prompt = (short.ART_STYLE.get(ch, short.ART_STYLE["boardroom"]) + short.ART_RULES + t["prompt"] +
+        prompt = (short.ART_STYLE.get(ch, short.ART_STYLE["boardroom"]) + short.wardrobe(ch, story["slug"]) +
+                  short.ART_RULES + t["prompt"] +
                   " Composition for a YouTube thumbnail: the main subject large on the RIGHT half, the left half "
                   "calm and darker with nothing important in it.")
         art = gi.generate(prompt, size=settings.image_thumb_size, aspect="16:9")

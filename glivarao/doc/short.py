@@ -889,6 +889,30 @@ ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another cha
               "forest green and charcoal with cream highlights and one bright money-green accent. Characters are "
               "original faceless figures with smooth oval heads and simple expressive eyebrows. "),
 }
+WARDROBES = {   # one look per video (stable inside the video, different between videos)
+    "boardroom": ["charcoal three-piece suits with crimson ties", "navy double-breasted suits with crimson pocket squares",
+                  "camel overcoats over dark suits with crimson scarves", "grey tweed jackets with crimson knit ties",
+                  "black turtlenecks and blazers with a crimson lapel pin", "rolled-up white shirt sleeves, suspenders and crimson ties",
+                  "1970s brown suits with wide lapels and crimson ties", "olive field jackets over shirts with crimson ties"],
+    "shield": ["dark hoodies and jeans", "rain jackets in deep teal", "office cardigans and lanyards",
+               "leather jackets and caps", "winter parkas and knit beanies", "plain grey work uniforms"],
+    "money": ["denim jackets and white T-shirts", "cozy knit sweaters in warm colors", "smart-casual blazers over polo shirts",
+              "work scrubs and sneakers", "flannel shirts and jeans", "puffer vests over hoodies",
+              "office shirts with loosened ties", "track jackets and baseball caps"],
+}
+LIGHTS = ["warm golden-hour light", "cool blue night light with neon accents", "soft overcast daylight",
+          "dramatic low sunlight with long shadows", "moody lamplight interiors", "crisp bright morning light"]
+
+
+def wardrobe(channel: str, slug: str) -> str:
+    """The clothing and light for this video: picked from the slug, so each video has its own look."""
+    import hashlib
+    h = int(hashlib.md5(slug.encode()).hexdigest(), 16)
+    w = WARDROBES.get(channel, WARDROBES["boardroom"])
+    return (f"In this video the characters wear {w[h % len(w)]}; lighting: {LIGHTS[(h // 7) % len(LIGHTS)]}. "
+            "Keep these clothes the same in every scene of this video. ")
+
+
 ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no logos, no watermarks; no numbers "
              "or words anywhere unless the scene asks for them (then only a short plain sign). Scene: ")
 
@@ -902,7 +926,7 @@ MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. K
              "figures move: clearly change their arms, hands, heads and body poses to continue the action. No text.")
 
 
-def art_maker(settings, long: bool, channel: str = "boardroom"):
+def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = ""):
     """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
     if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
         return None
@@ -915,7 +939,7 @@ def art_maker(settings, long: bool, channel: str = "boardroom"):
     aspect = "16:9" if long else "9:16"
 
     def make(prompt: str) -> str | None:
-        full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + ART_RULES + prompt
+        full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, slug) + ART_RULES + prompt
         try:
             gi.generate(full, size=settings.image_scene_size, aspect=aspect)
         except ImageUnavailable as exc:
@@ -1141,7 +1165,7 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     story = retention_cut(load_story(story_name))
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
-    art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"])
+    art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"], story["slug"])
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
     if art and story.get("format") != "long":
         plain = [sc.say[:30] for sc in scenes if sc.visual["type"] not in ("art", "end", "phone_lock", "phone_sms",
