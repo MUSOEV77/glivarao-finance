@@ -894,6 +894,7 @@ ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no l
 
 
 ART_CAP_LONG, ART_CAP_SHORT = 30, 6      # AI scenes per video (cost: ~$0.034 per image at 1K)
+LONG_MOTION_SCENES = 6                   # longs: animated poses for the first 6 art scenes
 ART_FRAMES = 3                           # Shorts: 3 poses per character scene, swapped like cartoon animation
 POSE_HOLD = 0.42                         # seconds each pose stays on screen
 MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. Keep exactly the same art style, "
@@ -966,11 +967,13 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
                              "prompt": v.get("art") or ("Illustrate this moment with faceless figures acting it "
                                                         "out; keep the upper third simple for big text: " + sc.say)}
                 have += 1
+    moving = 0
     for sc in scenes:
         if sc.visual["type"] == "art":
             fr = []
-            if art and len(scenes) <= 20 and hasattr(art, "frames"):
-                fr = art.frames(sc.visual["prompt"])
+            # Shorts: every character scene moves; longs: the opening scenes move (the first 30 s decide retention)
+            if art and hasattr(art, "frames") and (len(scenes) <= 20 or moving < LONG_MOTION_SCENES):
+                fr = art.frames(sc.visual["prompt"]); moving += 1
             path = fr[0] if fr else (art(sc.visual["prompt"]) if art else None)
             if path:
                 sc.image = {"path": path, "ai": True, "title": path, "frames": fr or [path]}
