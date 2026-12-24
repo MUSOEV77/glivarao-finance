@@ -40,24 +40,27 @@ def compose(art: Image.Image, lines: list[str], accent: tuple) -> Image.Image:
     return img
 
 
-def make(settings, name: str) -> Path | None:
+def make(settings, name: str) -> list[Path]:
+    """One thumbnail per concept in story['thumb'] (+ 'thumb_variants'): up to 3 for YouTube's Test & Compare."""
     story = short.load_story(name)
     th = story.get("thumb")
     if not th:
-        print(f"{name}: no 'thumb' field, skipped"); return None
+        print(f"{name}: no 'thumb' field, skipped"); return []
     from ..art.gemini_image import GeminiImage
     gi = GeminiImage(dataclasses.replace(settings, allow_paid_apis=True))
     ch = story["channel"]
-    prompt = (short.ART_STYLE.get(ch, short.ART_STYLE["boardroom"]) + short.ART_RULES + th["prompt"] +
-              " Composition for a YouTube thumbnail: the main subject large on the RIGHT half, the left half calm "
-              "and darker with nothing important in it.")
-    art = gi.generate(prompt, size=settings.image_thumb_size, aspect="16:9")
-    img = compose(art, th["text"], short.CHANNELS[ch]["accent"])
     out = Path(settings.output_dir) / "doc" / ch / story["slug"]
     out.mkdir(parents=True, exist_ok=True)
-    path = out / "thumbnail_ai.jpg"
-    img.save(path, "JPEG", quality=92)
-    return path
+    paths = []
+    for i, t in enumerate([th] + list(story.get("thumb_variants", []))[:2], 1):
+        prompt = (short.ART_STYLE.get(ch, short.ART_STYLE["boardroom"]) + short.ART_RULES + t["prompt"] +
+                  " Composition for a YouTube thumbnail: the main subject large on the RIGHT half, the left half "
+                  "calm and darker with nothing important in it.")
+        art = gi.generate(prompt, size=settings.image_thumb_size, aspect="16:9")
+        path = out / f"thumbnail_{i}.jpg"
+        compose(art, t["text"], short.CHANNELS[ch]["accent"]).save(path, "JPEG", quality=92)
+        paths.append(path)
+    return paths
 
 
 def send(settings, path: Path, title: str, client=None) -> None:

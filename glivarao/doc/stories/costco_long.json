@@ -510,5 +510,21 @@
     "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
    }
   }
+ ],
+ "thumb_variants": [
+  {
+   "prompt": "A shopping cart full of groceries on one side of a giant balance scale and a single golden membership card on the other side, the card side much heavier; a faceless executive in a crimson tie watches.",
+   "text": [
+    "The real",
+    "product"
+   ]
+  },
+  {
+   "prompt": "A single hot dog with a glowing $1.50 price tag under a dramatic spotlight on a dark warehouse floor, a faceless executive in a crimson tie guarding it with crossed arms.",
+   "text": [
+    "Never",
+    "raised"
+   ]
+  }
  ]
 }

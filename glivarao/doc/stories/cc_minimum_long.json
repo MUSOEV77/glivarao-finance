@@ -465,5 +465,21 @@
     "line": "SUBSCRIBE FOR THE NEXT MONEY LESSON"
    }
   }
+ ],
+ "thumb_variants": [
+  {
+   "prompt": "Two roads from the same starting point: a short sunny road ending at a finish line and a very long dark road winding into the distance, a faceless figure holding a credit card at the fork.",
+   "text": [
+    "Same debt",
+    "4 vs 19 yrs"
+   ]
+  },
+  {
+   "prompt": "A faceless figure under a desk lamp holding a credit card statement, a small highlighted box on the statement glowing red, shocked eyebrows.",
+   "text": [
+    "Read this",
+    "box"
+   ]
+  }
  ]
 }

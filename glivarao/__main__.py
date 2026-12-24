@@ -290,10 +290,10 @@ def cmd_doc_thumb(args, s):
 
     for name in [n.strip() for n in args.story.split(",") if n.strip()]:
         try:
-            path = thumb.make(s, name)
+            paths = thumb.make(s, name)
         except Exception as e:
             print(f"FAILED {name}: {e}"); continue
-        if path:
+        for path in paths:
             print(f"made {path}")
             if not args.no_telegram:
                 thumb.send(s, path, short.load_story(name)["title"]); print("sent to Telegram")
