@@ -1,0 +1,53 @@
+{
+ "channel": "money",
+ "slug": "penny_doubled_short",
+ "title": "$1 Million Now or a Penny Doubled for 30 Days? #shorts",
+ "hook": [
+  "$1 million now",
+  "or 1¢ doubled?"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Math: $0.01 doubled every day; day n = $0.01 × 2^(n-1). Day 20 = $5,242.88; day 28 = $1,342,177.28; day 30 = $5,368,709.12."
+ ],
+ "scenes": [
+  {
+   "say": "A million dollars now, or a penny doubled daily for thirty days?",
+   "visual": {
+    "type": "stat",
+    "kicker": "PICK ONE",
+    "big": "$1,000,000",
+    "layout": "center",
+    "scale": 1.25
+   }
+  },
+  {
+   "say": "Most take the million. Day twenty, the penny is five thousand.",
+   "visual": {
+    "type": "art",
+    "prompt": "A smug faceless figure in casual clothes sitting on a big open briefcase full of cash, laughing at another calm faceless figure who holds up a single shiny penny that glows bright money-green."
+   }
+  },
+  {
+   "say": "Day twenty eight? One point three million.",
+   "visual": {
+    "type": "stat",
+    "kicker": "THE PENNY · DAY 28",
+    "big": "$1,342,177",
+    "layout": "center",
+    "scale": 1.2
+   }
+  },
+  {
+   "say": "Day thirty: five point three million. Which did you pick?",
+   "visual": {
+    "type": "stat",
+    "kicker": "THE PENNY · DAY 30",
+    "big": "$5,368,709",
+    "layout": "center",
+    "scale": 1.2
+   }
+  }
+ ]
+}
