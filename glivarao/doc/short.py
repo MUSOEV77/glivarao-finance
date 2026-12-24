@@ -825,6 +825,8 @@ ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another cha
                   "hard cinematic shadows. Palette: deep navy and charcoal with warm cream highlights and one strong "
                   "crimson accent. Characters are original faceless figures with smooth oval heads (no facial "
                   "features except simple expressive eyebrows), dark suits and a crimson tie; body language tells the "
+                  "emotion. EVERY figure, young or old, is faceless the same way; glasses may float on the blank face. "
+                  "
                   "emotion. Dramatic low or high camera angles, film-poster composition. "),
     "shield": ("GLIVARAO Shield house style: bold flat graphic-novel illustration, thick ink outlines, night scenes "
                "lit by glowing phone and computer screens. Palette: near-black blue with electric teal glow and one "
