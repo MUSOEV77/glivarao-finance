@@ -135,3 +135,13 @@ def test_art_scenes_use_ai_image_or_fall_back(tmp_path):
     assert sc[0].image["ai"] and sc[0].visual["type"] == "art"
     sc = mk(); short.attach_images(sc, tmp_path, False, art=None)
     assert sc[0].visual["type"] == "rule"
+
+
+def test_new_format_shorts_pass_the_viral_check():
+    import json
+    from glivarao.doc import short, viral
+    for p in sorted(short.STORIES.glob("*.json")):
+        d = json.loads(p.read_text())
+        if d.get("hook_mode") == "top":
+            score, probs = viral.check(d)
+            assert score >= 85, (p.name, probs)

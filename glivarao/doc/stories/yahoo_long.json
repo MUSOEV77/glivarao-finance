@@ -22,7 +22,7 @@
  "format": "long",
  "scenes": [
   {
-   "say": "In the year 2000, one website was the front door of the internet for millions of people. It was worth about one hundred and twenty five billion dollars.",
+   "say": "In 2000, Yahoo was worth about one hundred and twenty five billion dollars.",
    "visual": {
     "type": "stat",
     "big": "$125B",
@@ -32,7 +32,7 @@
    "chapter": "The front door"
   },
   {
-   "say": "In 2017, its core business was sold for about four and a half billion. Along the way, it had the chance to buy Google. Twice. Facebook. And it said no to Microsoft.",
+   "say": "It was the front door of the internet. But in 2017, its core business sold for about four and a half billion. Along the way, it could have bought Google. Twice. Facebook. And it said no to Microsoft. How?",
    "visual": {
     "type": "stat",
     "big": "$4.48B",

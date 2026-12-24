@@ -3,7 +3,7 @@
  "slug": "toll_text_v2_short",
  "title": "Got This Text? Don't Tap It. #shorts",
  "hook": [
-  "Got this text?",
+  "$4.15 toll text?",
   "Don't tap it."
  ],
  "hook_mode": "top",
@@ -35,10 +35,8 @@
   {
    "say": "Real toll agencies don't threaten you by text.",
    "visual": {
-    "type": "rule",
-    "kicker": "THE TELL",
-    "big": "$4.15 + A THREAT",
-    "small": "REAL AGENCIES DON'T TEXT LIKE THIS"
+    "type": "art",
+    "prompt": "A faceless figure at night glaring at a glowing phone with a threatening unpaid-toll message, while a shadowy hooded scammer reaches out of the screen toward the figure's wallet."
    }
   },
   {

@@ -263,8 +263,11 @@ def cmd_doc_short(args, s):
     if getattr(args, "restyle", False):
         from .doc.style import forget
         forget(Path(s.db_path).with_name("doc_styles.json"), names)
+    from .doc import viral
     for name in names:
         try:
+            score, probs = viral.check(short.load_story(name))
+            print(f"viral check {name}: {score}/100" + ("" if not probs else " -> " + "; ".join(probs)))
             res = short.build(s, name, dry_voice=args.dry_voice, offline=args.offline)
         except Exception as e:                               # one bad story must not stop the batch
             print(f"FAILED {name}: {e}")

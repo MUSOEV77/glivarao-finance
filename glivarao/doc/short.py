@@ -839,6 +839,9 @@ ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no l
              "or words anywhere unless the scene asks for them (then only a short plain sign). Scene: ")
 
 
+ART_CAP_LONG, ART_CAP_SHORT = 30, 4      # AI images per video (cost: ~$0.034 each at 1K)
+
+
 def art_maker(settings, long: bool, channel: str = "boardroom"):
     """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
     if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
@@ -866,6 +869,16 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
     if offline:
         return credits
     from .commons import fetch
+    if art:                                                # AI art on: photo scenes become house-style art too
+        cap = ART_CAP_LONG if len(scenes) > 20 else ART_CAP_SHORT
+        have = sum(1 for sc in scenes if sc.visual["type"] == "art")
+        for sc in scenes:
+            if have >= cap:
+                break
+            if sc.visual["type"] == "photo":
+                sc.visual = dict(sc.visual, type="art", prompt=sc.visual.get("prompt") or (
+                    "Illustrate this moment of the story; show every person only as a faceless figure: " + sc.say))
+                have += 1
     for sc in scenes:
         if sc.visual["type"] == "art":
             path = art(sc.visual["prompt"]) if art else None

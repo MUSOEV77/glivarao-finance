@@ -31,7 +31,7 @@
  "format": "long",
  "scenes": [
   {
-   "say": "In January 2019, a company that rented desks in shared offices was valued at forty seven billion dollars. Only one American startup was worth more, and that was Uber.",
+   "say": "In January 2019, a company that rented office desks was worth forty seven billion dollars.",
    "visual": {
     "type": "stat",
     "big": "$47B",
@@ -41,7 +41,7 @@
    "chapter": "The promise"
   },
   {
-   "say": "Less than five years later, the same company filed for bankruptcy. In the week it collapsed, the stock market valued it at about forty five million dollars.",
+   "say": "Only one American startup was worth more: Uber. But less than five years later, the same company filed for bankruptcy, and the market valued it at about forty five million dollars.",
    "visual": {
     "type": "stat",
     "big": "$45M",
