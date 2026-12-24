@@ -539,5 +539,12 @@
     "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
    }
   }
- ]
+ ],
+ "thumb": {
+  "prompt": "A gleaming glass skyscraper made of office desks collapsing like a house of cards, a faceless figure in a crimson tie falling from the top with money flying everywhere.",
+  "text": [
+   "$47B",
+   "to zero"
+  ]
+ }
 }

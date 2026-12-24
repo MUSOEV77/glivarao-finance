@@ -281,6 +281,21 @@ def cmd_doc_short(args, s):
             print("sent to Telegram")
 
 
+def cmd_doc_thumb(args, s):
+    """AI house-style thumbnails for long doc videos (story 'thumb' field), sent to Telegram. Uploads nothing."""
+    from .doc import short, thumb
+
+    for name in [n.strip() for n in args.story.split(",") if n.strip()]:
+        try:
+            path = thumb.make(s, name)
+        except Exception as e:
+            print(f"FAILED {name}: {e}"); continue
+        if path:
+            print(f"made {path}")
+            if not args.no_telegram:
+                thumb.send(s, path, short.load_story(name)["title"]); print("sent to Telegram")
+
+
 def cmd_voice_pick(args, s):
     """Lock a voice from the last audition (same as tapping its button in Telegram)."""
     from .studio import voice_audition
@@ -1463,6 +1478,10 @@ def main(argv=None):
     ds.add_argument("--no-telegram", action="store_true")
     ds.add_argument("--restyle", action="store_true", help="forget the stored look and pick a new one (new colours)")
     ds.set_defaults(fn=cmd_doc_short)
+    dt = sub.add_parser("doc-thumb", help="AI thumbnails for long doc videos (review only)")
+    dt.add_argument("--story", required=True, help="story names a,b")
+    dt.add_argument("--no-telegram", action="store_true")
+    dt.set_defaults(fn=cmd_doc_thumb)
     vp = sub.add_parser("voice-pick", help="lock a voice from the last audition")
     vp.add_argument("voice")
     vp.set_defaults(fn=cmd_voice_pick)

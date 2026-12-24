@@ -29,7 +29,7 @@
     "must": [
      "dallas"
     ],
-    "chip": "DALLAS, TEXAS \u00b7 2000"
+    "chip": "DALLAS, TEXAS · 2000"
    },
    "chapter": "The meeting"
   },
@@ -348,7 +348,7 @@
    "visual": {
     "type": "stat",
     "big": "$50M",
-    "small": "\u2192 ONE OF THE BIGGEST MEDIA COMPANIES",
+    "small": "→ ONE OF THE BIGGEST MEDIA COMPANIES",
     "kicker": "NETFLIX"
    }
   },
@@ -414,5 +414,12 @@
     "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
    }
   }
- ]
+ ],
+ "thumb": {
+  "prompt": "A huge glowing video-rental store at night, a faceless executive in a crimson tie laughing at a small faceless figure holding a red envelope; behind them a giant wave of streaming screens is about to crash over the store.",
+  "text": [
+   "They",
+   "laughed"
+  ]
+ }
 }

@@ -494,5 +494,12 @@
     "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
    }
   }
- ]
+ ],
+ "thumb": {
+  "prompt": "A faceless executive in a crimson tie on a throne made of old web pages, waving away three small faceless figures each offering a glowing golden box.",
+  "text": [
+   "Said no",
+   "3 times"
+  ]
+ }
 }

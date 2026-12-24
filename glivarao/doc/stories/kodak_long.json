@@ -27,7 +27,7 @@
      "Kodak Tower Rochester",
      "Kodak Park Rochester"
     ],
-    "chip": "ROCHESTER, NEW YORK \u00b7 1975",
+    "chip": "ROCHESTER, NEW YORK · 1975",
     "must": [
      "kodak"
     ]
@@ -73,7 +73,7 @@
      "Rochester New York 1880s",
      "Rochester New York historic"
     ],
-    "chip": "ROCHESTER \u00b7 1880s",
+    "chip": "ROCHESTER · 1880s",
     "must": [
      "rochester"
     ]
@@ -141,7 +141,7 @@
      "Kodak Brownie camera",
      "Brownie box camera"
     ],
-    "chip": "THE BROWNIE \u00b7 1900",
+    "chip": "THE BROWNIE · 1900",
     "must": [
      "kodak"
     ]
@@ -217,7 +217,7 @@
      "Kodak research laboratory",
      "Kodak Research Laboratories"
     ],
-    "chip": "KODAK APPARATUS DIVISION \u00b7 1974",
+    "chip": "KODAK APPARATUS DIVISION · 1974",
     "must": [
      "kodak"
     ]
@@ -243,7 +243,7 @@
    "visual": {
     "type": "stat",
     "big": "0.01 MP",
-    "small": "100 \u00d7 100 PIXELS",
+    "small": "100 × 100 PIXELS",
     "kicker": "THE FIRST DIGITAL CAMERA"
    }
   },
@@ -350,7 +350,7 @@
    "say": "If Kodak pushed digital hard, it would be competing against its own best business. Every digital photo taken was a roll of film not sold.",
    "visual": {
     "type": "stat",
-    "big": "\u22121 ROLL",
+    "big": "−1 ROLL",
     "small": "FOR EVERY DIGITAL PHOTO",
     "kicker": "THE TRAP"
    }
@@ -660,5 +660,12 @@
     "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
    }
   }
- ]
+ ],
+ "thumb": {
+  "prompt": "In a dark 1970s corporate lab, a faceless engineer proudly holds up a tiny first digital camera while a giant shadowy boardroom of faceless executives in suits frowns down at him; a mountain of film rolls behind them starts to crumble.",
+  "text": [
+   "They had it",
+   "first"
+  ]
+ }
 }
