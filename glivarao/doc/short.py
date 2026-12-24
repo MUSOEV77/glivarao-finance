@@ -820,13 +820,25 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
     return scenes
 
 
-ART_STYLE = ("Hand-drawn cartoon illustration, bold comic style: simple stick-figure people with round white heads, "
-             "dot eyes, expressive faces and black bodies; richly detailed, colorful background with thick clean "
-             "outlines and a slightly gritty texture. Not photorealistic. No real or famous people, no "
-             "celebrities, no logos, no watermarks; any text is a short plain sign. Scene: ")
+ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another channel's
+    "boardroom": ("GLIVARAO Boardroom house style: bold flat graphic-novel illustration with thick ink outlines and "
+                  "hard cinematic shadows. Palette: deep navy and charcoal with warm cream highlights and one strong "
+                  "crimson accent. Characters are original faceless figures with smooth oval heads (no facial "
+                  "features except simple expressive eyebrows), dark suits and a crimson tie; body language tells the "
+                  "emotion. Dramatic low or high camera angles, film-poster composition. "),
+    "shield": ("GLIVARAO Shield house style: bold flat graphic-novel illustration, thick ink outlines, night scenes "
+               "lit by glowing phone and computer screens. Palette: near-black blue with electric teal glow and one "
+               "warning-red accent. Characters are original faceless figures with smooth oval heads and simple "
+               "expressive eyebrows. Tense thriller composition. "),
+    "money": ("GLIVARAO Money house style: bold flat graphic-novel illustration, thick ink outlines. Palette: dark "
+              "forest green and charcoal with cream highlights and one bright money-green accent. Characters are "
+              "original faceless figures with smooth oval heads and simple expressive eyebrows. "),
+}
+ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no logos, no watermarks; any text is a "
+             "short plain sign. Scene: ")
 
 
-def art_maker(settings, long: bool):
+def art_maker(settings, long: bool, channel: str = "boardroom"):
     """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
     if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
         return None
@@ -839,7 +851,7 @@ def art_maker(settings, long: bool):
     aspect = "16:9" if long else "9:16"
 
     def make(prompt: str) -> str | None:
-        full = ART_STYLE + prompt
+        full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + ART_RULES + prompt
         try:
             gi.generate(full, size=settings.image_scene_size, aspect=aspect)
         except ImageUnavailable as exc:
@@ -1020,7 +1032,7 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     story = retention_cut(load_story(story_name))
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
-    art = None if offline else art_maker(settings, story.get("format") == "long")
+    art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"])
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
     from .style import pick
     st = pick(story["channel"], story["slug"], Path(settings.db_path).with_name("doc_styles.json"))
