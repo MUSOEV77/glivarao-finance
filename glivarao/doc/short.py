@@ -438,7 +438,7 @@ class Painter:
             else:
                 self._chip(d, v.get("kicker", ""), L["stat_kick_y"], ease(t / 0.3))
             p = ease(t / 0.9)
-            if m:
+            if m and v.get("count", True):
                 num = float(m.group(2).replace(",", "")); dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
                 shown = f"{m.group(1)}{num * p:{',' if ',' in m.group(2) else ''}.{dec}f}{m.group(3)}"
             else:
@@ -1169,6 +1169,8 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"], story["slug"],
                                     story.get("wardrobe"))
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
+    if story.get("format") != "long" and scenes:
+        scenes[0].visual = dict(scenes[0].visual, count=False)
     if art and story.get("format") != "long":
         plain = [sc.say[:30] for sc in scenes if sc.visual["type"] not in ("art", "end", "phone_lock", "phone_sms",
                                                                          "phone_call") and not sc.image]
