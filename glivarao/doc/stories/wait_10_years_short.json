@@ -35,10 +35,8 @@
   {
    "say": "Ten years of waiting cost two hundred thousand dollars.",
    "visual": {
-    "type": "rule",
-    "kicker": "THE COST OF WAITING",
-    "big": "-$199,000",
-    "small": "SAME $100 A MONTH"
+    "type": "art",
+    "prompt": "Two faceless figures on a long road shaped like a rising money chart: one started early and stands on a tall golden pile of coins at the top, the other just starting at the bottom ten years late with a small coin bag, looking up in shock."
    }
   },
   {
