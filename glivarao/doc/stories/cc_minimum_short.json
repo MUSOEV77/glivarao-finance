@@ -1,0 +1,54 @@
+{
+ "channel": "money",
+ "slug": "cc_minimum_short",
+ "title": "$5,000 Credit Card Debt, Minimum Payments = 19 Years #shorts",
+ "hook": [
+  "$5,000 card debt?",
+  "19 years to pay."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Federal Reserve G.19, 2026 Q3: average APR on credit card accounts assessed interest 22.36%",
+  "Calculation (GLIVARAO): $5,000 at 22.36%, minimum = interest + 1% of balance ($25 floor): 231 months, $8,241 interest; fixed $150/month: 53 months, $2,886 interest",
+  "Educational only, not financial advice; minimum formulas vary by issuer"
+ ],
+ "scenes": [
+  {
+   "say": "Five thousand dollars on a credit card. Minimum payments only.",
+   "visual": {
+    "type": "stat",
+    "kicker": "22.36% APR · FED AVERAGE",
+    "big": "$5,000",
+    "layout": "center",
+    "scale": 1.6
+   }
+  },
+  {
+   "say": "That's nineteen years of payments.",
+   "visual": {
+    "type": "art",
+    "big": "19 YEARS",
+    "kicker": "MINIMUM PAYMENTS",
+    "prompt": "A faceless figure chained to a giant credit card, the chain stretching back through a long tunnel of calendar pages fading into darkness."
+   }
+  },
+  {
+   "say": "And eight thousand dollars in interest. More than you borrowed.",
+   "visual": {
+    "type": "art",
+    "big": "$8,241",
+    "kicker": "INTEREST PAID",
+    "prompt": "A faceless banker in a crimson tie happily scoops a mountain of coins from a credit card shaped funnel while a tired faceless figure keeps feeding it."
+   }
+  },
+  {
+   "say": "A fixed one fifty a month? Under five years. Never pay only the minimum on...",
+   "visual": {
+    "type": "stat",
+    "kicker": "$150 FIXED · SAME CARD",
+    "big": "4.4 YEARS"
+   }
+  }
+ ]
+}

@@ -874,8 +874,8 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
 
 
 ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another channel's
-    "boardroom": ("GLIVARAO Boardroom house style: bold flat graphic-novel illustration with thick ink outlines and "
-                  "hard cinematic shadows. Palette: deep navy and charcoal with warm cream highlights and one strong "
+    "boardroom": ("GLIVARAO Boardroom house style: premium editorial documentary illustration (adult, sophisticated, "
+                  "never childish), confident ink linework, painterly texture and hard cinematic shadows. Palette: deep navy and charcoal with warm cream highlights and one strong "
                   "crimson accent. Characters are original faceless figures with smooth oval heads (no facial "
                   "features except simple expressive eyebrows), dark suits and a crimson tie; body language tells the "
                   "emotion. EVERY figure, young or old, is faceless the same way; glasses may float on the blank face. "
@@ -884,7 +884,8 @@ ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another cha
                "lit by glowing phone and computer screens. Palette: near-black blue with electric teal glow and one "
                "warning-red accent. Characters are original faceless figures with smooth oval heads and simple "
                "expressive eyebrows. Tense thriller composition. "),
-    "money": ("GLIVARAO Money house style: bold flat graphic-novel illustration, thick ink outlines. Palette: dark "
+    "money": ("GLIVARAO Money house style: premium editorial documentary illustration (adult, sophisticated, never "
+              "childish), confident ink linework, painterly texture, cinematic light. Palette: dark "
               "forest green and charcoal with cream highlights and one bright money-green accent. Characters are "
               "original faceless figures with smooth oval heads and simple expressive eyebrows. "),
 }

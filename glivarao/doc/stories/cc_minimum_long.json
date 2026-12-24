@@ -1,0 +1,469 @@
+{
+ "channel": "money",
+ "slug": "cc_minimum_long",
+ "title": "The Credit Card Minimum Payment Trap: $5,000 Takes 19 Years",
+ "format": "long",
+ "description": "A $5,000 credit card balance at the Fed's average rate takes over 19 years to pay off with minimum payments, and costs about $8,241 in interest. One habit, a fixed payment that never shrinks, clears the same debt in about 4.5 years. The math, why minimums are set so low, the CARD Act warning on your statement, and a simple 5-step plan. Educational only, not financial advice.",
+ "hashtags": [
+  "#CreditCardDebt",
+  "#PersonalFinance",
+  "#MoneyTips"
+ ],
+ "sources": [
+  "New York Fed Household Debt and Credit Report, Q3 2026 (Nov 10, 2026): credit card balances $1.29 trillion",
+  "Federal Reserve G.19: commercial bank interest rate on credit card plans, accounts assessed interest, 2026 Q3: 22.36%",
+  "Calculation (GLIVARAO): $5,000 at 22.36% APR, interest charged monthly (APR/12); minimum = monthly interest + 1% of balance, $25 floor: 231 months, $8,241 interest; balance after 12 months $4,432; first minimum $143.17 ($93.17 interest + $50)",
+  "Calculation (GLIVARAO): fixed $150/month: 53 months, $2,886 interest; $200: 34 months, $1,793; $300: 21 months, $1,043",
+  "Credit CARD Act of 2009: statements must disclose the time and total cost to pay off the balance with minimum payments",
+  "Minimum payment formulas vary by issuer; 'interest + 1% of balance' is a common method",
+  "Hardship programs and nonprofit credit counseling (NFCC, nfcc.org); FTC warns about debt relief companies charging fees before settling debts",
+  "Balance transfer fees commonly 3-5% (varies by issuer)",
+  "Calculation (GLIVARAO): $1,500 at 22.36%: minimum payments 111 months, $1,720 interest; fixed $100: 18 months, $276",
+  "Anchoring on minimum payments: Stewart (2009), Psychological Science, 'The Cost of Anchoring on Credit-Card Minimum Repayments', and later studies found minimum-payment information lowers some repayments"
+ ],
+ "thumb": {
+  "prompt": "A faceless figure chained by a long chain to a giant credit card, the chain stretching back through a tunnel of calendars that fade into darkness.",
+  "text": [
+   "$5,000 =",
+   "19 years"
+  ]
+ },
+ "scenes": [
+  {
+   "say": "Five thousand dollars on a credit card. If you pay only the minimum every month, you will be paying for more than nineteen years.",
+   "visual": {
+    "type": "stat",
+    "big": "19 YEARS",
+    "small": "$5,000 · MINIMUM PAYMENTS ONLY",
+    "kicker": "THE TRAP"
+   },
+   "chapter": "The trap"
+  },
+  {
+   "say": "And by the end, you will have paid about eight thousand two hundred dollars in interest. More than the five thousand you actually borrowed. So why does almost nobody notice?",
+   "visual": {
+    "type": "stat",
+    "big": "$8,241",
+    "small": "TOTAL INTEREST PAID",
+    "kicker": "ON A $5,000 BALANCE"
+   }
+  },
+  {
+   "say": "But here is the strange part. If you change just one small habit, the same debt is gone in about four and a half years. Same card. Same interest rate. Almost the same payment.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure stands at a fork in a dark road: one path winds endlessly into fog marked with years, the other is short and leads to bright daylight.",
+    "kicker": "SAME DEBT, TWO ENDINGS"
+   }
+  },
+  {
+   "say": "By the end of this video, you will know exactly what that habit is, and why the minimum payment is designed to keep you paying.",
+   "visual": {
+    "type": "rule",
+    "big": "THE HABIT",
+    "small": "COMING UP",
+    "kicker": "STAY TO THE END"
+   }
+  },
+  {
+   "say": "First, you are not alone. Americans owed about one point two nine trillion dollars on credit cards in the third quarter of 2026, according to the New York Fed. A record high.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.29T",
+    "small": "U.S. CREDIT CARD BALANCES, Q3 2026",
+    "kicker": "NEW YORK FED"
+   },
+   "chapter": "The size of the problem"
+  },
+  {
+   "say": "And that debt is expensive. The Federal Reserve reports that the average rate on credit card accounts that pay interest was about twenty two percent in 2026.",
+   "visual": {
+    "type": "stat",
+    "big": "22.36%",
+    "small": "AVG. APR, ACCOUNTS PAYING INTEREST",
+    "kicker": "FEDERAL RESERVE, Q3 2026"
+   }
+  },
+  {
+   "say": "Twenty two percent a year. For comparison, many savings accounts pay a small fraction of that. The bank borrows cheap, and lends to you expensive.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless banker in a crimson tie pours a thin trickle of coins into a savings jar on one side, while a thick river of coins flows from a credit card into his vault on the other."
+   }
+  },
+  {
+   "say": "So let us use a real example. A five thousand dollar balance, at twenty two point three six percent, the Fed's latest average.",
+   "visual": {
+    "type": "stat",
+    "big": "$5,000",
+    "small": "BALANCE AT 22.36% APR",
+    "kicker": "OUR EXAMPLE"
+   }
+  },
+  {
+   "say": "Every month, your card statement shows a minimum payment. Many issuers calculate it with a common formula: the interest for the month, plus one percent of your balance.",
+   "visual": {
+    "type": "rule",
+    "big": "THE FORMULA",
+    "small": "INTEREST + 1% OF BALANCE",
+    "kicker": "A COMMON METHOD"
+   },
+   "chapter": "How the minimum works"
+  },
+  {
+   "say": "In month one, your interest is about ninety three dollars. One percent of the balance is fifty. So your minimum is about one hundred forty three dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$143",
+    "small": "FIRST MINIMUM PAYMENT",
+    "kicker": "$93 INTEREST + $50"
+   }
+  },
+  {
+   "say": "Look at that split. Of your one hundred forty three dollars, ninety three go to the bank as interest. Only fifty actually reduce what you owe.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure hands over a stack of cash; a large hand in a crimson-cuffed suit takes most of it, and only a thin slice falls onto a small pile labelled debt.",
+    "big": "$93 → BANK",
+    "kicker": "MONTH 1"
+   }
+  },
+  {
+   "say": "Now here is the trap. As your balance falls, your minimum payment falls with it. It feels like progress. Your bill gets smaller every month.",
+   "visual": {
+    "type": "rule",
+    "big": "THE TRICK",
+    "small": "THE MINIMUM SHRINKS",
+    "kicker": "AND SO DOES YOUR PROGRESS"
+   }
+  },
+  {
+   "say": "But because the payment shrinks, you never get ahead. After a full year of minimum payments, you have paid about sixteen hundred dollars, and you still owe about four thousand four hundred.",
+   "visual": {
+    "type": "stat",
+    "big": "$4,432",
+    "small": "STILL OWED AFTER 12 MONTHS",
+    "kicker": "OF MINIMUM PAYMENTS"
+   }
+  },
+  {
+   "say": "Keep going like that, and it takes two hundred thirty one months to reach zero. That is nineteen years and three months.",
+   "visual": {
+    "type": "stat",
+    "big": "231",
+    "small": "MONTHS TO PAY OFF",
+    "kicker": "≈ 19 YEARS"
+   }
+  },
+  {
+   "say": "Total interest: about eight thousand two hundred forty one dollars. You borrowed five thousand, and paid back more than thirteen thousand.",
+   "visual": {
+    "type": "stat",
+    "big": "$13,241",
+    "small": "TOTAL PAID FOR $5,000",
+    "kicker": "19 YEARS"
+   }
+  },
+  {
+   "say": "Think about what nineteen years means. A child born the month you bought those things could finish high school before the debt is gone.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless parent pays a card bill at a kitchen table while, across a timeline on the wall, a child grows from a baby into a teenager in a graduation gown."
+   }
+  },
+  {
+   "say": "Let us make it even more real with one single purchase. A fifteen hundred dollar TV, put on a card for the holidays, at the same twenty two percent.",
+   "visual": {
+    "type": "stat",
+    "big": "$1,500",
+    "small": "ONE TV, ON A CARD",
+    "kicker": "HOLIDAY EXAMPLE"
+   },
+   "chapter": "One purchase"
+  },
+  {
+   "say": "Paid at the minimum, that TV takes one hundred eleven months to pay off. More than nine years.",
+   "visual": {
+    "type": "stat",
+    "big": "111 MONTHS",
+    "small": "TO PAY OFF ONE TV",
+    "kicker": "≈ 9 YEARS"
+   }
+  },
+  {
+   "say": "You pay about seventeen hundred twenty dollars in interest. The TV ends up costing more than three thousand two hundred dollars, and it is probably in the trash before the last payment.",
+   "visual": {
+    "type": "stat",
+    "big": "$3,220",
+    "small": "REAL PRICE OF A $1,500 TV",
+    "kicker": "AT THE MINIMUM"
+   }
+  },
+  {
+   "say": "Pay a fixed one hundred dollars a month instead, and it is gone in eighteen months, with about two hundred seventy six dollars in interest.",
+   "visual": {
+    "type": "stat",
+    "big": "18 MONTHS",
+    "small": "AT $100 FIXED",
+    "kicker": "≈ $276 INTEREST"
+   }
+  },
+  {
+   "say": "Same TV. Same store. Same card. One costs about two hundred seventy six dollars extra. The other costs about seventeen hundred.",
+   "visual": {
+    "type": "art",
+    "prompt": "Two identical living rooms side by side: in one a faceless figure relaxes in front of a TV, in the other an identical figure watches the same TV while chained to a stack of monthly bills."
+   }
+  },
+  {
+   "say": "So why do so many smart people fall into this? Because the minimum payment is built to feel comfortable.",
+   "visual": {
+    "type": "rule",
+    "big": "WHY WE FALL FOR IT",
+    "small": "IT FEELS AFFORDABLE",
+    "kicker": "PSYCHOLOGY"
+   },
+   "chapter": "Why it feels fine"
+  },
+  {
+   "say": "Researchers have found that when a statement shows a small minimum, many people anchor on it, and pay less than they otherwise would. The low number quietly becomes the target.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure stares at a giant glowing anchor labelled MINIMUM that is dragging their payment amount down to the sea floor."
+   }
+  },
+  {
+   "say": "And the pain is spread out. Nineteen years of small payments never feels as bad as one big number, even when the big number is much cheaper in the end.",
+   "visual": {
+    "type": "rule",
+    "big": "SMALL PAIN",
+    "small": "FOR A VERY LONG TIME",
+    "kicker": "THE COST YOU DON'T FEEL"
+   }
+  },
+  {
+   "say": "Now, the habit. Instead of paying the minimum, which shrinks, you pick one fixed payment and never let it go down.",
+   "visual": {
+    "type": "rule",
+    "big": "THE HABIT",
+    "small": "A FIXED PAYMENT",
+    "kicker": "THAT NEVER SHRINKS"
+   },
+   "chapter": "The habit"
+  },
+  {
+   "say": "Take that first minimum, about one hundred forty three dollars, and round it up to one hundred fifty. Then pay one hundred fifty every single month.",
+   "visual": {
+    "type": "stat",
+    "big": "$150",
+    "small": "FIXED, EVERY MONTH",
+    "kicker": "INSTEAD OF THE MINIMUM"
+   }
+  },
+  {
+   "say": "Same card. Same rate. Your first payment is only seven dollars more than the minimum.",
+   "visual": {
+    "type": "rule",
+    "big": "+$7",
+    "small": "IN MONTH ONE",
+    "kicker": "THAT'S ALL"
+   }
+  },
+  {
+   "say": "With a fixed one hundred fifty, the debt is gone in fifty three months. About four and a half years, instead of more than nineteen.",
+   "visual": {
+    "type": "stat",
+    "big": "53 MONTHS",
+    "small": "PAYOFF AT $150 FIXED",
+    "kicker": "VS. 231"
+   }
+  },
+  {
+   "say": "And the interest drops from about eight thousand two hundred to about two thousand nine hundred. You keep roughly five thousand three hundred dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "$5,355",
+    "small": "INTEREST YOU KEEP",
+    "kicker": "$8,241 → $2,886"
+   }
+  },
+  {
+   "say": "Why does such a small change matter so much? Because every month the minimum would have shrunk, your fixed payment keeps hitting the debt at full strength.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure swings a heavy hammer with steady force at a wall of debt bricks, while a ghostly second figure beside him taps the same wall with a shrinking toy hammer."
+   }
+  },
+  {
+   "say": "Push a little harder, and it gets even better. At a fixed two hundred a month, you are done in thirty four months, with about eighteen hundred in interest.",
+   "visual": {
+    "type": "stat",
+    "big": "34 MONTHS",
+    "small": "PAYOFF AT $200 FIXED",
+    "kicker": "≈ $1,793 INTEREST"
+   }
+  },
+  {
+   "say": "At three hundred a month, twenty one months, and about one thousand forty dollars in interest.",
+   "visual": {
+    "type": "stat",
+    "big": "21 MONTHS",
+    "small": "PAYOFF AT $300 FIXED",
+    "kicker": "≈ $1,043 INTEREST"
+   }
+  },
+  {
+   "say": "So why do banks set minimums so low? A low minimum keeps your account current and keeps you paying interest for a very long time. For a lender, that is a profitable customer.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless banker in a crimson tie gently waters a small money tree with a watering can shaped like a credit card, the tree growing coins slowly and endlessly."
+   },
+   "chapter": "Why it is designed this way"
+  },
+  {
+   "say": "The law actually requires a warning. Since the Credit CARD Act of 2009, your statement must show how long it will take to pay off your balance with only minimum payments, and how much you will pay in total.",
+   "visual": {
+    "type": "rule",
+    "big": "CARD ACT 2009",
+    "small": "THE WARNING IS ON YOUR STATEMENT",
+    "kicker": "LOOK FOR IT"
+   }
+  },
+  {
+   "say": "Most people never read that box. Find your last statement after this video. Look for the minimum payment warning. The number might shock you.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure holds a credit card statement under a desk lamp, eyebrows raised in shock at a small highlighted box."
+   }
+  },
+  {
+   "say": "So here is the simple plan. Step one: write down every card, its balance, and its interest rate.",
+   "visual": {
+    "type": "rule",
+    "big": "STEP 1",
+    "small": "LIST EVERY CARD",
+    "kicker": "BALANCE + RATE"
+   },
+   "chapter": "Your plan"
+  },
+  {
+   "say": "Step two: pick a fixed monthly amount you can actually afford for all your cards together, and set it up as an automatic payment.",
+   "visual": {
+    "type": "rule",
+    "big": "STEP 2",
+    "small": "ONE FIXED AMOUNT",
+    "kicker": "ON AUTOPAY"
+   }
+  },
+  {
+   "say": "Step three: pay the minimum on every card except one, and send everything extra to the card with the highest interest rate. This is often called the avalanche method, and it usually saves the most interest.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure on a snowy mountain pushes a growing snowball of coins down a slope, crushing the tallest red credit card first.",
+    "big": "AVALANCHE",
+    "kicker": "STEP 3"
+   }
+  },
+  {
+   "say": "When that card hits zero, keep the same total payment and move to the next one. Your fixed amount never shrinks. That is the whole secret.",
+   "visual": {
+    "type": "rule",
+    "big": "STEP 4",
+    "small": "ROLL IT OVER",
+    "kicker": "NEVER LET THE PAYMENT SHRINK"
+   }
+  },
+  {
+   "say": "And step five: stop adding new debt to the card you are paying off. Otherwise, you are filling the bucket while you empty it.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure bails water out of a leaking boat with a bucket while someone keeps pouring more water in from a credit card shaped hose."
+   }
+  },
+  {
+   "say": "Some people also use a zero percent balance transfer card. It can help, but watch for a transfer fee, often a few percent, and for the date the low rate ends.",
+   "visual": {
+    "type": "rule",
+    "big": "BALANCE TRANSFER",
+    "small": "CHECK THE FEE + END DATE",
+    "kicker": "USE WITH CARE"
+   }
+  },
+  {
+   "say": "And if even a fixed payment feels impossible right now, do not hide from it. Call your card issuer and ask about a hardship program. Many issuers offer lower rates or payment plans for a while.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure on the phone at a kitchen table at night, a calm faceless bank agent on a glowing screen offering a smaller, gentler payment plan."
+   }
+  },
+  {
+   "say": "You can also talk to a nonprofit credit counseling agency. In the U.S., the National Foundation for Credit Counseling can point you to one. Be careful with anyone who promises to make your debt disappear for a big upfront fee.",
+   "visual": {
+    "type": "rule",
+    "big": "GET HELP",
+    "small": "NONPROFIT COUNSELING",
+    "kicker": "AVOID UPFRONT-FEE PROMISES"
+   }
+  },
+  {
+   "say": "The goal is the same in every case: a payment that is steady, realistic, and never quietly shrinking.",
+   "visual": {
+    "type": "rule",
+    "big": "THE GOAL",
+    "small": "STEADY + REALISTIC",
+    "kicker": "NEVER SHRINKING"
+   }
+  },
+  {
+   "say": "Let us put it all together. The minimum payment is not a plan. It is the smallest amount the bank will accept to keep the interest flowing.",
+   "visual": {
+    "type": "rule",
+    "big": "THE MINIMUM",
+    "small": "IS NOT A PLAN",
+    "kicker": "REMEMBER THIS"
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "Five thousand dollars, paid at the minimum, costs you nineteen years and more than eight thousand dollars in interest. Paid at a fixed one fifty, it costs four and a half years.",
+   "visual": {
+    "type": "stat",
+    "big": "19 YRS → 4.5 YRS",
+    "small": "SAME $5,000 · SAME RATE",
+    "kicker": "ONE HABIT"
+   }
+  },
+  {
+   "say": "The difference is not income, luck, or a better card. It is one decision: a payment that never shrinks.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure confidently steps out of a dark tunnel into bright morning light, a cut credit card in one hand."
+   }
+  },
+  {
+   "say": "This video is for education only, not financial advice. Your card's exact formula and rate may be different, so check your own statement.",
+   "visual": {
+    "type": "rule",
+    "big": "EDUCATION ONLY",
+    "small": "NOT FINANCIAL ADVICE",
+    "kicker": "CHECK YOUR STATEMENT"
+   }
+  },
+  {
+   "say": "Now tell me in the comments: what does your statement say it would take to pay off your balance with minimum payments?",
+   "visual": {
+    "type": "rule",
+    "big": "YOUR TURN",
+    "small": "WHAT DOES YOUR STATEMENT SAY?",
+    "kicker": "COMMENTS"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Money for one clear money lesson, explained with real numbers.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT MONEY LESSON"
+   }
+  }
+ ]
+}

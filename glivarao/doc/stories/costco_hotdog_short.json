@@ -3,14 +3,14 @@
  "slug": "costco_hotdog_short",
  "title": "Costco's $1.50 Hot Dog Hasn't Changed Since 1985 #shorts",
  "hook": [
-  "Same price",
-  "since 1985"
+  "$1.50 since 1985?",
+  "Here's why."
  ],
  "hook_mode": "top",
  "loop": true,
  "sources": [
-  "Costco has sold its hot dog and soda combo for $1.50 since 1985 (Costco statements; widely reported, incl. CNBC)",
-  "Co-founder Jim Sinegal reportedly refused to let the price rise; Costco reaffirmed the price in 2024"
+  "Costco FY2025 earnings call (Sept 2025): more than 345 million hot dog combos sold in fiscal 2025; 40th anniversary of the $1.50 hot dog and soda combo",
+  "Costco FY2026: about $5.9 billion in membership fees (10-Q + Q4 release); the combo is widely described as a loss leader that brings members in"
  ],
  "scenes": [
   {
@@ -24,17 +24,21 @@
    }
   },
   {
-   "say": "Everything else got more expensive. This didn't.",
+   "say": "In one year, Costco sold three hundred forty five million of them.",
    "visual": {
     "type": "art",
-    "prompt": "A busy warehouse-store food court, faceless figures happily eating hot dogs, a big price board reading $1.50, while in the background a calendar flips from 1985 to today and prices on other signs climb higher."
+    "big": "345M",
+    "kicker": "COMBOS SOLD · FY2025",
+    "prompt": "A huge warehouse-store food court with endless lines of faceless shoppers holding hot dogs, a glowing $1.50 sign above the counter, cinematic overhead angle."
    }
   },
   {
-   "say": "Because it's not there to make money. It's there to bring you inside.",
+   "say": "It's not there to make money. It's there to get you inside.",
    "visual": {
     "type": "art",
-    "prompt": "A faceless figure walks out of a giant warehouse store pushing an overflowing shopping cart, holding a tiny hot dog in one hand and an extremely long receipt trailing on the floor, looking shocked."
+    "big": "BAIT",
+    "small": "$1.50 IN. $200 OUT.",
+    "prompt": "A faceless shopper walks out of a giant warehouse at sunset holding a tiny hot dog and pushing an overflowing cart, a very long receipt trailing behind."
    }
   },
   {

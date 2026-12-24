@@ -1,0 +1,514 @@
+{
+ "channel": "boardroom",
+ "slug": "costco_long",
+ "title": "How Costco Really Makes Money (It's Not the Groceries)",
+ "format": "long",
+ "description": "Costco sold $297 billion of goods in fiscal 2026 but keeps less than two cents per dollar from selling them. About half of its operating profit comes from something else: about $5.9 billion in membership fees from 84 million members who renew at over 90%. The markup rule, the $1.50 hot dog, the treasure hunt, the 2024 fee increase, the one weak spot, and the lesson for every business.",
+ "hashtags": [
+  "#Costco",
+  "#BusinessHistory",
+  "#HowCompaniesMakeMoney"
+ ],
+ "sources": [
+  "Costco FY2026 results (Sept 24, 2026): net sales $297.2B, net income $9.226B, operating income $11.685B",
+  "Costco 10-Q FY2026 Q3: membership fees $4,057M for 36 weeks; renewal 92.2% US/Canada, 89.7% worldwide; online-sold memberships renew at a slightly lower rate",
+  "Costco FY2026 Q4: membership fees $1,849M (+7.3%); paid members 84.1M; Executive members 42.3M; renewal 92.3% US/Canada, 89.8% worldwide; 939 warehouses (Zacks / Costco release)",
+  "Costco 10-K FY2026: U.S. annual membership fee $65; U.S. Executive membership $130 (since Sept 2024, widely reported); break-even: $65 / 2% = $3,250 of qualifying spend",
+  "Costco 10-K FY2026: paid members 76.2M (2024), 81.0M (2025), 84.1M (2026); Executive reward generally 2% on qualified purchases, subject to an annual maximum",
+  "Price Club founded by Sol Price in San Diego in 1976; first Costco opened in Seattle in 1983 by Jim Sinegal and Jeffrey Brotman; merged with Price Club in 1993 (company history, widely documented)",
+  "Zacks (Sept 2026): Executive members account for 75.6% of sales; Costco recognizes fees over each member's annual term",
+  "Costco FY2025 earnings call: more than 345 million hot dog combos sold; 40th anniversary of the $1.50 combo; 30th year of Kirkland Signature",
+  "Costco raised U.S./Canada fees in September 2024 ($60 to $65), first increase in about seven years (widely reported)",
+  "Markup cap of about 14-15% and the Sinegal hot dog anecdote: widely reported, not official Costco disclosures",
+  "Retail profit per dollar: (operating income $11.685B - membership fees ~$5.9B) / net sales $297.2B = about 1.9%"
+ ],
+ "thumb": {
+  "prompt": "A giant glowing golden membership card towering over a warehouse store like a monument, a small faceless executive in a crimson tie looking up at it in awe; tiny $1.50 hot dog stand at its base.",
+  "text": [
+   "It's not",
+   "the food"
+  ]
+ },
+ "scenes": [
+  {
+   "say": "Costco sold two hundred ninety seven billion dollars of stuff last year. On almost all of it, it barely made a profit.",
+   "visual": {
+    "type": "stat",
+    "big": "$297.2B",
+    "small": "NET SALES, FISCAL 2026",
+    "kicker": "COSTCO"
+   },
+   "chapter": "The paradox"
+  },
+  {
+   "say": "Out of every dollar you spend there, Costco keeps less than two cents from selling the products. That is on purpose.",
+   "visual": {
+    "type": "stat",
+    "big": "<2¢",
+    "small": "RETAIL PROFIT PER $1 OF SALES",
+    "kicker": "THE MARGIN"
+   }
+  },
+  {
+   "say": "So how does a company that refuses to make money on what it sells earn more than nine billion dollars a year? The answer is hiding in your wallet.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless shopper in a giant warehouse store pulls a membership card from a wallet; the card glows like gold while towering shelves of bulk goods disappear into the shadows above.",
+    "big": "$9.2B",
+    "kicker": "NET INCOME, FY2026"
+   }
+  },
+  {
+   "say": "And once you see it, you will never look at a Costco card the same way again.",
+   "visual": {
+    "type": "rule",
+    "big": "THE CARD",
+    "small": "THE REAL PRODUCT",
+    "kicker": "COSTCO"
+   }
+  },
+  {
+   "say": "To understand why Costco works this way, you have to go back to San Diego in 1976, and a man named Sol Price.",
+   "visual": {
+    "type": "art",
+    "prompt": "A 1970s San Diego street at dusk, a plain aircraft-hangar style building with a simple sign, a faceless older businessman in a suit standing proudly at the entrance.",
+    "kicker": "SAN DIEGO · 1976"
+   },
+   "chapter": "The origin"
+  },
+  {
+   "say": "Sol Price opened Price Club, one of the first membership warehouse stores. Small businesses paid a fee to get in and bought in bulk at very low prices.",
+   "visual": {
+    "type": "art",
+    "prompt": "Inside an early 1970s warehouse club, faceless small-business owners in work clothes load crates onto flatbed carts under bare industrial lights."
+   }
+  },
+  {
+   "say": "One of the people who learned from him was Jim Sinegal. In 1983, Sinegal and Jeffrey Brotman opened the first Costco warehouse in Seattle.",
+   "visual": {
+    "type": "stat",
+    "big": "1983",
+    "small": "FIRST COSTCO WAREHOUSE, SEATTLE",
+    "kicker": "THE START"
+   }
+  },
+  {
+   "say": "Ten years later, Costco and Price Club merged. The idea Sol Price started, charge a fee and keep prices low, became the heart of the company.",
+   "visual": {
+    "type": "rule",
+    "big": "1993",
+    "small": "COSTCO + PRICE CLUB",
+    "kicker": "THE MERGER"
+   }
+  },
+  {
+   "say": "But the real genius was not the fee itself. It was what the fee allowed Costco to do with everything else.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive in a crimson tie holds a small membership card up to the light; behind him, an entire warehouse reflects in the card like a map."
+   }
+  },
+  {
+   "say": "Here is the number that explains everything. In fiscal 2026, Costco collected about five point nine billion dollars in membership fees.",
+   "visual": {
+    "type": "stat",
+    "big": "$5.9B",
+    "small": "MEMBERSHIP FEES, FISCAL 2026",
+    "kicker": "THE KEY NUMBER"
+   },
+   "chapter": "The membership machine"
+  },
+  {
+   "say": "Costco's entire operating income that year was about eleven point seven billion. So roughly half of all its operating profit came from fees, not from groceries, TVs, or tires.",
+   "visual": {
+    "type": "stat",
+    "big": "~50%",
+    "small": "OF OPERATING INCOME = FEES",
+    "kicker": "THE SPLIT"
+   }
+  },
+  {
+   "say": "Think about what that means. Costco is not really a store that charges a fee. It is a membership business that happens to run giant stores.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive in a crimson tie stands before two glowing doors labelled STORE and CLUB; he walks confidently through the CLUB door."
+   }
+  },
+  {
+   "say": "A basic membership in the U.S. costs sixty five dollars a year. And at the end of fiscal 2026, Costco had eighty four point one million paid members.",
+   "visual": {
+    "type": "stat",
+    "big": "84.1M",
+    "small": "PAID MEMBERS",
+    "kicker": "$65 A YEAR IN THE U.S."
+   }
+  },
+  {
+   "say": "Here is the part competitors fear most. In the U.S. and Canada, about ninety two percent of members renew every year.",
+   "visual": {
+    "type": "stat",
+    "big": "92.3%",
+    "small": "RENEWAL RATE, U.S. & CANADA",
+    "kicker": "LOYALTY"
+   }
+  },
+  {
+   "say": "And Costco has a second level. The Executive membership costs more, and in return it pays members a reward, generally two percent on qualifying purchases, up to a yearly maximum.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless shopper holds two membership cards side by side, one silver and one gold, weighing them like a scale with coins dropping from the gold one."
+   }
+  },
+  {
+   "say": "By the end of fiscal 2026, forty two point three million members had upgraded. Executive members now account for about three quarters of Costco's sales.",
+   "visual": {
+    "type": "stat",
+    "big": "42.3M",
+    "small": "EXECUTIVE MEMBERS, FY2026",
+    "kicker": "≈ 75% OF SALES"
+   }
+  },
+  {
+   "say": "Notice the trick. The more you spend, the more the reward pays back, and the harder it feels to ever cancel the card.",
+   "visual": {
+    "type": "rule",
+    "big": "THE TRAP",
+    "small": "SPEND MORE, EARN MORE",
+    "kicker": "AND STAY"
+   }
+  },
+  {
+   "say": "And there is one more detail. Costco counts membership fees as income gradually, over each member's year. That makes this income smooth, steady, and easy to plan around.",
+   "visual": {
+    "type": "art",
+    "prompt": "A long calendar on a warehouse wall with a golden coin dropping into a jar under each month, a faceless accountant in a crimson tie nodding calmly."
+   }
+  },
+  {
+   "say": "Most companies would kill for customers who prepay, every year, before buying anything. Costco has tens of millions of them.",
+   "visual": {
+    "type": "art",
+    "prompt": "Long rows of faceless figures queue at a warehouse entrance at dawn, each holding up a membership card, the doors glowing with warm light."
+   }
+  },
+  {
+   "say": "But why do people keep paying? Because the prices inside are hard to beat, and Costco works hard to keep it that way.",
+   "visual": {
+    "type": "rule",
+    "big": "WHY PAY?",
+    "small": "BECAUSE OF THE PRICES",
+    "kicker": "THE DEAL"
+   },
+   "chapter": "The markup rule"
+  },
+  {
+   "say": "Costco has long been reported to cap its markups at around fourteen to fifteen percent. A typical supermarket often marks items up much more.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless buyer in a crimson tie measures a price tag with a ruler that stops at 15%, while a towering supermarket price tag behind him keeps stretching upward."
+   }
+  },
+  {
+   "say": "Costco also keeps its warehouses simple. Concrete floors. Steel racks. Products stacked on pallets, straight from the truck.",
+   "visual": {
+    "type": "art",
+    "prompt": "A vast, bare warehouse with concrete floors and steel racks, forklifts lifting pallets of goods, faceless workers moving quickly under bright industrial light."
+   }
+  },
+  {
+   "say": "And it sells far fewer products than a normal supermarket, often around four thousand items. Fewer items means bigger orders, and bigger orders mean better prices from suppliers.",
+   "visual": {
+    "type": "stat",
+    "big": "~4,000",
+    "small": "ITEMS IN A TYPICAL WAREHOUSE",
+    "kicker": "LESS CHOICE, LOWER COST"
+   }
+  },
+  {
+   "say": "Then there is Kirkland Signature, Costco's own brand. It turned thirty in 2025, and it lets Costco control both the quality and the price.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure stacks plain silver-labelled boxes into a towering pyramid inside a warehouse, beside a smaller pile of colourful name-brand boxes."
+   }
+  },
+  {
+   "say": "Every one of these choices pushes prices down. And low prices are exactly what makes the sixty five dollar card feel cheap.",
+   "visual": {
+    "type": "rule",
+    "big": "THE LOOP",
+    "small": "LOW PRICES → MORE MEMBERS",
+    "kicker": "THE FLYWHEEL"
+   }
+  },
+  {
+   "say": "Nothing shows this strategy better than one item that has not changed price in forty years.",
+   "visual": {
+    "type": "rule",
+    "big": "40 YEARS",
+    "small": "ONE PRICE",
+    "kicker": "THE SYMBOL"
+   },
+   "chapter": "The hot dog"
+  },
+  {
+   "say": "The hot dog and soda combo. One dollar fifty. The same price since 1985.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.50",
+    "small": "HOT DOG + SODA, SINCE 1985",
+    "kicker": "COSTCO"
+   }
+  },
+  {
+   "say": "In fiscal 2025 alone, Costco sold more than three hundred forty five million of them.",
+   "visual": {
+    "type": "stat",
+    "big": "345M+",
+    "small": "HOT DOG COMBOS SOLD, FY2025",
+    "kicker": "SCALE"
+   }
+  },
+  {
+   "say": "Costco's co-founder Jim Sinegal reportedly told a later CEO that if he ever raised the hot dog price, there would be serious trouble. The price stayed.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless older executive in glasses points sternly at a glowing $1.50 sign above a food court counter, while a younger faceless executive raises his hands in surrender."
+   }
+  },
+  {
+   "say": "Is the hot dog profitable on its own? Costco does not say. But that is not the point. The point is the message it sends.",
+   "visual": {
+    "type": "rule",
+    "big": "THE MESSAGE",
+    "small": "WE WILL NOT RAISE THIS",
+    "kicker": "TRUST"
+   }
+  },
+  {
+   "say": "You walk out of the warehouse with a cart full of things you did not plan to buy, and a dollar fifty hot dog that makes the whole trip feel like a good deal.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless shopper pushes an overflowing cart out of a warehouse at sunset, a small hot dog in one hand and a very long receipt trailing behind him."
+   }
+  },
+  {
+   "say": "That cart is the other secret. Costco's product mix keeps changing, and many items show up for a short time and then disappear.",
+   "visual": {
+    "type": "rule",
+    "big": "THE HUNT",
+    "small": "HERE TODAY, GONE NEXT WEEK",
+    "kicker": "PSYCHOLOGY"
+   },
+   "chapter": "The treasure hunt"
+  },
+  {
+   "say": "It creates urgency. If you see something you like, you buy it now, because it might not be there next time.",
+   "visual": {
+    "type": "art",
+    "prompt": "Faceless shoppers rush toward a single glowing pallet in the middle of a warehouse aisle, reaching for the last boxes like treasure hunters."
+   }
+  },
+  {
+   "say": "And because you already paid for the membership, you want to use it. Every trip feels like getting your money's worth.",
+   "visual": {
+    "type": "rule",
+    "big": "SUNK COST",
+    "small": "\"I ALREADY PAID\"",
+    "kicker": "THE PULL"
+   }
+  },
+  {
+   "say": "Does the model work? Look at the numbers. Net sales grew about ten percent in fiscal 2026, to two hundred ninety seven point two billion dollars.",
+   "visual": {
+    "type": "stat",
+    "big": "+10.1%",
+    "small": "NET SALES GROWTH, FY2026",
+    "kicker": "GROWTH"
+   },
+   "chapter": "The proof"
+  },
+  {
+   "say": "Net income rose to nine point two billion. And Costco ended the year with nine hundred thirty nine warehouses around the world.",
+   "visual": {
+    "type": "stat",
+    "big": "939",
+    "small": "WAREHOUSES WORLDWIDE",
+    "kicker": "FISCAL 2026"
+   }
+  },
+  {
+   "say": "Membership kept climbing too. Seventy six point two million paid members in 2024. Eighty one million in 2025. Eighty four point one million in 2026.",
+   "visual": {
+    "type": "stat",
+    "big": "84.1M",
+    "small": "PAID MEMBERS (76.2M → 81M → 84.1M)",
+    "kicker": "2024 → 2026"
+   }
+  },
+  {
+   "say": "Even its biggest price move worked. In September 2024, Costco raised the U.S. fee from sixty to sixty five dollars, its first increase in seven years.",
+   "visual": {
+    "type": "stat",
+    "big": "$60 → $65",
+    "small": "U.S. MEMBERSHIP FEE, SEPT 2024",
+    "kicker": "THE TEST"
+   }
+  },
+  {
+   "say": "Members grumbled. Then most of them renewed anyway. That is pricing power most retailers can only dream about.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless shopper frowns at a $65 sign, shrugs, and walks back into the bright warehouse while a long line follows him."
+   }
+  },
+  {
+   "say": "Here is a simple way to picture it. Imagine Costco's profit as a pie. The fees, which cost Costco very little to collect, are roughly half of the operating profit.",
+   "visual": {
+    "type": "rule",
+    "big": "THE PIE",
+    "small": "HALF = FEES",
+    "kicker": "OPERATING PROFIT"
+   }
+  },
+  {
+   "say": "The stores do not need to squeeze you. They only need to keep you coming back.",
+   "visual": {
+    "type": "art",
+    "prompt": "A giant golden membership card stands like a monument in the center of a warehouse while tiny faceless shoppers walk around it."
+   }
+  },
+  {
+   "say": "So is there a weak spot? Yes. The whole machine depends on one thing: members believing the card is worth it.",
+   "visual": {
+    "type": "rule",
+    "big": "THE WEAK SPOT",
+    "small": "TRUST",
+    "kicker": "EVERY MODEL HAS ONE"
+   },
+   "chapter": "The risk"
+  },
+  {
+   "say": "Costco itself has noted that memberships sold online, including through digital promotions, renew at a slightly lower rate on average.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure signs up for a membership on a glowing phone, then later hesitates over a renew button, thumb hovering."
+   }
+  },
+  {
+   "say": "And growth in fee income slowed in the last quarter of fiscal 2026, once the 2024 price increase was fully in the numbers.",
+   "visual": {
+    "type": "rule",
+    "big": "SLOWER FEES",
+    "small": "+7.3% IN Q4 FY2026",
+    "kicker": "WATCH THIS"
+   }
+  },
+  {
+   "say": "If Costco ever started acting like a normal store, raising markups or cutting corners, the trust could crack, and the fees with it.",
+   "visual": {
+    "type": "art",
+    "prompt": "A golden membership card with a thin crack running across it, light leaking through the crack in a dark warehouse."
+   }
+  },
+  {
+   "say": "Before we finish, let us turn this around. What does this mean for you, the person holding the card?",
+   "visual": {
+    "type": "rule",
+    "big": "YOUR CARD",
+    "small": "DOES IT PAY?",
+    "kicker": "THE MATH"
+   },
+   "chapter": "What it means for you"
+  },
+  {
+   "say": "Start with the Executive upgrade. In the U.S. it costs one hundred thirty dollars a year, sixty five more than basic.",
+   "visual": {
+    "type": "stat",
+    "big": "$130",
+    "small": "U.S. EXECUTIVE MEMBERSHIP",
+    "kicker": "+$65 VS. BASIC"
+   }
+  },
+  {
+   "say": "If the reward is two percent, you need to spend about three thousand two hundred fifty dollars a year at Costco just to earn back the extra sixty five.",
+   "visual": {
+    "type": "stat",
+    "big": "$3,250",
+    "small": "YEARLY SPEND TO BREAK EVEN",
+    "kicker": "AT 2% REWARD"
+   }
+  },
+  {
+   "say": "Spend more than that, and the upgrade pays you. Spend less, and you are paying Costco for a reward you never fully collect.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless shopper at a kitchen table with a calculator and a stack of receipts, a small golden card on one side of a balance scale and coins on the other."
+   }
+  },
+  {
+   "say": "And the bigger question: are you saving money, or just spending more because the prices feel low? Costco's model works best for Costco when you leave with more than you planned.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless figure stands in a warehouse aisle torn between a small shopping list in one hand and an overflowing cart pulling at the other."
+   }
+  },
+  {
+   "say": "The smartest members do one simple thing. They shop with a list, buy what they actually use, and let the membership work for them, not the other way around.",
+   "visual": {
+    "type": "rule",
+    "big": "THE RULE",
+    "small": "SHOP WITH A LIST",
+    "kicker": "LET THE CARD WORK FOR YOU"
+   }
+  },
+  {
+   "say": "So what is the real lesson from Costco? It is not about hot dogs. It is about where the money really comes from.",
+   "visual": {
+    "type": "rule",
+    "big": "THE LESSON",
+    "small": "FOLLOW THE MONEY",
+    "kicker": "BUSINESS"
+   },
+   "chapter": "The lesson"
+  },
+  {
+   "say": "Many great businesses give away the obvious product at almost no profit, and earn their money from something quieter and more loyal.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive in a crimson tie hands out cheap goods with one hand while quietly collecting golden cards with the other."
+   }
+  },
+  {
+   "say": "For Costco, that quiet thing is trust. Low prices create trust. Trust creates renewals. Renewals create profit.",
+   "visual": {
+    "type": "rule",
+    "big": "TRUST → RENEWALS",
+    "small": "→ PROFIT",
+    "kicker": "THE FORMULA"
+   }
+  },
+  {
+   "say": "So the next time someone tells you Costco is a store, you can tell them the truth. It is a club. The store is just the reason you join.",
+   "visual": {
+    "type": "art",
+    "prompt": "A grand old-fashioned members-club doorway built into the front of a modern warehouse store, faceless members entering with golden cards."
+   }
+  },
+  {
+   "say": "Now it is your turn. Is a Costco membership worth it for you, or do you spend more than you planned every time? Tell me in the comments.",
+   "visual": {
+    "type": "rule",
+    "big": "YOUR TURN",
+    "small": "WORTH IT?",
+    "kicker": "COMMENTS"
+   }
+  },
+  {
+   "say": "Subscribe to GLIVARAO Boardroom for the business decisions behind the companies you use every day.",
+   "visual": {
+    "type": "end",
+    "line": "SUBSCRIBE FOR THE NEXT CASE FILE"
+   }
+  }
+ ]
+}
