@@ -1,0 +1,54 @@
+{
+ "channel": "boardroom",
+ "slug": "costco_hotdog_short",
+ "title": "Costco's $1.50 Hot Dog Hasn't Changed Since 1985 #shorts",
+ "hook": [
+  "Same price",
+  "since 1985"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Costco has sold its hot dog and soda combo for $1.50 since 1985 (Costco statements; widely reported, incl. CNBC)",
+  "Co-founder Jim Sinegal reportedly refused to let the price rise; Costco reaffirmed the price in 2024"
+ ],
+ "scenes": [
+  {
+   "say": "One dollar fifty. Costco's hot dog has cost that since 1985.",
+   "visual": {
+    "type": "stat",
+    "kicker": "COSTCO HOT DOG + SODA",
+    "big": "$1.50",
+    "layout": "center",
+    "scale": 1.9
+   }
+  },
+  {
+   "say": "Everything else got more expensive. This didn't.",
+   "visual": {
+    "type": "rule",
+    "kicker": "1985 → TODAY",
+    "big": "STILL $1.50",
+    "small": "40+ YEARS"
+   }
+  },
+  {
+   "say": "Because it's not there to make money. It's there to bring you inside.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE TRICK",
+    "big": "BAIT",
+    "small": "YOU COME FOR $1.50. YOU LEAVE WITH $200."
+   }
+  },
+  {
+   "say": "And the price is still...",
+   "visual": {
+    "type": "rule",
+    "kicker": "COSTCO",
+    "big": "NEVER RAISED",
+    "small": "SINCE 1985"
+   }
+  }
+ ]
+}

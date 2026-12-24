@@ -1,0 +1,54 @@
+{
+ "channel": "boardroom",
+ "slug": "nintendo_1889_short",
+ "title": "Nintendo Is Older Than Cars #shorts",
+ "hook": [
+  "Nintendo was born",
+  "in 1889"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Nintendo was founded in 1889 in Kyoto by Fusajiro Yamauchi to make hanafuda playing cards (Nintendo corporate history)",
+  "Benz patented the first practical automobile in 1886; mass car ownership came decades later"
+ ],
+ "scenes": [
+  {
+   "say": "Eighteen eighty nine. That's when Nintendo was founded.",
+   "visual": {
+    "type": "stat",
+    "kicker": "NINTENDO · KYOTO",
+    "big": "1889",
+    "layout": "center",
+    "scale": 1.9
+   }
+  },
+  {
+   "say": "Not games. Playing cards, made by hand.",
+   "visual": {
+    "type": "rule",
+    "kicker": "THE FIRST PRODUCT",
+    "big": "PLAYING CARDS",
+    "small": "HANDMADE · KYOTO"
+   }
+  },
+  {
+   "say": "It tried taxis, hotels, even instant rice, before video games saved it.",
+   "visual": {
+    "type": "rule",
+    "kicker": "BEFORE MARIO",
+    "big": "TAXIS. HOTELS. RICE.",
+    "small": "ALL FAILED"
+   }
+  },
+  {
+   "say": "All of it started in...",
+   "visual": {
+    "type": "rule",
+    "kicker": "NINTENDO",
+    "big": "135+ YEARS",
+    "small": "STILL HERE"
+   }
+  }
+ ]
+}
