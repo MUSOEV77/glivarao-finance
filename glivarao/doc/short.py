@@ -835,8 +835,8 @@ ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another cha
               "forest green and charcoal with cream highlights and one bright money-green accent. Characters are "
               "original faceless figures with smooth oval heads and simple expressive eyebrows. "),
 }
-ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no logos, no watermarks; any text is a "
-             "short plain sign. Scene: ")
+ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no logos, no watermarks; no numbers "
+             "or words anywhere unless the scene asks for them (then only a short plain sign). Scene: ")
 
 
 def art_maker(settings, long: bool, channel: str = "boardroom"):
