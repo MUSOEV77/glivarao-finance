@@ -69,8 +69,8 @@ CHANNELS = {
     "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
                "direction": "Say like a calm, trustworthy security expert",
                "accent": (255, 196, 0), "bg": (14, 14, 17), "tint": (0.96, 1.0, 1.06), "sat": 0.8},
-    "money": {"name": "GLIVARAO", "sub": "MONEY", "voice": "Kore",
-              "direction": "Say like a clear, friendly personal finance explainer",
+    "money": {"name": "GLIVARAO", "sub": "MONEY", "voice": "Sadaltager",
+              "direction": "Say like a calm, trustworthy security expert",
               "accent": (46, 204, 128), "bg": (10, 18, 15), "tint": (0.98, 1.03, 0.98), "sat": 0.8},
 }
 # Each video's own colour world (background + accent), so a channel page is not a wall of the same navy and red.
