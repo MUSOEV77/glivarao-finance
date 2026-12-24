@@ -80,8 +80,8 @@ PALETTES = {
                   ((8, 16, 36), (70, 180, 235)), ((24, 10, 14), (236, 228, 214))],
     "shield": [((14, 14, 17), (255, 196, 0)), ((10, 14, 26), (255, 196, 0)), ((16, 10, 10), (238, 62, 52)),
                ((8, 18, 14), (70, 220, 130)), ((8, 14, 22), (60, 200, 235))],
-    "money": [((10, 18, 15), (46, 204, 128)), ((12, 14, 24), (46, 204, 128)), ((18, 16, 10), (240, 190, 60)),
-              ((10, 16, 20), (90, 200, 240)), ((20, 12, 12), (238, 90, 80))],
+    "money": [((10, 18, 15), (46, 204, 128)), ((12, 14, 24), (46, 204, 128)), ((8, 20, 14), (120, 230, 90)),
+              ((10, 16, 20), (60, 220, 150)), ((14, 16, 12), (46, 204, 128))],      # always money-green
 }
 WHITE = (242, 242, 238)
 RED = (228, 48, 56)
@@ -261,10 +261,18 @@ class Painter:
 
     def __call__(self, sc: Scene, k: int):
         v = sc.visual
+        self.cur = sc                                              # lets _dark() use this scene's AI art
         return getattr(self, "p_" + v["type"])(sc, v, k)
 
     # dark textured background shared by the graphic scenes
     def _dark(self, seed: int) -> Image.Image:
+        cur = getattr(self, "cur", None)
+        if cur is not None and cur.image and cur.image.get("ai") and Path(cur.image["path"]).exists():
+            src = Image.open(cur.image["path"]).convert("RGB")      # number/text over the scene's cartoon
+            sc_ = max(W / src.width, H / src.height)
+            src = src.resize((int(src.width * sc_) + 1, int(src.height * sc_) + 1), Image.LANCZOS)
+            src = src.crop(((src.width - W) // 2, (src.height - H) // 2, (src.width - W) // 2 + W, (src.height - H) // 2 + H))
+            return Image.blend(src, Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
         rng = random.Random(seed)
         img = Image.new("RGB", (W // 4, H // 4), self.ch["bg"]); d = ImageDraw.Draw(img)
         for _ in range(26):                                        # soft bokeh blobs
@@ -879,6 +887,15 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
                 sc.visual = dict(sc.visual, type="art", prompt=sc.visual.get("prompt") or (
                     "Illustrate this moment of the story; show every person only as a faceless figure: " + sc.say))
                 have += 1
+    if art:                                                # text/number scenes get a cartoon behind them too
+        for sc in scenes:
+            if have >= cap:
+                break
+            if sc.visual["type"] in ("stat", "rule", "headline") and not sc.image:
+                path = art(sc.visual.get("art") or ("Illustrate this moment; show every person only as a faceless "
+                                                    "figure; keep the center calm for big text: " + sc.say))
+                if path:
+                    sc.image = {"path": path, "ai": True, "title": path}; have += 1
     for sc in scenes:
         if sc.visual["type"] == "art":
             path = art(sc.visual["prompt"]) if art else None
