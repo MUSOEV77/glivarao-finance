@@ -290,7 +290,7 @@ def cmd_doc_thumb(args, s):
 
     for name in [n.strip() for n in args.story.split(",") if n.strip()]:
         try:
-            paths = thumb.make(s, name)
+            paths = thumb.make(s, name, variants=args.variants)
         except Exception as e:
             print(f"FAILED {name}: {e}"); continue
         for path in paths:
@@ -1484,6 +1484,7 @@ def main(argv=None):
     dt = sub.add_parser("doc-thumb", help="AI thumbnails for long doc videos (review only)")
     dt.add_argument("--story", required=True, help="story names a,b")
     dt.add_argument("--no-telegram", action="store_true")
+    dt.add_argument("--variants", action="store_true", help="also make the 2 extra concepts (costs more)")
     dt.set_defaults(fn=cmd_doc_thumb)
     vp = sub.add_parser("voice-pick", help="lock a voice from the last audition")
     vp.add_argument("voice")

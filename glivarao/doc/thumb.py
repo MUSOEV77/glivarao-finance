@@ -40,8 +40,8 @@ def compose(art: Image.Image, lines: list[str], accent: tuple) -> Image.Image:
     return img
 
 
-def make(settings, name: str) -> list[Path]:
-    """One thumbnail per concept in story['thumb'] (+ 'thumb_variants'): up to 3 for YouTube's Test & Compare."""
+def make(settings, name: str, variants: bool = False) -> list[Path]:
+    """One thumbnail (story['thumb']); with variants=True also the 'thumb_variants' (up to 3, for Test & Compare)."""
     story = short.load_story(name)
     th = story.get("thumb")
     if not th:
@@ -52,7 +52,7 @@ def make(settings, name: str) -> list[Path]:
     out = Path(settings.output_dir) / "doc" / ch / story["slug"]
     out.mkdir(parents=True, exist_ok=True)
     paths = []
-    for i, t in enumerate([th] + list(story.get("thumb_variants", []))[:2], 1):
+    for i, t in enumerate([th] + (list(story.get("thumb_variants", []))[:2] if variants else []), 1):
         prompt = (short.ART_STYLE.get(ch, short.ART_STYLE["boardroom"]) + short.wardrobe(ch, story["slug"], story.get("wardrobe")) +
                   short.ART_RULES + t["prompt"] +
                   " Composition for a YouTube thumbnail: the main subject large on the RIGHT half, the left half "
