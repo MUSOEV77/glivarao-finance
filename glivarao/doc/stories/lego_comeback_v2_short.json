@@ -1,0 +1,53 @@
+{
+ "channel": "boardroom",
+ "slug": "lego_comeback_v2_short",
+ "title": "LEGO Was Weeks From Running Out of Cash #shorts",
+ "hook": [
+  "LEGO, 2003:",
+  "almost broke."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "LEGO reported heavy losses in 2003-2004 and came close to collapse (LEGO Group history; Harvard Business School case)",
+  "LEGO Group annual results: revenue DKK 74.3 billion in 2024 and DKK 83.5 billion in 2025 (about $13.2 billion, Fast Company); described by AFP/RTÉ as the world's biggest toy maker"
+ ],
+ "scenes": [
+  {
+   "say": "In 2003, LEGO was weeks from running out of cash.",
+   "visual": {
+    "type": "stat",
+    "kicker": "LEGO · 2003",
+    "big": "BROKE",
+    "layout": "center",
+    "scale": 1.6
+   }
+  },
+  {
+   "say": "Theme parks. Clothes. Video games. Too much.",
+   "visual": {
+    "type": "art",
+    "prompt": "A chaotic toy company headquarters overflowing with random products: theme park rides, piles of clothes, video game boxes, faceless figure managers panicking as a giant pile of plastic bricks sits forgotten in the corner."
+   }
+  },
+  {
+   "say": "So it went back to the brick. In 2025 it made thirteen billion dollars.",
+   "visual": {
+    "type": "stat",
+    "kicker": "LEGO REVENUE · 2025",
+    "big": "$13.2B",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "The world's biggest toy company. And in 2003...",
+   "visual": {
+    "type": "rule",
+    "kicker": "TODAY",
+    "big": "#1 TOY COMPANY",
+    "small": "ON EARTH"
+   }
+  }
+ ]
+}
