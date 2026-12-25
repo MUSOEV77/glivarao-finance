@@ -446,10 +446,26 @@
   }
  ],
  "thumb": {
-  "prompt": "A faceless figure at night smiling at a glowing phone showing a friendly chat, while the long shadow behind them on the wall is a giant shadowy hand reaching for a pile of savings.",
+  "prompt": "A faceless figure at night smiling at a glowing phone showing a friendly chat bubble, while the long shadow behind them on the wall is a giant shadowy hand reaching for a pile of savings.",
   "text": [
-   "Wrong",
-   "number?"
+   "\"Hi, is",
+   "this Emma?\""
   ]
- }
+ },
+ "thumb_variants": [
+  {
+   "prompt": "A glowing phone screen with a fake crypto trading chart shooting upward, a faceless figure staring at it hopefully, while behind the phone a dark figure in a hood holds the strings of the chart like a puppet.",
+   "text": [
+    "Fake",
+    "profits"
+   ]
+  },
+  {
+   "prompt": "A faceless figure in a dark room holding a phone that shows a red withdrawal blocked warning, coins draining out of the phone into the darkness.",
+   "text": [
+    "You can't",
+    "withdraw"
+   ]
+  }
+ ]
 }
