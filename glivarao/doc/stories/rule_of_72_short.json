@@ -1,0 +1,53 @@
+{
+ "channel": "money",
+ "slug": "rule_of_72_short",
+ "title": "Your Credit Card Debt Doubles in 3 Years #shorts",
+ "hook": [
+  "Rule of 72",
+  "debt doubles"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Rule of 72: years to double ≈ 72 ÷ annual rate. 72 ÷ 22.36% (Fed G.19 average card APR, 2026 Q3) ≈ 3.2 years; 72 ÷ 7% ≈ 10.3 years. Approximation; assumes no payments on the debt. Educational only"
+ ],
+ "scenes": [
+  {
+   "say": "Seventy two divided by your rate: years until money doubles.",
+   "visual": {
+    "type": "stat",
+    "big": "72 ÷ RATE",
+    "kicker": "THE RULE OF 72",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "At seven percent, your money doubles in ten years.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless person in a cozy sweater watering a small money plant that grows into a tall tree of coins over a timeline of ten years.",
+    "big": "10 YEARS",
+    "kicker": "AT 7%"
+   }
+  },
+  {
+   "say": "At twenty two percent, unpaid card debt doubles in three.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless person in a cozy sweater watching a small red credit card monster double in size every few seconds in a dark room.",
+    "big": "3 YEARS",
+    "kicker": "AT 22%"
+   }
+  },
+  {
+   "say": "Same math. Opposite sides. So which side of seventy two...",
+   "visual": {
+    "type": "rule",
+    "big": "WHICH SIDE",
+    "small": "ARE YOU ON?",
+    "kicker": "72"
+   }
+  }
+ ]
+}

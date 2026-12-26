@@ -1,0 +1,54 @@
+{
+ "channel": "money",
+ "slug": "car_loan_84_short",
+ "title": "The 84-Month Car Loan Trap #shorts",
+ "hook": [
+  "Lower payment?",
+  "+$3,446 interest"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Federal Reserve G.19 (2026): new-car loan rates about 7-7.5%; average amount financed at finance companies about $41,700",
+  "Math (GLIVARAO): $40,000 at 7.5%: 60 months = $801.52/month, $8,091 interest; 84 months = $613.53/month, $11,537 interest. Educational only"
+ ],
+ "scenes": [
+  {
+   "say": "A forty thousand dollar car. Just six thirteen a month.",
+   "visual": {
+    "type": "stat",
+    "big": "$613/MO",
+    "kicker": "$40,000 CAR · 84 MONTHS",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "That's an eighty four month loan. Seven years.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless driver in a flannel shirt sitting in a shiny new car, but the car is chained to a long calendar stretching seven years down a dark road.",
+    "big": "7 YEARS"
+   }
+  },
+  {
+   "say": "Versus five years, you pay three thousand four hundred more interest.",
+   "visual": {
+    "type": "stat",
+    "big": "+$3,446",
+    "kicker": "EXTRA INTEREST AT 7.5%",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "A lower payment isn't cheaper. Always ask the total...",
+   "visual": {
+    "type": "rule",
+    "big": "ASK FOR",
+    "small": "THE TOTAL COST",
+    "kicker": "NOT THE MONTHLY"
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "channel": "money",
+ "slug": "k401_match_short",
+ "title": "Not Using Your 401(k) Match Could Cost $226,000 #shorts",
+ "hook": [
+  "Free money",
+  "$2,400 a year"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Vanguard How America Saves 2026: average maximum employer match 4.7% of pay, median 4.0%",
+  "Math (GLIVARAO): 4% match on a $60,000 salary = $2,400 a year; invested yearly for 30 years at an assumed 7% average return ≈ $226,700. Illustration only, not guaranteed, not financial advice",
+  "Vanguard research 'Better match formulas for 401(k) plans': many workers don't contribute enough to receive the full employer match"
+ ],
+ "scenes": [
+  {
+   "say": "Two thousand four hundred dollars a year. Free. Many skip it.",
+   "visual": {
+    "type": "stat",
+    "big": "$2,400",
+    "kicker": "A 4% MATCH ON $60,000",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Your employer's 401(k) match. You save, they add.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless office worker at a desk smiling as a faceless manager drops extra coins into a glowing jar labelled 401k next to the worker's own coins.",
+    "big": "+4%",
+    "kicker": "THE MATCH"
+   }
+  },
+  {
+   "say": "Thirty years at seven percent? About two hundred twenty six thousand.",
+   "visual": {
+    "type": "stat",
+    "big": "$226,000",
+    "kicker": "30 YEARS · ASSUMED 7%/YR",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Check your plan today. Don't leave free...",
+   "visual": {
+    "type": "rule",
+    "big": "FREE MONEY",
+    "small": "ON THE TABLE",
+    "kicker": "NOT FINANCIAL ADVICE"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "channel": "boardroom",
+ "slug": "starbucks_bank_short",
+ "title": "Starbucks Is Holding $1.75 Billion of Customers' Money #shorts",
+ "hook": [
+  "$1.75 billion",
+  "on gift cards"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Starbucks fiscal 2025 Form 10-K: deferred revenue for stored value cards and loyalty program $1,751.7M at September 28, 2025",
+  "Card activations, reloads and Stars earned in fiscal 2025: $15.2B (same note)"
+ ],
+ "scenes": [
+  {
+   "say": "One point seven five billion dollars, sitting on Starbucks cards.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.75B",
+    "kicker": "STARBUCKS CARDS + REWARDS · 2025",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "People load money first, buy coffee later.",
+   "visual": {
+    "type": "art",
+    "prompt": "A long line of faceless customers in warm coats tapping phones to load money into a glowing coffee-cup shaped vault, a cozy café at dawn.",
+    "big": "PREPAID"
+   }
+  },
+  {
+   "say": "Starbucks holds billions before you order. And pays you no interest.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive in a crimson tie relaxing in a vault filled with coffee cups overflowing with coins.",
+    "big": "0%",
+    "kicker": "INTEREST TO YOU"
+   }
+  },
+  {
+   "say": "So next time you top up, remember...",
+   "visual": {
+    "type": "rule",
+    "big": "YOU LEND",
+    "small": "STARBUCKS MONEY",
+    "kicker": "EVERY TOP-UP"
+   }
+  }
+ ]
+}

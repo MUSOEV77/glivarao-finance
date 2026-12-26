@@ -1,0 +1,55 @@
+{
+ "channel": "boardroom",
+ "slug": "nvidia_30days_short",
+ "title": "Nvidia Was 30 Days From Going Out of Business #shorts",
+ "hook": [
+  "30 days",
+  "from bankruptcy"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Nvidia was about 30 days from running out of cash in 1996 after its first chip (NV1) failed (Jensen Huang interviews; Fortune, Inc., IEEE Spectrum)",
+  "Sega invested $5 million that kept Nvidia afloat (Jensen Huang, How I Built This, 2026; Yahoo Finance)",
+  "'Our company is thirty days from going out of business' became an unofficial internal motto (Huang, Caltech 2024 commencement)"
+ ],
+ "scenes": [
+  {
+   "say": "Thirty days. In 1996, Nvidia had one month of cash left.",
+   "visual": {
+    "type": "stat",
+    "big": "30 DAYS",
+    "kicker": "NVIDIA · 1996",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Its first chip flopped.",
+   "visual": {
+    "type": "art",
+    "prompt": "A 1990s tech office at night, a faceless engineer in a crimson tie staring at a failed computer chip on the desk, empty pizza boxes and a calendar with days crossed out.",
+    "big": "FAILED",
+    "kicker": "THE FIRST CHIP"
+   }
+  },
+  {
+   "say": "Then Sega invested five million dollars, and kept it alive.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive receiving a briefcase of money in a dim 1990s boardroom, a glowing new graphics chip on the table.",
+    "big": "$5M",
+    "kicker": "THE LIFELINE"
+   }
+  },
+  {
+   "say": "Today it's worth trillions. And it almost died in...",
+   "visual": {
+    "type": "rule",
+    "big": "TRILLIONS",
+    "small": "TODAY",
+    "kicker": "ALMOST GONE IN 1996"
+   }
+  }
+ ]
+}

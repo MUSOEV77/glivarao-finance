@@ -1,0 +1,54 @@
+{
+ "channel": "boardroom",
+ "slug": "mcdonalds_rent_short",
+ "title": "McDonald's Makes Billions From Rent, Not Burgers #shorts",
+ "hook": [
+  "$10.4 billion",
+  "in rent"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "McDonald's 2025 Form 10-K (filed Feb 24, 2026): franchised revenues $16,548M, of which rents $10,442M; total revenues $26,885M (rent ≈ 38.8%, our arithmetic via CrowdfundedWealth)",
+  "McDonald's: 45,356 restaurants at year-end 2025, about 95% franchised",
+  "The Motley Fool (2026): McDonald's owns about 80% of the buildings and 56% of the land under its restaurants"
+ ],
+ "scenes": [
+  {
+   "say": "Ten point four billion dollars. McDonald's rent income last year.",
+   "visual": {
+    "type": "stat",
+    "big": "$10.4B",
+    "kicker": "RENT FROM FRANCHISEES · 2025",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Ninety five percent of its restaurants are run by franchisees.",
+   "visual": {
+    "type": "art",
+    "prompt": "A long street of fast-food restaurants at dusk, each one run by a different faceless franchise owner in an apron, while a faceless landlord in a crimson tie holds a ring of keys to all of them.",
+    "big": "95%",
+    "kicker": "FRANCHISED"
+   }
+  },
+  {
+   "say": "But McDonald's owns most buildings, and charges them rent.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless landlord in a crimson tie collecting envelopes of rent money from a line of tired faceless restaurant owners in aprons.",
+    "big": "LANDLORD"
+   }
+  },
+  {
+   "say": "So is McDonald's a burger company, or a...",
+   "visual": {
+    "type": "rule",
+    "big": "BURGERS",
+    "small": "OR REAL ESTATE?",
+    "kicker": "YOU DECIDE"
+   }
+  }
+ ]
+}
