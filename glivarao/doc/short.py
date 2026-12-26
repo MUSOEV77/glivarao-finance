@@ -846,7 +846,7 @@ def load_story(name: str) -> dict:
 HOOK_SEC = 1.9                                   # how long a Short's opening text stays on screen
 PACE_WPM = {"short": 175, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
 SHORT_PACE_MAX = 1.25   # Shorts may speed a slow take up this far (pitch preserved)
-SHORT_TARGET_SEC, SHORT_FIT_MAX = 15.5, 1.12     # final squeeze so every Short is ~15 s
+SHORT_TARGET_SEC, SHORT_FIT_MAX = 15.5, 1.24     # final squeeze so every Short is ~15 s
 OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
 
 
