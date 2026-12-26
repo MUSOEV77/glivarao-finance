@@ -64,13 +64,14 @@ def use_canvas(kind: str) -> None:
 CHANNELS = {
     "boardroom": {"name": "GLIVARAO", "sub": "BOARDROOM", "voice": "Charon",
                   "direction": "Say like a gripping, serious documentary narrator",
-                  "short_direction": "Say like a confident, gripping business documentary narrator",
+                  "short_direction": "Say confidently and briskly, like a top business YouTuber",
                   "accent": (205, 44, 54), "bg": (10, 14, 24), "tint": (1.04, 1.0, 0.92), "sat": 0.72},
     "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
                "direction": "Say like a calm, trustworthy security expert",
                "accent": (255, 196, 0), "bg": (14, 14, 17), "tint": (0.96, 1.0, 1.06), "sat": 0.8},
     "money": {"name": "GLIVARAO", "sub": "MONEY", "voice": "Sadaltager",
               "direction": "Say like a warm, confident personal finance expert",
+              "short_direction": "Say warmly and briskly, like a confident finance YouTuber",
               "accent": (46, 204, 128), "bg": (10, 18, 15), "tint": (0.98, 1.03, 0.98), "sat": 0.8},
 }
 # Each video's own colour world (background + accent), so a channel page is not a wall of the same navy and red.
@@ -843,9 +844,9 @@ def load_story(name: str) -> dict:
 
 
 HOOK_SEC = 1.9                                   # how long a Short's opening text stays on screen
-PACE_WPM = {"short": 168, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
-SHORT_PACE_MAX = 1.15   # Shorts may speed a slow take up this far (pitch preserved)
-SHORT_TARGET_SEC, SHORT_FIT_MAX = 15.5, 1.06     # final squeeze so every Short is ~15 s
+PACE_WPM = {"short": 175, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
+SHORT_PACE_MAX = 1.25   # Shorts may speed a slow take up this far (pitch preserved)
+SHORT_TARGET_SEC, SHORT_FIT_MAX = 15.5, 1.12     # final squeeze so every Short is ~15 s
 OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
 
 
@@ -890,7 +891,7 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
     long = story.get("format") == "long"
     if not long:
         n.pace_max = SHORT_PACE_MAX
-        n.max_pause = 0.16       # cut Gemini's long pauses between short sentences (still >=120 ms for caption timing)
+        n.max_pause = 0.12       # cut Gemini's long pauses between short sentences (still >=120 ms for caption timing)
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
     first_lead = 0.12 if story.get("format") == "long" else 0.0      # Shorts: voice from the very first frame
     for i, sc in enumerate(scenes):
@@ -907,6 +908,8 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
                 sc.audio = apply_tempo(sc.audio, f, SR).astype(np.float32)
                 sc.spans = [(t, a / f, b / f) for t, a, b in sc.spans]
             log.info("Short fit: %.1f s -> %.1f s (x%.2f)", total, sum(len(x.audio) for x in scenes) / SR, f)
+        wpm = [i.get("wpm_after") for i in n.pace_log]
+        print(f"voice {story['slug']}: {total:.1f} s raw, spoken wpm per scene {wpm}", flush=True)
     return scenes
 
 
