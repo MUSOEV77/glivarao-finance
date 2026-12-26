@@ -196,9 +196,9 @@ def from_commons(settings, channel: str, seconds: float, slug: str) -> tuple[np.
     cache = Path(settings.db_path).with_name("music_cache")
     log = Path(settings.db_path).with_name("music_used.json")
     used = json.loads(log.read_text()) if log.exists() else {}
-    recent = [v for k, v in used.get(channel, {}).items() if k != slug][-3:]     # the channel's last 3 videos
-    if slug in used.get(channel, {}):
-        recent = []                                                    # re-render keeps its own piece
+    mine = used.setdefault(channel, {})
+    mine.pop(slug, None)                                               # a re-render picks again, as the newest video
+    recent = list(mine.values())[-min(5, len(pieces) - 1):]           # never the same piece as the last 5 videos
     for i in range(len(pieces)):
         q, must = pieces[(start + i) % len(pieces)]
         hit = fetch_audio(q, must, cache)
@@ -209,7 +209,7 @@ def from_commons(settings, channel: str, seconds: float, slug: str) -> tuple[np.
             continue
         x = _decode(hit["path"])
         if x is not None:
-            used.setdefault(channel, {})[slug] = name
+            mine[slug] = name
             log.write_text(json.dumps(used, indent=1))
             return _fit(x, seconds), name
     return None                                                        # -> generated music, so it still differs
