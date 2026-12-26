@@ -15,7 +15,7 @@
  ],
  "scenes": [
   {
-   "say": "Ten point four billion dollars. McDonald's rent income last year.",
+   "say": "Ten point four billion. McDonald's rent income last year.",
    "visual": {
     "type": "stat",
     "big": "$10.4B",
@@ -25,7 +25,7 @@
    }
   },
   {
-   "say": "Ninety five percent of its restaurants are run by franchisees.",
+   "say": "Franchisees run ninety five percent of its restaurants.",
    "visual": {
     "type": "art",
     "prompt": "A long street of fast-food restaurants at dusk, each one run by a different faceless franchise owner in an apron, while a faceless landlord in a crimson tie holds a ring of keys to all of them.",
@@ -34,7 +34,7 @@
    }
   },
   {
-   "say": "But McDonald's owns most buildings, and charges them rent.",
+   "say": "McDonald's owns most buildings and charges rent.",
    "visual": {
     "type": "art",
     "prompt": "A faceless landlord in a crimson tie collecting envelopes of rent money from a line of tired faceless restaurant owners in aprons.",
@@ -42,7 +42,7 @@
    }
   },
   {
-   "say": "So is McDonald's a burger company, or a...",
+   "say": "So is it a burger company, or a...",
    "visual": {
     "type": "rule",
     "big": "BURGERS",

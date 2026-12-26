@@ -15,7 +15,7 @@
  ],
  "scenes": [
   {
-   "say": "Five thousand dollars on a credit card. Minimum payments only.",
+   "say": "Five thousand on a card. Minimums only.",
    "visual": {
     "type": "stat",
     "kicker": "22.36% APR · FED AVERAGE",
@@ -25,7 +25,7 @@
    }
   },
   {
-   "say": "That's nineteen years of payments.",
+   "say": "That's nineteen years.",
    "visual": {
     "type": "art",
     "big": "19 YEARS",
@@ -34,7 +34,7 @@
    }
   },
   {
-   "say": "And eight thousand dollars in interest. More than you borrowed.",
+   "say": "And eight thousand in interest. More than you borrowed.",
    "visual": {
     "type": "art",
     "big": "$8,241",
@@ -43,7 +43,7 @@
    }
   },
   {
-   "say": "A fixed one fifty a month? Under five years. Never pay only the minimum on...",
+   "say": "Pay one fifty a month? Under five years. Never pay only the minimum on...",
    "visual": {
     "type": "stat",
     "kicker": "$150 FIXED · SAME CARD",

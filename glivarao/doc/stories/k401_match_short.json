@@ -15,7 +15,7 @@
  ],
  "scenes": [
   {
-   "say": "Two thousand four hundred dollars a year. Free. Many skip it.",
+   "say": "Twenty four hundred a year. Free. Many skip it.",
    "visual": {
     "type": "stat",
     "big": "$2,400",
@@ -25,7 +25,7 @@
    }
   },
   {
-   "say": "Your employer's 401(k) match. You save, they add.",
+   "say": "It's the 401(k) match. You save, they add.",
    "visual": {
     "type": "art",
     "prompt": "A faceless office worker at a desk smiling as a faceless manager drops extra coins into a glowing jar labelled 401k next to the worker's own coins.",
@@ -44,7 +44,7 @@
    }
   },
   {
-   "say": "Check your plan today. Don't leave free...",
+   "say": "Don't leave free...",
    "visual": {
     "type": "rule",
     "big": "FREE MONEY",

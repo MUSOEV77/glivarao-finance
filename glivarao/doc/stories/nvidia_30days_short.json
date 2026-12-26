@@ -15,7 +15,7 @@
  ],
  "scenes": [
   {
-   "say": "Thirty days. In 1996, Nvidia had one month of cash left.",
+   "say": "Thirty days. In 1996, Nvidia had one month of cash.",
    "visual": {
     "type": "stat",
     "big": "30 DAYS",
@@ -34,7 +34,7 @@
    }
   },
   {
-   "say": "Then Sega invested five million dollars, and kept it alive.",
+   "say": "Then Sega invested five million, and saved it.",
    "visual": {
     "type": "art",
     "prompt": "A faceless executive receiving a briefcase of money in a dim 1990s boardroom, a glowing new graphics chip on the table.",
@@ -43,7 +43,7 @@
    }
   },
   {
-   "say": "Today it's worth trillions. And it almost died in...",
+   "say": "Today it's worth trillions. It almost died in...",
    "visual": {
     "type": "rule",
     "big": "TRILLIONS",

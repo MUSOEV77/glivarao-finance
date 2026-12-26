@@ -14,7 +14,7 @@
  ],
  "scenes": [
   {
-   "say": "One point seven five billion dollars, sitting on Starbucks cards.",
+   "say": "One point seven five billion, sitting on Starbucks cards.",
    "visual": {
     "type": "stat",
     "big": "$1.75B",
@@ -24,7 +24,7 @@
    }
   },
   {
-   "say": "People load money first, buy coffee later.",
+   "say": "You pay first, drink later.",
    "visual": {
     "type": "art",
     "prompt": "A long line of faceless customers in warm coats tapping phones to load money into a glowing coffee-cup shaped vault, a cozy café at dawn.",
@@ -32,7 +32,7 @@
    }
   },
   {
-   "say": "Starbucks holds billions before you order. And pays you no interest.",
+   "say": "Starbucks holds the money and pays no interest.",
    "visual": {
     "type": "art",
     "prompt": "A faceless executive in a crimson tie relaxing in a vault filled with coffee cups overflowing with coins.",

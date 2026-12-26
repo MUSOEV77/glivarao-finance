@@ -13,7 +13,7 @@
  ],
  "scenes": [
   {
-   "say": "Seventy two divided by your rate: years until money doubles.",
+   "say": "Seventy two divided by your rate: years to double.",
    "visual": {
     "type": "stat",
     "big": "72 ÷ RATE",
@@ -23,7 +23,7 @@
    }
   },
   {
-   "say": "At seven percent, your money doubles in ten years.",
+   "say": "At seven percent, money doubles in ten years.",
    "visual": {
     "type": "art",
     "prompt": "A faceless person in a cozy sweater watering a small money plant that grows into a tall tree of coins over a timeline of ten years.",
@@ -32,7 +32,7 @@
    }
   },
   {
-   "say": "At twenty two percent, unpaid card debt doubles in three.",
+   "say": "At twenty two, unpaid card debt doubles in three.",
    "visual": {
     "type": "art",
     "prompt": "A faceless person in a cozy sweater watching a small red credit card monster double in size every few seconds in a dark room.",
@@ -41,7 +41,7 @@
    }
   },
   {
-   "say": "Same math. Opposite sides. So which side of seventy two...",
+   "say": "So which side of seventy two...",
    "visual": {
     "type": "rule",
     "big": "WHICH SIDE",

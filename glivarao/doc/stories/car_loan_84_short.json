@@ -14,7 +14,7 @@
  ],
  "scenes": [
   {
-   "say": "A forty thousand dollar car. Just six thirteen a month.",
+   "say": "A forty thousand dollar car. Six thirteen a month.",
    "visual": {
     "type": "stat",
     "big": "$613/MO",
@@ -24,7 +24,7 @@
    }
   },
   {
-   "say": "That's an eighty four month loan. Seven years.",
+   "say": "But that's eighty four months.",
    "visual": {
     "type": "art",
     "prompt": "A faceless driver in a flannel shirt sitting in a shiny new car, but the car is chained to a long calendar stretching seven years down a dark road.",
@@ -32,7 +32,7 @@
    }
   },
   {
-   "say": "Versus five years, you pay three thousand four hundred more interest.",
+   "say": "Versus five years: three thousand four hundred more interest.",
    "visual": {
     "type": "stat",
     "big": "+$3,446",
@@ -42,7 +42,7 @@
    }
   },
   {
-   "say": "A lower payment isn't cheaper. Always ask the total...",
+   "say": "Lower payment isn't cheaper. Always ask the total...",
    "visual": {
     "type": "rule",
     "big": "ASK FOR",

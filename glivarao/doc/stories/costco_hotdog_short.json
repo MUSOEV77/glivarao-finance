@@ -14,7 +14,7 @@
  ],
  "scenes": [
   {
-   "say": "One dollar fifty. Costco's hot dog has cost that since 1985.",
+   "say": "One fifty. Costco's hot dog price since 1985.",
    "visual": {
     "type": "stat",
     "kicker": "COSTCO HOT DOG + SODA",
@@ -24,7 +24,7 @@
    }
   },
   {
-   "say": "In one year, Costco sold three hundred forty five million of them.",
+   "say": "Last year: three hundred forty five million sold.",
    "visual": {
     "type": "art",
     "big": "345M",
@@ -33,7 +33,7 @@
    }
   },
   {
-   "say": "It's not there to make money. It's there to get you inside.",
+   "say": "It's not there for profit. It gets you inside.",
    "visual": {
     "type": "art",
     "big": "BAIT",
