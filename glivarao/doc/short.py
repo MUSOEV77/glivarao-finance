@@ -166,9 +166,12 @@ class Look:
             self._follow = lay
         return self._follow
 
-    def hook(self, lines: list[str], top: bool = False) -> Image.Image:
-        """Big opening text for the first ~2 s of a Short: says in one glance why to stay (sound-off viewers too)."""
-        if not hasattr(self, "_hook"):
+    def hook(self, lines: list[str], top: bool = False, upto: int = 2) -> Image.Image:
+        """Big opening text for the first ~2 s of a Short: says in one glance why to stay (sound-off viewers too).
+        `upto`=1 draws only the first line (the second slams in a beat later)."""
+        if not hasattr(self, "_hooks"):
+            self._hooks = {}
+        if upto not in self._hooks:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
             acc = self.ch["accent"]; dark = sum(acc) > 500
             fit = []
@@ -180,6 +183,8 @@ class Look:
             y = H - 370 if top else int(H * 0.34)            # top mode: under the phone, where captions sit later
             for i, (up, f) in enumerate(fit):
                 tw = d.textlength(up, font=f); hh = f.size
+                if i >= upto:
+                    break
                 if i == 1:
                     d.rounded_rectangle([W / 2 - tw / 2 - 34, y - hh * 0.62, W / 2 + tw / 2 + 34, y + hh * 0.62],
                                         radius=18, fill=(*acc, 250))
@@ -188,8 +193,8 @@ class Look:
                     d.text((W / 2, y), up, font=f, fill=WHITE, anchor="mm", stroke_width=10, stroke_fill=(0, 0, 0))
                 if i + 1 < len(fit):
                     y += int(hh * 0.62 + fit[i + 1][1].size * 0.62 + 34)
-            self._hook = lay
-        return self._hook
+            self._hooks[upto] = lay
+        return self._hooks[upto]
 
     def _brand(self) -> Image.Image:
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -334,14 +339,15 @@ class Painter:
             cx = big.width / 2 + dx * (big.width - cw) * (p - 0.5)
             cy = big.height / 2
             box = (cx - cw / 2, cy - chh / 2, cx + cw / 2, cy + chh / 2)
-            src_big = bigs[int(t / POSE_HOLD) % len(bigs)] if len(bigs) > 1 else big
+            hold = OPEN_POSE_HOLD if (k == 0 and t < OPEN_SEC) else POSE_HOLD
+            src_big = bigs[int(t / hold) % len(bigs)] if len(bigs) > 1 else big
             img = src_big.resize((W, H), Image.BILINEAR, box=box)
             if chip and t > 0.25:
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 self._chip(ImageDraw.Draw(lay), chip, L["photo_chip_y"], ease((t - 0.25) / 0.3))
                 img.paste(lay, (0, 0), lay)
-            if v.get("big"):
-                img.paste(band, (0, 0), band)
+            if v.get("big") and not (k == 0 and getattr(self, "hook_first", False)):
+                img.paste(band, (0, 0), band)                       # (Short opener: the hook says it, not twice)
                 self._overlay_text(img, v, t)
             return img
         if v.get("big"):                                            # number/words over the moving cartoon
@@ -740,6 +746,34 @@ def _band_noise(L: int, lo: float, hi: float, rng) -> np.ndarray:
     return x / (np.abs(x).max() or 1.0)
 
 
+OPEN_SEC, HOOK_LINE2, OPEN_POSE_HOLD = 2.0, 0.38, 0.26   # Shorts' first 2 s: snap zoom, 2nd hook line, faster poses
+
+
+def opening_move(img: Image.Image, tt: float) -> Image.Image:
+    """First 2 s of a Short: snap zoom-in on frame 0 (1.22 -> 1.0 in 0.3 s), a short shake on each hook line,
+    a second small punch at 1.1 s, then a slow push. Pure camera work on the same picture."""
+    if tt < 0.3:
+        z = 1.0 + 0.22 * (1 - ease(tt / 0.3))
+    elif 1.1 <= tt < 1.35:
+        z = 1.0 + 0.07 * (1 - (tt - 1.1) / 0.25)
+    else:
+        z = 1.0 + 0.03 * (tt / OPEN_SEC)
+    sx = sy = 0.0
+    for a in (0.0, HOOK_LINE2):                                    # shake: 0.18 s, decaying
+        u = tt - a
+        if 0 <= u < 0.18:
+            amp = 14 * (1 - u / 0.18)
+            sx += amp * math.sin(u * 95); sy += amp * math.cos(u * 77)
+    if sx or sy:
+        z = max(z, 1.04)                                           # room to shake inside the picture
+    if z <= 1.001:
+        return img
+    bw, bh = W / z, H / z
+    ox = (W - bw) / 2 + sx; oy = (H - bh) / 2 + sy
+    ox = min(max(ox, 0), W - bw) if z > 1 else ox; oy = min(max(oy, 0), H - bh) if z > 1 else oy
+    return img.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
+
+
 def sfx(seconds: float, cuts: list[float], hook: bool, ding_at: float | None = None) -> np.ndarray:
     """Original sound effects for Shorts (no samples, no licensing): an impact on the opening hook and a rising
     swoosh into every cut, voiced in the 300-6000 Hz band so a phone speaker actually plays them."""
@@ -749,6 +783,9 @@ def sfx(seconds: float, cuts: list[float], hook: bool, ding_at: float | None = N
         thump = np.sin(2 * np.pi * (180 * np.exp(-t * 9) + 90) * t) * np.exp(-t * 9)
         burst = _band_noise(L, 300, 5000, rng) * np.exp(-t * 22)
         out[:L] += (0.55 * thump + 0.35 * burst).astype(np.float32)
+        i = int(HOOK_LINE2 * SR)                                   # second, lighter hit as hook line 2 slams in
+        if i + L <= n:
+            out[i:i + L] += (0.38 * thump + 0.28 * burst).astype(np.float32)
     if ding_at is not None:                                      # message chime: two bright partials, quick decay
         i = int(ding_at * SR); L = int(0.6 * SR); t = np.arange(L) / SR
         tone = np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 7) + 0.6 * np.sin(2 * np.pi * 1760 * t) * np.exp(-t * 9) * (t > 0.09)
@@ -1037,6 +1074,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     if st:
         ch["bg"], ch["accent"] = PALETTES[story["channel"]][int(st.get("palette", 0)) % 5]
     look = Look(ch, st); paint = Painter(look); st = look.st
+    paint.hook_first = (not long) and story.get("hook_mode") == "top" and bool(story.get("hook"))
     out_dir.mkdir(parents=True, exist_ok=True)
     starts, t = [], 0.0
     for sc in scenes:
@@ -1072,15 +1110,19 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
                 img = img.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
         if si > 0 and local < 0.16:                                # this video's transition on each cut
             img = transition(img, st["transition"], local)
+        if hook and tt < OPEN_SEC:                                 # first 2 s: the camera moves, never sits still
+            img = opening_move(img, tt)
         hook_end = min(starts[1], 3.2) if (hook_top and len(starts) > 1) else HOOK_SEC
         hooking = bool(hook) and tt < hook_end
         if hooking:                                                # opening text: slam the words in
             k = 1.0 if tt < hook_end - 0.2 else (hook_end - tt) / 0.2
             if not hook_top:                                       # centred hook: dim the picture behind it
                 img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.7 * k)
-            lay = look.hook(hook, top=hook_top)
-            if tt < 0.14:
-                z = 1.08 - 0.08 * (tt / 0.14); bw, bh = W / z, H / z
+            second = tt >= HOOK_LINE2 or len(hook) < 2
+            lay = look.hook(hook, top=hook_top, upto=2 if second else 1)
+            pop = tt if tt < HOOK_LINE2 else tt - HOOK_LINE2        # each line slams in: big -> normal in 0.14 s
+            if pop < 0.14:
+                z = 1.18 - 0.18 * (pop / 0.14); bw, bh = W / z, H / z
                 lay = lay.resize((W, H), Image.BILINEAR, box=((W - bw) / 2, (H - bh) / 2, (W + bw) / 2, (H + bh) / 2))
             if k < 1.0:
                 lay = lay.copy(); lay.putalpha(lay.getchannel("A").point(lambda v: int(v * k)))
