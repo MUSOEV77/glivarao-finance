@@ -64,7 +64,7 @@ def use_canvas(kind: str) -> None:
 CHANNELS = {
     "boardroom": {"name": "GLIVARAO", "sub": "BOARDROOM", "voice": "Charon",
                   "direction": "Say like a gripping, serious documentary narrator",
-                  "short_direction": "Say fast and punchy, like a gripping business short",
+                  "short_direction": "Say with energy but clearly, at a natural speaking pace, like a gripping business short",
                   "accent": (205, 44, 54), "bg": (10, 14, 24), "tint": (1.04, 1.0, 0.92), "sat": 0.72},
     "shield": {"name": "GLIVARAO", "sub": "SHIELD", "voice": "Sadaltager",
                "direction": "Say like a calm, trustworthy security expert",
@@ -806,9 +806,9 @@ def load_story(name: str) -> dict:
 
 
 HOOK_SEC = 1.9                                   # how long a Short's opening text stays on screen
-PACE_WPM = {"short": 190, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
-SHORT_PACE_MAX = 1.45   # Shorts may speed a slow take up this far (pitch preserved)
-SHORT_TARGET_SEC, SHORT_FIT_MAX = 15.5, 1.3     # final squeeze so every Short is ~15 s
+PACE_WPM = {"short": 168, "long": 162}          # Shorts: fast and tight (15-20 s); longs: documentary pace
+SHORT_PACE_MAX = 1.15   # Shorts may speed a slow take up this far (pitch preserved)
+SHORT_TARGET_SEC, SHORT_FIT_MAX = 16.5, 1.06     # final squeeze so every Short is ~15 s
 OUTRO = re.compile(r"\s*follow glivarao \w+[^.]*\.?\s*$", re.I)
 
 
