@@ -146,6 +146,9 @@ PD_PIECES = {
     "money": [("Debussy Arabesque No. 1", ["arabesque"]), ("Bach Prelude in C major BWV 846", ["846", "prelude"]),
               ("Satie Gymnopedie No. 1", ["gymnop"]), ("Schumann Traumerei", ["traumerei", "träumerei"]),
               ("Mozart Piano Sonata K. 545", ["545"])],
+    "stories": [("Satie Gymnopedie No. 1", ["gymnop"]), ("Chopin Prelude Op. 28 No. 4", ["28", "prelude"]),
+                ("Debussy Clair de Lune", ["clair", "lune"]), ("Schumann Traumerei", ["traumerei", "träumerei"]),
+                ("Satie Gnossienne No. 1", ["gnossienne"]), ("Beethoven Moonlight Sonata first movement", ["moonlight", "27"])],
 }
 
 

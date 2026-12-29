@@ -73,6 +73,11 @@ CHANNELS = {
               "direction": "Say like a warm, confident personal finance expert",
               "short_direction": "Say warmly and briskly, like a confident finance YouTuber",
               "accent": (46, 204, 128), "bg": (10, 18, 15), "tint": (0.98, 1.03, 0.98), "sat": 0.8},
+    "stories": {"name": "GLIVARAO", "sub": "STORIES", "voice": "Enceladus",
+                "direction": "Say like a quiet, intimate storyteller, warm and emotional",
+                "short_direction": "Say like an intimate storyteller, warm and clear",
+                "wpm": 138, "gap": (0.25, 0.55),
+                "accent": (242, 169, 59), "bg": (10, 14, 26), "tint": (1.02, 1.0, 0.96), "sat": 0.9},
 }
 # Each video's own colour world (background + accent), so a channel page is not a wall of the same navy and red.
 # The GLIVARAO name bar keeps the channel colour.
@@ -83,6 +88,7 @@ PALETTES = {
                ((8, 18, 14), (70, 220, 130)), ((8, 14, 22), (60, 200, 235))],
     "money": [((10, 18, 15), (46, 204, 128)), ((12, 14, 24), (46, 204, 128)), ((8, 20, 14), (120, 230, 90)),
               ((10, 16, 20), (60, 220, 150)), ((14, 16, 12), (46, 204, 128))],      # always money-green
+    "stories": [((10, 14, 26), (242, 169, 59))] * 5,                                  # always night blue + mustard
 }
 WHITE = (242, 242, 238)
 RED = (228, 48, 56)
@@ -886,7 +892,7 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
                           cache_dir=Path(settings.tts_cache_dir),
                           ledger=SpendLedger(Path(settings.tts_spend_ledger_path)),
                           retries=settings.gemini_tts_retries, backoff_sec=settings.gemini_tts_backoff_sec,
-                          target_wpm=PACE_WPM["long" if story.get("format") == "long" else "short"])
+                          target_wpm=ch.get("wpm", PACE_WPM["long" if story.get("format") == "long" else "short"]))
     n.min_sane_wpm = 62          # short punchy sentences with dramatic pauses; pace() still brings them to target
     long = story.get("format") == "long"
     if not long:
@@ -895,7 +901,7 @@ def narrate(story: dict, settings, dry: bool) -> list[Scene]:
     n.check_budget(n.uncached_estimate_usd([s.say for s in scenes]))
     first_lead = 0.12 if story.get("format") == "long" else 0.0      # Shorts: voice from the very first frame
     for i, sc in enumerate(scenes):
-        gap_in, gap_out = (0.12, 0.28) if long else (0.04, 0.12)      # Shorts: almost no air between scenes
+        gap_in, gap_out = ch.get("gap", (0.12, 0.28)) if long else (0.04, 0.12)   # Shorts: almost no air
         nar = n.narrate(sc.say, lead_in=first_lead if i == 0 else gap_in, tail=gap_out)
         sc.audio = nar.audio.astype(np.float32)
         sc.spans = [(s.text, s.start, s.end) for s in nar.sentences]
@@ -928,6 +934,13 @@ ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another cha
               "childish), confident ink linework, painterly texture, cinematic light. Palette: dark "
               "forest green and charcoal with cream highlights and one bright money-green accent. Characters are "
               "original faceless figures with smooth oval heads and simple expressive eyebrows. "),
+    "stories": ("GLIVARAO Stories house style: an emotional hand-drawn 2D animated short film for teens and adults, "
+                "clean confident lines, soft cel shading, gentle film grain, cinematic framing. Palette: deep night "
+                "blue and slate with warm lamp-orange light. The main character is ALWAYS the same young man from the "
+                "attached reference picture: about 20 years old, short messy dark hair, light stubble, big expressive "
+                "dark eyes, an oversized mustard-yellow hoodie (hood up or down), dark jeans, white sneakers. His face "
+                "shows strong, readable emotion (tired, ashamed, lonely, hopeful). Other people are simple and "
+                "secondary. "),
 }
 WARDROBES = {   # one look per video (stable inside the video, different between videos)
     "boardroom": ["charcoal three-piece suits with crimson ties", "navy double-breasted suits with crimson pocket squares",
@@ -939,6 +952,7 @@ WARDROBES = {   # one look per video (stable inside the video, different between
     "money": ["denim jackets and white T-shirts", "cozy knit sweaters in warm colors", "smart-casual blazers over polo shirts",
               "work scrubs and sneakers", "flannel shirts and jeans", "puffer vests over hoodies",
               "office shirts with loosened ties", "track jackets and baseball caps"],
+    "stories": ["his mustard-yellow hoodie, dark jeans and white sneakers"],
 }
 LIGHTS = ["warm golden-hour light", "cool blue night light with neon accents", "soft overcast daylight",
           "dramatic low sunlight with long shadows", "moody lamplight interiors", "crisp bright morning light"]
@@ -967,6 +981,12 @@ MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. K
              "figures move: clearly change their arms, hands, heads and body poses to continue the action. No text.")
 
 
+MOVE_EDIT_FACES = ("Edit this picture into the NEXT animation frame, a moment later. Keep exactly the same art "
+                   "style, place, camera, background, colours, and the same young man with the same face, hair and "
+                   "mustard-yellow hoodie. Only he moves a little: change his head angle, eyes, eyebrows, mouth, "
+                   "hands or body pose to continue the moment, with natural emotion. No text.")
+
+
 def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", dress: str | None = None):
     """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
     if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
@@ -978,14 +998,17 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
     except ImageUnavailable as exc:
         log.warning("AI art off: %s", exc); return None
     aspect = "16:9" if long else "9:16"
+    hero = Path(settings.output_dir) / "doc" / "stories" / "channel" / "avatar_800.png"
+    refs = [hero.read_bytes()] if channel == "stories" and hero.exists() else []   # same face in every scene
+    move = MOVE_EDIT_FACES if channel == "stories" else MOVE_EDIT
 
     def make(prompt: str) -> str | None:
         full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, slug, dress) + ART_RULES + prompt
         try:
-            gi.generate(full, size=settings.image_scene_size, aspect=aspect)
+            gi.generate(full, size=settings.image_scene_size, aspect=aspect, refs=refs)
         except ImageUnavailable as exc:
             log.warning("AI art failed: %s", exc); return None
-        return str(gi._cache_path(full, settings.image_scene_size, aspect, []))
+        return str(gi._cache_path(full, settings.image_scene_size, aspect, refs))
 
     def frames(prompt: str, n: int = ART_FRAMES) -> list[str]:
         """Limited animation: the scene, then n-1 'next moment' edits of it (same place, new poses)."""
@@ -995,7 +1018,7 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
         out = [first]
         for i in range(1, n):
             ref = Path(out[-1]).read_bytes()
-            edit = MOVE_EDIT + f" (step {i})"
+            edit = move + f" (step {i})"
             try:
                 gi.generate(edit, size=settings.image_scene_size, aspect=aspect, refs=[ref])
             except ImageUnavailable as exc:
@@ -1003,6 +1026,7 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
             out.append(str(gi._cache_path(edit, settings.image_scene_size, aspect, [ref])))
         return out
     make.frames = frames
+    make.motion_all = channel == "stories"          # films: every scene moves, not only the opening
     return make
 
 
@@ -1037,7 +1061,8 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
         if sc.visual["type"] == "art":
             fr = []
             # Shorts: every character scene moves; longs: the opening scenes move (the first 30 s decide retention)
-            if art and hasattr(art, "frames") and (len(scenes) <= 20 or moving < LONG_MOTION_SCENES):
+            if art and hasattr(art, "frames") and (len(scenes) <= 20 or moving < LONG_MOTION_SCENES
+                                                   or getattr(art, "motion_all", False)):
                 fr = art.frames(sc.visual["prompt"]); moving += 1
             path = fr[0] if fr else (art(sc.visual["prompt"]) if art else None)
             if path:

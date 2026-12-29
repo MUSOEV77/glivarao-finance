@@ -1,0 +1,235 @@
+{
+ "channel": "stories",
+ "slug": "stop_comparing_film",
+ "format": "long",
+ "title": "This Is Why You Feel Behind.",
+ "description": "It's 2:47 AM and everyone online seems to be winning. A short animated film about comparing your life to everyone else's highlight reel, and the quiet moment you stop.",
+ "hashtags": [
+  "#animation",
+  "#motivation",
+  "#shortfilm"
+ ],
+ "sources": [
+  "Original fictional story written for GLIVARAO Stories. Characters and events are invented."
+ ],
+ "thumb": {
+  "prompt": "The young man in his mustard-yellow hoodie lies in a dark bedroom at night, his face lit cold blue by his phone, eyes wet and tired, dozens of glowing happy photos of other people floating above him.",
+  "text": [
+   "STOP",
+   "COMPARING."
+  ]
+ },
+ "scenes": [
+  {
+   "say": "It's two forty seven in the morning. He should be asleep.",
+   "visual": {
+    "type": "art",
+    "prompt": "A dark small bedroom at night. The young man lies in bed under a messy blanket, his tired face lit cold blue by the phone in his hands; a digital clock glows on the nightstand. Wide cinematic shot.",
+    "big": "2:47 AM"
+   },
+   "chapter": "2:47 AM"
+  },
+  {
+   "say": "But instead, he's doing what he does every single night.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up from the side: his tired eyes reflect the glowing phone screen, dark circles under them, the rest of the room black."
+   }
+  },
+  {
+   "say": "Scrolling. Why can't he stop?",
+   "visual": {
+    "type": "art",
+    "prompt": "Extreme close-up of his thumb sliding up on a glowing phone screen full of bright blurry photos, motion lines."
+   }
+  },
+  {
+   "say": "A guy from school just bought a new car.",
+   "visual": {
+    "type": "art",
+    "prompt": "Over-the-shoulder view of his phone: a bright photo of a smiling young man leaning on a shiny new sports car; the young man watching in the dark, jaw tight. No text on the phone."
+   }
+  },
+  {
+   "say": "A girl he used to sit next to is on a beach in Bali.",
+   "visual": {
+    "type": "art",
+    "prompt": "His phone shows a glowing golden sunset beach photo with palm trees; his face in the dark looks at it, a little sad."
+   }
+  },
+  {
+   "say": "Another one got engaged. Another one got promoted.",
+   "visual": {
+    "type": "art",
+    "prompt": "Two floating glowing phone photos above his bed: a hand with an engagement ring, and an office party with confetti; he lies below them, small."
+   }
+  },
+  {
+   "say": "Everyone his age seems to be winning.",
+   "visual": {
+    "type": "art",
+    "prompt": "Wide surreal shot: dozens of glowing photo frames of happy people float around his dark bedroom like stars, he is tiny in the middle of the bed."
+   }
+  },
+  {
+   "say": "And with every swipe, he feels a little smaller.",
+   "visual": {
+    "type": "art",
+    "prompt": "Surreal: the young man has shrunk to a tiny size on a giant bed, the huge glowing phone towering above him like a building."
+   }
+  },
+  {
+   "say": "He lowers the phone and looks at his own life.",
+   "visual": {
+    "type": "art",
+    "prompt": "He lowers the phone onto his chest and looks around his messy small room in the dim light, sadness on his face."
+   }
+  },
+  {
+   "say": "The same cracked ceiling. The same job he doesn't love. The same wallet that never seems to fill up.",
+   "visual": {
+    "type": "art",
+    "prompt": "Montage in one frame: a cracked ceiling above him, a worn work apron hanging on a chair, a thin empty wallet on a cluttered desk, all in cold night light."
+   }
+  },
+  {
+   "say": "Nothing in his life looks like the pictures.",
+   "visual": {
+    "type": "art",
+    "prompt": "Split composition: on the left his dim messy room, on the right a glowing perfect photo of a luxury apartment; a dark line divides them."
+   }
+  },
+  {
+   "say": "So he does the math every lonely person does at night.",
+   "visual": {
+    "type": "art",
+    "prompt": "He stares up at the ceiling with wet eyes; faint ghostly outlines of smiling faces from the photos drift above him."
+   }
+  },
+  {
+   "say": "They're ahead. I'm behind. Something must be wrong with me.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of his face in the dark, eyes glassy, one tear about to fall, the phone glow fading.",
+    "big": "BEHIND."
+   }
+  },
+  {
+   "say": "Then he notices something small.",
+   "visual": {
+    "type": "art",
+    "prompt": "He lifts the phone again and squints at it, his eyebrows rising, curious."
+   },
+   "chapter": "The other side"
+  },
+  {
+   "say": "The guy with the new car. Online. Right now. At two forty seven in the morning.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of the phone screen: a small round profile picture of the car guy with a bright green online dot next to it. No words."
+   }
+  },
+  {
+   "say": "He types one honest line.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of his thumbs typing on the phone keyboard in the dark, hesitating.",
+    "big": "CAN'T SLEEP EITHER?"
+   }
+  },
+  {
+   "say": "The answer comes fast.",
+   "visual": {
+    "type": "art",
+    "prompt": "The phone in his hand lights up with a new incoming message glow; he holds his breath."
+   }
+  },
+  {
+   "say": "Every night, man. The car's on a loan I can barely pay. I post because it's easier than talking.",
+   "visual": {
+    "type": "art",
+    "prompt": "Across the city, another dark bedroom: the car guy sits alone on the edge of his bed, lit by his phone, tired and sad; through the rainy window his shiny car is parked under a streetlight. Simple secondary character."
+   }
+  },
+  {
+   "say": "Two dark rooms. Two people awake. Both scrolling. Both sure the other one has it all figured out.",
+   "visual": {
+    "type": "art",
+    "prompt": "Split screen: on the left the young man in his bed lit by his phone, on the right the car guy in his bed lit by his phone, the same night, the same blue glow, mirror images."
+   }
+  },
+  {
+   "say": "And that's when it hits him.",
+   "visual": {
+    "type": "art",
+    "prompt": "Extreme close-up of his eyes widening as he understands, warm light starting to enter his face."
+   }
+  },
+  {
+   "say": "He's been comparing his behind the scenes to everyone else's highlight reel.",
+   "visual": {
+    "type": "art",
+    "prompt": "Metaphor: a glowing film strip of perfect happy moments floats in the air, and behind it a dark messy backstage full of tired people; he stands between them in his hoodie.",
+    "big": "HIGHLIGHT REEL"
+   }
+  },
+  {
+   "say": "Nobody posts the two A M part. Nobody posts the bills, the fear, or the doubt.",
+   "visual": {
+    "type": "art",
+    "prompt": "A crowd of simple figures each holding up a phone with a big bright smiling photo in front of their faces, while behind each phone their real faces look tired and worried."
+   }
+  },
+  {
+   "say": "He puts the phone face down on the floor.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up: his hand placing the phone face down on the wooden floor beside the bed; the blue glow disappears into darkness."
+   },
+   "chapter": "The morning"
+  },
+  {
+   "say": "For the first time in weeks, the room is quiet.",
+   "visual": {
+    "type": "art",
+    "prompt": "He lies on his back in the dark, eyes open but calm, breathing slowly, soft moonlight on his face."
+   }
+  },
+  {
+   "say": "In the morning, he doesn't open the apps.",
+   "visual": {
+    "type": "art",
+    "prompt": "Morning: warm golden sunlight floods through the window; he sits up in bed, hair messy, the phone still face down on the floor."
+   }
+  },
+  {
+   "say": "He opens the window. He makes his bed. He writes one small goal for himself. Not for anyone to see.",
+   "visual": {
+    "type": "art",
+    "prompt": "He sits at the desk in warm morning light writing on a small paper note with a pen, a slight determined smile; the bed behind him is made."
+   }
+  },
+  {
+   "say": "It isn't a car. It isn't Bali. It's just the first step of his own race.",
+   "visual": {
+    "type": "art",
+    "prompt": "He steps out of his building into the fresh morning street, hood down, taking a deep breath, sunlight on his face.",
+    "big": "HIS OWN RACE"
+   }
+  },
+  {
+   "say": "Because the only person you need to be ahead of is who you were yesterday.",
+   "visual": {
+    "type": "art",
+    "prompt": "Wide cinematic shot from behind: he walks up a long winding road toward the rising sun on a hill, small but steady, warm light everywhere."
+   }
+  },
+  {
+   "say": "If you're scrolling at two A M tonight too, this one was for you. Subscribe to GLIVARAO Stories, and find your second wind.",
+   "visual": {
+    "type": "end",
+    "line": "YOUR SECOND WIND STARTS HERE"
+   }
+  }
+ ]
+}
