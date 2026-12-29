@@ -16,7 +16,7 @@
    "say": "Two forty seven AM. Another night of scrolling.",
    "visual": {
     "type": "art",
-    "prompt": "The young man lies in bed in a dark bedroom, face lit cold blue by his phone, a digital clock glowing on the nightstand. Vertical 9:16 composition.",
+    "prompt": "The young man lies in bed in a dark bedroom, face lit cold blue by his phone, the alarm clock on the nightstand is turned away so its display is not visible. Vertical 9:16 composition.",
     "big": "2:47 AM",
     "match": [
      "stop_comparing_film",

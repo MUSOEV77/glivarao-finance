@@ -43,7 +43,7 @@ LAYOUTS = {
               "chart": (110, 970, 1180, 560), "chart_chip_y": 400, "chart_val_y": 1330,
               "phone_scale": 0.78, "phone_y": 215, "end_y": (820, 950, 1080), "glow": (30, 120, 240, 340)},
     "long": {"W": 1920, "H": 1080, "captions": False, "brand_y": 46, "brand_size": 30, "brand_x": 60,
-             "photo_chip_y": 900, "head_y": 120, "head_scale": 1.0,
+             "photo_chip_y": 640, "head_y": 120, "head_scale": 1.0,   # big word at ~810 px: inside the 1080 frame
              "stat_kick_y": 290, "stat_y": 520, "stat_small_y": 700, "stat_big": 230, "stat_small": 66,
              "left_x": 300, "left_top": 300, "left_bottom": 780, "left_kick_y": 330, "left_num_y": 500, "left_small_y": 640,
              "chart": (300, 1620, 840, 260), "chart_chip_y": 130, "chart_val_y": 990,
@@ -76,7 +76,7 @@ CHANNELS = {
     "stories": {"name": "GLIVARAO", "sub": "STORIES", "voice": "Enceladus",
                 "direction": "Say like a quiet, intimate storyteller, warm and emotional",
                 "short_direction": "Say like an intimate storyteller, warm and clear",
-                "wpm": 138, "gap": (0.25, 0.55),
+                "wpm": 150, "gap": (0.18, 0.4),
                 "accent": (242, 169, 59), "bg": (10, 14, 26), "tint": (1.02, 1.0, 0.96), "sat": 0.9},
 }
 # Each video's own colour world (background + accent), so a channel page is not a wall of the same navy and red.
