@@ -16,6 +16,7 @@ from . import short
 BW, BH = 2560, 1440
 SAFE = (507, 508, 2053, 931)          # x0, y0, x1, y1 of the area visible on every device
 ACCENT = (242, 169, 59)
+SHIFT = 330                            # px the banner art moves down (face into the safe band)
 
 CHARACTER = (
     "Original character for GLIVARAO Stories: a young adult man about 20 years old (clearly an adult, not a child) "
@@ -40,7 +41,12 @@ AVATAR = (CHARACTER +
 
 
 def _banner(art: Image.Image) -> Image.Image:
-    img = art.convert("RGB").resize((BW, BH), Image.LANCZOS)
+    art = art.convert("RGB").resize((BW, BH), Image.LANCZOS)
+    # phones and desktops show only the middle band (SAFE): move the picture down so the character's face,
+    # drawn near the top third, lands inside that band; the top is filled with the sky stretched upward
+    img = Image.new("RGB", (BW, BH))
+    img.paste(art.crop((0, 0, BW, 40)).resize((BW, SHIFT + 40)), (0, 0))
+    img.paste(art.crop((0, 0, BW, BH - SHIFT)), (0, SHIFT))
     x0, y0, x1, y1 = SAFE
     shade = Image.new("L", (BW, BH), 0)
     ImageDraw.Draw(shade).rectangle([x0 - 80, y0 - 40, x0 + 980, y1 + 40], fill=150)
