@@ -1195,6 +1195,8 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
                             else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
     bed = ambient(len(voice) / SR, story["channel"], starts, st["bed"])
+    if story["channel"] == "stories":                # films: only voice + piano; no whoosh on cuts, no heartbeat
+        bed = np.zeros_like(bed)
     from .music import compose, duck, from_commons, from_library
     seed = int(hashlib.sha1(story["slug"].encode()).hexdigest()[:8], 16)
     key = 52 + seed % 9                                              # each video in its own key (E3 to C4)
