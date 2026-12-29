@@ -299,6 +299,19 @@ def cmd_doc_thumb(args, s):
                 thumb.send(s, path, short.load_story(name)["title"]); print("sent to Telegram")
 
 
+def cmd_channel_art(args, s):
+    """Banner + avatar for GLIVARAO Stories (sent to Telegram). Uploads nothing."""
+    from .doc import channel_art
+
+    paths = channel_art.make(s)
+    caps = ["🖼 Banner (2560x1440). YouTube Studio → Customization → Banner → Upload.",
+            "🙂 Avatar (800x800). YouTube Studio → Customization → Picture → Upload."]
+    for path, cap in zip(paths, caps):
+        print(f"made {path}")
+        if not args.no_telegram:
+            channel_art.send(s, path, cap); print("sent to Telegram")
+
+
 def cmd_voice_pick(args, s):
     """Lock a voice from the last audition (same as tapping its button in Telegram)."""
     from .studio import voice_audition
@@ -1481,6 +1494,9 @@ def main(argv=None):
     ds.add_argument("--no-telegram", action="store_true")
     ds.add_argument("--restyle", action="store_true", help="forget the stored look and pick a new one (new colours)")
     ds.set_defaults(fn=cmd_doc_short)
+    ca = sub.add_parser("channel-art", help="banner + avatar for GLIVARAO Stories (review only)")
+    ca.add_argument("--no-telegram", action="store_true")
+    ca.set_defaults(fn=cmd_channel_art)
     dt = sub.add_parser("doc-thumb", help="AI thumbnails for long doc videos (review only)")
     dt.add_argument("--story", required=True, help="story names a,b")
     dt.add_argument("--no-telegram", action="store_true")
