@@ -1,0 +1,45 @@
+{
+ "channel": "stories",
+ "slug": "stop_comparing_short3",
+ "title": "Feeling Behind at 22? Watch This #shorts",
+ "hook": [
+  "Feeling behind",
+  "at 22?"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'This Is Why You Feel Behind.' Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Twenty two, and everyone online seems to be winning.",
+   "visual": {
+    "type": "art",
+    "prompt": "The young man sits on his bed at night, shoulders down, many glowing photo frames of happy people floating around him like stars. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "But you're comparing your behind the scenes...",
+   "visual": {
+    "type": "art",
+    "prompt": "A dark messy backstage full of tired people, the young man standing in it in his hoodie, looking toward a bright stage. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "to everyone else's highlight reel.",
+   "visual": {
+    "type": "art",
+    "prompt": "A glowing film strip of perfect happy moments floats in the air in front of him, his face lit warm by it. Vertical 9:16 composition.",
+    "big": "HIGHLIGHT REEL"
+   }
+  },
+  {
+   "say": "The only person to beat is you, yesterday. So why compare...?",
+   "visual": {
+    "type": "art",
+    "prompt": "Morning: he walks up a long winding road toward the rising sun on a hill, hood down, warm light everywhere. Vertical 9:16 composition."
+   }
+  }
+ ]
+}

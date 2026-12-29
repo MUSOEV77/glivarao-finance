@@ -1,0 +1,45 @@
+{
+ "channel": "stories",
+ "slug": "stop_comparing_short1",
+ "title": "It's 2:47 AM and Everyone Online Is Winning #shorts",
+ "hook": [
+  "2:47 AM.",
+  "Still scrolling."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'This Is Why You Feel Behind.' Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Two forty seven AM. Another night of scrolling.",
+   "visual": {
+    "type": "art",
+    "prompt": "The young man lies in bed in a dark bedroom, face lit cold blue by his phone, a digital clock glowing on the nightstand. Vertical 9:16 composition.",
+    "big": "2:47 AM"
+   }
+  },
+  {
+   "say": "A new car. A beach in Bali. A promotion.",
+   "visual": {
+    "type": "art",
+    "prompt": "Glowing phone photos float above his bed: a shiny sports car, a golden sunset beach, an office party with confetti; he watches from below, small. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "Every swipe makes him feel smaller.",
+   "visual": {
+    "type": "art",
+    "prompt": "Surreal: he has shrunk to a tiny size on a giant bed, the huge glowing phone towering above him like a building. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "But the guy with the new car? He's awake too...",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of the phone screen: a round profile picture with a bright green online dot; his eyebrows rise in surprise. No words. Vertical 9:16 composition."
+   }
+  }
+ ]
+}

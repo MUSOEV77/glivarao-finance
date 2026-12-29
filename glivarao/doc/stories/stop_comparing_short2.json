@@ -1,0 +1,45 @@
+{
+ "channel": "stories",
+ "slug": "stop_comparing_short2",
+ "title": "He Messaged the Guy With the New Car at 2:47 AM #shorts",
+ "hook": [
+  "2:47 AM.",
+  "Can't sleep either?"
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'This Is Why You Feel Behind.' Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "At two forty seven AM, he messaged the guy with the new car.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of his thumbs typing on a glowing phone keyboard in a dark bedroom, hesitating. Vertical 9:16 composition.",
+    "big": "CAN'T SLEEP EITHER?"
+   }
+  },
+  {
+   "say": "The answer came fast.",
+   "visual": {
+    "type": "art",
+    "prompt": "The phone in his hand lights up with an incoming message glow; he holds his breath, eyes wide. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "Every night, man. The car's on a loan I can barely pay.",
+   "visual": {
+    "type": "art",
+    "prompt": "Across the city, the car guy sits alone on the edge of his bed lit by his phone, tired and sad; through the rainy window his shiny car is parked under a streetlight. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "Everyone posts the highlights. So who's actually okay?",
+   "visual": {
+    "type": "art",
+    "prompt": "Split vertical frame: top, the young man in his bed lit by his phone; bottom, the car guy in his bed lit by his phone, the same blue glow, mirror images. Vertical 9:16 composition."
+   }
+  }
+ ]
+}
