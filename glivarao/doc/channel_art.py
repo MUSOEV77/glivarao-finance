@@ -18,22 +18,25 @@ SAFE = (507, 508, 2053, 931)          # x0, y0, x1, y1 of the area visible on ev
 ACCENT = (242, 169, 59)
 
 CHARACTER = (
-    "Original character for GLIVARAO Stories: a small young person in an oversized mustard-yellow hoodie with the "
-    "hood up, dark jeans, white sneakers; a soft round face with big expressive dark eyes, simple thick eyebrows, a "
-    "small nose and a tiny mouth; no hair visible. Warm hand-drawn 2D animation style with clean confident lines, "
-    "soft cel shading and gentle film grain. Palette: deep night blue and slate with warm lamp-orange light. "
-    "Not a bald white round-headed figure, no logos, no text, no real people. ")
+    "Original character for GLIVARAO Stories: a young adult man about 20 years old (clearly an adult, not a child) "
+    "in an oversized mustard-yellow hoodie with the hood up, short dark hair showing under the hood, dark jeans, "
+    "white sneakers; a slightly long face with a defined jaw and cheekbones, big expressive dark eyes, thick "
+    "eyebrows, a straight nose, a calm mouth, a little stubble. Warm hand-drawn 2D animation style for a teen and "
+    "adult audience, clean confident lines, soft cel shading, gentle film grain. Palette: deep night blue and slate "
+    "with warm lamp-orange light. Not a bald white round-headed figure, no logos, no text, no real people. ")
 
 BANNER = (CHARACTER +
-          "Wide cinematic scene at dawn: a long winding road climbs a quiet hill toward a single warm light at the "
-          "top; city lights fade in the valley behind. The character stands small on the RIGHT third of the frame, "
-          "at mid-height, looking up the road, hands in hoodie pocket. The LEFT and CENTER of the frame are calm sky "
-          "and soft hills with nothing important in them (space for a title). Wide 16:9, no words anywhere.")
+          "Use the attached portrait as the exact same character (same face, hood and hoodie). Wide cinematic scene "
+          "at dusk: a winding road climbs a quiet hill toward a single warm light at the top; city lights in the "
+          "valley behind. The character is seen from the waist up, standing at about 70 percent of the width from "
+          "the left (NOT at the edge of the frame), his head and shoulders in the vertical middle of the image, "
+          "looking up the road toward the light. The LEFT half is calm sky and soft hills with nothing important "
+          "(space for a title). Wide 16:9, no words anywhere.")
 
 AVATAR = (CHARACTER +
-          "Close-up portrait for a YouTube channel icon: the character's face and shoulders centered, looking "
-          "slightly up with a quiet determined expression, hood framing the face, warm rim light, plain deep-blue "
-          "background. Simple and readable at very small size. No words.")
+          "Close-up portrait for a YouTube channel icon: his face and shoulders centered, looking slightly up with a "
+          "quiet determined expression, hood framing the face, warm rim light, plain deep-blue background. Simple "
+          "and readable at very small size. No words.")
 
 
 def _banner(art: Image.Image) -> Image.Image:
@@ -59,10 +62,13 @@ def make(settings) -> list[Path]:
     gi = GeminiImage(dataclasses.replace(settings, allow_paid_apis=True))
     out = Path(settings.output_dir) / "doc" / "stories" / "channel"
     out.mkdir(parents=True, exist_ok=True)
-    banner = out / "banner_2560x1440.jpg"
-    _banner(gi.generate(BANNER, size="2K", aspect="16:9")).save(banner, "JPEG", quality=92)
+    import io
+    face = gi.generate(AVATAR, size="1K", aspect="1:1")          # the face first, then the banner uses it as a ref
     avatar = out / "avatar_800.png"
-    gi.generate(AVATAR, size="1K", aspect="1:1").resize((800, 800), Image.LANCZOS).save(avatar, "PNG")
+    face.resize((800, 800), Image.LANCZOS).save(avatar, "PNG")
+    buf = io.BytesIO(); face.save(buf, "PNG")
+    banner = out / "banner_2560x1440.jpg"
+    _banner(gi.generate(BANNER, size="2K", aspect="16:9", refs=[buf.getvalue()])).save(banner, "JPEG", quality=92)
     return [banner, avatar]
 
 
