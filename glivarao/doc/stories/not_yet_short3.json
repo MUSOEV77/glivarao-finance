@@ -16,14 +16,22 @@
    "say": "Thirty two people said no.",
    "visual": {
     "type": "art",
-    "prompt": "A wall covered with crossed-out paper sticky notes, the young man standing in front of it in his hoodie. Vertical 9:16 composition."
+    "prompt": "A wall covered with crossed-out paper sticky notes, the young man standing in front of it in his hoodie. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     3
+    ]
    }
   },
   {
    "say": "Then, a gray Thursday. His phone rang.",
    "visual": {
     "type": "art",
-    "prompt": "His phone ringing and glowing on a wooden desk; he stares at it, frozen. Vertical 9:16 composition."
+    "prompt": "His phone ringing and glowing on a wooden desk; he stares at it, frozen. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     20
+    ]
    }
   },
   {
@@ -31,7 +39,11 @@
    "visual": {
     "type": "art",
     "prompt": "Close-up: phone to his ear, eyes filling with tears, mouth open in disbelief. Vertical 9:16 composition.",
-    "big": "MONDAY."
+    "big": "MONDAY.",
+    "match": [
+     "not_yet_film",
+     21
+    ]
    }
   },
   {
@@ -39,7 +51,11 @@
    "visual": {
     "type": "art",
     "prompt": "He walks up a long winding road toward the rising sun, hood down, warm light. Vertical 9:16 composition.",
-    "big": "NOT YET."
+    "big": "NOT YET.",
+    "match": [
+     "not_yet_film",
+     24
+    ]
    }
   }
  ]

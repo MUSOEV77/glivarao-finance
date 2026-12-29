@@ -16,7 +16,11 @@
    "say": "Thirty nos, and one question kept him stuck.",
    "visual": {
     "type": "art",
-    "prompt": "He lies awake in a dark bedroom staring at the ceiling, crumpled papers floating above him. Vertical 9:16 composition."
+    "prompt": "He lies awake in a dark bedroom staring at the ceiling, crumpled papers floating above him. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     6
+    ]
    }
   },
   {
@@ -24,21 +28,33 @@
    "visual": {
     "type": "art",
     "prompt": "Close-up of his face in the dark, eyes wet, jaw tight. Vertical 9:16 composition.",
-    "big": "NOT GOOD ENOUGH?"
+    "big": "NOT GOOD ENOUGH?",
+    "match": [
+     "not_yet_film",
+     7
+    ]
    }
   },
   {
    "say": "So he asked a new one. What's one thing I can fix?",
    "visual": {
     "type": "art",
-    "prompt": "Two doors in a dark room, one cold blue with a question mark, one glowing warm orange; he turns toward the warm door. Vertical 9:16 composition."
+    "prompt": "Two doors in a dark room, one cold blue with a question mark, one glowing warm orange; he turns toward the warm door. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     14
+    ]
    }
   },
   {
    "say": "Twenty practice interviews later. Which question are you asking...?",
    "visual": {
     "type": "art",
-    "prompt": "He sits straighter at the desk talking confidently to his phone on a stack of books, empty coffee cups around. Vertical 9:16 composition."
+    "prompt": "He sits straighter at the desk talking confidently to his phone on a stack of books, empty coffee cups around. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     16
+    ]
    }
   }
  ]

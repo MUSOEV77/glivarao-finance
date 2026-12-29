@@ -962,6 +962,8 @@ def wardrobe(channel: str, slug: str, override: str | None = None) -> str:
     """The clothing and light for this video: picked from the slug, so each video has its own look.
     A story can set 'wardrobe' itself (period pieces: 1889 Kyoto, 1976 garage...)."""
     import hashlib
+    if channel == "stories":                     # one hero, one look, light set by each scene (film = its Shorts)
+        return "He wears his mustard-yellow hoodie, dark jeans and white sneakers in every scene. "
     h = int(hashlib.md5(slug.encode()).hexdigest(), 16)
     w = WARDROBES.get(channel, WARDROBES["boardroom"])
     return (f"In this video the characters wear {override or w[h % len(w)]}; lighting: {LIGHTS[(h // 7) % len(LIGHTS)]}. "
@@ -1002,28 +1004,47 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
     refs = [hero.read_bytes()] if channel == "stories" and hero.exists() else []   # same face in every scene
     move = MOVE_EDIT_FACES if channel == "stories" else MOVE_EDIT
 
-    def make(prompt: str) -> str | None:
-        full = ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, slug, dress) + ART_RULES + prompt
+    def full_prompt(prompt: str, film_slug: str | None = None) -> str:
+        return ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, film_slug or slug, dress) + ART_RULES + prompt
+
+    def film_frame(match) -> bytes | None:
+        """Stories Shorts: the first frame of the same moment in the film (16:9), so the Short matches it."""
         try:
-            gi.generate(full, size=settings.image_scene_size, aspect=aspect, refs=refs)
+            film_slug, idx = match
+            v = load_story(film_slug)["scenes"][int(idx)]["visual"]
+            path = gi._cache_path(full_prompt(v["prompt"], film_slug), settings.image_scene_size, "16:9", refs)
+            return path.read_bytes() if path.exists() else None
+        except Exception as exc:                     # no film yet: the Short is drawn from its own prompt
+            log.warning("film frame for %s not found: %s", match, exc); return None
+
+    def make(prompt: str, match=None) -> str | None:
+        full = full_prompt(prompt)
+        extra = film_frame(match) if match else None
+        rr = refs + ([extra] if extra else [])
+        if extra:
+            full += (" The second attached picture is the same moment from our film: recompose it as a vertical "
+                     "9:16 shot with the same place, lighting, colours and clothes, and the young man looking "
+                     "exactly like in the first reference picture.")
+        try:
+            gi.generate(full, size=settings.image_scene_size, aspect=aspect, refs=rr)
         except ImageUnavailable as exc:
             log.warning("AI art failed: %s", exc); return None
-        return str(gi._cache_path(full, settings.image_scene_size, aspect, refs))
+        return str(gi._cache_path(full, settings.image_scene_size, aspect, rr))
 
-    def frames(prompt: str, n: int = ART_FRAMES) -> list[str]:
+    def frames(prompt: str, n: int = ART_FRAMES, match=None) -> list[str]:
         """Limited animation: the scene, then n-1 'next moment' edits of it (same place, new poses)."""
-        first = make(prompt)
+        first = make(prompt, match)
         if not first:
             return []
         out = [first]
         for i in range(1, n):
-            ref = Path(out[-1]).read_bytes()
+            rr = [Path(out[-1]).read_bytes()] + refs          # stories: the hero's face stays the reference
             edit = move + f" (step {i})"
             try:
-                gi.generate(edit, size=settings.image_scene_size, aspect=aspect, refs=[ref])
+                gi.generate(edit, size=settings.image_scene_size, aspect=aspect, refs=rr)
             except ImageUnavailable as exc:
                 log.warning("AI motion frame failed: %s", exc); break
-            out.append(str(gi._cache_path(edit, settings.image_scene_size, aspect, [ref])))
+            out.append(str(gi._cache_path(edit, settings.image_scene_size, aspect, rr)))
         return out
     make.frames = frames
     make.motion_all = channel == "stories"          # films: every scene moves, not only the opening
@@ -1063,8 +1084,9 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
             # Shorts: every character scene moves; longs: the opening scenes move (the first 30 s decide retention)
             if art and hasattr(art, "frames") and (len(scenes) <= 20 or moving < LONG_MOTION_SCENES
                                                    or getattr(art, "motion_all", False)):
-                fr = art.frames(sc.visual["prompt"]); moving += 1
-            path = fr[0] if fr else (art(sc.visual["prompt"]) if art else None)
+                fr = art.frames(sc.visual["prompt"], match=sc.visual.get("match")); moving += 1
+            m = sc.visual.get("match")
+            path = fr[0] if fr else ((art(sc.visual["prompt"], m) if m else art(sc.visual["prompt"])) if art else None)
             if path:
                 sc.image = {"path": path, "ai": True, "title": path, "frames": fr or [path]}
             elif sc.visual.get("orig"):                    # no AI art: the number card it came from

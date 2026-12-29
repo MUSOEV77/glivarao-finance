@@ -17,28 +17,44 @@
    "visual": {
     "type": "art",
     "prompt": "The young man lies in bed in a dark bedroom, face lit cold blue by his phone, a digital clock glowing on the nightstand. Vertical 9:16 composition.",
-    "big": "2:47 AM"
+    "big": "2:47 AM",
+    "match": [
+     "stop_comparing_film",
+     0
+    ]
    }
   },
   {
    "say": "A new car. A beach in Bali. A promotion.",
    "visual": {
     "type": "art",
-    "prompt": "Glowing phone photos float above his bed: a shiny sports car, a golden sunset beach, an office party with confetti; he watches from below, small. Vertical 9:16 composition."
+    "prompt": "Glowing phone photos float above his bed: a shiny sports car, a golden sunset beach, an office party with confetti; he watches from below, small. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     6
+    ]
    }
   },
   {
    "say": "Every swipe makes him feel smaller.",
    "visual": {
     "type": "art",
-    "prompt": "Surreal: he has shrunk to a tiny size on a giant bed, the huge glowing phone towering above him like a building. Vertical 9:16 composition."
+    "prompt": "Surreal: he has shrunk to a tiny size on a giant bed, the huge glowing phone towering above him like a building. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     7
+    ]
    }
   },
   {
    "say": "But the guy with the new car? He's awake too...",
    "visual": {
     "type": "art",
-    "prompt": "Close-up of the phone screen: a round profile picture with a bright green online dot; his eyebrows rise in surprise. No words. Vertical 9:16 composition."
+    "prompt": "Close-up of the phone screen: a round profile picture with a bright green online dot; his eyebrows rise in surprise. No words. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     14
+    ]
    }
   }
  ]

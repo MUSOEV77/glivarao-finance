@@ -17,14 +17,22 @@
    "visual": {
     "type": "art",
     "prompt": "The young man at his desk in gray morning light, a new email glowing on his old laptop, tired eyes. Vertical 9:16 composition.",
-    "big": "#30"
+    "big": "#30",
+    "match": [
+     "not_yet_film",
+     0
+    ]
    }
   },
   {
    "say": "But at the bottom, there was one extra line.",
    "visual": {
     "type": "art",
-    "prompt": "Close-up of a laptop screen: one line at the bottom of an email glows warmer than the rest; the text is blurry and unreadable. Vertical 9:16 composition."
+    "prompt": "Close-up of a laptop screen: one line at the bottom of an email glows warmer than the rest; the text is blurry and unreadable. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     10
+    ]
    }
   },
   {
@@ -32,14 +40,22 @@
    "visual": {
     "type": "art",
     "prompt": "His eyes widen as he reads, warm light on his face. Vertical 9:16 composition.",
-    "big": "YOU WERE CLOSE."
+    "big": "YOU WERE CLOSE.",
+    "match": [
+     "not_yet_film",
+     11
+    ]
    }
   },
   {
    "say": "So what would you do with one real reason...?",
    "visual": {
     "type": "art",
-    "prompt": "He grabs a pen and a notebook and writes one line, determination in his eyes. Vertical 9:16 composition."
+    "prompt": "He grabs a pen and a notebook and writes one line, determination in his eyes. Vertical 9:16 composition.",
+    "match": [
+     "not_yet_film",
+     13
+    ]
    }
   }
  ]

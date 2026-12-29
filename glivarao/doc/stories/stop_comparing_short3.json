@@ -16,14 +16,22 @@
    "say": "Twenty two, and everyone online seems to be winning.",
    "visual": {
     "type": "art",
-    "prompt": "The young man sits on his bed at night, shoulders down, many glowing photo frames of happy people floating around him like stars. Vertical 9:16 composition."
+    "prompt": "The young man sits on his bed at night, shoulders down, many glowing photo frames of happy people floating around him like stars. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     6
+    ]
    }
   },
   {
    "say": "But you're comparing your behind the scenes...",
    "visual": {
     "type": "art",
-    "prompt": "A dark messy backstage full of tired people, the young man standing in it in his hoodie, looking toward a bright stage. Vertical 9:16 composition."
+    "prompt": "A dark messy backstage full of tired people, the young man standing in it in his hoodie, looking toward a bright stage. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     20
+    ]
    }
   },
   {
@@ -31,14 +39,22 @@
    "visual": {
     "type": "art",
     "prompt": "A glowing film strip of perfect happy moments floats in the air in front of him, his face lit warm by it. Vertical 9:16 composition.",
-    "big": "HIGHLIGHT REEL"
+    "big": "HIGHLIGHT REEL",
+    "match": [
+     "stop_comparing_film",
+     20
+    ]
    }
   },
   {
    "say": "The only person to beat is you, yesterday. So why compare...?",
    "visual": {
     "type": "art",
-    "prompt": "Morning: he walks up a long winding road toward the rising sun on a hill, hood down, warm light everywhere. Vertical 9:16 composition."
+    "prompt": "Morning: he walks up a long winding road toward the rising sun on a hill, hood down, warm light everywhere. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     27
+    ]
    }
   }
  ]

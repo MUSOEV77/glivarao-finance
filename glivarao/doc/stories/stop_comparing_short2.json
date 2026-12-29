@@ -17,28 +17,44 @@
    "visual": {
     "type": "art",
     "prompt": "Close-up of his thumbs typing on a glowing phone keyboard in a dark bedroom, hesitating. Vertical 9:16 composition.",
-    "big": "CAN'T SLEEP EITHER?"
+    "big": "CAN'T SLEEP EITHER?",
+    "match": [
+     "stop_comparing_film",
+     15
+    ]
    }
   },
   {
    "say": "The answer came fast.",
    "visual": {
     "type": "art",
-    "prompt": "The phone in his hand lights up with an incoming message glow; he holds his breath, eyes wide. Vertical 9:16 composition."
+    "prompt": "The phone in his hand lights up with an incoming message glow; he holds his breath, eyes wide. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     16
+    ]
    }
   },
   {
    "say": "Every night, man. The car's on a loan I can barely pay.",
    "visual": {
     "type": "art",
-    "prompt": "Across the city, the car guy sits alone on the edge of his bed lit by his phone, tired and sad; through the rainy window his shiny car is parked under a streetlight. Vertical 9:16 composition."
+    "prompt": "Across the city, the car guy sits alone on the edge of his bed lit by his phone, tired and sad; through the rainy window his shiny car is parked under a streetlight. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     17
+    ]
    }
   },
   {
    "say": "Everyone posts the highlights. So who's actually okay?",
    "visual": {
     "type": "art",
-    "prompt": "Split vertical frame: top, the young man in his bed lit by his phone; bottom, the car guy in his bed lit by his phone, the same blue glow, mirror images. Vertical 9:16 composition."
+    "prompt": "Split vertical frame: top, the young man in his bed lit by his phone; bottom, the car guy in his bed lit by his phone, the same blue glow, mirror images. Vertical 9:16 composition.",
+    "match": [
+     "stop_comparing_film",
+     18
+    ]
    }
   }
  ]
