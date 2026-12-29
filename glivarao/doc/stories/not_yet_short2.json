@@ -1,0 +1,45 @@
+{
+ "channel": "stories",
+ "slug": "not_yet_short2",
+ "title": "Rejected 30 Times? Ask This One Question #shorts",
+ "hook": [
+  "Rejected 30 times?",
+  "Change one question."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Rejected 32 Times.' Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Thirty nos, and one question kept him stuck.",
+   "visual": {
+    "type": "art",
+    "prompt": "He lies awake in a dark bedroom staring at the ceiling, crumpled papers floating above him. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "Why am I not good enough?",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of his face in the dark, eyes wet, jaw tight. Vertical 9:16 composition.",
+    "big": "NOT GOOD ENOUGH?"
+   }
+  },
+  {
+   "say": "So he asked a new one. What's one thing I can fix?",
+   "visual": {
+    "type": "art",
+    "prompt": "Two doors in a dark room, one cold blue with a question mark, one glowing warm orange; he turns toward the warm door. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "Twenty practice interviews later. Which question are you asking...?",
+   "visual": {
+    "type": "art",
+    "prompt": "He sits straighter at the desk talking confidently to his phone on a stack of books, empty coffee cups around. Vertical 9:16 composition."
+   }
+  }
+ ]
+}

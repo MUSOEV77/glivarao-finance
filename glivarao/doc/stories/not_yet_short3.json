@@ -1,0 +1,46 @@
+{
+ "channel": "stories",
+ "slug": "not_yet_short3",
+ "title": "32 People Said No. He Only Needed One #shorts",
+ "hook": [
+  "32 people said no.",
+  "He needed one."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Rejected 32 Times.' Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Thirty two people said no.",
+   "visual": {
+    "type": "art",
+    "prompt": "A wall covered with crossed-out paper sticky notes, the young man standing in front of it in his hoodie. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "Then, a gray Thursday. His phone rang.",
+   "visual": {
+    "type": "art",
+    "prompt": "His phone ringing and glowing on a wooden desk; he stares at it, frozen. Vertical 9:16 composition."
+   }
+  },
+  {
+   "say": "We'd like you to start on Monday.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up: phone to his ear, eyes filling with tears, mouth open in disbelief. Vertical 9:16 composition.",
+    "big": "MONDAY."
+   }
+  },
+  {
+   "say": "You're not finished. You're just not there yet...",
+   "visual": {
+    "type": "art",
+    "prompt": "He walks up a long winding road toward the rising sun, hood down, warm light. Vertical 9:16 composition.",
+    "big": "NOT YET."
+   }
+  }
+ ]
+}

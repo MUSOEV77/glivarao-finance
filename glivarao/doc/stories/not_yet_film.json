@@ -1,0 +1,216 @@
+{
+ "channel": "stories",
+ "slug": "not_yet_film",
+ "format": "long",
+ "title": "Rejected 32 Times.",
+ "description": "Thirty rejections, and he almost quit. Then one extra line at the bottom of an email changed the question he was asking. A short animated film about hearing no, again and again, and not being finished yet.",
+ "hashtags": [
+  "#animation",
+  "#motivation",
+  "#shortfilm"
+ ],
+ "sources": [
+  "Original fictional story written for GLIVARAO Stories. Characters and events are invented."
+ ],
+ "thumb": {
+  "prompt": "The young man in his mustard-yellow hoodie sits at a desk at night in front of a wall covered with crossed-out sticky notes, his face lit by a laptop, tired but stubborn eyes.",
+  "text": [
+   "NOT",
+   "YET."
+  ]
+ },
+ "scenes": [
+  {
+   "say": "Rejection number thirty arrives at nine fourteen on a Tuesday morning.",
+   "visual": {
+    "type": "art",
+    "prompt": "Gray morning in his small room: the young man sits at a cluttered desk in front of an old laptop, a new email glowing on the screen, coffee gone cold.",
+    "big": "#30"
+   },
+   "chapter": "No"
+  },
+  {
+   "say": "He doesn't even open it anymore. Why would he? He knows what it says.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up: his tired face lit by the laptop, eyes half closed, not even reading."
+   }
+  },
+  {
+   "say": "Thank you for your interest. We've decided to move forward with other candidates.",
+   "visual": {
+    "type": "art",
+    "prompt": "Over-the-shoulder view of the laptop screen with a short polite email; his shoulders slumped. The email text is blurry and unreadable."
+   }
+  },
+  {
+   "say": "Thirty applications. Thirty polite ways of saying no.",
+   "visual": {
+    "type": "art",
+    "prompt": "A wall above his desk covered with thirty paper sticky notes, each one crossed out with a red X; he stands looking at it, hands in hoodie pocket."
+   }
+  },
+  {
+   "say": "His mom calls and asks how the search is going. He says, good. Close.",
+   "visual": {
+    "type": "art",
+    "prompt": "He holds the phone to his ear in the kitchen, forcing a smile; on the phone screen a small round photo of a kind older woman."
+   }
+  },
+  {
+   "say": "It isn't close.",
+   "visual": {
+    "type": "art",
+    "prompt": "He hangs up and the smile drops from his face; he leans on the kitchen counter alone, dim light."
+   }
+  },
+  {
+   "say": "At night, the thoughts get louder.",
+   "visual": {
+    "type": "art",
+    "prompt": "Dark bedroom at night: he lies awake staring at the ceiling, faint whispering shapes of crumpled papers floating above him."
+   }
+  },
+  {
+   "say": "Maybe I'm not good enough. Maybe everyone else is just better.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of his face in the dark, eyes wet, jaw tight, holding back tears.",
+    "big": "NOT GOOD ENOUGH?"
+   }
+  },
+  {
+   "say": "So he almost quits. He closes the laptop and decides that tomorrow, he won't apply anywhere.",
+   "visual": {
+    "type": "art",
+    "prompt": "His hand slowly closing the laptop lid on the desk at night; the screen light disappearing."
+   }
+  },
+  {
+   "say": "Then, without really thinking, he opens rejection number thirty.",
+   "visual": {
+    "type": "art",
+    "prompt": "He opens the laptop again in the dark, the screen glow returning to his face, curious and tired."
+   },
+   "chapter": "The line"
+  },
+  {
+   "say": "And at the bottom, under the polite words, there's one extra line.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up of the laptop screen: one highlighted line at the bottom of an email glows warmer than the rest. The text is blurry and unreadable."
+   }
+  },
+  {
+   "say": "A real person wrote it. Your portfolio was close. Work on your interview answers.",
+   "visual": {
+    "type": "art",
+    "prompt": "His eyes widen as he reads, warm light from the screen on his face.",
+    "big": "YOU WERE CLOSE."
+   }
+  },
+  {
+   "say": "Close. Not perfect. But close.",
+   "visual": {
+    "type": "art",
+    "prompt": "He leans back in his chair, a small surprised breath, almost a smile."
+   }
+  },
+  {
+   "say": "For the first time, a no came with a reason. And a reason is something you can fix.",
+   "visual": {
+    "type": "art",
+    "prompt": "He grabs a pen and a paper notebook and writes one line, determination in his eyes."
+   }
+  },
+  {
+   "say": "So he changes the question. Not, why am I not good enough? But, what is one thing I can fix?",
+   "visual": {
+    "type": "art",
+    "prompt": "Metaphor: two doors in his dark room, one marked with a big question mark in cold blue light, the other glowing warm orange; he turns toward the warm door."
+   },
+   "chapter": "The work"
+  },
+  {
+   "say": "He records himself answering interview questions. He hates how he sounds.",
+   "visual": {
+    "type": "art",
+    "prompt": "His phone on a small stack of books recording him as he talks to it at the desk; he covers his face with one hand, cringing."
+   }
+  },
+  {
+   "say": "He records it again. And again. Twenty times.",
+   "visual": {
+    "type": "art",
+    "prompt": "Same desk, later at night: he sits straighter, speaking to the phone with more confidence, empty coffee cups around.",
+    "big": "AGAIN."
+   }
+  },
+  {
+   "say": "Every company that says no, he asks for one piece of feedback.",
+   "visual": {
+    "type": "art",
+    "prompt": "He types a short polite email on the laptop in the evening, focused."
+   }
+  },
+  {
+   "say": "Most never answer. A few do. And every answer becomes a little map.",
+   "visual": {
+    "type": "art",
+    "prompt": "A paper map pinned on his wall with small notes connected by strings; he adds a new note with a pin, nodding."
+   }
+  },
+  {
+   "say": "Rejection thirty one comes. Then thirty two.",
+   "visual": {
+    "type": "art",
+    "prompt": "Rainy window, he reads another email and sighs, but he does not close the laptop; he keeps working."
+   },
+   "chapter": "Yes"
+  },
+  {
+   "say": "And then, on a gray Thursday afternoon, his phone rings.",
+   "visual": {
+    "type": "art",
+    "prompt": "His phone ringing and vibrating on the wooden desk, glowing; he stares at it, frozen."
+   }
+  },
+  {
+   "say": "We'd like you to start on Monday.",
+   "visual": {
+    "type": "art",
+    "prompt": "Close-up: he holds the phone to his ear, his eyes filling with tears, mouth open in disbelief.",
+    "big": "MONDAY."
+   }
+  },
+  {
+   "say": "He doesn't scream. He just sits down on the floor and breathes.",
+   "visual": {
+    "type": "art",
+    "prompt": "He sits on the floor of his room with his back against the bed, the phone in his lap, crying and smiling at the same time, warm afternoon light."
+   }
+  },
+  {
+   "say": "Thirty two people said no. He only needed one yes.",
+   "visual": {
+    "type": "art",
+    "prompt": "The wall of crossed-out sticky notes again, and one new bright yellow note in the middle with a big green check mark."
+   }
+  },
+  {
+   "say": "So if you've heard no a lot lately, you're not finished. You're just not there yet.",
+   "visual": {
+    "type": "art",
+    "prompt": "Wide cinematic shot from behind: he walks up a long winding road toward the rising sun on a hill, hood down, steady steps, warm light everywhere.",
+    "big": "NOT YET."
+   }
+  },
+  {
+   "say": "If you needed this today, subscribe to GLIVARAO Stories, and find your second wind.",
+   "visual": {
+    "type": "end",
+    "line": "YOUR SECOND WIND STARTS HERE"
+   }
+  }
+ ]
+}
