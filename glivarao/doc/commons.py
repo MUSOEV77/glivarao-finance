@@ -108,6 +108,10 @@ def fetch(queries: list[str], cache: Path, avoid: set[str] | None = None, sessio
 PD_LICENSE = re.compile(r"^(public domain|pd\b|pd-|cc0)", re.I)
 
 
+STEM_WORDS = re.compile(r"backing|basses|\bbass\b|cello part|violin part|\bpart\b|stem|karaoke|"
+                        r"minus one|accompaniment only|metronome|click track|ringtone|excerpt|midi", re.I)
+
+
 def fetch_audio(query: str, must: list[str], cache: Path, min_seconds: float = 90, session=None) -> dict | None:
     """A public-domain / CC0 music recording from Wikimedia Commons (e.g. Musopen's free classical recordings).
     Only PD/CC0 (no attribution needed, no licence conditions); title must contain one of `must`."""
@@ -131,6 +135,8 @@ def fetch_audio(query: str, must: list[str], cache: Path, min_seconds: float = 9
             continue
         if must and not any(w.lower() in title.lower() for w in must):
             continue
+        if STEM_WORDS.search(title):                                  # a single part / karaoke stem (e.g. "backing
+            continue                                                  # track basses"), not the whole piece
         if info.get("duration") is not None and float(info["duration"]) < min_seconds:
             continue                                                  # (decoder also rejects anything under 30 s)
         path = cache / (hashlib.sha1(info["url"].encode()).hexdigest()[:16] + Path(info["url"]).suffix.lower())
