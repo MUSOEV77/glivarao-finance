@@ -1194,9 +1194,8 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     ff.stdin.close(); ff.wait()
     voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
                             else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
-    bed = ambient(len(voice) / SR, story["channel"], starts, st["bed"])
-    if story["channel"] == "stories":                # films: only voice + piano; no whoosh on cuts, no heartbeat
-        bed = np.zeros_like(bed)
+    # owner: no whoosh on cuts, no heartbeat drone, no impacts on any channel; only voice + music
+    bed = np.zeros(len(voice), np.float32)
     from .music import compose, duck, from_commons, from_library
     seed = int(hashlib.sha1(story["slug"].encode()).hexdigest()[:8], 16)
     key = 52 + seed % 9                                              # each video in its own key (E3 to C4)
@@ -1212,9 +1211,9 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     music = music[: len(voice)] if len(music) >= len(voice) else np.pad(music, (0, len(voice) - len(music)))  # rounding can differ by a sample
     bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music ~17 dB under speech, ~9 dB in pauses
-    if not long and story["channel"] != "stories":               # Shorts: impact + swooshes (films: none)
-        ding = 0.2 if scenes and scenes[0].visual["type"] == "phone_lock" else None
-        fx = sfx(len(voice) / SR, starts, hook=bool(hook) and not ding, ding_at=ding)
+    ding = 0.2 if (not long and scenes and scenes[0].visual["type"] == "phone_lock") else None
+    if ding is not None:                                         # only the message chime of a lock-screen opener
+        fx = sfx(len(voice) / SR, [], hook=False, ding_at=ding)
         fx = fx[: len(voice)] if len(fx) >= len(voice) else np.pad(fx, (0, len(voice) - len(fx)))
         mix = mix + fx * 0.45
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
