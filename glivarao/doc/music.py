@@ -112,7 +112,7 @@ def compose(seconds: float, style: str = "low", key: int = 57, seed: int = 0, te
     pad = _reverb(_lowpass(pad, 1400), 0.35)
     arp = _reverb(_lowpass(arp, 3200), 0.25)
     hats = drums - _lowpass(drums, 5000)
-    track = pad * 0.9 + arp * 0.7 + _lowpass(bass, 400) * 0.8 + _lowpass(drums, 5000) * 0.6 + hats * 0.5
+    track = pad * 0.9 + arp * 0.7          # owner: no kick drum / pulsing bass ("like a disco"), only pad + arp
     track = track[: int(seconds * SR)]
     fade = min(len(track) // 4, int(2.5 * SR))
     if fade:
@@ -147,7 +147,8 @@ PD_PIECES = {   # energetic or hopeful pieces (the owner found the slow sad pian
                   ("Vivaldi Four Seasons Winter", ["winter", "inverno"]),
                   ("Mussorgsky Night on Bald Mountain", ["bald mountain"]),
                   ("Rossini William Tell Overture", ["william tell", "guillaume tell"]),
-                  ("Dvorak New World Symphony Allegro con fuoco", ["new world", "con fuoco"])],
+                  ("Dvorak New World Symphony Allegro con fuoco", ["new world", "con fuoco"]),
+                ("Debussy Arabesque No. 1", ["arabesque"]), ("Mozart Piano Sonata K. 545", ["545"])],
     "shield": [("Mussorgsky Night on Bald Mountain", ["bald mountain"]),
                ("Grieg In the Hall of the Mountain King", ["mountain king", "hall of the mountain"]),
                ("Vivaldi Four Seasons Winter", ["winter", "inverno"])],
@@ -155,12 +156,14 @@ PD_PIECES = {   # energetic or hopeful pieces (the owner found the slow sad pian
               ("Mozart Eine kleine Nachtmusik", ["kleine nachtmusik"]),
               ("Vivaldi Four Seasons Spring", ["spring", "primavera"]),
               ("Mozart Rondo alla Turca", ["alla turca", "turkish march"]),
-              ("Bach Brandenburg Concerto No. 3", ["brandenburg"])],
+              ("Bach Brandenburg Concerto No. 3", ["brandenburg"]),
+                ("Mozart Piano Sonata K. 545", ["545"]), ("Debussy Arabesque No. 1", ["arabesque"])],
     "stories": [("Grieg Peer Gynt Morning Mood", ["morning", "morgenstemning"]), ("Pachelbel Canon in D", ["canon", "kanon"]),
                 ("Elgar Nimrod Enigma Variations", ["nimrod", "enigma"]),
                 ("Bach Air on the G String", ["air on", "air from", "orchestral suite no. 3"]),
                 ("Beethoven Pathetique Sonata Adagio cantabile", ["pathétique", "pathetique"]),
-                ("Debussy Clair de Lune", ["clair de lune"])],
+                ("Debussy Clair de Lune", ["clair de lune"]),
+                ("Debussy Arabesque No. 1", ["arabesque"]), ("Mozart Piano Sonata K. 545", ["545"])],
 }
 
 
