@@ -175,7 +175,7 @@ PD_PIECES = {   # ORCHESTRA only, energetic or hopeful (owner: no piano at all, 
                 ("Holst The Planets Jupiter", ["jupiter"]),
                 ("Dvorak New World Symphony Largo", ["largo"]),
                 ("Massenet Thais Meditation", ["méditation", "meditation"]),
-                ("Saint-Saens The Swan", ["swan", "cygne"])],
+                ("Vivaldi Four Seasons Spring Largo", ["spring", "primavera"])],
 }
 
 NO_PIANO = r"piano|klavier|clavier|pianoforte|harpsichord|cembalo|pianola|four hands|4 hands|liszt|transcri|arr\.|arrangement|organ|guitar|accordion|synth|8-bit|chiptune|midi"
