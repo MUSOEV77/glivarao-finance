@@ -1344,7 +1344,7 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     return {"path": str(path), "title": story["title"], "channel": story["channel"], "credits": credits,
             "missing_images": [s.visual.get("queries", [""])[0] for s in scenes if s.visual["type"] == "photo" and not s.image],
             "seconds": round(sum(s.dur for s in scenes), 1), "description": str(out_dir / "description.txt"),
-            "style": st, "format": "long" if long else "short",
+            "style": st, "format": "long" if long else "short", "silent": bool(story.get("silent")),
             "srt": str(out_dir / f"{story['slug']}.srt") if long else None}
 
 
@@ -1368,7 +1368,7 @@ def send(settings, res: dict, client=None) -> None:
     kind = "long video" if res.get("format") == "long" else "Short"
     mins = f"{res['seconds'] / 60:.1f} min" if res.get("format") == "long" else f"{res['seconds']} s"
     cap = (f"🎬 {ch['name']} {ch['sub'].title()}: {kind} ({mins})\n{res['title']}\n"
-           f"Voice: {ch['voice']}. Review only, nothing is uploaded.")
+           f"{'No voice (silent film).' if res.get('silent') else 'Voice: ' + ch['voice'] + '.'} Review only, nothing is uploaded.")
     path = Path(res["path"]); limit = settings.telegram_max_upload_mb - 1
     size = path.stat().st_size / 1024 / 1024
     if size <= limit:
