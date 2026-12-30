@@ -137,18 +137,26 @@ def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.28, high: float = 
 
 # Free public-domain recordings on Wikimedia Commons (Musopen and others): moody piano for the documentaries.
 # (query, words the file title must contain). Picked per video; the generated track is the fallback.
-PD_PIECES = {
-    "boardroom": [("Satie Gymnopedie No. 1", ["gymnop"]), ("Chopin Prelude Op. 28 No. 4", ["28", "prelude"]),
-                  ("Chopin Nocturne Op. 9 No. 1", ["nocturne"]), ("Satie Gnossienne No. 1", ["gnossienne"]),
-                  ("Beethoven Moonlight Sonata first movement", ["moonlight", "27"]), ("Debussy Reverie", ["reverie", "rêverie"])],
-    "shield": [("Chopin Prelude Op. 28 No. 2", ["28", "prelude"]), ("Satie Gnossienne No. 1", ["gnossienne"]),
-               ("Chopin Prelude Op. 28 No. 20", ["28", "prelude"]), ("Rachmaninoff Prelude C-sharp minor", ["rachmaninoff", "rachmaninov"])],
-    "money": [("Debussy Arabesque No. 1", ["arabesque"]), ("Bach Prelude in C major BWV 846", ["846", "prelude"]),
-              ("Satie Gymnopedie No. 1", ["gymnop"]), ("Schumann Traumerei", ["traumerei", "träumerei"]),
-              ("Mozart Piano Sonata K. 545", ["545"])],
-    "stories": [("Satie Gymnopedie No. 1", ["gymnop"]), ("Chopin Prelude Op. 28 No. 4", ["28", "prelude"]),
-                ("Debussy Clair de Lune", ["clair", "lune"]), ("Schumann Traumerei", ["traumerei", "träumerei"]),
-                ("Satie Gnossienne No. 1", ["gnossienne"]), ("Beethoven Moonlight Sonata first movement", ["moonlight", "27"])],
+PD_PIECES = {   # energetic or hopeful pieces (the owner found the slow sad piano "like a funeral")
+    "boardroom": [("Grieg In the Hall of the Mountain King", ["mountain king", "hall of the mountain"]),
+                  ("Beethoven Symphony No. 5 Allegro con brio", ["allegro con brio"]),
+                  ("Vivaldi Four Seasons Winter", ["winter", "inverno"]),
+                  ("Mussorgsky Night on Bald Mountain", ["bald mountain"]),
+                  ("Rossini William Tell Overture", ["william tell", "guillaume tell"]),
+                  ("Dvorak New World Symphony Allegro con fuoco", ["new world", "con fuoco"])],
+    "shield": [("Mussorgsky Night on Bald Mountain", ["bald mountain"]),
+               ("Grieg In the Hall of the Mountain King", ["mountain king", "hall of the mountain"]),
+               ("Vivaldi Four Seasons Winter", ["winter", "inverno"])],
+    "money": [("Joplin The Entertainer", ["entertainer"]), ("Joplin Maple Leaf Rag", ["maple leaf"]),
+              ("Mozart Eine kleine Nachtmusik", ["kleine nachtmusik"]),
+              ("Vivaldi Four Seasons Spring", ["spring", "primavera"]),
+              ("Mozart Rondo alla Turca", ["alla turca", "turkish march"]),
+              ("Bach Brandenburg Concerto No. 3", ["brandenburg"])],
+    "stories": [("Grieg Peer Gynt Morning Mood", ["morning", "morgenstemning"]), ("Pachelbel Canon in D", ["canon", "kanon"]),
+                ("Elgar Nimrod Enigma Variations", ["nimrod", "enigma"]),
+                ("Bach Air on the G String", ["air on", "air from", "orchestral suite no. 3"]),
+                ("Beethoven Pathetique Sonata Adagio cantabile", ["pathétique", "pathetique"]),
+                ("Debussy Clair de Lune", ["clair de lune"])],
 }
 
 
