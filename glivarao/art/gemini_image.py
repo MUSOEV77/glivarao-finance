@@ -48,12 +48,18 @@ class ImageLedger:
     def spent(self, month: str | None = None) -> float:
         return float(self._load().get(month or date.today().strftime("%Y-%m"), {}).get("usd", 0.0))
 
+    def spent_today(self) -> float:
+        row = self._load().get(date.today().strftime("%Y-%m"), {})
+        return float(row.get("days", {}).get(date.today().isoformat(), 0.0))
+
     def add(self, usd: float, size: str) -> None:
         data = self._load()
         row = data.setdefault(date.today().strftime("%Y-%m"), {"usd": 0.0, "images": 0, "by_size": {}})
         row["usd"] = round(row["usd"] + usd, 6)
         row["images"] += 1
         row["by_size"][size] = row["by_size"].get(size, 0) + 1
+        days = row.setdefault("days", {}); today = date.today().isoformat()
+        days[today] = round(days.get(today, 0.0) + usd, 6)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(data, indent=2))
         from ..studio import costs
@@ -82,6 +88,10 @@ class GeminiImage:
         if self.ledger.spent() + usd > self.s.image_monthly_budget_usd:
             raise ImageUnavailable(f"monthly image budget: ${self.ledger.spent():.2f} spent + ${usd:.3f} > "
                                    f"${self.s.image_monthly_budget_usd:.2f}")
+        cap = float(getattr(self.s, "image_daily_budget_usd", 3.0))   # owner: no more $12 days (2026-12-30)
+        if self.ledger.spent_today() + usd > cap:
+            raise ImageUnavailable(f"daily image budget: ${self.ledger.spent_today():.2f} spent today + ${usd:.3f} > "
+                                   f"${cap:.2f} (IMAGE_DAILY_BUDGET_USD)")
 
     def _cache_path(self, prompt: str, size: str, aspect: str, refs: list[bytes]) -> Path:
         h = hashlib.sha256("|".join([self.model, prompt, size, aspect] +

@@ -976,7 +976,7 @@ ART_RULES = ("Not photorealistic. No real or famous people, no celebrities, no l
 
 ART_CAP_LONG, ART_CAP_SHORT = 30, 6      # AI scenes per video (cost: ~$0.034 per image at 1K)
 LONG_MOTION_SCENES = 6                   # longs: animated poses for the first 6 art scenes
-ART_FRAMES = 3                           # Shorts: 3 poses per character scene, swapped like cartoon animation
+ART_FRAMES = 2                           # Shorts: 2 poses per character scene (was 3; owner asked to cut cost)
 POSE_HOLD = 0.42                         # seconds each pose stays on screen
 MOVE_EDIT = ("Edit this picture into the NEXT animation frame, a moment later. Keep exactly the same art style, "
              "place, camera, background, colours and the same characters with the same clothes. Only the faceless "
@@ -1047,7 +1047,7 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
             out.append(str(gi._cache_path(edit, settings.image_scene_size, aspect, rr)))
         return out
     make.frames = frames
-    make.motion_all = channel == "stories" or long  # films and longs: every scene moves (still zooms looked cheap)
+    make.motion_all = channel == "stories"          # films: every scene moves (longs: only the opening, cost)
     return make
 
 
