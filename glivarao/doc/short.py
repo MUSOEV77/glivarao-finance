@@ -1212,7 +1212,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     music = music[: len(voice)] if len(music) >= len(voice) else np.pad(music, (0, len(voice) - len(music)))  # rounding can differ by a sample
     bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music ~17 dB under speech, ~9 dB in pauses
-    if not long:                                                 # Shorts: audible impact + swooshes on the cuts
+    if not long and story["channel"] != "stories":               # Shorts: impact + swooshes (films: none)
         ding = 0.2 if scenes and scenes[0].visual["type"] == "phone_lock" else None
         fx = sfx(len(voice) / SR, starts, hook=bool(hook) and not ding, ding_at=ding)
         fx = fx[: len(voice)] if len(fx) >= len(voice) else np.pad(fx, (0, len(voice) - len(fx)))
