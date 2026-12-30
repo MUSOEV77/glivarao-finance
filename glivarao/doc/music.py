@@ -147,30 +147,38 @@ def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.32, high: float = 
 
 # Free public-domain recordings on Wikimedia Commons (Musopen and others): moody piano for the documentaries.
 # (query, words the file title must contain). Picked per video; the generated track is the fallback.
-PD_PIECES = {   # energetic or hopeful pieces (the owner found the slow sad piano "like a funeral")
+PD_PIECES = {   # ORCHESTRA only, energetic or hopeful (owner: no piano at all, no "funeral" music)
     "boardroom": [("Grieg In the Hall of the Mountain King", ["mountain king", "hall of the mountain"]),
                   ("Beethoven Symphony No. 5 Allegro con brio", ["allegro con brio"]),
                   ("Vivaldi Four Seasons Winter", ["winter", "inverno"]),
                   ("Mussorgsky Night on Bald Mountain", ["bald mountain"]),
                   ("Rossini William Tell Overture", ["william tell", "guillaume tell"]),
                   ("Dvorak New World Symphony Allegro con fuoco", ["new world", "con fuoco"]),
-                ("Debussy Arabesque No. 1", ["arabesque"]), ("Mozart Piano Sonata K. 545", ["545"])],
+                  ("Wagner Ride of the Valkyries", ["valkyrie", "walkürenritt", "walkurenritt"]),
+                  ("Brahms Hungarian Dance No. 5", ["hungarian dance"]),
+                  ("Holst The Planets Mars", ["mars"]),
+                  ("Vivaldi Four Seasons Summer Presto", ["summer", "estate"])],
     "shield": [("Mussorgsky Night on Bald Mountain", ["bald mountain"]),
                ("Grieg In the Hall of the Mountain King", ["mountain king", "hall of the mountain"]),
                ("Vivaldi Four Seasons Winter", ["winter", "inverno"])],
-    "money": [("Joplin The Entertainer", ["entertainer"]), ("Joplin Maple Leaf Rag", ["maple leaf"]),
-              ("Mozart Eine kleine Nachtmusik", ["kleine nachtmusik"]),
+    "money": [("Mozart Eine kleine Nachtmusik", ["kleine nachtmusik"]),
               ("Vivaldi Four Seasons Spring", ["spring", "primavera"]),
-              ("Mozart Rondo alla Turca", ["alla turca", "turkish march"]),
               ("Bach Brandenburg Concerto No. 3", ["brandenburg"]),
-                ("Mozart Piano Sonata K. 545", ["545"]), ("Debussy Arabesque No. 1", ["arabesque"])],
+              ("Handel Water Music Hornpipe", ["water music"]),
+              ("Strauss Radetzky March", ["radetzky"]),
+              ("Mozart Marriage of Figaro Overture", ["figaro"]),
+              ("Rossini Barber of Seville Overture", ["barber of seville", "barbiere"]),
+              ("Vivaldi Four Seasons Autumn", ["autumn", "autunno"])],
     "stories": [("Grieg Peer Gynt Morning Mood", ["morning", "morgenstemning"]), ("Pachelbel Canon in D", ["canon", "kanon"]),
                 ("Elgar Nimrod Enigma Variations", ["nimrod", "enigma"]),
                 ("Bach Air on the G String", ["air on", "air from", "orchestral suite no. 3"]),
-                ("Beethoven Pathetique Sonata Adagio cantabile", ["pathétique", "pathetique"]),
-                ("Debussy Clair de Lune", ["clair de lune"]),
-                ("Debussy Arabesque No. 1", ["arabesque"]), ("Mozart Piano Sonata K. 545", ["545"])],
+                ("Holst The Planets Jupiter", ["jupiter"]),
+                ("Dvorak New World Symphony Largo", ["largo"]),
+                ("Massenet Thais Meditation", ["méditation", "meditation"]),
+                ("Saint-Saens The Swan", ["swan", "cygne"])],
 }
+
+NO_PIANO = r"piano|klavier|clavier|pianoforte|harpsichord|cembalo|pianola|four hands|4 hands|liszt|transcri|arr\.|arrangement|organ|guitar|accordion|synth|8-bit|chiptune|midi"
 
 
 def _decode(path) -> np.ndarray | None:
@@ -222,10 +230,10 @@ def from_commons(settings, channel: str, seconds: float, slug: str) -> tuple[np.
     used = json.loads(log.read_text()) if log.exists() else {}
     mine = used.setdefault(channel, {})
     mine.pop(slug, None)                                               # a re-render picks again, as the newest video
-    recent = list(mine.values())[-min(5, len(pieces) - 1):]           # never the same piece as the last 5 videos
+    recent = list(mine.values())[-min(3, len(pieces) - 1):]           # never the same piece as the last 3 videos
     for i in range(len(pieces)):
         q, must = pieces[(start + i) % len(pieces)]
-        hit = fetch_audio(q, must, cache)
+        hit = fetch_audio(q, must, cache, avoid=NO_PIANO)
         if not hit:
             continue
         name = hit["title"].removeprefix("File:")
