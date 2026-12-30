@@ -1084,7 +1084,8 @@ def attach_images(scenes: list[Scene], cache: Path, offline: bool, art=None) -> 
             # Shorts: every character scene moves; longs: the opening scenes move (the first 30 s decide retention)
             if art and hasattr(art, "frames") and (len(scenes) <= 20 or moving < LONG_MOTION_SCENES
                                                    or getattr(art, "motion_all", False)):
-                fr = art.frames(sc.visual["prompt"], match=sc.visual.get("match")); moving += 1
+                fr = art.frames(sc.visual["prompt"], n=3 if moving == 0 else ART_FRAMES,   # the hook scene moves most
+                               match=sc.visual.get("match")); moving += 1
             m = sc.visual.get("match")
             path = fr[0] if fr else ((art(sc.visual["prompt"], m) if m else art(sc.visual["prompt"])) if art else None)
             if path:
