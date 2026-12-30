@@ -88,7 +88,7 @@ class GeminiImage:
         if self.ledger.spent() + usd > self.s.image_monthly_budget_usd:
             raise ImageUnavailable(f"monthly image budget: ${self.ledger.spent():.2f} spent + ${usd:.3f} > "
                                    f"${self.s.image_monthly_budget_usd:.2f}")
-        cap = float(getattr(self.s, "image_daily_budget_usd", 3.0))   # owner: no more $12 days (2026-12-30)
+        cap = float(getattr(self.s, "image_daily_budget_usd", 5.0))   # owner: no more $12 days (2026-12-30)
         if self.ledger.spent_today() + usd > cap:
             raise ImageUnavailable(f"daily image budget: ${self.ledger.spent_today():.2f} spent today + ${usd:.3f} > "
                                    f"${cap:.2f} (IMAGE_DAILY_BUDGET_USD)")

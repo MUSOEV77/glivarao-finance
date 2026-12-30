@@ -196,7 +196,7 @@ class Settings:
     image_provider: str = field(default_factory=lambda: _env("IMAGE_PROVIDER", "gemini"))   # gemini | none
     image_model: str = field(default_factory=lambda: _env("IMAGE_MODEL", "gemini-nano-banana-2.1"))
     image_monthly_budget_usd: float = field(default_factory=lambda: float(_env("IMAGE_MONTHLY_BUDGET_USD", "20")))
-    image_daily_budget_usd: float = field(default_factory=lambda: float(_env("IMAGE_DAILY_BUDGET_USD", "3")))
+    image_daily_budget_usd: float = field(default_factory=lambda: float(_env("IMAGE_DAILY_BUDGET_USD", "5")))
     image_price_1k: float = field(default_factory=lambda: float(_env("IMAGE_PRICE_1K", "0.0336")))
     image_price_2k: float = field(default_factory=lambda: float(_env("IMAGE_PRICE_2K", "0.0504")))
     image_scene_size: str = field(default_factory=lambda: _env("IMAGE_SCENE_SIZE", "1K"))
