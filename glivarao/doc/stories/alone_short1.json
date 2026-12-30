@@ -1,0 +1,54 @@
+{
+ "channel": "stories",
+ "slug": "alone_short1",
+ "silent": true,
+ "style": "minimal",
+ "title": "Day 30 in a New City. Zero Messages. #shorts",
+ "hook": [
+  "Day 30.",
+  "Zero messages."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Alone in a New City'. Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "No messages. Not one.",
+   "visual": {
+    "type": "art",
+    "prompt": "He sits on the edge of his bed, the phone screen glowing in his hand with an empty chat list, the room black around him. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     4
+    ]
+   }
+  },
+  {
+   "say": "Don't text first. They're busy.",
+   "visual": {
+    "type": "art",
+    "prompt": "The scribbled shadow leans over his shoulder, looking at the phone with him. Wide static shot.",
+    "voice": "doubt",
+    "match": [
+     "alone_film",
+     5
+    ]
+   }
+  },
+  {
+   "say": "Maybe it's easier this way...",
+   "visual": {
+    "type": "art",
+    "prompt": "He puts the phone face down on the bed; the room goes darker, the shadow sits beside him. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     6
+    ]
+   }
+  }
+ ]
+}

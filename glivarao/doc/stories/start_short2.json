@@ -1,0 +1,54 @@
+{
+ "channel": "stories",
+ "slug": "start_short2",
+ "silent": true,
+ "style": "minimal",
+ "title": "A Kid Showed Me a Terrible Drawing #shorts",
+ "hook": [
+  "1 terrible drawing",
+  "changed my year."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Day 365 of Getting Ready'. Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Then I saw a kid drawing in the park.",
+   "visual": {
+    "type": "art",
+    "prompt": "A quiet park bench in soft daylight; a small simple line-drawn child draws happily in a notebook, he watches from a distance. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "start_film",
+     9
+    ]
+   }
+  },
+  {
+   "say": "Look! I drew a dog!",
+   "visual": {
+    "type": "art",
+    "prompt": "The child proudly holds up a very messy, wobbly drawing of a dog toward him, beaming. Wide static shot.",
+    "voice": "other",
+    "match": [
+     "start_film",
+     10
+    ]
+   }
+  },
+  {
+   "say": "It was terrible. And he didn't care...",
+   "visual": {
+    "type": "art",
+    "prompt": "He smiles softly on the bench for the first time, the child running off happily. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "start_film",
+     11
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "channel": "stories",
+ "slug": "start_short1",
+ "silent": true,
+ "style": "minimal",
+ "title": "Day 365. Still Not Ready. #shorts",
+ "hook": [
+  "Day 365.",
+  "Still not ready."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Day 365 of Getting Ready'. Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Day 365. Still getting ready.",
+   "visual": {
+    "type": "art",
+    "prompt": "He stands in the dark room; the shadow sits in HIS chair at the desk, the sketchbook under its scribbled hand. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "start_film",
+     7
+    ]
+   }
+  },
+  {
+   "say": "Next year. For sure.",
+   "visual": {
+    "type": "art",
+    "prompt": "The shadow slides the sketchbook into a drawer and closes it, looking at him. Wide static shot.",
+    "voice": "doubt",
+    "match": [
+     "start_film",
+     8
+    ]
+   }
+  },
+  {
+   "say": "They're better. You're too late...?",
+   "visual": {
+    "type": "art",
+    "prompt": "The shadow lies beside him on the bed, bigger now, pointing at the glowing phone. Wide static shot.",
+    "voice": "doubt",
+    "match": [
+     "start_film",
+     5
+    ]
+   }
+  }
+ ]
+}

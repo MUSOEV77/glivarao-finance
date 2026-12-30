@@ -1,0 +1,66 @@
+{
+ "channel": "stories",
+ "slug": "start_short3",
+ "silent": true,
+ "style": "minimal",
+ "title": "Day 1. Again. For Real This Time. #shorts",
+ "hook": [
+  "Day 1.",
+  "Again."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Day 365 of Getting Ready'. Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "Day 1. Again.",
+   "visual": {
+    "type": "art",
+    "prompt": "Night: he pulls the sketchbook out of the drawer and opens it under the lamp; the shadow stands behind him. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "start_film",
+     12
+    ]
+   }
+  },
+  {
+   "say": "It's going to be bad.",
+   "visual": {
+    "type": "art",
+    "prompt": "The shadow leans over his shoulder as his pencil touches the page. Wide static shot.",
+    "voice": "doubt",
+    "match": [
+     "start_film",
+     13
+    ]
+   }
+  },
+  {
+   "say": "Yeah. It's going to be bad.",
+   "visual": {
+    "type": "art",
+    "prompt": "He draws a wobbly line and smiles; the shadow looks surprised and a little smaller. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "start_film",
+     14
+    ]
+   }
+  },
+  {
+   "say": "My first drawing was awful. Start badly...",
+   "visual": {
+    "type": "art",
+    "prompt": "He holds up an awful, funny drawing and laughs alone in his room. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "start_film",
+     15
+    ]
+   }
+  }
+ ]
+}

@@ -334,7 +334,7 @@ class Painter:
         mv = self.look.st["moves"]
         zoom_in = (k % 2 == 0) if mv == "in-out" else (k % 2 == 1)
         dx = rng.choice((-1, 1)) * (1.0 if mv == "pan" else 0.5)
-        zamt = 0.05 if mv == "pan" else 0.10
+        zamt = 0.03 if getattr(self, "silent", False) else (0.05 if mv == "pan" else 0.10)   # silent: a slow drift
         dur = sc.dur
         chip = v.get("chip")
 
@@ -346,7 +346,7 @@ class Painter:
             cx = big.width / 2 + dx * (big.width - cw) * (p - 0.5)
             cy = big.height / 2
             box = (cx - cw / 2, cy - chh / 2, cx + cw / 2, cy + chh / 2)
-            hold = OPEN_POSE_HOLD if (k == 0 and t < OPEN_SEC) else POSE_HOLD
+            hold = SILENT_HOLD if getattr(self, "silent", False) else (OPEN_POSE_HOLD if (k == 0 and t < OPEN_SEC) else POSE_HOLD)
             src_big = bigs[int(t / hold) % len(bigs)] if len(bigs) > 1 else big
             img = src_big.resize((W, H), Image.BILINEAR, box=box)
             if chip and t > 0.25:
@@ -878,6 +878,13 @@ def retention_cut(story: dict) -> dict:
 
 def narrate(story: dict, settings, dry: bool) -> list[Scene]:
     scenes = [Scene(s["say"], s["visual"]) for s in retention_cut(story)["scenes"]]
+    if story.get("silent"):                       # no voice: words typed on screen, music carries the feeling
+        long = story.get("format") == "long"
+        for sc in scenes:
+            w = len(sc.say.split())
+            sec = sc.visual.get("sec") or (min(10.0, max(6.0, 4.5 + 0.45 * w)) if long else min(5.5, max(3.0, 2.2 + 0.3 * w)))
+            sc.audio, sc.spans = np.zeros(int(sec * SR), np.float32), []
+        return scenes
     if dry:
         for sc in scenes:
             sc.audio, sc.spans = dry_narration(sc.say)
@@ -942,6 +949,18 @@ ART_STYLE = {   # GLIVARAO house styles: our own look, not a copy of another cha
                 "shows strong, readable emotion (tired, ashamed, lonely, hopeful). Other people are simple and "
                 "secondary. "),
 }
+ART_STYLE["stories_min"] = (
+    "GLIVARAO Stories minimal style: a quiet, minimalist 2D animated short film. Near-black background, lots of "
+    "empty dark space, simple clean hand-drawn white and light-grey line art with flat muted fills, one soft light "
+    "source (a lamp, a window or a phone screen). Few props, no clutter, no detailed backgrounds. Wide static "
+    "camera; the main character is small to medium in the frame. The main character is ALWAYS the same young man "
+    "from the attached reference picture, drawn in this simple style: short messy dark hair, the oversized "
+    "mustard-yellow hoodie (the only warm colour in the picture), dark jeans. His inner doubt, when it appears, is "
+    "a tall thin grey shadow figure made of loose scribbled pencil lines with two small pale-blue glowing dots for "
+    "eyes, standing behind or beside him. ")
+SILENT_HOLD = 1.5                        # silent films: each pose stays longer (calm, not jittery)
+
+
 WARDROBES = {   # one look per video (stable inside the video, different between videos)
     "boardroom": ["charcoal three-piece suits with crimson ties", "navy double-breasted suits with crimson pocket squares",
                   "camel overcoats over dark suits with crimson scarves", "grey tweed jackets with crimson knit ties",
@@ -989,7 +1008,8 @@ MOVE_EDIT_FACES = ("Edit this picture into the NEXT animation frame, a moment la
                    "hands or body pose to continue the moment, with natural emotion. No text.")
 
 
-def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", dress: str | None = None):
+def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", dress: str | None = None,
+              style: str | None = None):
     """A function prompt -> image path (AI cartoon), or None when AI art is off or unavailable."""
     if not (getattr(settings, "doc_art", False) and settings.gemini_api_key):
         return None
@@ -1005,7 +1025,8 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
     move = MOVE_EDIT_FACES if channel == "stories" else MOVE_EDIT
 
     def full_prompt(prompt: str, film_slug: str | None = None) -> str:
-        return ART_STYLE.get(channel, ART_STYLE["boardroom"]) + wardrobe(channel, film_slug or slug, dress) + ART_RULES + prompt
+        base = ART_STYLE.get(f"{channel}_{style}") if style else None
+        return (base or ART_STYLE.get(channel, ART_STYLE["boardroom"])) + wardrobe(channel, film_slug or slug, dress) + ART_RULES + prompt
 
     def film_frame(match) -> bytes | None:
         """Stories Shorts: the first frame of the same moment in the film (16:9), so the Short matches it."""
@@ -1126,6 +1147,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         ch["bg"], ch["accent"] = PALETTES[story["channel"]][int(st.get("palette", 0)) % 5]
     look = Look(ch, st); paint = Painter(look); st = look.st
     paint.hook_first = (not long) and story.get("hook_mode") == "top" and bool(story.get("hook"))
+    silent = paint.silent = bool(story.get("silent"))
     out_dir.mkdir(parents=True, exist_ok=True)
     starts, t = [], 0.0
     for sc in scenes:
@@ -1152,16 +1174,24 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
         img = painters[si](local)
         dur_si = scenes[si].dur
         beat, min_shot = (5.5, 6.0) if long else (2.2, 3.0)        # Shorts: a new angle every ~2 s holds the eye
-        if dur_si > min_shot and scenes[si].visual["type"] != "end" and not (hook and tt < HOOK_SEC):
+        if not silent and dur_si > min_shot and scenes[si].visual["type"] != "end" and not (hook and tt < HOOK_SEC):
             seg = int(local // max(beat * 0.75, dur_si / math.ceil(dur_si / beat)))
             if seg % 2 == 1:
                 z = 1.12; bw, bh = W / z, H / z
                 ox = (W - bw) * (0.25 if (si + seg) % 4 == 1 else 0.75)
                 oy = (H - bh) * 0.45
                 img = img.resize((W, H), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
-        if si > 0 and local < 0.16:                                # this video's transition on each cut
+        if silent:                                                 # slow fade from / to black on every scene
+            k_in = min(1.0, local / 0.6) if (si > 0 or long) else 1.0
+            k_out = min(1.0, (dur_si - local) / 0.45)
+            if scenes[si].say:
+                img = typed(img, scenes[si].say, scenes[si].visual.get("voice", "me"), local, long)
+            kk = max(0.0, min(k_in, k_out))
+            if kk < 1.0:
+                img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, kk)
+        elif si > 0 and local < 0.16:                              # this video's transition on each cut
             img = transition(img, st["transition"], local)
-        if hook and tt < OPEN_SEC:                                 # first 2 s: the camera moves, never sits still
+        if hook and tt < OPEN_SEC and not silent:                  # first 2 s: the camera moves, never sits still
             img = opening_move(img, tt)
         hook_end = min(starts[1], 3.2) if (hook_top and len(starts) > 1) else HOOK_SEC
         hooking = bool(hook) and tt < hook_end
@@ -1178,7 +1208,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
             if k < 1.0:
                 lay = lay.copy(); lay.putalpha(lay.getchannel("A").point(lambda v: int(v * k)))
             img.paste(lay, (0, 0), lay)
-        if not hooking:                                            # no logo bar on the opening frames
+        if not hooking and not silent:                             # no logo bar on the opening frames
             img.paste(look.brand, (0, 0), look.brand)
         if L["captions"] and tt > total - 1.5:
             fl = look.follow_tag()
@@ -1217,6 +1247,8 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     music = music[: len(voice)] if len(music) >= len(voice) else np.pad(music, (0, len(voice) - len(music)))  # rounding can differ by a sample
     bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
     mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music steady ~17 dB under speech
+    if story.get("silent"):                                         # no voice: the music is the soundtrack
+        mix = duck(music, voice) * (0.85 / 0.32)
     ding = 0.2 if (not long and scenes and scenes[0].visual["type"] == "phone_lock") else None
     if ding is not None:                                         # only the message chime of a lock-screen opener
         fx = sfx(len(voice) / SR, [], hook=False, ding_at=ding)
@@ -1231,6 +1263,24 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     if long:
         _write_srt(out_dir / f"{story['slug']}.srt", scenes, starts)
     return final
+
+
+def typed(img: Image.Image, text: str, voice: str, local: float, long: bool) -> Image.Image:
+    """Silent films: the words appear letter by letter. 'me' = his thoughts (white, low);
+    'doubt' = the shadow's whisper (pale blue, high); 'other' = someone else (warm)."""
+    n = max(0, int((local - 0.55) * 24))
+    if n <= 0:
+        return img
+    shown = text[:n]
+    img = img.copy(); d = ImageDraw.Draw(img, "RGBA")
+    f = font("Inter-Medium.otf", 54 if long else 62)
+    col = {"doubt": (150, 195, 255), "other": (242, 169, 59)}.get(voice, (236, 236, 236))
+    lines = _wrap(d, shown, f, W * (0.62 if long else 0.84))
+    lh = (58 if long else 76)
+    y0 = (H * 0.16) if voice == "doubt" else (H * (0.80 if long else 0.74) - lh * (len(lines) - 1))
+    for i, ln in enumerate(lines):
+        d.text((W / 2, y0 + i * lh), ln, font=f, fill=col, anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+    return img
 
 
 def _ts(t: float, sep: str = ",") -> str:
@@ -1266,7 +1316,7 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
     art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"], story["slug"],
-                                    story.get("wardrobe"))
+                                    story.get("wardrobe"), story.get("style"))
     credits = attach_images(scenes, Path(settings.db_path).with_name("commons_cache"), offline, art)
     if story.get("format") != "long" and scenes:
         scenes[0].visual = dict(scenes[0].visual, count=False)
@@ -1287,7 +1337,8 @@ def build(settings, story_name: str, dry_voice: bool = False, offline: bool = Fa
         desc += ["", "Images (Wikimedia Commons, free licenses):"] + [f"- {c}" for c in credits]
     if MUSIC_USED.get(story["slug"], "generated") not in ("generated", ""):
         desc += ["", f"Music: {MUSIC_USED[story['slug']]} (public domain recording, via Wikimedia Commons)"]
-    desc += ["", "Narration: AI voice. Script researched and written with AI assistance and checked against the sources above."]
+    desc += ["", "No narration. Story and animation made with AI assistance." if story.get("silent") else
+             "Narration: AI voice. Script researched and written with AI assistance and checked against the sources above."]
     desc += ["", "#shorts"] if not long else ["", " ".join(story.get("hashtags", []))]
     (out_dir / "description.txt").write_text("\n".join(desc))
     return {"path": str(path), "title": story["title"], "channel": story["channel"], "credits": credits,

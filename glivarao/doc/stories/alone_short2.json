@@ -1,0 +1,66 @@
+{
+ "channel": "stories",
+ "slug": "alone_short2",
+ "silent": true,
+ "style": "minimal",
+ "title": "Day 30 Alone. Then Someone Said Hi #shorts",
+ "hook": [
+  "Day 30 alone.",
+  "Then someone..."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Alone in a New City'. Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "See? You don't belong anywhere.",
+   "visual": {
+    "type": "art",
+    "prompt": "He is curled up on the bed, the shadow towering huge over him, filling half the room. Wide static shot.",
+    "voice": "doubt",
+    "match": [
+     "alone_film",
+     8
+    ]
+   }
+  },
+  {
+   "say": "Hey... are you new here?",
+   "visual": {
+    "type": "art",
+    "prompt": "A small laundry room with one light: he holds a laundry basket, his friendly neighbour, a simple light-grey line-drawn young man with round glasses smiles and waves at him. Wide static shot.",
+    "voice": "other",
+    "match": [
+     "alone_film",
+     9
+    ]
+   }
+  },
+  {
+   "say": "I almost said nothing.",
+   "visual": {
+    "type": "art",
+    "prompt": "In the laundry room he freezes, holding the basket, the shadow's long scribbled hand resting on his shoulder. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     10
+    ]
+   }
+  },
+  {
+   "say": "Yeah. I'm new. Would you answer...?",
+   "visual": {
+    "type": "art",
+    "prompt": "He answers with a small shy smile; the shadow behind him becomes fainter and thinner. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     11
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "channel": "stories",
+ "slug": "start_film",
+ "format": "long",
+ "silent": true,
+ "style": "minimal",
+ "title": "Day 365 of Getting Ready | An Animated Short Film",
+ "description": "He was going to start drawing again. Just as soon as he was ready. A short film about waiting for the perfect moment, and why starting badly beats never starting.",
+ "hashtags": [
+  "#animation",
+  "#shortfilm",
+  "#motivation"
+ ],
+ "sources": [
+  "Original fictional story written for GLIVARAO Stories. Characters and events are invented."
+ ],
+ "thumb": {
+  "prompt": "The young man in his mustard-yellow hoodie stands small in a dark room looking at a dusty closed sketchbook on a desk, while the tall scribbled grey shadow with pale-blue dot eyes sits in his chair holding the sketchbook shut.",
+  "text": [
+   "NOT READY.",
+   "DAY 365"
+  ]
+ },
+ "scenes": [
+  {
+   "say": "Day 1. I'm going to draw again.",
+   "visual": {
+    "type": "art",
+    "prompt": "He sits at a small desk under one lamp, a blank sketchbook open in front of him, pencil in hand. Wide static shot.",
+    "voice": "me"
+   },
+   "chapter": "Day 1"
+  },
+  {
+   "say": "What if it's bad?",
+   "visual": {
+    "type": "art",
+    "prompt": "The tall scribbled grey shadow appears behind his chair, looking down at the blank page. Wide static shot.",
+    "voice": "doubt"
+   }
+  },
+  {
+   "say": "I'll start when I'm ready.",
+   "visual": {
+    "type": "art",
+    "prompt": "He slowly closes the sketchbook and puts the pencil down; the lamp flickers. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "Day 90.",
+   "visual": {
+    "type": "art",
+    "prompt": "The same desk, the closed sketchbook now under a pile of clothes and dishes, dust in the lamp light. Wide static shot.",
+    "voice": "me"
+   },
+   "chapter": "Day 90"
+  },
+  {
+   "say": "Other people kept posting their art.",
+   "visual": {
+    "type": "art",
+    "prompt": "He lies on his bed in the dark, phone glowing, scrolling bright drawings by other people. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "They're better. You're too late.",
+   "visual": {
+    "type": "art",
+    "prompt": "The shadow lies beside him on the bed, bigger now, pointing at the glowing phone. Wide static shot.",
+    "voice": "doubt"
+   }
+  },
+  {
+   "say": "So I watched more. And drew nothing.",
+   "visual": {
+    "type": "art",
+    "prompt": "The sketchbook lies on the floor in the dark; he is a small figure on the bed lit only by the phone. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "Day 365. Still getting ready.",
+   "visual": {
+    "type": "art",
+    "prompt": "He stands in the dark room; the shadow sits in HIS chair at the desk, the sketchbook under its scribbled hand. Wide static shot.",
+    "voice": "me"
+   },
+   "chapter": "Day 365"
+  },
+  {
+   "say": "Next year. For sure.",
+   "visual": {
+    "type": "art",
+    "prompt": "The shadow slides the sketchbook into a drawer and closes it, looking at him. Wide static shot.",
+    "voice": "doubt"
+   }
+  },
+  {
+   "say": "Then I saw a kid drawing in the park.",
+   "visual": {
+    "type": "art",
+    "prompt": "A quiet park bench in soft daylight; a small simple line-drawn child draws happily in a notebook, he watches from a distance. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "Look! I drew a dog!",
+   "visual": {
+    "type": "art",
+    "prompt": "The child proudly holds up a very messy, wobbly drawing of a dog toward him, beaming. Wide static shot.",
+    "voice": "other"
+   }
+  },
+  {
+   "say": "It was terrible. And he didn't care.",
+   "visual": {
+    "type": "art",
+    "prompt": "He smiles softly on the bench for the first time, the child running off happily. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "Day 1. Again.",
+   "visual": {
+    "type": "art",
+    "prompt": "Night: he pulls the sketchbook out of the drawer and opens it under the lamp; the shadow stands behind him. Wide static shot.",
+    "voice": "me"
+   },
+   "chapter": "Day 1, again"
+  },
+  {
+   "say": "It's going to be bad.",
+   "visual": {
+    "type": "art",
+    "prompt": "The shadow leans over his shoulder as his pencil touches the page. Wide static shot.",
+    "voice": "doubt"
+   }
+  },
+  {
+   "say": "Yeah. It's going to be bad.",
+   "visual": {
+    "type": "art",
+    "prompt": "He draws a wobbly line and smiles; the shadow looks surprised and a little smaller. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "My first drawing was awful.",
+   "visual": {
+    "type": "art",
+    "prompt": "He holds up an awful, funny drawing and laughs alone in his room. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "But for the first time in a year, I started.",
+   "visual": {
+    "type": "art",
+    "prompt": "A wall above his desk now covered with pinned drawings that slowly get better; the shadow is tiny in a corner. Wide static shot.",
+    "voice": "me"
+   }
+  },
+  {
+   "say": "You don't have to be ready. Just start badly.",
+   "visual": {
+    "type": "art",
+    "prompt": "Dawn: he sits on the park bench drawing in his sketchbook, warm morning light. Wide static shot.",
+    "voice": "me"
+   }
+  }
+ ]
+}

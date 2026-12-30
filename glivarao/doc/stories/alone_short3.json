@@ -1,0 +1,66 @@
+{
+ "channel": "stories",
+ "slug": "alone_short3",
+ "silent": true,
+ "style": "minimal",
+ "title": "Someone Saved Me a Seat #shorts",
+ "hook": [
+  "Day 31.",
+  "I went anyway."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Original fictional story from the GLIVARAO Stories film 'Alone in a New City'. Characters and events are invented."
+ ],
+ "scenes": [
+  {
+   "say": "They're just being polite.",
+   "visual": {
+    "type": "art",
+    "prompt": "He stands in front of the warm door, the shadow leaning in the door frame, a little smaller now. Wide static shot.",
+    "voice": "doubt",
+    "match": [
+     "alone_film",
+     13
+    ]
+   }
+  },
+  {
+   "say": "Day 31. I went anyway.",
+   "visual": {
+    "type": "art",
+    "prompt": "He opens the door into a warm lamp-lit room; simple grey silhouettes of a few people sit around a table. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     14
+    ]
+   }
+  },
+  {
+   "say": "Someone saved me a seat.",
+   "visual": {
+    "type": "art",
+    "prompt": "An empty chair at the table glows in warm light, a few simple people waving him over. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     15
+    ]
+   }
+  },
+  {
+   "say": "New somewhere? Say hi first...",
+   "visual": {
+    "type": "art",
+    "prompt": "Morning: he walks down a quiet street at dawn, hood down, nodding hello to a passer-by, soft warm light. Wide static shot.",
+    "voice": "me",
+    "match": [
+     "alone_film",
+     17
+    ]
+   }
+  }
+ ]
+}
