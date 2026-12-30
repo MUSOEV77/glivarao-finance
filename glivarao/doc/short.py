@@ -964,9 +964,6 @@ def wardrobe(channel: str, slug: str, override: str | None = None) -> str:
     import hashlib
     if channel == "stories":                     # one hero, one look, light set by each scene (film = its Shorts)
         return "He wears his mustard-yellow hoodie, dark jeans and white sneakers in every scene. "
-    if channel == "boardroom" and not override:  # one house look on every video (as in Nvidia)
-        return ("EVERY character in every scene wears the same outfit: an olive field jacket over a white shirt "
-                "and a crimson tie. Same faceless oval head for everyone. ")
     h = int(hashlib.md5(slug.encode()).hexdigest(), 16)
     w = WARDROBES.get(channel, WARDROBES["boardroom"])
     return (f"In this video the characters wear {override or w[h % len(w)]}; lighting: {LIGHTS[(h // 7) % len(LIGHTS)]}. "
