@@ -433,7 +433,12 @@ class GeminiTTSNarrator:
         self.pace_log.append(info)
         idx = np.where(np.abs(audio) > 0.004)[0]  # trim leading/trailing silence, keep GLIVARAO lead-in/tail
         if len(idx):
-            audio = audio[max(0, idx[0] - 480): idx[-1] + 720]
+            audio = audio[max(0, idx[0] - 480): idx[-1] + 720].astype(np.float32)
+            fi, fo = min(len(audio) // 4, int(0.015 * KOKORO_SR)), min(len(audio) // 4, int(0.06 * KOKORO_SR))
+            if fi:
+                audio[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)   # no click where the clip starts
+            if fo:
+                audio[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)  # no 'tak' where the sentence ends
         spans = split_by_pauses(audio, display)
         sentences = [Sentence(d, lead_in + a, lead_in + b, "*" in raw, d.rstrip().endswith("?"))
                      for d, raw, (a, b) in zip(display, split_sentences(" ".join(text.split())), spans)]

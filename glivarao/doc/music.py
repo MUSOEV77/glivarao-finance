@@ -121,17 +121,21 @@ def compose(seconds: float, style: str = "low", key: int = 57, seed: int = 0, te
     return (track / peak * 0.9).astype(np.float32)
 
 
-def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.28, high: float = 0.75) -> np.ndarray:
-    """Music level follows the voice: quiet under speech, louder in pauses, with smooth 150 ms transitions."""
+def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.32, high: float = 0.6) -> np.ndarray:
+    """Music level follows the voice: quiet under speech, a little louder in pauses. The gain glides (no 50 ms
+    steps, no jump after each sentence, which sounded like a 'tak'), ~0.4 s up, ~0.15 s down."""
     n = min(len(music), len(voice))
     win = int(0.05 * SR)
     pad_len = (-n) % win
     v = np.pad(np.abs(voice[:n]), (0, pad_len)).reshape(-1, win).mean(axis=1)
     speaking = (v > 0.02).astype(np.float32)
-    k = 3                                                          # smooth over ~150 ms
-    speaking = np.convolve(speaking, np.ones(k) / k, mode="same")
-    gain = high - (high - low) * speaking
-    gain = np.repeat(gain, win)[:n]
+    env = np.empty_like(speaking); cur = 1.0
+    for i, x in enumerate(speaking):                               # fast duck, slow release
+        cur += (x - cur) * (0.35 if x > cur else 0.12)
+        env[i] = cur
+    gain = high - (high - low) * env
+    t = (np.arange(len(gain)) + 0.5) * win
+    gain = np.interp(np.arange(n), t, gain).astype(np.float32)    # sample-smooth, no steps
     return music[:n] * gain
 
 
