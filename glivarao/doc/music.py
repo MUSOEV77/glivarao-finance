@@ -122,21 +122,27 @@ def compose(seconds: float, style: str = "low", key: int = 57, seed: int = 0, te
 
 
 def duck(music: np.ndarray, voice: np.ndarray, low: float = 0.32, high: float = 0.6) -> np.ndarray:
-    """Music level follows the voice: quiet under speech, a little louder in pauses. The gain glides (no 50 ms
-    steps, no jump after each sentence, which sounded like a 'tak'), ~0.4 s up, ~0.15 s down."""
+    """Music under the voice at ONE steady level. No swell in the pauses between sentences (with orchestral
+    pieces that swell sounded like a drum hit, 'like a tandoor'), and no bass below ~140 Hz (timpani and
+    double basses boomed under the voice). Only a 1.5 s fade-in and a 2 s fade-out."""
     n = min(len(music), len(voice))
-    win = int(0.05 * SR)
-    pad_len = (-n) % win
-    v = np.pad(np.abs(voice[:n]), (0, pad_len)).reshape(-1, win).mean(axis=1)
-    speaking = (v > 0.02).astype(np.float32)
-    env = np.empty_like(speaking); cur = 1.0
-    for i, x in enumerate(speaking):                               # fast duck, slow release
-        cur += (x - cur) * (0.35 if x > cur else 0.12)
-        env[i] = cur
-    gain = high - (high - low) * env
-    t = (np.arange(len(gain)) + 0.5) * win
-    gain = np.interp(np.arange(n), t, gain).astype(np.float32)    # sample-smooth, no steps
-    return music[:n] * gain
+    m = music[:n].astype(np.float32)
+    try:
+        from scipy.signal import butter, sosfiltfilt
+        m = sosfiltfilt(butter(4, 140, "highpass", fs=SR, output="sos"), m).astype(np.float32)
+    except Exception:
+        pass
+    # tame loud orchestral hits: slow peak limiter (gain follows a 0.8 s RMS, never jumps)
+    win = int(0.1 * SR); pad = (-n) % win
+    rms = np.sqrt(np.pad(m * m, (0, pad)).reshape(-1, win).mean(axis=1) + 1e-9)
+    target = float(np.median(rms)) or 1e-3
+    g = np.minimum(1.0, (target * 1.4) / rms)
+    k = 8; g = np.convolve(np.pad(g, (k, k), mode="edge"), np.ones(2 * k + 1) / (2 * k + 1), "valid")
+    g = np.interp(np.arange(n), (np.arange(len(g)) + 0.5) * win, g).astype(np.float32)
+    env = np.ones(n, np.float32)
+    fi, fo = min(int(1.5 * SR), n // 3), min(int(2.0 * SR), n // 3)
+    env[:fi] = np.linspace(0, 1, fi); env[n - fo:] = np.linspace(1, 0, fo)
+    return m * g * env * low
 
 
 # Free public-domain recordings on Wikimedia Commons (Musopen and others): moody piano for the documentaries.

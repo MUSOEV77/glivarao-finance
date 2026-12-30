@@ -1192,8 +1192,13 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
             img.paste(lay, (0, st["cap_y"]), lay)
         ff.stdin.write(look.finish(img, f).tobytes())
     ff.stdin.close(); ff.wait()
-    voice = np.concatenate([sc.audio[: int(sc.dur * SR)] if len(sc.audio) >= int(sc.dur * SR)
-                            else np.pad(sc.audio, (0, int(sc.dur * SR) - len(sc.audio))) for sc in scenes])
+    def _clip(a, n):                      # each scene's voice: exact length, soft 8 ms edges (a hard cut = 'tak')
+        a = (a[:n] if len(a) >= n else np.pad(a, (0, n - len(a)))).astype(np.float32).copy()
+        k = min(int(0.008 * SR), n // 4)
+        if k > 1:
+            a[:k] *= np.linspace(0, 1, k); a[-k:] *= np.linspace(1, 0, k)
+        return a
+    voice = np.concatenate([_clip(sc.audio, int(sc.dur * SR)) for sc in scenes])
     # owner: no whoosh on cuts, no heartbeat drone, no impacts on any channel; only voice + music
     bed = np.zeros(len(voice), np.float32)
     from .music import compose, duck, from_commons, from_library
@@ -1210,7 +1215,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     MUSIC_USED[story["slug"]] = lib[1] if lib else "generated"
     music = music[: len(voice)] if len(music) >= len(voice) else np.pad(music, (0, len(voice) - len(music)))  # rounding can differ by a sample
     bed = bed[: len(voice)] if len(bed) >= len(voice) else np.pad(bed, (0, len(voice) - len(bed)))
-    mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music ~17 dB under speech, ~9 dB in pauses
+    mix = voice * 0.95 + duck(music, voice) * 0.5 + bed * 0.3      # music steady ~17 dB under speech
     ding = 0.2 if (not long and scenes and scenes[0].visual["type"] == "phone_lock") else None
     if ding is not None:                                         # only the message chime of a lock-screen opener
         fx = sfx(len(voice) / SR, [], hook=False, ding_at=ding)
@@ -1219,7 +1224,7 @@ def render(story: dict, scenes: list[Scene], out_dir: Path, st: dict | None = No
     wav = out_dir / "mix.wav"; write_wav(wav, mix / max(1.0, float(np.abs(mix).max()) / 0.95))
     final = out_dir / f"{story['slug']}.mp4"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=20", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-shortest", str(final)], check=True)
     silent.unlink(missing_ok=True); wav.unlink(missing_ok=True)
     if long:
