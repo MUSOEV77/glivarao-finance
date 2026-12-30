@@ -15,34 +15,40 @@
  ],
  "scenes": [
   {
-   "say": "Five thousand one hundred twenty seven vacuums. One man built them all.",
+   "say": "Five thousand one hundred twenty seven vacuums. One man.",
    "visual": {
-    "type": "art",
-    "prompt": "A cluttered workshop shed filled with hundreds of handmade vacuum cleaner prototypes, a faceless inventor in an apron in the middle.",
-    "big": "5,127"
+    "type": "stat",
+    "big": "5,127",
+    "kicker": "PROTOTYPES · DYSON",
+    "layout": "center",
+    "scale": 1.5
    }
   },
   {
-   "say": "Five thousand one hundred twenty six of them failed.",
+   "say": "Five thousand one hundred twenty six failed.",
    "visual": {
     "type": "art",
-    "prompt": "A huge pile of broken vacuum prototypes outside a shed, the faceless inventor sitting tired on a crate.",
-    "big": "5,126 FAILED"
+    "prompt": "A huge pile of broken handmade vacuum prototypes outside a workshop shed, a faceless inventor in an apron sitting tired on a crate.",
+    "big": "5,126",
+    "kicker": "FAILED"
    }
   },
   {
    "say": "It nearly bankrupted him.",
    "visual": {
     "type": "art",
-    "prompt": "The faceless inventor at a kitchen table at night with bills and a calculator, his wife's silhouette in the doorway."
+    "prompt": "The faceless inventor at a kitchen table at night with bills and a calculator.",
+    "big": "BROKE",
+    "kicker": "5 YEARS"
    }
   },
   {
-   "say": "Number five thousand one hundred twenty seven worked. How many tries would you give it...?",
+   "say": "Number five thousand one hundred twenty seven worked. Would you keep...?",
    "visual": {
-    "type": "art",
-    "prompt": "A shining new bagless vacuum on a pedestal under a spotlight, the faceless inventor standing proud beside it.",
-    "big": "#5,127"
+    "type": "rule",
+    "big": "#5,127",
+    "small": "WORKED",
+    "kicker": "NEVER QUIT"
    }
   }
  ]

@@ -15,34 +15,40 @@
  ],
  "scenes": [
   {
-   "say": "2008. Airbnb was almost broke.",
+   "say": "Forty dollars. For one box of cereal.",
    "visual": {
-    "type": "art",
-    "prompt": "Three faceless young founders in a messy apartment surrounded by unpaid bills and maxed-out credit cards, worried.",
-    "big": "2008"
+    "type": "stat",
+    "big": "$40",
+    "kicker": "AIRBNB · 2008",
+    "layout": "center",
+    "scale": 1.5
    }
   },
   {
-   "say": "So the founders sold election cereal. Forty dollars a box.",
+   "say": "Airbnb was broke, buried in credit card debt.",
    "visual": {
     "type": "art",
-    "prompt": "Faceless founders at a folding table selling colorful novelty cereal boxes with stars and stripes, no real faces or logos on the boxes.",
-    "big": "$40 A BOX"
+    "prompt": "Three faceless young founders in a messy apartment surrounded by unpaid bills and maxed-out credit cards.",
+    "big": "BROKE",
+    "kicker": "2008"
    }
   },
   {
-   "say": "They made thirty thousand dollars, and got into a top startup program.",
+   "say": "So they sold election cereal, and made thirty thousand.",
    "visual": {
     "type": "art",
-    "prompt": "Faceless founders counting cash on a kitchen table, relieved smiles in their posture.",
-    "big": "$30,000"
+    "prompt": "Faceless founders at a folding table selling colorful novelty cereal boxes with stars and stripes, no logos, cash piling up.",
+    "big": "$30,000",
+    "kicker": "FROM CEREAL"
    }
   },
   {
-   "say": "Today it's worth billions. Would you have bought a box...?",
+   "say": "Today it's worth billions. Would you buy a box...?",
    "visual": {
-    "type": "art",
-    "prompt": "A glowing city at night with thousands of tiny lit house windows, each one a home for travelers."
+    "type": "rule",
+    "big": "BILLIONS",
+    "small": "TODAY",
+    "kicker": "STARTED WITH CEREAL"
    }
   }
  ]

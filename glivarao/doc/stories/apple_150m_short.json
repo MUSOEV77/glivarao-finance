@@ -15,33 +15,40 @@
  ],
  "scenes": [
   {
-   "say": "1997. Apple was close to bankruptcy.",
+   "say": "A hundred fifty million. In 1997, Apple was nearly bankrupt.",
    "visual": {
-    "type": "art",
-    "prompt": "A dim 1990s computer company office, empty desks and boxes, a worried faceless executive staring at falling sales charts.",
-    "big": "1997"
+    "type": "stat",
+    "big": "$150M",
+    "kicker": "APPLE · 1997",
+    "layout": "center",
+    "scale": 1.5
    }
   },
   {
-   "say": "Then its biggest rival invested a hundred fifty million dollars.",
+   "say": "Then its biggest rival stepped in.",
    "visual": {
     "type": "art",
-    "prompt": "Two rival faceless executives in suits shaking hands on a big stage under spotlights, a crowd booing in the dark.",
-    "big": "$150M"
+    "prompt": "A dim 1990s computer company office, empty desks and boxes, a worried faceless executive in a crimson tie staring at falling sales charts.",
+    "big": "RIVAL",
+    "kicker": "MICROSOFT"
    }
   },
   {
-   "say": "Microsoft sold its stake by 2003.",
+   "say": "Microsoft bought the stock, then sold by 2003.",
    "visual": {
     "type": "art",
-    "prompt": "A faceless executive handing back a stack of stock certificates across a desk, shrugging."
+    "prompt": "A faceless executive handing back a stack of stock certificates across a desk in a 2000s boardroom, shrugging.",
+    "big": "SOLD",
+    "kicker": "BY 2003"
    }
   },
   {
-   "say": "Held until today, it'd be worth hundreds of billions. So who really won...?",
+   "say": "Held today, it'd be worth billions. So who really won...?",
    "visual": {
-    "type": "art",
-    "prompt": "A tiny bag of money next to a gigantic mountain of gold coins in a vault, a faceless executive looking up at it in shock."
+    "type": "rule",
+    "big": "$340B",
+    "small": "IF HELD",
+    "kicker": "WHO REALLY WON"
    }
   }
  ]

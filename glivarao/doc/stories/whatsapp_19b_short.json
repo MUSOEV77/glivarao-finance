@@ -14,34 +14,40 @@
  ],
  "scenes": [
   {
-   "say": "2014. Facebook bought WhatsApp for nineteen billion dollars.",
+   "say": "Nineteen billion dollars. For a company of fifty five people.",
    "visual": {
-    "type": "art",
-    "prompt": "A gigantic stack of money towering over a small office building, a faceless executive in a crimson tie signing a contract.",
-    "big": "$19B"
+    "type": "stat",
+    "big": "$19B",
+    "kicker": "WHATSAPP · 2014",
+    "layout": "center",
+    "scale": 1.5
    }
   },
   {
-   "say": "The company had just fifty five employees.",
+   "say": "Years earlier, one co-founder applied to Facebook.",
    "visual": {
     "type": "art",
-    "prompt": "Fifty five faceless workers posing in front of a modest office, small and ordinary.",
-    "big": "55 PEOPLE"
+    "prompt": "A faceless man in a sweater opening an envelope at a kitchen table, a laptop beside him.",
+    "big": "APPLIED",
+    "kicker": "TO FACEBOOK"
    }
   },
   {
-   "say": "Years earlier, one co-founder applied for a job at Facebook. Rejected.",
+   "say": "Rejected.",
    "visual": {
     "type": "art",
-    "prompt": "A faceless man in a sweater reading a rejection letter at a kitchen table, shoulders down.",
-    "big": "REJECTED"
+    "prompt": "The same faceless man reading a rejection letter, shoulders down, rain on the window.",
+    "big": "REJECTED",
+    "kicker": "NO JOB"
    }
   },
   {
-   "say": "So who's laughing now...?",
+   "say": "Then Facebook paid billions to buy him. So who's laughing...?",
    "visual": {
-    "type": "art",
-    "prompt": "The same faceless man now in a suit on a rooftop at sunset, city lights below, a calm confident pose."
+    "type": "rule",
+    "big": "$19B",
+    "small": "LATER",
+    "kicker": "FROM REJECTED"
    }
   }
  ]

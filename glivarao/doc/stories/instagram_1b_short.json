@@ -15,33 +15,40 @@
  ],
  "scenes": [
   {
-   "say": "2012. Facebook paid one billion dollars for a photo app.",
+   "say": "One billion dollars. For a photo app with no profit.",
    "visual": {
-    "type": "art",
-    "prompt": "A huge glowing pile of money on a boardroom table in front of a tiny smartphone showing a camera icon, faceless executives staring.",
-    "big": "$1B"
+    "type": "stat",
+    "big": "$1B",
+    "kicker": "INSTAGRAM · 2012",
+    "layout": "center",
+    "scale": 1.5
    }
   },
   {
-   "say": "It had thirteen employees and made no money.",
+   "say": "It had just thirteen employees.",
    "visual": {
     "type": "art",
     "prompt": "Thirteen faceless young workers in hoodies in a tiny cramped office with laptops and pizza boxes.",
-    "big": "13 EMPLOYEES"
+    "big": "13",
+    "kicker": "EMPLOYEES"
    }
   },
   {
-   "say": "Critics called it crazy.",
+   "say": "Critics said Facebook went crazy.",
    "visual": {
     "type": "art",
-    "prompt": "Faceless analysts in suits laughing and pointing at a newspaper in a busy office."
+    "prompt": "Faceless analysts in suits laughing and pointing at a newspaper in a busy office, a faceless executive in a crimson tie unbothered.",
+    "big": "CRAZY?",
+    "kicker": "THE CRITICS"
    }
   },
   {
-   "say": "Today it has over a billion users. Crazy, or genius...?",
+   "say": "Today it has over a billion users. Crazy, or...?",
    "visual": {
-    "type": "art",
-    "prompt": "A giant crowd of thousands of tiny faceless people all holding phones, glowing, seen from above."
+    "type": "rule",
+    "big": "1B+",
+    "small": "USERS",
+    "kicker": "TODAY"
    }
   }
  ]
