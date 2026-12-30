@@ -29,7 +29,7 @@
    "say": "Google bought it in stock.",
    "visual": {
     "type": "art",
-    "prompt": "A faceless executive in a crimson tie pushing a giant pile of stock certificates across a boardroom table toward three faceless young founders.",
+    "prompt": "A faceless executive pushing a giant pile of stock certificates across a boardroom table toward three faceless young founders.",
     "big": "GOOGLE",
     "kicker": "BUYS IT"
    }
@@ -38,7 +38,7 @@
    "say": "A billionaire said anyone who bought it was a moron.",
    "visual": {
     "type": "art",
-    "prompt": "A faceless man in a suit laughing on a TV talk show set, pointing at a screen.",
+    "prompt": "A faceless man laughing on a TV talk show set, pointing at a screen.",
     "big": "\"MORON\"",
     "kicker": "A BILLIONAIRE"
    }

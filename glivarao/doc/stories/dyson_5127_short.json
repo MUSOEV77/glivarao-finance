@@ -28,7 +28,7 @@
    "say": "Five thousand one hundred twenty six failed.",
    "visual": {
     "type": "art",
-    "prompt": "A huge pile of broken handmade vacuum prototypes outside a workshop shed, a faceless inventor in an apron sitting tired on a crate.",
+    "prompt": "A huge pile of broken handmade vacuum prototypes outside a workshop shed, a faceless inventor sitting tired on a crate.",
     "big": "5,126",
     "kicker": "FAILED"
    }

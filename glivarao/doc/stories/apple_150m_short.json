@@ -28,7 +28,7 @@
    "say": "Then its biggest rival stepped in.",
    "visual": {
     "type": "art",
-    "prompt": "A dim 1990s computer company office, empty desks and boxes, a worried faceless executive in a crimson tie staring at falling sales charts.",
+    "prompt": "A dim 1990s computer company office, empty desks and boxes, a worried faceless executive staring at falling sales charts.",
     "big": "RIVAL",
     "kicker": "MICROSOFT"
    }

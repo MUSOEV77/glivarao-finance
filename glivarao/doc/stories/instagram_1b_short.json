@@ -28,7 +28,7 @@
    "say": "It had just thirteen employees.",
    "visual": {
     "type": "art",
-    "prompt": "Thirteen faceless young workers in hoodies in a tiny cramped office with laptops and pizza boxes.",
+    "prompt": "Thirteen faceless young workers in a tiny cramped office with laptops and pizza boxes.",
     "big": "13",
     "kicker": "EMPLOYEES"
    }
@@ -37,7 +37,7 @@
    "say": "Critics said Facebook went crazy.",
    "visual": {
     "type": "art",
-    "prompt": "Faceless analysts in suits laughing and pointing at a newspaper in a busy office, a faceless executive in a crimson tie unbothered.",
+    "prompt": "Faceless analysts laughing and pointing at a newspaper in a busy office, a faceless executive unbothered.",
     "big": "CRAZY?",
     "kicker": "THE CRITICS"
    }
