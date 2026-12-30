@@ -178,7 +178,7 @@ PD_PIECES = {   # ORCHESTRA only, energetic or hopeful (owner: no piano at all, 
                 ("Vivaldi Four Seasons Spring Largo", ["spring", "primavera"])],
 }
 
-NO_PIANO = r"piano|klavier|clavier|pianoforte|harpsichord|cembalo|pianola|four hands|4 hands|liszt|transcri|arr\.|arrangement|organ|guitar|accordion|synth|8-bit|chiptune|midi"
+NO_PIANO = r"pdp-|\bhmv\b|shellac|78 ?rpm|gramophone|phonograph|edison|victor record|columbia record|acoustic recording|cylinder|piano|klavier|clavier|pianoforte|harpsichord|cembalo|pianola|four hands|4 hands|liszt|transcri|arr\.|arrangement|organ|guitar|accordion|synth|8-bit|chiptune|midi"
 
 
 def _decode(path) -> np.ndarray | None:
