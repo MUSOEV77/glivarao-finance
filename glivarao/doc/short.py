@@ -1292,7 +1292,8 @@ def _write_srt(path: Path, scenes: list[Scene], starts: list[float]) -> None:
     """Subtitles for YouTube (uploaded as a file, not burned in): one cue per sentence, split if long."""
     cues = []
     for sc, s0 in zip(scenes, starts):
-        for sent, a, b in sc.spans:
+        spans = sc.spans or ([(sc.say, 0.55, sc.dur - 0.3)] if sc.say else [])   # silent film: the typed words
+        for sent, a, b in spans:
             for g, x, y in chunks(sent, a, b, max_words=12):
                 cues.append((s0 + x, s0 + y, g))
     path.write_text("\n".join(f"{i}\n{_ts(a)} --> {_ts(b)}\n{g}\n" for i, (a, b, g) in enumerate(cues, 1)))
@@ -1384,7 +1385,7 @@ def send(settings, res: dict, client=None) -> None:
             c.call("sendVideo", files={"video": (pv.name, fh)}, chat_id=chat, supports_streaming=True,
                    caption=(cap + f"\n\nPreview (540p). The full file is {size:.0f} MB, above this bot's "
                             f"{settings.telegram_max_upload_mb} MB limit; it stays on the server at {path}.")[:1024])
-    if res.get("srt") and Path(res["srt"]).exists():
+    if res.get("srt") and Path(res["srt"]).exists() and Path(res["srt"]).stat().st_size > 0:
         with open(res["srt"], "rb") as fh:
             c.call("sendDocument", files={"document": (Path(res["srt"]).name, fh)}, chat_id=chat,
                    caption="Subtitles (English). YouTube Studio → Subtitles → Upload file → With timing.")
