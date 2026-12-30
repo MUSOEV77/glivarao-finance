@@ -1,0 +1,49 @@
+{
+ "channel": "boardroom",
+ "slug": "dyson_5127_short",
+ "title": "Dyson Built 5,127 Prototypes #shorts",
+ "hook": [
+  "5,127 prototypes.",
+  "5,126 failures."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Dyson / Wikipedia: James Dyson built 5,127 prototypes over about five years before his bagless vacuum worked",
+  "European Patent Office: the cost of the prototypes and patents nearly bankrupted him",
+  "ScienceBlog: 'There were 5,126 failures. But I learned from each one'"
+ ],
+ "scenes": [
+  {
+   "say": "Five thousand one hundred twenty seven vacuums. One man built them all.",
+   "visual": {
+    "type": "art",
+    "prompt": "A cluttered workshop shed filled with hundreds of handmade vacuum cleaner prototypes, a faceless inventor in an apron in the middle.",
+    "big": "5,127"
+   }
+  },
+  {
+   "say": "Five thousand one hundred twenty six of them failed.",
+   "visual": {
+    "type": "art",
+    "prompt": "A huge pile of broken vacuum prototypes outside a shed, the faceless inventor sitting tired on a crate.",
+    "big": "5,126 FAILED"
+   }
+  },
+  {
+   "say": "It nearly bankrupted him.",
+   "visual": {
+    "type": "art",
+    "prompt": "The faceless inventor at a kitchen table at night with bills and a calculator, his wife's silhouette in the doorway."
+   }
+  },
+  {
+   "say": "Number five thousand one hundred twenty seven worked. How many tries would you give it...?",
+   "visual": {
+    "type": "art",
+    "prompt": "A shining new bagless vacuum on a pedestal under a spotlight, the faceless inventor standing proud beside it.",
+    "big": "#5,127"
+   }
+  }
+ ]
+}

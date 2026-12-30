@@ -1,0 +1,50 @@
+{
+ "channel": "boardroom",
+ "slug": "youtube_165b_short",
+ "title": "Google Bought YouTube for $1.65 Billion #shorts",
+ "hook": [
+  "$1.65 billion",
+  "in 2006."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "eWeek / Poynter (Oct 9, 2006): Google agreed to acquire YouTube for $1.65 billion in stock",
+  "Yahoo / VentureBeat: YouTube was about 18 months old (founded 2005)",
+  "Android Authority: in 2006 a billionaire investor said anyone who bought YouTube was a 'moron'",
+  "Motley Fool (2026): YouTube is now the main driver of a roughly $93 billion business at Alphabet"
+ ],
+ "scenes": [
+  {
+   "say": "2006. Google bought an eighteen month old video site.",
+   "visual": {
+    "type": "art",
+    "prompt": "A small cluttered startup office with three faceless young founders and a laptop showing a play button, a big corporate tower in the background.",
+    "big": "18 MONTHS OLD"
+   }
+  },
+  {
+   "say": "Price: one point six five billion dollars.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive in a crimson tie pushing a giant pile of money across a boardroom table.",
+    "big": "$1.65B"
+   }
+  },
+  {
+   "say": "A billionaire investor said anyone who bought it was a moron.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless man in a suit laughing on a TV talk show set, pointing at a screen.",
+    "big": "\"MORON\""
+   }
+  },
+  {
+   "say": "Now it drives a business worth tens of billions. Who was the moron...?",
+   "visual": {
+    "type": "art",
+    "prompt": "A gigantic glowing play button rising over a city skyline, crowds of tiny faceless people watching screens."
+   }
+  }
+ ]
+}

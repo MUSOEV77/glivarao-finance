@@ -1,0 +1,48 @@
+{
+ "channel": "boardroom",
+ "slug": "apple_150m_short",
+ "title": "Microsoft Saved Apple With $150 Million #shorts",
+ "hook": [
+  "$150 million",
+  "from a rival."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Computer History Museum: on August 6, 1997, Microsoft bought $150 million of Apple stock",
+  "Mental Floss / AppleInsider: Apple was bleeding money and near bankruptcy in 1997",
+  "24/7 Wall St (via Webull): Microsoft sold its entire stake by 2003; held to today it would be worth roughly $340 billion (their estimate)"
+ ],
+ "scenes": [
+  {
+   "say": "1997. Apple was close to bankruptcy.",
+   "visual": {
+    "type": "art",
+    "prompt": "A dim 1990s computer company office, empty desks and boxes, a worried faceless executive staring at falling sales charts.",
+    "big": "1997"
+   }
+  },
+  {
+   "say": "Then its biggest rival invested a hundred fifty million dollars.",
+   "visual": {
+    "type": "art",
+    "prompt": "Two rival faceless executives in suits shaking hands on a big stage under spotlights, a crowd booing in the dark.",
+    "big": "$150M"
+   }
+  },
+  {
+   "say": "Microsoft sold its stake by 2003.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive handing back a stack of stock certificates across a desk, shrugging."
+   }
+  },
+  {
+   "say": "Held until today, it'd be worth hundreds of billions. So who really won...?",
+   "visual": {
+    "type": "art",
+    "prompt": "A tiny bag of money next to a gigantic mountain of gold coins in a vault, a faceless executive looking up at it in shock."
+   }
+  }
+ ]
+}

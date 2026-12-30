@@ -1,0 +1,49 @@
+{
+ "channel": "boardroom",
+ "slug": "airbnb_cereal_short",
+ "title": "Airbnb Survived by Selling Cereal #shorts",
+ "hook": [
+  "$40 cereal",
+  "saved Airbnb."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "CNBC / Fortune (2023): Brian Chesky says the founders sold election-themed cereal boxes at $40 and made about $30,000",
+  "Polsky Center, UChicago (2021): the cereal money helped pay down credit card debt",
+  "Fortune (2023): Y Combinator then invested $20,000"
+ ],
+ "scenes": [
+  {
+   "say": "2008. Airbnb was almost broke.",
+   "visual": {
+    "type": "art",
+    "prompt": "Three faceless young founders in a messy apartment surrounded by unpaid bills and maxed-out credit cards, worried.",
+    "big": "2008"
+   }
+  },
+  {
+   "say": "So the founders sold election cereal. Forty dollars a box.",
+   "visual": {
+    "type": "art",
+    "prompt": "Faceless founders at a folding table selling colorful novelty cereal boxes with stars and stripes, no real faces or logos on the boxes.",
+    "big": "$40 A BOX"
+   }
+  },
+  {
+   "say": "They made thirty thousand dollars, and got into a top startup program.",
+   "visual": {
+    "type": "art",
+    "prompt": "Faceless founders counting cash on a kitchen table, relieved smiles in their posture.",
+    "big": "$30,000"
+   }
+  },
+  {
+   "say": "Today it's worth billions. Would you have bought a box...?",
+   "visual": {
+    "type": "art",
+    "prompt": "A glowing city at night with thousands of tiny lit house windows, each one a home for travelers."
+   }
+  }
+ ]
+}

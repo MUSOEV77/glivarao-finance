@@ -1,0 +1,48 @@
+{
+ "channel": "boardroom",
+ "slug": "whatsapp_19b_short",
+ "title": "Facebook Paid $19 Billion for a 55-Person Company #shorts",
+ "hook": [
+  "$19 billion.",
+  "55 employees."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "NPR / CBS News (Feb 19, 2014): Facebook agreed to buy WhatsApp for $19 billion in cash and stock; the company had 55 employees",
+  "InformationWeek (2014): co-founder Brian Acton had been rejected for jobs at both Facebook and Twitter"
+ ],
+ "scenes": [
+  {
+   "say": "2014. Facebook bought WhatsApp for nineteen billion dollars.",
+   "visual": {
+    "type": "art",
+    "prompt": "A gigantic stack of money towering over a small office building, a faceless executive in a crimson tie signing a contract.",
+    "big": "$19B"
+   }
+  },
+  {
+   "say": "The company had just fifty five employees.",
+   "visual": {
+    "type": "art",
+    "prompt": "Fifty five faceless workers posing in front of a modest office, small and ordinary.",
+    "big": "55 PEOPLE"
+   }
+  },
+  {
+   "say": "Years earlier, one co-founder applied for a job at Facebook. Rejected.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless man in a sweater reading a rejection letter at a kitchen table, shoulders down.",
+    "big": "REJECTED"
+   }
+  },
+  {
+   "say": "So who's laughing now...?",
+   "visual": {
+    "type": "art",
+    "prompt": "The same faceless man now in a suit on a rooftop at sunset, city lights below, a calm confident pose."
+   }
+  }
+ ]
+}

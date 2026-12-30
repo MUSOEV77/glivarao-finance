@@ -1,0 +1,48 @@
+{
+ "channel": "boardroom",
+ "slug": "instagram_1b_short",
+ "title": "Facebook Paid $1 Billion for 13 Employees #shorts",
+ "hook": [
+  "$1 billion.",
+  "13 employees."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Facebook newsroom (April 9, 2012): agreement to acquire Instagram for approximately $1 billion in cash and shares",
+  "CNBC / Al Jazeera (2012): Instagram had 13 employees and no profits",
+  "CNBC (2019): Instagram has more than 1 billion monthly users"
+ ],
+ "scenes": [
+  {
+   "say": "2012. Facebook paid one billion dollars for a photo app.",
+   "visual": {
+    "type": "art",
+    "prompt": "A huge glowing pile of money on a boardroom table in front of a tiny smartphone showing a camera icon, faceless executives staring.",
+    "big": "$1B"
+   }
+  },
+  {
+   "say": "It had thirteen employees and made no money.",
+   "visual": {
+    "type": "art",
+    "prompt": "Thirteen faceless young workers in hoodies in a tiny cramped office with laptops and pizza boxes.",
+    "big": "13 EMPLOYEES"
+   }
+  },
+  {
+   "say": "Critics called it crazy.",
+   "visual": {
+    "type": "art",
+    "prompt": "Faceless analysts in suits laughing and pointing at a newspaper in a busy office."
+   }
+  },
+  {
+   "say": "Today it has over a billion users. Crazy, or genius...?",
+   "visual": {
+    "type": "art",
+    "prompt": "A giant crowd of thousands of tiny faceless people all holding phones, glowing, seen from above."
+   }
+  }
+ ]
+}
