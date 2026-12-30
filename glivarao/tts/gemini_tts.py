@@ -172,8 +172,21 @@ def squeeze_pauses(audio: np.ndarray, sr: int = KOKORO_SR, max_pause: float = 0.
         while j < n and not loud[j]:
             j += 1
         inner = i > 0 and j < n
-        k = min(j - i, keep_frames) if inner else j - i
-        parts.append(audio[i * win:(i + k) * win])
+        if inner and j - i > keep_frames:
+            # keep the natural decay after the sentence and the natural lead-in of the next one, and crossfade
+            # the two halves (a hard cut here left a 'tak' between sentences)
+            h = max(1, keep_frames // 2)
+            a_ = audio[i * win:(i + h) * win].astype(np.float32)
+            b_ = audio[(j - h) * win:j * win].astype(np.float32)
+            xf = min(len(a_), len(b_), int(sr * 0.012))
+            if xf:
+                r = np.linspace(0, 1, xf, dtype=np.float32)
+                mid = a_[-xf:] * (1 - r) + b_[:xf] * r
+                parts.append(np.concatenate([a_[:-xf], mid, b_[xf:]]))
+            else:
+                parts.append(np.concatenate([a_, b_]))
+        else:
+            parts.append(audio[i * win:j * win])
         i = j
     parts.append(audio[n * win:])
     return np.concatenate(parts).astype(np.float32)
