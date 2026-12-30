@@ -12,7 +12,8 @@
   "eWeek / Poynter (Oct 9, 2006): Google agreed to acquire YouTube for $1.65 billion in stock",
   "Yahoo / VentureBeat: YouTube was about 18 months old (founded 2005)",
   "Android Authority: in 2006 a billionaire investor said anyone who bought YouTube was a 'moron'",
-  "Motley Fool (2026): YouTube is now the main driver of a roughly $93 billion business at Alphabet"
+  "Motley Fool (2026): YouTube is now the main driver of a roughly $93 billion business at Alphabet",
+  "Alphabet 10-K filings: YouTube ads revenue $19.8B (2020), $28.8B (2021), $29.2B (2022), $31.5B (2023), $36.1B (2024), $40.4B (2025)"
  ],
  "scenes": [
   {
@@ -46,10 +47,37 @@
   {
    "say": "Now it earns tens of billions. Who was the moron...?",
    "visual": {
-    "type": "rule",
-    "big": "BILLIONS",
-    "small": "A YEAR",
-    "kicker": "NOW"
+    "type": "chart",
+    "label": "YOUTUBE AD REVENUE PER YEAR",
+    "points": [
+     [
+      2020,
+      19.8
+     ],
+     [
+      2021,
+      28.8
+     ],
+     [
+      2022,
+      29.2
+     ],
+     [
+      2023,
+      31.5
+     ],
+     [
+      2024,
+      36.1
+     ],
+     [
+      2025,
+      40.4
+     ]
+    ],
+    "prefix": "$",
+    "suffix": "B",
+    "bad": "none"
    }
   }
  ]

@@ -11,7 +11,8 @@
  "sources": [
   "Facebook newsroom (April 9, 2012): agreement to acquire Instagram for approximately $1 billion in cash and shares",
   "CNBC / Al Jazeera (2012): Instagram had 13 employees and no profits",
-  "CNBC (2019): Instagram has more than 1 billion monthly users"
+  "CNBC (2019): Instagram has more than 1 billion monthly users",
+  "Users: 30 million at the 2012 deal (CNBC); 1 billion monthly users in June 2018; 2 billion (Meta Q3 2022 report)"
  ],
  "scenes": [
   {
@@ -43,12 +44,28 @@
    }
   },
   {
-   "say": "Today it has over a billion users. Crazy, or...?",
+   "say": "Today it has two billion users. Crazy, or...?",
    "visual": {
-    "type": "rule",
-    "big": "1B+",
-    "small": "USERS",
-    "kicker": "TODAY"
+    "type": "chart",
+    "label": "INSTAGRAM MONTHLY USERS",
+    "points": [
+     [
+      2012,
+      30
+     ],
+     [
+      2018,
+      1000
+     ],
+     [
+      2022,
+      2000
+     ]
+    ],
+    "prefix": "",
+    "suffix": "M",
+    "fmt": ",.0f",
+    "bad": "none"
    }
   }
  ]

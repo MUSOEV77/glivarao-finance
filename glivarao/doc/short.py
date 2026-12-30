@@ -523,7 +523,7 @@ class Painter:
                 cur = ys[0] + (ys[min(len(ys) - 1, n + 1)] - ys[n]) * (p - n) if n < len(ys) - 1 else ys[-1]
                 if n < len(ys) - 1:
                     cur = ys[n] + (ys[n + 1] - ys[n]) * (p - n)
-                d.text((W / 2, L["chart_val_y"]), f"{v.get('prefix', '$')}{cur:,.1f}{v.get('suffix', 'B')}", font=fv, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+                d.text((W / 2, L["chart_val_y"]), f"{v.get('prefix', '$')}{format(cur, v.get('fmt', ',.1f'))}{v.get('suffix', 'B')}", font=fv, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
             return img
         return frame
 
@@ -1047,7 +1047,7 @@ def art_maker(settings, long: bool, channel: str = "boardroom", slug: str = "", 
             out.append(str(gi._cache_path(edit, settings.image_scene_size, aspect, rr)))
         return out
     make.frames = frames
-    make.motion_all = channel == "stories"          # films: every scene moves, not only the opening
+    make.motion_all = channel == "stories" or long  # films and longs: every scene moves (still zooms looked cheap)
     return make
 
 
