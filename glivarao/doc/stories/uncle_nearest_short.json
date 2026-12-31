@@ -1,0 +1,55 @@
+{
+ "channel": "boardroom",
+ "slug": "uncle_nearest_short",
+ "title": "A $1.1 Billion Whiskey Brand. Now a $250M Fraud Case #shorts",
+ "hook": [
+  "$1.1 billion.",
+  "Then fraud charges."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "U.S. Attorney's Office, SDNY (Dec 7, 2026): founders Fawn and Keith Weaver charged with defrauding investors and lenders of more than $250 million; the charges are allegations and have not been proven in court",
+  "TheGrio / SDNY indictment: prosecutors allege the company reported about $77 million of 2023 revenue while internal figures showed about $25 million",
+  "Complex / BritBrief: the brand was once valued at $1.1 billion and has been in court receivership since 2025"
+ ],
+ "scenes": [
+  {
+   "say": "This whiskey brand was worth one point one billion.",
+   "visual": {
+    "type": "stat",
+    "big": "$1.1B",
+    "kicker": "WHISKEY BRAND",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Investors heard sales of seventy seven million.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless couple in suits presenting a big glowing bar chart to a room of faceless investors in crimson ties, whiskey bottles without labels on the table.",
+    "big": "$77M",
+    "kicker": "REPORTED"
+   }
+  },
+  {
+   "say": "Prosecutors say it was closer to twenty five.",
+   "visual": {
+    "type": "art",
+    "prompt": "A dark office at night, a faceless accountant in a crimson tie holding a second hidden spreadsheet showing a much smaller bar.",
+    "big": "$25M",
+    "kicker": "ALLEGED REAL"
+   }
+  },
+  {
+   "say": "Now, fraud charges. Not proven yet. Guilty...?",
+   "visual": {
+    "type": "rule",
+    "big": "$250M",
+    "small": "ALLEGED FRAUD",
+    "kicker": "NOT PROVEN"
+   }
+  }
+ ]
+}

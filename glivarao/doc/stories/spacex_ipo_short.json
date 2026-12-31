@@ -1,0 +1,55 @@
+{
+ "channel": "boardroom",
+ "slug": "spacex_ipo_short",
+ "title": "SpaceX Went From Almost Broke to a $75 Billion IPO #shorts",
+ "hook": [
+  "Almost broke.",
+  "Then $75 billion."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "SpaceX history: the first three Falcon 1 launches failed (2006-2008); the fourth reached orbit in September 2008",
+  "NPR / Bloomberg (June 2026): SpaceX raised $75 billion at $135 a share, the biggest IPO in history, beating Saudi Aramco's $29.4 billion (2019)",
+  "NPR (June 12, 2026): shares rose 19% on the first day; valuation above $2 trillion"
+ ],
+ "scenes": [
+  {
+   "say": "Three rockets exploded. SpaceX was almost broke.",
+   "visual": {
+    "type": "stat",
+    "big": "3 FAILS",
+    "kicker": "SPACEX · 2008",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Rocket four made it.",
+   "visual": {
+    "type": "art",
+    "prompt": "A small rocket rising through clouds at dusk, a crowd of faceless engineers in a crimson-tie control room cheering with arms up.",
+    "big": "LAUNCH 4",
+    "kicker": "IT WORKED"
+   }
+  },
+  {
+   "say": "This year, SpaceX raised seventy five billion dollars.",
+   "visual": {
+    "type": "art",
+    "prompt": "A huge stock exchange floor with screens glowing green, confetti falling, faceless traders in crimson ties celebrating.",
+    "big": "$75B",
+    "kicker": "ONE DAY"
+   }
+  },
+  {
+   "say": "The biggest IPO ever. What if rocket four failed...?",
+   "visual": {
+    "type": "rule",
+    "big": "#1",
+    "small": "IPO EVER",
+    "kicker": "BIGGER THAN ARAMCO"
+   }
+  }
+ ]
+}

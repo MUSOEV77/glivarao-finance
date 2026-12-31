@@ -1,0 +1,54 @@
+{
+ "channel": "boardroom",
+ "slug": "nike_turnaround_short",
+ "title": "Nike's Comeback Isn't Working (Yet) #shorts",
+ "hook": [
+  "Sales down 11%.",
+  "China down 29%."
+ ],
+ "hook_mode": "top",
+ "loop": true,
+ "sources": [
+  "Nike Q2 fiscal 2027 earnings (Dec 17, 2026): revenue about $11 billion, down 11%; Greater China down 29%; net income down 31% to $543 million (Retail Gazette, Bernama)",
+  "Fortune (Dec 19, 2026): CEO Elliott Hill came out of retirement to fix Nike; two years in, sales are falling in nearly every part of the business"
+ ],
+ "scenes": [
+  {
+   "say": "Nike sales just fell eleven percent.",
+   "visual": {
+    "type": "stat",
+    "big": "-11%",
+    "kicker": "NIKE · DEC 2026",
+    "layout": "center",
+    "scale": 1.5
+   }
+  },
+  {
+   "say": "Its CEO came out of retirement to fix it.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless older executive in a crimson tie walking back into a giant sports-shoe headquarters building, employees cheering in the lobby.",
+    "big": "THE RETURN",
+    "kicker": "CEO"
+   }
+  },
+  {
+   "say": "Two years later, China is down twenty nine percent.",
+   "visual": {
+    "type": "art",
+    "prompt": "A faceless executive in a crimson tie staring at a red falling chart on a big boardroom screen, empty shoe store shelves behind.",
+    "big": "-29%",
+    "kicker": "CHINA"
+   }
+  },
+  {
+   "say": "Profit down thirty one. Can he fix Nike...?",
+   "visual": {
+    "type": "rule",
+    "big": "-31%",
+    "small": "PROFIT",
+    "kicker": "CAN HE FIX IT?"
+   }
+  }
+ ]
+}
