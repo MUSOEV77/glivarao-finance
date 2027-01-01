@@ -28,6 +28,9 @@ def test_stories_are_valid():
     for name in sorted(os.path.basename(p)[:-5] for p in glob.glob("glivarao/doc/stories/*_short.json")):
         st = load_story(name)
         assert st["channel"] in CHANNELS and st["sources"]
+        if st.get("format") == "ranking":                                   # drawn bar ranking: items, no script
+            assert len(st["items"]) >= 5 and all(i["name"] and i["code"] and i["value"] > 0 for i in st["items"])
+            continue
         assert all(s["say"] and s["visual"]["type"] for s in st["scenes"])
         assert sum(len(s["say"].split()) for s in st["scenes"]) <= 50       # 15-20 s Shorts
 
