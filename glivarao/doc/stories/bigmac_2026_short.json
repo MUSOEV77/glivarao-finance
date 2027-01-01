@@ -1,0 +1,78 @@
+{
+ "channel": "money",
+ "format": "ranking",
+ "label": "PRICE OF ONE BIG MAC (US$) · JULY 2026",
+ "prefix": "$",
+ "decimals": 2,
+ "highlight": "United States",
+ "source_line": "Source: The Economist Big Mac Index, July 2026",
+ "sources": [
+  "The Economist Big Mac Index, July 2026 edition: price of a Big Mac converted to US dollars at market exchange rates (as reported by bigmacindex.app, pricesabroad.com and usbynumbers.com)",
+  "Venezuela is converted at the official exchange rate"
+ ],
+ "slug": "bigmac_2026_short",
+ "orient": "short",
+ "title": "Big Mac Price: Cheapest vs Most Expensive Country",
+ "description": "$2.38 in Indonesia. $9.04 in Switzerland. Same Big Mac. Data: The Economist Big Mac Index, July 2026.",
+ "intro": [
+  "Same Big Mac.",
+  "Guess the #1 price."
+ ],
+ "outro": "Where does yours rank?",
+ "items": [
+  {
+   "name": "Switzerland",
+   "code": "CH",
+   "value": 9.04
+  },
+  {
+   "name": "Norway",
+   "code": "NO",
+   "value": 8.05
+  },
+  {
+   "name": "United Kingdom",
+   "code": "GB",
+   "value": 7.4
+  },
+  {
+   "name": "United States",
+   "code": "US",
+   "value": 6.22
+  },
+  {
+   "name": "China",
+   "code": "CN",
+   "value": 3.91
+  },
+  {
+   "name": "Japan",
+   "code": "JP",
+   "value": 3.08
+  },
+  {
+   "name": "Egypt",
+   "code": "EG",
+   "value": 2.87
+  },
+  {
+   "name": "India",
+   "code": "IN",
+   "value": 2.45
+  },
+  {
+   "name": "Indonesia",
+   "code": "ID",
+   "value": 2.38
+  },
+  {
+   "name": "Israel",
+   "code": "IL",
+   "value": 7.67
+  }
+ ],
+ "hashtags": [
+  "#bigmac",
+  "#money"
+ ]
+}

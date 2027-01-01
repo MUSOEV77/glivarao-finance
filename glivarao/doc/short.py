@@ -1313,7 +1313,11 @@ def chapters(story: dict, scenes: list[Scene]) -> list[str]:
 def build(settings, story_name: str, dry_voice: bool = False, offline: bool = False) -> dict:
     global SETTINGS, OFFLINE
     SETTINGS, OFFLINE = settings, offline
-    story = retention_cut(load_story(story_name))
+    raw = load_story(story_name)
+    if raw.get("format") == "ranking":                 # bar-ranking video: drawn in code, no voice, no AI images
+        from .ranking import build as build_ranking
+        return build_ranking(settings, raw, offline)
+    story = retention_cut(raw)
     out_dir = Path(settings.output_dir) / "doc" / story["channel"] / story["slug"]
     scenes = narrate(story, settings, dry_voice)
     art = None if offline else art_maker(settings, story.get("format") == "long", story["channel"], story["slug"],
@@ -1389,6 +1393,9 @@ def send(settings, res: dict, client=None) -> None:
         with open(res["srt"], "rb") as fh:
             c.call("sendDocument", files={"document": (Path(res["srt"]).name, fh)}, chat_id=chat,
                    caption="Subtitles (English). YouTube Studio → Subtitles → Upload file → With timing.")
+    if res.get("thumb") and Path(res["thumb"]).exists():
+        with open(res["thumb"], "rb") as fh:
+            c.call("sendPhoto", files={"photo": (Path(res["thumb"]).name, fh)}, chat_id=chat, caption="Thumbnail")
     c.call("sendMessage", chat_id=settings.telegram_approver_chat_id,
            text=("Description for upload:\n\n" + Path(res["description"]).read_text())[:4000])
 

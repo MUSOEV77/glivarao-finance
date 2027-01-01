@@ -1,0 +1,130 @@
+{
+ "channel": "money",
+ "format": "ranking",
+ "label": "PRICE OF ONE BIG MAC (US$) · JULY 2026",
+ "prefix": "$",
+ "decimals": 2,
+ "highlight": "United States",
+ "source_line": "Source: The Economist Big Mac Index, July 2026",
+ "sources": [
+  "The Economist Big Mac Index, July 2026 edition: price of a Big Mac converted to US dollars at market exchange rates (as reported by bigmacindex.app, pricesabroad.com and usbynumbers.com)",
+  "Venezuela is converted at the official exchange rate"
+ ],
+ "slug": "bigmac_2026_long",
+ "orient": "long",
+ "title": "Big Mac Price in 20 Countries (2026)",
+ "description": "Same burger, very different price. A Big Mac costs $2.38 in Indonesia and $9.04 in Switzerland. Here are 20 countries from the cheapest to the most expensive, using The Economist's Big Mac Index (July 2026).",
+ "intro": [
+  "What does a Big Mac",
+  "cost around the world?"
+ ],
+ "outro": "Where does your country rank?",
+ "items": [
+  {
+   "name": "Switzerland",
+   "code": "CH",
+   "value": 9.04
+  },
+  {
+   "name": "Uruguay",
+   "code": "UY",
+   "value": 8.94
+  },
+  {
+   "name": "Norway",
+   "code": "NO",
+   "value": 8.05
+  },
+  {
+   "name": "Colombia",
+   "code": "CO",
+   "value": 8.0
+  },
+  {
+   "name": "Israel",
+   "code": "IL",
+   "value": 7.67
+  },
+  {
+   "name": "United Kingdom",
+   "code": "GB",
+   "value": 7.4
+  },
+  {
+   "name": "Sweden",
+   "code": "SE",
+   "value": 7.16
+  },
+  {
+   "name": "Denmark",
+   "code": "DK",
+   "value": 7.04
+  },
+  {
+   "name": "Turkey",
+   "code": "TR",
+   "value": 6.91
+  },
+  {
+   "name": "United States",
+   "code": "US",
+   "value": 6.22
+  },
+  {
+   "name": "Venezuela",
+   "code": "VE",
+   "value": 4.51
+  },
+  {
+   "name": "Thailand",
+   "code": "TH",
+   "value": 4.02
+  },
+  {
+   "name": "China",
+   "code": "CN",
+   "value": 3.91
+  },
+  {
+   "name": "South Korea",
+   "code": "KR",
+   "value": 3.84
+  },
+  {
+   "name": "Japan",
+   "code": "JP",
+   "value": 3.08
+  },
+  {
+   "name": "Vietnam",
+   "code": "VN",
+   "value": 2.89
+  },
+  {
+   "name": "Egypt",
+   "code": "EG",
+   "value": 2.87
+  },
+  {
+   "name": "Philippines",
+   "code": "PH",
+   "value": 2.74
+  },
+  {
+   "name": "India",
+   "code": "IN",
+   "value": 2.45
+  },
+  {
+   "name": "Indonesia",
+   "code": "ID",
+   "value": 2.38
+  }
+ ],
+ "hashtags": [
+  "#bigmac",
+  "#money",
+  "#comparison",
+  "#economics"
+ ]
+}
